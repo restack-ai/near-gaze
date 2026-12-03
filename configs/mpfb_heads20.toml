@@ -1,0 +1,25 @@
+# Phase 2 mpfb-heads, main condition: GazeNet trained on renders of 20 MPFB heads through the VRGaze left-eye camera
+# (configs/mpfb_vrgaze.toml), scored on the 6 VRGaze validation subjects, never on test subjects. The recipe is the
+# pilot's (configs/swirski_pilot.toml). reports/phase2/mpfb-heads.md gives the reasoning. VRGaze has no license:
+# research evaluation only.
+name = "mpfb_heads20"
+cache = "data/cache/mpfb/h20f200"
+eval_cache = "data/cache/vrgaze/r200s2"
+
+# A subject is a head: 16 heads train and 4 unseen heads pick the epoch, 3,200 and 800 renders, the pilot's counts.
+# No VRGaze label is read before the test.
+train_mask = "all"
+val_subjects = 4
+split_seed = 0
+eval_masks = ["label_ok", "static&label_ok"]
+# The 6 validation subjects of configs/vrgaze_supervised.toml (val_subjects = 6, split_seed = 0).
+eval_subjects = ["id003", "id022", "id025", "id037", "id202", "id214"]
+
+# The pilot's schedule: 400 epochs of 25 steps of 128 eye images, 10,000 steps.
+augment = "weak"
+epochs = 400
+batch_size = 128
+lr = 1e-3
+weight_decay = 0.05
+workers = 0
+device = "cuda"
