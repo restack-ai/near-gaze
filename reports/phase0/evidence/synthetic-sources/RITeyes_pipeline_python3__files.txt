@@ -1,0 +1,259 @@
+# Small files from https://github.com/dhrushit-RIT/RITeyes_pipeline_python3 (cloned 2026-12-02)
+
+## repository metadata (gh api)
+{
+  "full_name": "dhrushit-RIT/RITeyes_pipeline_python3",
+  "description": "Transition the repo to python3",
+  "fork": false,
+  "license": null,
+  "size": 145009,
+  "created_at": "2022-09-22T03:09:49Z",
+  "pushed_at": "2022-08-29T14:26:07Z"
+}
+
+## top-level files
+./batch_render.py
+./BinocularSystemParameters.json
+./camera_pose_job_May6_automatic.sh
+./file_methods.py
+./.gitattributes
+./.gitignore
+./GIWdata.xlsx
+./gui.py
+./magic number pipeline/RIT-Eyes_sequential_render.py
+./magic number pipeline/video_edit.py
+./open eds/rendering_script_OpenEDS_final.py
+./open eds/rendering_script_OpenEDS.py
+./pipeline_guide.txt
+./PupilLabDecoder.py
+./real-sync/real-sync_events_Swirski.py
+./real-sync/real-sync_events_test2.py
+./real-sync/real-sync_events_test_mysystem.py
+./real-sync/real-sync_events_test_origvideo.py
+./real-sync/real-sync_events_test.py
+./rendering_job.sh
+./rendering_script.py
+./requirements.txt
+./RIT-Eyes_full_binocular_System.py
+./rit_eyes_Linux_environment.yml
+./RIT-Eyes.py
+./RIT-Eyes_rendering_new_pose.py
+./RIT-Eyes_sequential_render_Jacksonedited.py
+./RIT-Eyes_sequential_render.py
+./run_binocular_pipeline.bat
+./temporal_video_real_sync.py
+./video_edit.py
+./.vs/slnx.sqlite
+
+## .blend / .obj / .fbx files anywhere in history
+
+## first and last commits
+9a0e0dc 2021-08-02 Jackson | Extra troubleshooting
+a1aa95c 2021-08-02 Jackson | Trouble shooting
+3515a3f 2021-08-02 Jackson | Publish
+52aabda 2021-12-06 JacksonShuminski | Merge pull request #4 from JacksonShuminski/Full-Binocular-System
+0872530 2021-11-15 Jackson | fixed the batch file
+f403bbe 2021-11-15 cxm3593 | HightFramerate switch fixed
+
+## pipeline_guide.txt
+C:\Program Files\Blender Foundation\Blender 2.90\blender.exe
+
+conda activate RITEyes
+python rendering_script.py --index 0 --path_to_blender 'C:\Program Files\Blender Foundation\Blender 2.90\blender.exe'
+
+
+## rit_eyes_Linux_environment.yml
+name: RITEyes_Linux
+channels:
+  - defaults
+dependencies:
+  - _libgcc_mutex=0.1=main
+  - blas=1.0=mkl
+  - ca-certificates=2021.4.13=h06a4308_1
+  - certifi=2020.6.20=pyhd3eb1b0_3
+  - intel-openmp=2021.2.0=h06a4308_610
+  - libedit=3.1.20210216=h27cfd23_1
+  - libffi=3.2.1=hf484d3e_1007
+  - libgcc-ng=9.1.0=hdf63c60_0
+  - libgfortran-ng=7.3.0=hdf63c60_0
+  - libstdcxx-ng=9.1.0=hdf63c60_0
+  - mkl=2021.2.0=h06a4308_296
+  - ncurses=6.2=he6710b0_1
+  - numpy=1.14.2=py35hdbf6ddf_0
+  - openssl=1.0.2u=h7b6447c_0
+  - pandas=0.23.4=py35h04863e7_0
+  - pip=10.0.1=py35_0
+  - python=3.5.6=hc3d631a_0
+  - python-dateutil=2.8.1=pyhd3eb1b0_0
+  - pytz=2021.1=pyhd3eb1b0_0
+  - readline=7.0=h7b6447c_5
+  - setuptools=40.2.0=py35_0
+  - six=1.15.0=pyhd3eb1b0_0
+  - sqlite=3.33.0=h62c20be_0
+  - tk=8.6.10=hbc83047_0
+  - wheel=0.36.2=pyhd3eb1b0_0
+  - xz=5.2.5=h7b6447c_0
+  - zlib=1.2.11=h7b6447c_3
+prefix: /home/aaa/anaconda3/envs/RITEyes_Linux
+
+## BinocularSystemParameters.json
+{
+	"BLENDER_PATH" : "D:/blender-2.93.4-windows-x64/blender-2.93.4-windows-x64/blender.exe",
+	"DATA_PATH" : "D:/Raw Eye Data/",
+	"VIEW_VECTOR_VERTICES" : 8,
+	"VIEW_VECTOR_RADIUS" : 0.1,
+	"VIEW_VECTOR_LENGTH" : 200,
+	"EYE_VECTOR_MAT_COLOR" : [1,0,0,1],
+	"EYE_CAMERA_ANGLE" : 51,
+	"EYE_CAMERA_LENS" : 5.1,
+	"EYE_CAMERA_SENSOR_WIDTH" : 7.06,
+	"RENDER_EYE_RESOLUTION_X" : 640,
+	"RENDER_EYE_RESOLUTION_Y" : 480,
+	"RENDER_TILE_RESOLUTION_X" : 640,
+	"RENDER_TILE_RESOLUTION_Y" : 480,
+	"RENDER_DEVICE" : "GPU",
+	"RENDER_FORMAT" : "TIFF",
+	"OB_CAMERA_LOCATION" : [0, -10, -60],
+	"OB_CAMERA_ROTATION_EULER" : 178,
+	"RENDER_OB_RESOLUTION_X" : 1920,
+	"RENDER_OB_RESOLUTION_Y" : 1080,
+	"OB_CAMERA_ROTATION" : 178,
+	"OB_CAMERA_ANGLE" : 74,
+	"ARMATURE_LOCATION" : [-4, 1.5, -2],
+	"ARMATURE_ROTATION_EULER" : [-1.5708, 0, 3.14159],
+	"EYE_WARP_STRNGTH" : 0.4,
+	"EYE_WARP_FALLOFF_RADIUS" : 0.009,
+	"VIDEO_PLANE_DIST" : 200,
+	"VIDEO_PLANE_RATIO" : 0.5625,
+	"GAZE_OBJECT_RADIUS" : 2.0,
+	"GAZE_OBJECT_LOCATION" : [0, 0, -10],
+	"GAZE_OBJECT_DIFFUSE_COLOR" : [0, 1, 0, 1],
+	"SCENE_CAMERA_ANGLE" : 88,
+	"SCENE_CAMERA_CLIP_END" : 1000,
+	"SCENE_CAMERA_ROTATION_EULER" : [3.14159, 0, 0],
+	"SCENE_UNIT_SCALE_LENGTH" : 0.01,
+	"WORLD_AMBIENT_LIGHT" : [0.5, 0.5, 0.5, 1] 
+
+	
+
+
+
+
+
+}
+
+## rendering_script.py lines 23-31
+
+try:
+    default_blender_path_file = open('blender_path.txt', 'r')
+    default_blender_path = default_blender_path_file.read()
+except Exception:
+    print('Not blender_path.txt file!')
+    default_blender_path = './blender-2.82a-linux64/blender'
+
+    
+
+## RIT-Eyes_sequential_render.py lines 55-115
+parser.add_argument('--picklefile', type=str, help='Location of the data file', default='E:\RITEyes\Raw Data')
+
+#########################################################################################################################################################################
+# Define control parameters
+# Since our base model design has two IR leds: define its location (in cm) and illumination energy (0 means OFF) 
+parser.add_argument('--light_1_loc', type=str,help='Location of the light source1 from camera',default='-0.5,0.5,0.5')
+parser.add_argument('--light_2_loc', type=str,help='Location of the light source2 from camera',default='-0.5,-0.5,0.5')
+parser.add_argument('--light_1_energy', type=str,help='Light source 1 energy',default=120)
+parser.add_argument('--light_2_energy', type=str,help='Light source 2 energy',default=0)
+
+# Define camera properties (for sequential it is better to fix the camera position. Wide range of parameters can be provided for static renderings.
+# --camera_distance     : Specify the range of the camera distance to be moved from the tip of the eye in cm .
+# --camera_azimuthal    : The range of camera horizontal movement in degrees.
+# --camera_elevation    : The range of camera vertical movement in degrees.
+# --camera_location     : Specify the location of the camera in cm from the eye center.
+# --camera_focal_length : Sets the camera focal length
+# --camera_sensor_size  : Sets the camera sensor size
+parser.add_argument('--camera_focal_length', type=str,help='Focal length of the camera',default=35)
+parser.add_argument('--camera_distance', type=str,help='Range of camera distance of the eye from the tip of the eye [from,to]',default='4,5,0')
+parser.add_argument('--camera_azimuthal', type=str,help='Range of camera horizontal movement in degrees [from ,to] ',default='-55,-65')
+parser.add_argument('--camera_elevation', type=str,help='Range of camera vertical movement in degrees [from ,to] (+ve means down and -ve means up)',default='20,30')
+parser.add_argument('--camera_location', type=str,help='Location of the camera',default='20,30')
+parser.add_argument('--camera_roll', type=str,help='Range of camera rotation (in z axis) in degrees [from ,to] (+ve means down and -ve means up)',default='-0.5,0.5')
+parser.add_argument('--camera_sensor_size', type=str, help='Sensor size of the camera', default=35)
+
+#HEAD ROTATION
+parser.add_argument('--head_roll', type=str,help='Range of head rotation (in z axis) in degrees [from ,to] (+ve means down and -ve means up)',default='-0.5,0.5')
+parser.add_argument('--head_azimuthal', type=str,help='Range of head rotation', default='-55,-65')
+parser.add_argument('--head_elevation', type=str,help='Range of head rotation',default='20,30')
+
+
+#########################################################################################################################################################################
+##Define eye related details
+parser.add_argument('--pupil', type=str,help='pupil size variation from 1 mm to 4 mm radius',default='1,3')
+# Define cornea shape. We intially have 3 cornea shape from the mathematical equation
+parser.add_argument('--cornea', type=str,help='Has to be a value from 0,1,2,sphere (as a list of strings)',default='0,1,2') # If using multiple cornea then it should be strings separated by comma eg: 0,1,2
+# Define iris textures pattern to be used for renderings
+parser.add_argument('--iris_textures', type=str,help='Possible options 1-9',default='1,2,3,4,5,6,7,8,9')
+# Define sclera textures
+parser.add_argument('--sclera_textures', type=str,help='Possible options 1-4',default='1,2,3,4')
+# Sequential data type
+parser.add_argument('--seq_type', type=str,help='Has to be a list of values from 1 to 4',default='all')
+# Select samples of images with glasses
+# Specify the percentage of images that require glasses.
+# 0 means no images will have glasses
+# 50% means out of 2000 image 1000 images will have glasses
+# 100% means all the images will have glasses
+parser.add_argument('--glass', type=str,help='Percentage of glasses (value from 0 to 100)',default=0)
+# Special circumstances if you need images with:
+#--no_cornea      : Render images without cornea.
+#--no_reflection  : Render images without reflection.
+parser.add_argument('--no_cornea',type=str,help='Hides cornea in all renderings')
+parser.add_argument('--no_reflection',type=str,help='Hides reflections in all renderings')
+# --eye_elevation    : Only for static image rendering. The range of eye vertical rotation in degrees(-ve means up and + means down ). Should be in from,to format.
+# --eye_azimuthal    : Only for static image rendering. The range of eye horizontal rotation in degrees (-ve means left and + means right ). Should be in from,to format.
+parser.add_argument('--eye_elevation', type=str,help='Eye pose elevation (from (up, to (down)))',default='-20,20')
+parser.add_argument('--eye_azimuthal', type=str,help='Eye pose azhimuthal (from (left, to (right)))',default='-20,20')
+parser.add_argument('--lower_offset', type=int,help='Lower blinker offset',default=0)
+parser.add_argument('--upper_offset', type=int,help='Upper blinker offset',default=0)
+
+# ENVIRONMENTAL REFLECTIONS
+
+## full commit log
+52aabda 2021-12-06 JacksonShuminski | Merge pull request #4 from JacksonShuminski/Full-Binocular-System
+0872530 2021-11-15 Jackson | fixed the batch file
+f403bbe 2021-11-15 cxm3593 | HightFramerate switch fixed
+daa0ac6 2021-10-31 Jackson | updated the batch file
+a9825a2 2021-10-31 Jackson | negated the eye normals so they look the right way
+c6a81db 2021-10-31 cxm3593 | Prototype High Framerate System
+b89c0a1 2021-10-25 cxm3593 | Merge branch 'Full-Binocular-System' of https://github.com/JacksonShuminski/RITeyes_pipeline into Full-Binocular-System
+300de03 2021-10-25 cxm3593 | Parameters in Json
+ef46b1a 2021-10-25 cxm3593 | Parameters in Json
+279f6e1 2021-10-18 Jackson | Fixed the video exporter bug that would not skip improper data
+343c4fb 2021-10-18 Jackson | Made the video sync happen in the pipeline and match the correct video frame
+1c3de11 2021-10-17 cxm3593 | Merge branch 'Full-Binocular-System' of https://github.com/JacksonShuminski/RITeyes_pipeline into Full-Binocular-System
+b1276dc 2021-10-17 cxm3593 | Head model included
+e93241b 2021-10-15 Jackson | Changed the equation used for pupil size to be more accurate to the model.
+163bcbe 2021-10-04 Jackson | Added a bat file to launch the pipeline. Added some ambient light (0.5). Changed the way the pipeline calculates pupil size and made it ignore data that is done in 2d. Made the world video black and white using the red channel only.
+bde8566 2021-10-01 cxm3593 | Pupil Data imported. Pupil size set by pupil data
+3ffe84a 2021-09-30 cxm3593 | Observe Mode and render frame range settings.
+271245a 2021-09-27 Jackson | Merge branch 'Full-Binocular-System' of https://github.com/JacksonShuminski/RITeyes_pipeline into Full-Binocular-System
+122edfa 2021-09-27 Jackson | Changed the FOV of the cameras, made the image plane match the frustum, fixed the recursion input data loss, added default blender path txt file
+c052183 2021-09-23 cxm3593 | Binocular rendering implemented
+1c92a2d 2021-09-15 cxm3593 | Added reference video plane
+3b35926 2021-09-03 cxm3593 | Completed the functionality to set two eyes' frames with gaze data.
+eb130bd 2021-08-30 cxm3593 | hot fix on duplicate
+290f777 2021-08-27 cxm3593 | Set up Eye positions from data
+0489d94 2021-08-27 cxm3593 | Setup One Script Blender system
+011a683 2021-08-25 cxm3593 | New Render Program set up, new methods to use bpy
+9ecfa26 2021-08-19 JacksonShuminski | Merge pull request #3 from JacksonShuminski/Head-Rotation
+fe81f75 2021-08-19 Jackson | Uses version 9 heads and finds the name of the calibration file automatically
+7b0f037 2021-08-19 JacksonShuminski | Merge pull request #2 from JacksonShuminski/main
+6382fde 2021-08-19 JacksonShuminski | Merge branch 'Head-Rotation' into main
+54893b2 2021-08-19 JacksonShuminski | Merge pull request #1 from JacksonShuminski/Full-Binocular-System
+5e1a66c 2021-08-19 cxm3593 | "Some parameter settings for paths"
+2359a27 2021-08-19 Jackson | path changes
+23742a0 2021-08-19 Jackson | some comments
+35fa791 2021-08-19 Jackson | Added a default path file for the data path
+ab602b7 2021-08-19 Jackson | Added a lot of things in using the raw data files.
+052b1f9 2021-08-02 Jackson | Make the lights children to the camera and made the default blender path use an ignored txt file
+9a0e0dc 2021-08-02 Jackson | Extra troubleshooting
+a1aa95c 2021-08-02 Jackson | Trouble shooting
+3515a3f 2021-08-02 Jackson | Publish

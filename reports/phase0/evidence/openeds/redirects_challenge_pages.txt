@@ -1,0 +1,35 @@
+# Redirect chains fetched 2026-12-02T02:43:19Z with curl -sSIL
+
+## https://research.fb.com/programs/openeds-challenge
+HTTP/2 301 
+location: https://research.facebook.com/programs/openeds-challenge
+HTTP/2 301 
+location: https://research.facebook.com/programs/openeds-challenge/
+HTTP/2 302 
+location: https://research.facebook.com/openeds-challenge/
+HTTP/2 302 
+location: https://research.facebook.com/
+HTTP/2 200 
+
+## https://research.fb.com/programs/openeds-2020-challenge/
+HTTP/2 301 
+location: https://research.facebook.com/programs/openeds-2020-challenge/
+HTTP/2 302 
+location: https://research.facebook.com/openeds-2020-challenge/
+HTTP/2 302 
+location: https://research.facebook.com/
+HTTP/2 200 
+
+## https://research.facebook.com/programs/openeds-challenge/
+HTTP/2 302 
+location: https://research.facebook.com/openeds-challenge/
+HTTP/2 302 
+location: https://research.facebook.com/
+HTTP/2 200 
+
+## https://research.facebook.com/programs/openeds-2020-challenge/
+HTTP/2 302 
+location: https://research.facebook.com/openeds-2020-challenge/
+HTTP/2 302 
+location: https://research.facebook.com/
+HTTP/2 200 

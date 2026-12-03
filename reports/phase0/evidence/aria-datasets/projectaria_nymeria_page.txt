@@ -1,0 +1,198 @@
+Nymeria Dataset | Project Aria
+
+ [/] 
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+ [/releases/] Releases
+ [/news/] News
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+ [/releases/] Releases
+ [/news/] News
+
+ [https://www.meta.com/blog/aria-gen-2-updates/] Aria Gen 2 applications are open. Our next generation hardware unlocks new possibilities.  [https://www.meta.com/blog/aria-gen-2-updates/] 
+
+INTRODUCING
+
+Nymeria Dataset
+
+A large-scale multimodal egocentric dataset
+for full-body motion understanding
+
+WHAT IS IT?
+A massive dataset of multimodal egocentric daily motion in the wild
+
+Nymeria is the world's largest dataset of human motion in the wild, capturing diverse people engaging in diverse activities across diverse locations. It is first of its kind to record body motion using multiple egocentric multimodal devices, all accurately synchronized and localized in one single metric 3D world. Nymeria also holds the distinction of the world's largest dataset of motion-language descriptions, featuring hierarchical in-context narration.
+The dataset is designed to accelerate research in egocentric human motion understanding and present exciting new challenges beyond body tracking, motion synthesis and action recognition. It aims to advance contextualized computing and pave the way for future AR/VR technology.
+ [https://arxiv.org/abs/2406.09905] PAPER [https://explorer.projectaria.com/nymeria] EXPLORE THE DATA IN ARIA DATASET EXPLORER [#download-dataset] ACCESS DATA AND TOOLS [#introducing-nymeria-plus] 🔥 CHECKOUT NYMERIAPLUS - THE LATEST UPGRADE
+
+Dataset Highlights
+
+300 hours of daily activity
+3600 hours of video data
+1200 sequences
+264 participants
+50 indoor and outdoor locations
+20 scenarios
+230 hours motion with natural language descriptions
+310.5 K sentences
+8.64 M words
+400 Km traveling trajectory
+1053 Km wrist motion
+Parametric human model powered by Meta Momentum 
+
+HOW WAS THE DATASET CREATED?
+300 hours of daily activities
+
+Project Aria and Machine Perception Services
+Project Aria was utilized as a lightweight headset to record multimodal data, including 1 RGB video, 2 grayscale videos, 2 eye-tracking videos, 2 IMUs, 1 magnetometer, 1 barometer and audio. The recordings were processed by [https://facebookresearch.github.io/projectaria_tools/docs/ARK/mps] Aria Machine Perception Service to obtain accurate 6 DoF device trajectory, semi-dense point clouds, and eye gaze estimation with depth. 
+
+Novel 'miniAria' wristbands to resemble future wearables
+The miniAria wristbands were developed by repacking the electronics and sensors of Project Aria into a wristband form factor to capture egocentric data from wrist. This novel setup is motivated by the potential of future wearable devices and to obtain accurate wrist motion to improve body tracking algorithms.
+
+Inertial-based motion capture for full-body kinematics 
+The [https://www.movella.com/products/motion-capture/xsens-mvn-link] XSens MVN Link mocap suit was used to record high-quality body motion in the wild. The suit estimates full-body kinematics using 17 inertial trackers and a magnetometer. An optimization was developed to register the global motion tracking into the same coordinates as Project Aria and miniAria wristbands. 
+
+Motion retarget to parametric human model powered by Momentum
+Leveraging [https://github.com/facebookincubator/momentum/] Meta Momentum library, an optimization is developed for retargeting skeleton motion from XSens to a full parametric human model. 
+
+An observer with Project Aria for third-person perspective 
+An observer is added to each recording, who follows the participants as the moving camera and interact with them as needed. They provided a holistic view of the action. All recording devices are optimized to align in a single metric 3D world, and accurately synchronized via hardware solutions.
+
+WHERE WAS THE DATASET CAPTURED?
+Representing the rich diversity of everyday life
+
+Diverse scenarios 
+
+To capture natural authentic motion and interactions, 20 scenarios were designed for common daily activity with high-level descriptions. Each recording is 15 minutes long. The following demo shows 1 subject performing 6 different scenarios.
+
+Diverse participants 
+
+A total of 264 participants were recruited to capture how different people perform the same activities in various manners. The demographics are balanced in terms of gender, ethnicity, weight, height and age. The following demo shows 6 subjects performing 3 sets of activities: badminton, cooking and party decorations.
+
+Diverse locations 
+
+In total, 47 single-family houses of different layout were rented, comprising 201 rooms, 45 gardens and 37 multi-story houses. Each location contributed 4 to 15 hours of recordings. In the examples, all device trajectories are overlaid to show the density of actions. The clusters of head (red), left wrist (green) and right wrist (blue) merges naturally as expected.
+
+Additionally, 3 locations from an open-space campus were captured, including a cafeteria with an outdoor patio, a multi-level office building, and a parking lot connected to multiple hiking/biking trails. Together, the video shows different subjects performing various activities in these locations.
+
+HOW WAS THE DATASET ANNOTATED?
+Connecting human motion with natural language
+
+Nymeria dataset provides motion-language descriptions, where annotators describe in-context motion by watching the playback video of synchronized egocentric view, third-person view and motion rendering. Motion is described with a coarse-to-fine schema, which includes detail-oriented motion narration, simplified atomic action and high-level activity summarization. The following word cloud visualization provides insight into the narrations.
+
+Motion narration
+39 hours, 117.2 K sentences, 2.72 M words, 3739 vocabulary
+
+Activity summarization
+196 hours, 22.6 K sentences, 0.45 M words, 3168 vocabulary
+
+Atomic action
+207 hours, 170.6 K sentences, 5.47 M words, 5129 vocabulary
+
+Combined
+230 hours, 310.5 K sentences, 8.64 M words, 6545 vocabulary
+
+Created with privacy and ethics in mind
+Nymeria dataset was collected with rigorous privacy and ethics policy. We strictly follow [https://www.projectaria.com/community-guidelines/] Project Aria Research guideline. Prior to data collection, formal consent was obtained from participants and home owners regarding data recording and usage. Data was collected and stored with de-identification. [https://www.projectaria.com/tools/egoblur/] EgoBlur was used to blur faces and license plates for all videos.
+
+Introducing NymeriaPlus
+We are excited to announce that we have upgraded the Nymeria dataset into [https://arxiv.org/pdf/2603.18496v1] NymeriaPlus. This major evolution features: (1) improved human motion on both [https://github.com/facebookresearch/MHR] MHR and [https://smpl.is.tue.mpg.de/] SMPL formats; (2) 3D and 2D bounding box annotations for objects and structure; (3) instance-level 3D object reconstruction from [https://github.com/facebookresearch/ShapeR] ShapeR; and (4) additional modalities such as basemap recordings, wristband videos, headset audio and more.
+ [https://explorer.projectaria.com/nymeria_plus] EXPLORE THE DATA IN ARIA DATASET EXPLORER [https://github.com/facebookresearch/nymeria_dataset] EXPLORE THE GITHUB REPO [https://arxiv.org/pdf/2603.18496v1] READ THE PAPER
+
+Learn more about Nymeria [https://arxiv.org/abs/2406.09905] PAPER [https://explorer.projectaria.com/nymeria] EXPLORE THE DATA IN ARIA DATASET EXPLORER
+
+Access data and tools
+
+ACCESS THE DATASET
+
+Nymeria dataset and tools are released by Meta under the [https://creativecommons.org/licenses/by-nc/4.0/legalcode] Creative Commons Attribution-NonCommercial 4.0 International License (CC BY_NC 4.0). By submitting your email and accessing the Nymeria dataset, you agree to abide by the license and to receive emails in relation to the dataset.
+
+Subscribe to Project Aria Updates
+
+Stay in the loop with the latest news from Project Aria.
+
+Sign up for Email Updates
+By providing your email, you agree to receive marketing related electronic communications from Meta, including news, events, updates, and promotional emails related to Project Aria. You may withdraw your consent and unsubscribe from these at any time, for example, by clicking the unsubscribe link included on our emails. For more information about how Meta handles your data please read our [https://www.facebook.com/privacy/policy/] Data Policy.
+
+ [/] 
+
+Follow Us
+
+ [https://www.facebook.com/AIatMeta/] 
+ [https://www.youtube.com/@FacebookOpenSource/featured] 
+ [https://x.com/meta_aria] 
+ [https://www.linkedin.com/showcase/aiatmeta/posts/?feedView=all] 
+
+Project Aria
+
+ [/] Home [/glasses/] Glasses [/our-work/] Our Work [/partners/] Partners [/research-kit/] Research Kit [/resources/#resources-datasets] Datasets [/resources/#resources-tools] Tools and Models [/releases/] Releases [/news/] News [/contact/] Contact
+
+Resources
+
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Docs (Gen 1) [https://facebookresearch.github.io/projectaria_tools/gen2/] Docs (Gen 2) [https://github.com/facebookresearch/projectaria_tools] GitHub [https://arxiv.org/abs/2308.13561] Paper [/notices/] Health and Safety [/notices/#regulatory] Regulatory Disclosures
+
+© 2026 Meta [https://www.facebook.com/privacy/policy/] Privacy Policy [https://www.facebook.com/terms.php/] Terms
+
+ [#] Language English (US) [/datasets/nymeria/]

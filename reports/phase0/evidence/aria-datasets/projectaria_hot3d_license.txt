@@ -1,0 +1,107 @@
+HOT3D Dataset License Agreement | Project Aria
+
+ [/] 
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+ [/releases/] Releases
+ [/news/] News
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+ [/releases/] Releases
+ [/news/] News
+
+ [https://www.meta.com/blog/aria-gen-2-updates/] Aria Gen 2 applications are open. Our next generation hardware unlocks new possibilities.  [https://www.meta.com/blog/aria-gen-2-updates/] 
+
+HOT3D Dataset License Agreement
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+Last updated May 29, 2024
+
+ Before you access or use the HOT3D Dataset (the “Dataset”) made available by Meta Platforms Technologies, LLC (“Meta”) please read the following Dataset License Agreement (“Agreement”). By accessing or using the Dataset, you agree to be bound by this Agreement. If you don’t agree to be bound by this Agreement, do not use the Dataset.
+The dataset includes 3 data types, each governed by different license terms. You are responsible for complying with all license terms for the specific sequences, annotations, and models utilized by You.
+Sequence captured by Project Aria and Quest devices, and annotations (excluding hand annotations) (“Sequence data”) is licensed under [https://creativecommons.org/licenses/by-sa/4.0/] CC BY-SA.
+Hand annotations (“Hand data”) is licensed under [https://creativecommons.org/licenses/by-nc-sa/4.0/] CC BY-NC-SA. For example, the files under this license considered “Hand Data” includes but is not limited to: mano_hand_pose_trajectory.jsonl, umetrack_hand_pose_trajectory.jsonl, umetrack_hand_user_profile.json, box2d_hands.csv, mask_hand_pose_available.csv and mask_hand_visible.csv
+3D object models (“Model data”) are licensed under a [https://creativecommons.org/licenses/by-sa/4.0/] CC BY-SA, with the modification that notwithstanding anything to the contrary, You shall not sell the Licensed Material, or incorporate the Licensed Material into a product to be sold, including for the avoidance of doubt objects or models contained in the Licensed Materials.
+The license terms are also visible in the readme of each corresponding download.
+
+ [/] 
+
+Follow Us
+
+ [https://www.facebook.com/AIatMeta/] 
+ [https://www.youtube.com/@FacebookOpenSource/featured] 
+ [https://x.com/meta_aria] 
+ [https://www.linkedin.com/showcase/aiatmeta/posts/?feedView=all] 
+
+Project Aria
+
+ [/] Home [/glasses/] Glasses [/our-work/] Our Work [/partners/] Partners [/research-kit/] Research Kit [/resources/#resources-datasets] Datasets [/resources/#resources-tools] Tools and Models [/releases/] Releases [/news/] News [/contact/] Contact
+
+Resources
+
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Docs (Gen 1) [https://facebookresearch.github.io/projectaria_tools/gen2/] Docs (Gen 2) [https://github.com/facebookresearch/projectaria_tools] GitHub [https://arxiv.org/abs/2308.13561] Paper [/notices/] Health and Safety [/notices/#regulatory] Regulatory Disclosures
+
+© 2026 Meta [https://www.facebook.com/privacy/policy/] Privacy Policy [https://www.facebook.com/terms.php/] Terms
+
+ [#] Language English (US) [/datasets/hot3D/license/]

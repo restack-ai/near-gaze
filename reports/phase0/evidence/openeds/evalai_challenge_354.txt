@@ -1,0 +1,30 @@
+# Source: https://eval.ai/api/challenges/challenge/354/
+# EvalAI challenge API JSON, converted to text. Fields: description, terms_and_conditions, submission_guidelines, evaluation_details.
+
+id: 354
+title: Synthetic Eye Generation challenge
+short_description: Generate synthetic eye images
+start_date: 2019-05-03T07:00:00Z
+end_date: 2019-09-16T06:59:59Z
+is_active: False
+is_registration_open: False
+manual_participant_approval: False
+allowed_email_domains: []
+
+===== description =====
+Most learning based systems achieve better performance and generalizability with more data. In the context of eye-tracking, however, capturing accurate real-world eye-gaze data at the scale required for training models to predict gaze from input eye-images directly is difficult. For this challenge, we therefore focus on the task of synthesizing realistic eye-images. Specifically, we propose a novel image-synthesis problem that aims to capture subject-specific signals from a few eye-images of an individual and generate realistic eye-images for the same individual under different eye-states (gaze direction, camera position, eye openness etc.). For this challenge, we posit that substantial information about the eye state is encoded in the feature segmentation masks similar to those derived in the Semantic Segmentation challenge (see: [link: https://evalai.cloudcv.org/web/challenges/challenge-page/353/overview] OpenEDS Semantic Segmentation Challenge). This task puts the current GAN and VAE based image synthesis models to an unprecedented test wherein exact pixel-level matching is required instead of high-level perceptual differences. Specifically, this task encourages: formulating image-synthesis models, such as GAN/VAEs, to extrapolate the information contained in a few images of subject's eye with the given segmentation mask to new images.
+
+incorporation of geometric modeling in GAN/VAE frameworks for constraining the image-synthesis with the physics of the human eye-system. For example- iris and pupil should be very close to an ellipse in their 2D image projection. 
+
+capturing subject-specific signals from a few images and extrapolating it into new gaze-directions, camera viewpoints and/or eyelid states.
+
+Detailed information on the challenge and how to participate can be obtained from [link: https://research.fb.com/programs/openeds-challenge] https://research.fb.com/programs/openeds-challenge
+
+===== terms_and_conditions =====
+NO PURCHASE NECESSARY TO ENTER OR WIN A PRIZE IN THIS CONTEST. A PURCHASE WILL NOT INCREASE YOUR CHANCES OF WINNING. INTERNET ACCESS AND A VALID EMAIL ADDRESS ARE REQUIRED TO PARTICIPATE. TRAVEL TO SOUTH KOREA BETWEEN 10/27/19 AND 11/2/19 IS REQUIRED TO RECEIVE A PRIZE IN THIS CONTEST. Open only to individuals who are at least 18 and the age of majority in jurisdiction of residence and are legal residents of any area, country, state, territory, or province where applicable laws do not prohibit participating or receiving a prize in the Contest and excludes China, Kenya, Venezuela, Argentina, Denmark, Greece, Quebec, Cuba, Iran, North Korea, Sudan, Myanmar/Burma, Syria, Zimbabwe, Iraq, Lebanon, Liberia, Libya, Somalia, Zimbabwe, Belarus, Balkans, and any other area or country designated by the applicable agency that designates trade sanctions. Submission required between 12:00 AM PDT on 5/3/19 and 11:59:59 PDT on 9/15/19. Access to data set requires request by email. Subject to [link: https://research.fb.com/wp-content/uploads/2019/04/FB-Eye-Tracking-Competition-Rules-2-FINAL.pdf] OFFICIAL RULES. Limit 1 entry per person. Void where prohibited by law. Entries will be scored based on model performance. Total ARV of all prizes in this Contest: $13,000 USD. Sponsor: Facebook Technologies, LLC, a wholly-owned subsidiary of Facebook, Inc. 1601 Willow Road, Menlo Park, CA 94025.
+
+===== submission_guidelines =====
+Submission guidelines are available at [link: http://research.fb.com/openeds-challenge] http://research.fb.com/openeds-challenge
+
+===== evaluation_details =====
+The winning entry will be evaluated using the performance metric that computes the euclidean distance between the synthetic image and the ground truth eye-image for which the semantic annotation mask is made available in the test set as follows: [link: https://www.codecogs.com/eqnedit.php?latex=\dpi{80}&space;{\text&space;accuracy}=&space;\frac{1}{I_{X}I_{Y}}\sqrt{\sum_{i=1}^{I_{X}}\sum_{j=1}^{I_{Y}}\left(t_{ij}-y_{ij}\right)^{2}}] , where [link: https://www.codecogs.com/eqnedit.php?latex=\dpi{80}&space;0\le&space;t_{ij}\le&space;255] and [link: https://www.codecogs.com/eqnedit.php?latex=\dpi{80}&space;0\le&space;y_{ij}\le&space;255] are the target pixel value and predicted image pixel value respectively.

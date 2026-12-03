@@ -1,0 +1,213 @@
+OpenSFEDS dataset
+Introduc�on
+
+The OpenSFEDS dataset (Open Sensor Fusion Eyes Data Set) is a novel dataset of 2.25M synthe�c,
+�me-synchronized eye-image pairs captured using a simulated RGB camera (640 x 480 px) and a set of
+16 simulated photosensors placed on an on-axis sensor grid. The dataset has been created using a
+simula�on framework based on UnityEyes [1, 2, 3], allowing for the synthesis of wide subjects’
+appearance, illumina�on, and camera posi�on variability. The dataset includes two subsets:
+
+    -   OpenSFEDS-Static: 450K independent image pairs, with uniform gaze distribu�on covering
+        ±25◦ of visual angle.
+    -   OpenSFEDS-Temporal: 1.8K, 2s sequences of image pairs at 500 Hz with gaze
+        extracted from real eye movement traces of the GazeBase dataset [4], featuring smooth
+        pursuits, ﬁxa�ons, and saccades.
+
+The paper introducing and describing the dataset is available here.
+
+Each camera-photosensor image pair belongs to a dataset sample. Each sample is deﬁned by
+the ﬁxed or variable appearance of the le� periocular region of a synthe�c iden�ty, with given gaze
+direc�on, sensor grid loca�ons, and scene conﬁgura�on (e.g., illumina�on). These atributes are
+referred to as metadata, and are provided alongside each image pair for each dataset sample. In
+prac�ce, photosensor intensity values are provided within the metadata ﬁles instead of providing them
+as images. The dataset is provided with subject-independent train-test splits following a 4:1 ra�o.
+
+Gaze direc�on (g_x and g_y) is given in degrees in the eye-in-head coordinate system (x – eye
+rota�on about the X axis/ver�cal movement, posi�ve downward; y – eye rota�on about the Y
+axis/horizontal movement, posi�ve towards nose). It can be converted to the camera coordinate
+system following the provided sensor grid transla�on and rota�on informa�on (see the paper
+supplementary material for more details on the coordinate system).
+
+Both data subsets follow the same folder structure:
+- <dataset name>/
+        - <split>/
+                - metadata.csv
+                - HDCam/
+                        - <identity>/
+                                - <unique_id>.jpg
+                                - ...
+                        - ...
+
+        - ...
+
+We also provide the following addi�onal data, which will be described below:
+- fixed_identity_features.csv
+- OpenSFEDS-Temporal_additional/
+       - gazebase_mapping.csv
+       - eyemov_classification_test.csv
+
+
+
+Subject iden��es and generated ﬁxed variability
+
+The dataset features 60 synthe�c iden��es. Each iden�ty is characterized by a set of atributes
+illustrated in Table 1, referred to as ﬁxed variability in the paper, and provided in the
+fixed_identity_features.csv ﬁle. Transla�on and rota�on of the sensor grid is deﬁned by per-person
+face and head anatomy diﬀerences, sampled from an empirical distribu�on. Subject iden��es are
+shared between Sta�c and Temporal data subsets.
+
+          Variable       Description
+           identity      Subject identifier
+           iris_size     Size of iris (factor)
+        iris_texture     Iris texture identifier (following UnityEyes nomenclature)
+       skin_texture      Skin texture identifier (following UnityEyes nomenclature)
+       pca_coeffs        PCA coefficients of the periocular region for the given subject identity
+     bottom_lashes       Length of bottom lashes (factor)
+       top_lashes        Length of top lashes (factor)
+      eyeball_rot_z      Rotation of the eyeball about the Z axis (degrees)
+                         Horizontal translation of the sensor grid wrt. the origin of coordinates
+         x_trans         (center of the eye) in cm
+                         Vertical translation of the sensor grid wrt. the origin of coordinates
+         y_trans         (center of the eye) in cm
+                         Translation in Z axis of the sensor grid wrt. the origin of coordinates
+         z_trans         (center of the eye) in cm
+                         Rotation of the sensor grid about the X axis wrt. the origin of
+          x_rot          coordinates (center of the eye) in degrees (pitch)
+                         Rotation of the sensor grid about the Y axis wrt. the origin of
+          y_rot          coordinates (center of the eye) in degrees (yaw)
+                         Rotation of the sensor grid about the Z axis wrt. the origin of
+          z_rot          coordinates (center of the eye) in degrees (roll)
+        pupil_size       Size of the pupil (factor)
+
+                       Table 1. Atributes provided for each synthe�c iden�ty of OpenSFEDS
+
+
+
+OpenSFEDS-Sta�c
+
+The metadata provided for each sample of the OpenSFEDS-Sta�c data subset is described in Table 2.
+Each row of the metadata ﬁle is associated with one sample of the dataset. Transla�on and rota�on
+of the sensor grid is performed on top of the ﬁxed per-subject variability to simulate sensor shi�s,
+sampled from an empirical distribu�on. These transla�on and rota�on shi�s, in addi�on to pupil size
+and scene illumina�on changes, are referred to as variable variability in the paper. However, the
+provided metadata ﬁles already provide the combined ﬁxed+variable variability values.
+
+        Variable        Description
+                        Unique identifier of each image, in the form of <run_id>_<sample_id>. it
+       unique_id        associates each metadata row with an image (it's the image file name)
+           g_x          Rotation of the eyeball about the X axis (vertical movement) in degrees
+           g_y          Rotation of the eyeball about the Y axis (horizontal movement) in degrees
+        identity        Subject identifier
+         run_id         ID of the run of a full-sized gaze grid
+       sample_id        ID of the sample within a full-sized gaze grid
+                        Horizontal translation of the sensor grid wrt. the origin of coordinates
+        x_trans         (center of the eye) in cm
+                        Vertical translation of the sensor grid wrt. the origin of coordinates
+        y_trans         (center of the eye) in cm
+                        Translation in Z axis of the sensor grid wrt. the origin of coordinates
+        z_trans         (center of the eye) in cm
+                        Rotation of the sensor grid about the X axis wrt. the origin of coordinates
+         x_rot          (center of the eye) in degrees (pitch)
+                        Rotation of the sensor grid about the Y axis wrt. the origin of coordinates
+         y_rot          (center of the eye) in degrees (yaw)
+                        Rotation of the sensor grid about the Z axis wrt. the origin of coordinates
+         z_rot          (center of the eye) in degrees (roll)
+      pupil_size        Size of the pupil (factor)
+       intensity        Illumination intensity (factor)
+    amp_0-amp_15        Intensity values of the 16 photodiodes (row-major order)
+
+                        Table 2. Atributes provided for each sample of OpenSFEDS-Sta�c
+
+
+
+OpenSFEDS-Temporal
+
+The metadata provided for each sample of the OpenSFEDS-Temporal data subset is described in
+Table 3. Each row of the metadata ﬁle is associated with one sample of the dataset. Variable variability
+is applied as for OpenSFEDS-Sta�c.
+
+For      completeness,      in   the    gazebase_mapping.csv              ﬁle    (OpenSFEDS-
+Temporal_additional folder) we provide the ﬁlenames of the sequences used from GazeBase,
+associated to each of the subsequences of the OpenSFEDS-Temporal data subset, in the format
+illustrated in Table 4. GazeBase ﬁlenames implicitly include the anonymized par�cipant iden�ﬁer,
+round, session, and task performed.
+
+        Variable        Description
+                        Unique identifier of each image, in the form of <subsequence_id>_<n>. It
+       unique_id        associates each metadata row with an image (the image file name)
+           n            Number of frame within sequence after downsampling
+                        Number of frame within sequence before downsampling (real_n = n*2 +
+         real_n         1)
+          g_x           Rotation of the eyeball about the X axis (vertical movement)
+          g_y           Rotation of the eyeball about the Y axis (horizontal movement)
+        identity        Subject identifier
+    subsequence_id         Subsequence identifier
+                           Horizontal translation of the sensor grid wrt. the origin of coordinates
+         x_trans           (center of the eye) in cm
+                           Vertical translation of the sensor grid wrt. the origin of coordinates (center
+         y_trans           of the eye) in cm
+                           Translation in Z axis of the sensor grid wrt. the origin of coordinates
+         z_trans           (center of the eye) in cm
+                           Rotation of the sensor grid about the X axis wrt. the origin of coordinates
+          x_rot            (center of the eye) in degrees (pitch)
+                           Rotation of the sensor grid about the Y axis wrt. the origin of coordinates
+          y_rot            (center of the eye) in degrees (yaw)
+                           Rotation of the sensor grid about the Z axis wrt. the origin of coordinates
+         z_rot             (center of the eye) in degrees (roll)
+      pupil_size           Size of the pupil (factor)
+       intensity           Illumination intensity (factor)
+    amp_0-amp_15           Intensity values of the 16 photodiodes (row-major order)
+
+                         Table 3. Atributes provided for each sample of OpenSFEDS-Temporal
+
+
+
+         Variable          Description
+                           Number of frame within sequence (same as `real_n' from OpensFEDS-
+          real_n           Temporal metadata)
+                           Subsequence identifier to which the given frame belongs (same as
+    subsequence_id         `subsequence_id' from OpensFEDS-Temporal metadata)
+          file             Name of file from GazeBase to which the given frame belongs
+
+ Table 4. Addi�onal informa�on provided for OpenSFEDS-Temporal, to map the provided sequences with the original data
+                                              from the GazeBase dataset
+
+
+
+Reproducing the paper
+
+In the paper, the train split is further divided into subject-independent training and valida�on splits to
+select the best architecture and hyperparameters of each evaluated approach. The iden��es used for
+valida�on are:
+['identity_000044', 'identity_000129', 'identity_000328', 'identity_000
+443', 'identity_000502', 'identity_000556', 'identity_000638', 'identit
+y_000699', 'identity_000707', 'identity_000828', 'identity_000874', 'id
+entity_000927']
+
+
+The eye movements featured in the OpenSFEDS-Temporal test split are classiﬁed into saccades,
+ﬁxation/smooth pursuit, and other to evaluate the performance as a func�on of eye movement type.
+Classiﬁca�on was carried out with the I-VT method of [5] using a saccade threshold of 70 deg/s. We
+provide the computed events in the eyemov_classification_test.csv ﬁle (OpenSFEDS-
+Temporal_additional folder).
+References
+
+[1] Erroll Wood, Tadas Baltrušai�s, Louis-Philippe Morency, Peter Robinson, and Andreas Bulling.
+2016a. A 3D Morphable Eye Region Model for Gaze Es�ma�on. In Proc. European Conference on
+Computer Vision. 297–313.
+
+[2] Erroll Wood, Tadas Baltrušai�s, Louis-Philippe Morency, Peter Robinson, and Andreas Bulling.
+2016b. Learning an appearance-based gaze es�mator from one million synthesised images. In ACM
+Symp. Eye Tracking Research and Applica�ons. 131–138.
+
+[3] Erroll Wood, Tadas Baltrušai�s, Xucong Zhang, Yusuke Sugano, Peter Robinson, and Andreas Bulling.
+2015. Rendering of Eyes for Eye-Shape Registra�on and Gaze Es�ma�on. In Proc. IEEE Interna�onal
+Conference on Computer Vision. 3756–3764.
+
+[4] Henry Griﬃth, Dillon Lohr, Evgeny Abdulin, and Oleg Komogortsev. Gazebase, a large-
+scale, mul�-s�mulus, longitudinal eye movement dataset. Scien�ﬁc Data, 8(1):1–9, 2021.
+
+[5] Oleg V. Komogortsev, and Alexey Karpov. 2013. Automated classiﬁca�on and scoring of smooth
+pursuit eye movements in the presence of ﬁxa�ons and saccades. Behavior research methods, 45, 203-
+215.
+

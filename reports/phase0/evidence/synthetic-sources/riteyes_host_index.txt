@@ -1,0 +1,28 @@
+# https://cs.rit.edu/~cgaplab/RIT-Eyes/ fetched 2026-12-02 (HTML converted to text, link targets in brackets)
+
+RIT-Eyes
+RIT-Eyes: Rendering eye images under naturalistic conditions for eye-tracking applications
+Nitinraj Nair ,
+Rakshit Kothari ,
+Aayush Chaudhary ,
+Zhizhuo Yang ,
+Gabriel Diaz ,
+Jeff Pelz ,
+Reynold Bailey
+Rochester Institute of Technology
+Abstract
+Deep neural networks for video based eye tracking have demonstrated resilience to noisy environments, stray reflections and low resolution. However, to train these networks, a large number of manually annotated images are required. To alleviate the cumbersome process of manual labeling, computer graphics rendering is employed to automatically generate a large corpus of annotated eye images under various conditions. In this work, we introduce RIT-Eyes, a novel synthetic eye image generation platform which improves upon previous work by adding features such as retinal retro-reflection, realistic blinks, an active deformable iris and an aspherical cornea. We add various external influences which potentially degrade eye tracking such as corrective eye-wear with varying refractive indices. To demonstrate the utility of RIT-Eyes, we generate and publicly share a large dataset of images with a variety of eye poses and viewing conditions. We report on performance using well-known semantic segmentation architectures.
+Demo Video
+Downloads
+[https://dl.acm.org/doi/10.1145/3385955.3407935] Paper
+[https://cs.rit.edu/~cgaplab/RIT-Eyes/official_release/s-general.zip] S-General
+[https://cs.rit.edu/~cgaplab/RIT-Eyes/official_release/s-natural.zip] S-Natural
+[https://cs.rit.edu/~cgaplab/RIT-Eyes/official_release/s-nvgaze.zip] S-NVGaze
+[https://cs.rit.edu/~cgaplab/RIT-Eyes/official_release/s-openeds.zip] S-OpenEDS
+Citation
+@inproceedings{nair2020rit,
+title={RIT-Eyes: Rendering of near-eye images for eye-tracking applications},
+author={Nair, Nitinraj and Kothari, Rakshit and Chaudhary, Aayush K and Yang, Zhizhuo and Diaz, Gabriel J and Pelz, Jeff B and Bailey, Reynold J},
+booktitle={ACM Symposium on Applied Perception 2020},
+pages={1--9},
+year={2020}}

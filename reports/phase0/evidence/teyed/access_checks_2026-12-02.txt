@@ -1,0 +1,40 @@
+TEyeD access probes from this machine (curl, generic User-Agent, 30 s timeout). No login, form, or credential was used.
+Format: UTC time | URL | HTTP status (000 = no HTTP answer) and curl error text
+
+2026-12-02T03:12:47Z | https://es-cloud.cs.uni-tuebingen.de/d/8e2ab8c3fdd444e1a135/?p=%2FTEyeDS&mode=list | curl: (28) Connection timed out after 30002 milliseconds 000 remote_ip= t=30.002934s
+2026-12-02T03:13:17Z | https://es-cloud.cs.uni-tuebingen.de/ | curl: (28) Connection timed out after 30002 milliseconds 000 remote_ip= t=30.002157s
+2026-12-02T03:13:19Z | https://hctlsrva.edu.sot.tum.de/ | 200 remote_ip=129.187.224.2 t=1.657834s
+2026-12-02T03:13:20Z | https://hctlsrva.edu.sot.tum.de/TEyeDS/ | 502 remote_ip=129.187.224.2 t=0.890482s
+2026-12-02T03:13:21Z | -I https://hctlsrva.edu.sot.tum.de/TEyeDS/TEyeDSComplete.7z.001 | 502 remote_ip=129.187.224.2 t=0.884771s
+2026-12-02T03:13:22Z | -I https://hctlsrva.edu.sot.tum.de/TEyeDS/file_assignementsGIW.txt | 502 remote_ip=129.187.224.2 t=0.910449s
+2026-12-02T03:13:52Z | ftp://nephrit.cs.uni-tuebingen.de/ | curl: (28) Connection timed out after 30000 milliseconds 000 remote_ip= t=30.000460s
+2026-12-02T03:13:53Z | https://unitc-my.sharepoint.com/:f:/g/personal/iitfu01_cloud_uni-tuebingen_de/EvrNPdtigFVHtCMeFKSyLlUBepOcbX0nEkamweeZa0s9SQ?e=fWEvPp | 404 remote_ip=13.107.136.10 t=1.204341s
+2026-12-02T03:14:23Z | https://www.hci.uni-tuebingen.de/publications/fuhl2021teyed/ | curl: (28) Connection timed out after 30002 milliseconds 000 remote_ip= t=30.002072s
+2026-12-02T03:14:53Z | https://ub01.uni-tuebingen.de/xmlui/handle/10900/121688 | curl: (28) Connection timed out after 30000 milliseconds 000 remote_ip= t=30.000299s
+2026-12-02T03:14:56Z | https://uni-tuebingen.de/ | 200 remote_ip=134.2.5.1 t=2.610680s
+
+TCP connect tests (bash /dev/tcp, 10 s):
+2026-12-02T03:15:06Z es-cloud.cs.uni-tuebingen.de:443 no answer
+2026-12-02T03:15:06Z es-cloud.cs.uni-tuebingen.de:80 no answer
+2026-12-02T03:15:16Z nephrit.cs.uni-tuebingen.de:21 no answer
+
+DNS:
+134.2.10.136    atreus.cs.uni-tuebingen.de es-cloud.cs.uni-tuebingen.de
+129.187.224.2   hctlsrva.edu.sot.tum.de
+134.2.10.97     nephrit.cs.uni-tuebingen.de
+134.2.5.180     wwv-proxy.zdv.uni-tuebingen.de www.hci.uni-tuebingen.de
+
+Second network: the WebFetch tool (Anthropic fetcher) returned 'connect ECONNREFUSED 134.2.10.136:443' for the es-cloud share URL, 'connect ECONNREFUSED 134.2.5.180:443' for www.hci.uni-tuebingen.de, and 'connect ECONNREFUSED 134.2.5.97:443' for ub01.uni-tuebingen.de on 2026-12-02.
+
+Wayback Machine CDX (https://web.archive.org/cdx/search/cdx) captures used:
+  20251117025339 es-cloud TEyeDS share page (200); 20260107040846 hctlsrva.edu.sot.tum.de/TEyeDS/ (200); 20260107041055 hctlsrva.edu.sot.tum.de/TEyeDS/file_assignementsGIW.txt (200).
+  No capture of the Seafile dirents API, of any TEyeDSComplete.7z.* part, or of the TEyeDS sub-folders was found.
+
+Response body returned for hctlsrva.edu.sot.tum.de/TEyeDS/ (fetched 2026-12-02T03:23:24Z):
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx/1.24.0 (Ubuntu)</center>
+</body>
+</html>

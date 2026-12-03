@@ -1,0 +1,169 @@
+HOT3D Dataset | Project Aria
+
+ [/] 
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+ [/releases/] Releases
+ [/news/] News
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+ [/releases/] Releases
+ [/news/] News
+
+ [https://www.meta.com/blog/aria-gen-2-updates/] Aria Gen 2 applications are open. Our next generation hardware unlocks new possibilities.  [https://www.meta.com/blog/aria-gen-2-updates/] 
+
+INTRODUCING
+
+HOT3D Dataset
+
+A new benchmark dataset for vision-based
+understanding of 3D hand-object interactions
+
+WHAT IS IT?
+A new benchmark dataset to better understand how humans use their hands
+
+We use our hands to communicate with others, interact with objects, and handle tools. Yet reliable understanding of how people use their hands to manipulate objects remains a key challenge for computer vision research. 
+
+The HOT3D dataset and benchmark will unlock new opportunities within this research area, such as transferring manual skills from experts to less experienced users or robots, helping an AI assistant to understand user's actions, or enabling new input capabilities for AR/VR users, such as turning any physical surface to a virtual keyboard or any pencil to a multi-functional magic wand.
+ [#download-dataset] DOWNLOAD THE DATASET BELOW [https://explorer.projectaria.com/] EXPLORE THE DATA IN DATASET EXPLORER [https://facebookresearch.github.io/hot3d/] LEARN MORE ON HOT3D MINISITE
+
+WHAT IS IN THE DATASET?
+Over one million multi-view frames of hand-object interactions
+
+Dataset Content
+
+Synchronized multi-view egocentric videos from Project Aria glasses and Quest 3 VR headset
+High-quality 3D pose annotations of hands and objects
+3D object models with PBR materials
+2D bounding boxes
+Gaze signal
+3D scene point cloud from SLAM
+Sequence Metrics
+
+Over 800 minutes of egocentric recordings
+33 diverse hand-held objects
+
+High-fidelity 3D object models
+To enable research on model-based object pose estimation, we provide high-fidelity 3D models of 33 diverse objects. Each model is captured with high-resolution geometry and PBR materials, using an in-house 3D scanner.
+
+Multi-view image streams from the first-person perspective
+The HOT3D dataset includes synchronized multi-view image streams from Project Aria glasses, and Quest 3. This enables benchmarking methods that can leverage multi-view and/or temporal information.
+
+Accurate ground-truth 3D poses of hands and objects
+A set of small optical markers were attached to hands and objects and tracked using a professional motion-capture system. This ground truth enables training and evaluating methods for joint hand and object tracking.
+
+Precise eye tracking, indicating wearer gaze
+Data from Project Aria glasses also include gaze signal, which may be useful for predicting the user's intent, or for developing efficient tracking methods that primarily focus on hands and objects within the user's sight.
+
+HOT-3D DATASET TOOLS
+Comprehensive tools to load and visualize data easily
+
+We provide python tools that enable researchers to interact with egocentric hands and objects tracking in 3D on multi-view image streams.
+
+An API and code samples provide ways to easily access and visualize the image streams and high-quality ground-truth 3D poses and shapes of hands and objects.
+ [https://github.com/facebookresearch/hot3d] VIEW HOT3D TOOLS ON GITHUB
+
+BOP BENCHMARK FOR 6D OBJECT POSE ESTIMATION
+Unlocking new challenges to accelerate research
+
+In 2024, the HOT3D dataset is recognized as an official dataset for the BOP challenge, helping researchers to demonstrate their methods for a range of tasks, including model-based and model free object detection and pose estimation.
+ [https://bop.felk.cvut.cz/challenges/bop-challenge-2024/] LEARN MORE ABOUT HOT3D DATASET BENCHMARK CHALLENGES
+
+Read the accompanying HOT3D Research Paper
+More information about the HOT3D Dataset can be found in our paper. [https://arxiv.org/pdf/2411.19167] READ THE HOT3D PAPER
+
+Access HOT3D Dataset and accompanying Tools
+If you are a researcher in AI or ML research, access the HOT3D Dataset and accompanying tools here.
+
+ACCESS THE DATASETS
+
+By submitting your email and accessing the HOT3D Dataset, you agree to abide by the [/datasets/hot3d/license/] dataset license agreement and to receive emails in relation to the dataset.
+
+Subscribe to Project Aria Updates
+
+Stay in the loop with the latest news from Project Aria.
+
+Sign up for Email Updates
+By providing your email, you agree to receive marketing related electronic communications from Meta, including news, events, updates, and promotional emails related to Project Aria. You may withdraw your consent and unsubscribe from these at any time, for example, by clicking the unsubscribe link included on our emails. For more information about how Meta handles your data please read our [https://www.facebook.com/privacy/policy/] Data Policy.
+
+ [/] 
+
+Follow Us
+
+ [https://www.facebook.com/AIatMeta/] 
+ [https://www.youtube.com/@FacebookOpenSource/featured] 
+ [https://x.com/meta_aria] 
+ [https://www.linkedin.com/showcase/aiatmeta/posts/?feedView=all] 
+
+Project Aria
+
+ [/] Home [/glasses/] Glasses [/our-work/] Our Work [/partners/] Partners [/research-kit/] Research Kit [/resources/#resources-datasets] Datasets [/resources/#resources-tools] Tools and Models [/releases/] Releases [/news/] News [/contact/] Contact
+
+Resources
+
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Docs (Gen 1) [https://facebookresearch.github.io/projectaria_tools/gen2/] Docs (Gen 2) [https://github.com/facebookresearch/projectaria_tools] GitHub [https://arxiv.org/abs/2308.13561] Paper [/notices/] Health and Safety [/notices/#regulatory] Regulatory Disclosures
+
+© 2026 Meta [https://www.facebook.com/privacy/policy/] Privacy Policy [https://www.facebook.com/terms.php/] Terms
+
+ [#] Language English (US) [/datasets/hot3d/]

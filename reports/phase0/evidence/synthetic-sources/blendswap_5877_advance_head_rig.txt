@@ -1,0 +1,331 @@
+# http://www.blendswap.com/blends/view/48717 (URL cited by Swirski & Dodgson 2014) redirects to https://blendswap.com/blend/5877 ; fetched 2026-12-02
+
+## JSON-LD blocks
+{"@context":"https://schema.org","@type":"3DModel","name":"Advance head rig","description":"Advance head rig — a free Blender 3D model by holmen. This is a complete head, rigged and textured for… Download the .blend file free under CC0 on BlendSwap.","url":"https://blendswap.com/blend/5877","image":["https://img.blendswap.com/archive/images/2012/07/blend_48717/holmen_holmen_head_rig_big_c1dc980a3b52b2e6d754d4ae7bc4c871acdb708c.jpg"],"author":{"@type":"Person","name":"holmen"},"license":"https://creativecommons.org/publicdomain/zero/1.0/","isAccessibleForFree":true,"keywords":"advance, armature, head, holmen, human, rig","datePublished":"2012-07-07","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://blendswap.com/blend/5877"}}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://blendswap.com/"},{"@type":"ListItem","position":2,"name":"3D Models","item":"https://blendswap.com/3d"},{"@type":"ListItem","position":3,"name":"Characters","item":"https://blendswap.com/3d/characters"},{"@type":"ListItem","position":4,"name":"Advance head rig","item":"https://blendswap.com/blend/5877"}]}
+
+## page text
+Advance head rig - Free Blender 3D Model | BlendSwap
+BlendSwap
+Free
+Market
+Plans
+MCP & API
+Log In
+Register
+navbar#toggleMobile" data-navbar-target="hamburger">
+Free
+Market
+Plans
+MCP & API
+Log In
+Register
+3D Models
+Tools
+Addons
+Materials
+Simulations
+Themes
+All
+Airplane
+Animals
+Architecture
+Car
+Characters
+Clothes
+Electronics
+Food
+Furniture
+Game Engine
+Landscapes
+Motion Graphics
+Plants
+Props & Objects
+Scenes
+Vehicles
+Weapons
+News
+The BlendSwap Market is open.
+Premium Blender assets from independent creators.
+Home
+3D Models
+Characters
+Advance head rig
+Advance head rig
+3D Model
+H
+holmen
+Uploaded over 14 years ago
+Download
+5
+Blender 2.6x · Cycles
+5.7 MB
+Downloads
+268
+Likes
+5
+License
+CC0
+Category
+Characters
+Advertisement
+Description
+This is a complete head, rigged and textured for cycles. (no hair)
+This rig is my best headrig so far and I am quite pleased with the functionality of it.
+I am using this head as part of a project of mine.
+http://www.youtube.com/watch?v=vsD4HitXD6Q
+advance
+armature
+head
+holmen
+human
+rig
+Similar Assets
+svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+3D Model
+3D Model
+View Details
+Advanced Hand Rig V0.1
+by metalix
+B2.6x
+Blender Internal
+5
+231
+cc-by
+svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+3D Model
+3D Model
+View Details
+Face Rig
+by holmen
+B2.4x
+Blender Internal
+4
+298
+cc0
+svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+3D Model
+3D Model
+View Details
+Holmen Advance head rig animation
+by Murad96
+B2.6x
+Blender Internal
+2
+157
+cc0
+svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+3D Model
+3D Model
+View Details
+Basic Inverse-Kinematics Rig
+by Xali
+B3.0x
+Eevee
+40
+1,052
+cc0
+svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+3D Model
+3D Model
+View Details
+JOE T HEAD RIG
+by oriastudio
+B2.6x
+Blender Internal
+3
+230
+cc-by
+svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+3D Model
+3D Model
+View Details
+Advanced Ball Rig
+by bender007
+B2.6x
+Blender Internal
+10
+1,146
+cc0
+svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+3D Model
+3D Model
+View Details
+Minecraft Advanced Rig V3
+by RU
+B2.7x
+Blender Internal
+1
+230
+cc-by
+svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+3D Model
+3D Model
+Staff Pick
+Staff Pick
+View Details
+Advanced Industrial Robot Rig V1.1
+by sky_D
+B2.5x
+Blender Internal
+1
+99
+cc-by-sa
+Comments (18)
+R
+Rute
+over 11 years ago
+Paulo
+Perfeito,obrigado!
+S
+sonoide
+about 13 years ago
+gracias!
+G
+gearshark
+about 13 years ago
+This rig is amazing. well done and thanks!
+Q
+qrider70
+almost 14 years ago
+I am new to Blender. Suppose I wanted to use your model but not have the blood-stained face. How do I "clean up" the skin?
+H
+holmen
+Creator
+almost 14 years ago
+You need to manually open the texture file in Photoshop or gimp and remove the blood. I used this face on a project where he was supposed to be bloody so that's why he is this way.
+M
+Murad96
+over 13 years ago
+Great face rig. But how come the teeth don't move like they do in your video? They don't rotate down the x axis when they should.
+H
+holmen
+Creator
+over 13 years ago
+I don't know? I downloaded the Blendswap file and tried it in my Blender (2.67a) and the teeth's rotate like they should for me!?
+M
+Murad96
+over 13 years ago
+Ok, forget about it.
+Is there a way to only render with 10 samples, but with the eyes being normal, instead of having black stuff all over the eyes unless you render with 1000+ samples?
+I
+irkiat
+almost 14 years ago
+Thank you for the blend.
+Is it okay for me to use this work in my company's presentation?
+H
+holmen
+Creator
+almost 14 years ago
+Yeah no problems! have fun!
+1
+123ertyy
+about 14 years ago
+Is there a way to implement this rig into another character?
+H
+holmen
+Creator
+about 14 years ago
+That would take some work, you could transfer the weight paint to a similar character but this one has allot of shapekeys that matter.
+V
+vackero
+over 14 years ago
+WOW, i just download your RIG and is AWESOME *
+H
+holmen
+Creator
+over 14 years ago
+Thank you, please let me know how it turns out. :)
+P
+PeeDee76
+over 14 years ago
+i loved your other face rig, which means this can only be better, which i find hard to imagine as the last one was excellent. ty for sharing
+H
+holmen
+Creator
+over 14 years ago
+thank you!
+I did't know if my old one got around much. It's added before the blendswap remake so you can't comment on it so I don't get to see any feedback.
+M
+MattTheSurvivor
+over 10 years ago
+can you use motion tracking with this rig
+D
+danpat00
+over 14 years ago
+awesome rig, all the way down to the neck muscles
+Sign in to leave a comment.
+More by holmen
+svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+Material
+Material
+View Details
+Wooden crate
+by holmen
+B2.7x
+Cycles
+12
+291
+cc-by
+svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+3D Model
+3D Model
+View Details
+Chair Collection
+by holmen
+B2.6x
+Cycles
+21
+269
+cc0
+svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+3D Model
+3D Model
+View Details
+Wild Grass
+by holmen
+B2.7x
+Cycles
+87
+3,516
+cc0
+svg]:h-3.5 [&>svg]:w-3.5" aria-hidden="true">
+3D Model
+3D Model
+View Details
+Tv bench Mio Las Vegas
+by holmen
+B2.6x
+Cycles
+4
+219
+cc0
+BlendSwap
+The community hub for free Blender 3D assets.
+Browse
+3D Models
+Materials & Textures
+Tools & Addons
+The BlendSwap Market
+Collections
+Staff Picks
+Create
+Blender MCP & API
+Blender Render Farm
+Blender Retopology
+Convert 3D Files
+Blend to OBJ
+Blend to STL
+Studio
+BlendSwap
+Sell on BlendSwap
+Plans
+Top Contributors
+News
+About
+Contact
+© 2026 BlendSwap. All rights reserved.
+Terms
+Buyer Terms
+Contributor Agreement
+Privacy

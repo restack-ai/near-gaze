@@ -1,0 +1,1748 @@
+                                            Nymeria: A Massive Collection of Multimodal
+                                               Egocentric Daily Motion in the Wild
+
+                                         Lingni Ma1 , Yuting Ye1 , Fangzhou Hong2† , Vladimir Guzov3† , Yifeng Jiang4† ,
+                                            Rowan Postyeni1 , Luis Pesqueira1 , Alexander Gamino1 , Vijay Baiyya1 ,
+                                             Hyo Jin Kim1 , Kevin Bailey1 , David Soriano Fosas1 , C. Karen Liu4 ,
+                                             Ziwei Liu2 , Jakob Engel1 , Renzo De Nardi1 , and Richard Newcombe1
+arXiv:2406.09905v2 [cs.CV] 20 Sep 2024
+
+
+
+
+                                                                     1
+                                                                        Meta Reality Labs Research
+                                                             2
+                                                                Nanyang Technological University, Singapore
+                                               3
+                                                 University of Tübingen and Max Planck Institute for Informatics, Germany
+                                                                       4
+                                                                         Stanford University, USA
+                                                            https://www.projectaria.com/datasets/nymeria
+
+
+
+
+                                         Fig. 1: A glimpse of Nymeria dataset. The figure shows example indoor and out-
+                                         door activities captured on a campus, where the point clouds and trajectories are the
+                                         SLAM output by tracking all egocentric devices i.e. the glasses and wristbands. Each
+                                         sub-figure is a motion clip from a different participant, where the top left gives the
+                                         latest egocentric view, the right is the 3D localized full-body motion synchronized with
+                                         the headset and the bottom left provides an auxiliary third-person view.
+
+
+
+
+                                                 Abstract. We introduce Nymeria - a large-scale, diverse, richly anno-
+                                                 tated human motion dataset collected in the wild with multiple multi-
+                                           †
+                                               Work done during internships at Meta Reality Labs Research.
+2         Lingni Ma et al.
+
+         modal egocentric devices. The dataset comes with a) full-body ground-
+         truth motion; b) multiple multimodal egocentric data from Project Aria
+         devices with videos, eye tracking, IMUs and etc; and c) an third-person
+         perspective by an additional “observer”. All devices are precisely syn-
+         chronized and localized in one metric 3D world. We derive hierarchical
+         protocol to add in-context language descriptions of human motion, from
+         fine-grain motion narrations, to simplified atomic actions and high-level
+         activity summarization. To the best of our knowledge, Nymeria dataset
+         is the world’s largest human motion in the wild; first of its kind to pro-
+         vide synchronized and localized multi-device multimodal egocentric data;
+         and the world’s largest motion-language dataset. It provides 300 hours of
+         daily activities from 264 participants across 50 locations, total travelling
+         distance over 399Km . The language descriptions contain 310.5K sen-
+         tences in 8.64M words from a vocabulary size of 6545. To demonstrate
+         the potential of the dataset we evaluate several SOTA algorithms for
+         egocentric body tracking, motion synthesis, and action recognition.
+
+         Keywords: human motion · egocentric · multimodal · dataset
+
+
+1      Introduction
+The advent of AI is leading to a surge of smart glasses [1–3, 5, 6, 9, 11, 30] and
+other wearables. These devices not only provide seamless access to LLM-based AI
+assistants, but also are multimodal data-capture vehicles that provide immediate
+and long-term personalized context, allowing AI assistants to evolve into the
+next generation of human-centric contextualized AI, and unlock a new era of
+contextualized computing combined with AR/VR technology.
+    In this paradigm, the wearer’s own body motion and action provides im-
+portant context. The problem is challenging to solve given insufficient self-
+observations from wearable devices. In reality, a critical limiting factor to advance
+research is data. Currently, people either use real data with limited scale, diver-
+sity and modality [35, 40, 47, 57, 69, 79, 108, 115] or simulations that lack realism
+and completeness [12,13,46,48, 60,101]. There are three key technical challenges
+to create large motion datasets.
+
+    – Obtaining long-term ground-truth motion in the wild. There are two main
+      motion capture (mocap) approaches. Vision-based solutions such as the ones
+      relying on optical markers [57, 69, 79] or cameras [35, 56, 63, 103, 115] are
+      adversely affected by line-of-sight visibility, and require a complex multi-
+      camera-setup to cover limited range of motions inside a constrained volume.
+      Inertial-based solutions [7, 10] suffer from dead-reckoning and thus are infe-
+      rior in global positioning accuracy [70, 91].
+    – Multi-device alignment. Combining multiple capture devices or ground-truth
+      systems requires accurate temporal and spatial alignment, which can be chal-
+      lenging with off-the-shelf hardware that cannot be modified or lack support
+      for universal synchronization protocols. The existing datasets work around
+      this problem using visual cues [35, 56, 115] or audio [40]. Such approaches
+                                                           Nymeria Dataset        3
+
+   offer limited accuracy and reliability. In order to counter clock drift for long
+   recordings, they can be intrusive and interrupt the natural activity. Conse-
+   quently, existing datasets mostly record short motions (cf . Tab. 2).
+ – Data processing and annotations. These are critical for a dataset to develop
+   its full potential. In addition to the body motion, device localization and
+   scene representation, we believe natural language descriptions are crucial
+   for future research directions. Existing work provides simple descriptions or
+   action labels without scene context [26,36,84], and is of significantly smaller
+   scale compared to the text corpus for training LLMs [16, 78, 102].
+
+    To fill the gap and accelerate the research, we introduce Nymeria - the world
+largest human motion dataset with 300 hours in-the-wild daily activities from
+264 participants performing 20 scenarios from 50 indoor and outdoor locations.
+With avarege 15-min per recording, the data captures natural activities with
+spontaneous unscripted actions and authentic interactions. Nymeria is first-of-
+its-kind dataset recorded with multiple multimodal egocentric devices. Partici-
+pants worn XSens mocap suit [7], Project Aria glasses [30] and Aria-alike wrist-
+bands to record egocentric motion, RGB, grayscale, eye tracking (ET) videos,
+inertial measurement units (IMUs), magnetometer, barometer and etc. Devices
+are synchronized with a non-intrusive hardware solution with sub-millisecond
+accuracy and localized into a single metric 3D leveraging Project Aria Machine
+Perception Service (MPS) [8]. We also developed novel algorithms to retarget
+XSens skeleton motion into a full parametric human model and correct the global
+drift with optimization. To connect human motion with natural languages, we
+developed a coarse-to-fine narration schema to describe in-context human motion
+at different granularity. With 310.5K sentences and 8.64M words from 6545 vo-
+cabulary size, Nymeria stands out as the world’s largest motion-language dataset.
+
+
+2   Related Works
+
+Motion datasets – scale, multimodal, in-the-wild and perspectives. Datasets are
+crucial ingredients in developing algorithms, particularly machine learning ap-
+proaches. AMASS [69] is a pioneering effort in large motion dataset, which uni-
+fies multiple marker-based datasets into SMPL [65]. While AMASS provides
+diverse human motion, it lacks scene context. Recent works [47, 57, 79] extend
+the solution to include objects. Monocular [18, 33, 51, 63, 68, 81, 90, 92, 96, 110]
+
+
+Seq Qty Pts Sce Loc Pose Img IMU Gaze      Traj  Sent Word Voc
+1200 300h 264 20 50 260M 201M 11.7B 10.8M 399Km 310.5K 8.64M 6545
+Table 1: Highlight statistics of Nymeria dataset. We capture 1200 sequences of
+300-hour daily activity from 264 people performing 20 scenarios at 50 locations with
+399Km traveling distance, 260M body poses, 201.2M images, 11.7B IMUs, 10.8M gazes.
+The motion narrations contain 310.5K sentences in 8.64M words from 6545 vocabulary.
+4         Lingni Ma et al.
+
+and multi-view cameras [35, 49, 50, 56, 115] are common mocap alternatives. For
+monocular camera, Motion-X [63] stands out as a comprehensive large collection
+of whole-body motion with facial expressions and hand gestures. For multi-view
+setting, EgoExo4D [35] stands out as a large dataset of skilled activities. Vision-
+based algorithms require good line-of-sight. Consequently, they are better suited
+to record motion with clear body observations bounded by a volume. To cap-
+ture data in the wild, mocap suit is a popular candidate [22, 40, 53, 54, 57, 59, 70,
+103, 108]. To address dead-reckoning for inertial-based tracking, previous works
+fuse IMUs with vision [70, 103, 112], optimize motion with 3D scenes [40, 59]
+and limit the range of motion locally [108]. Simulation as a more scalable so-
+lution, offers valuable supplement to real data. Existing works leverage gaming
+engine for character animation [19], render marker-based mocap with virtual
+characters and scenes [12, 15, 47], simulate motion with VR [13] or by genera-
+tive algorithms [60] etc. Simulations often struggle to present noise character-
+istics of real data, result in domain gaps. While many solutions are developed
+for third-person views, egocentric motion datasets remain sparse, leaving a gap
+to the recent advance of egocentric perception [6, 30, 34]. Existing works fo-
+cus on hands with object-interaction [14, 24, 25, 58, 93], lack ground-truth [34]
+or parametric body motion [35], or is limited in scale, diversity, and modal-
+ity [12, 40, 56, 59, 79, 105, 106, 115]. Nymeria is designed to fill the gaps with
+significant delta to existing datasets (cf . Tab. 2).
+
+
+
+dataset            q/h p/M µ/m    pp tt/K voc pm hd 3p wd gp od gz sr mp hh
+AMASS [69]        42 0.9 0.22 346                  ✓
+HPS [40]         4.5 0.5 8.2    7                  ✓ ✓           ✓ ✓       ✓ ✓ ✓
+EgoBody [115]      2 0.4     1 36                  ✓ ✓ ✓                 ✓ ✓ ✓ ✓
+HML3D [36]      28.6 2.9 0.12   - 45.0 5371        ✓
+EgoHuman [56] 3.5 0.4 0.5       7                  ✓ ✓ ✓             ✓          ✓ ✓
+MotionX [63]     144 15.6 0.11  - 81.1   -         ✓   ✓             ✓
+DivaTrack [108] 16.5 3.6 0.13 22
+EgoExo4D [35] 88.8 9.6 2.6 740 432 4405                ✓ ✓         ✓ ✓ ✓
+ParaHome [57] 7.33 56 4.4 30                       ✓     ✓       ✓     ✓
+LaHuman [22]       3    - 0.51  - 12.3   -         ✓     ✓       ✓ ✓   ✓ ✓ ✓
+Nymeria(ours)      300 260   15 264 310.5 6545     ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓
+Table 2: Human motion datasets by releasing date. Columns 2 to 5 show activity
+in hour (q/h), pose frames in millions (p/M), mean sequence duration in minute (µ/m)
+and number of participants (pp). We then compare language narrations w.r.t. number
+of descriptions (tt/K) and vocabulary size (voc). The remaining columns mark following
+features: parametric model for motion representation (pm), egocentric head-mounted
+device (hd), third-person perspectives (3p), wristbands (wd), global positioning (gp),
+outdoor scene (od), gaze (gz), 3D scene representations (sr), multi-people scenarios
+(mp) and human-human interactions (hh). Note EgoExo4D [35] reports 1422h by sum-
+ming per camera recording time, where the total activity is 180h, with 88.8h annotated
+with MSCOCO keypoints. The underline numbers are reported for the full dataset.
+                                                            Nymeria Dataset        5
+
+
+
+
+    (a)             (b)                   (c)                      (d)
+Fig. 2: Capture setup. (a) A full-dressed participant. (b) The set of hardwares in-
+cluding Project Aria glasses, two miniAria wristbands and synchronization device. (c)
+The sensor suite of Project Aria and (d) the miniAria wristband.
+
+
+
+
+Motion with natural language. Adding language descriptions to motion leads to
+unique perspective in motion understanding, especially given the powerful ca-
+pability of large language models (LLMs). Early datasets [17, 32, 38, 41, 43, 95]
+offer sparse annotations as action categories or semantic labels [85]. KIT [84]
+is the first attempt in using complete sentences to describe locomotion. Hu-
+manML3D [36] enriches HumanAct12 [38] and AMASS [69] with multiple de-
+scriptions per motion clip. Motion-X [63] leverages narration algorithm to obtain
+large-scale fine-grained descriptions at sequence and frame levels. Compared to
+available text corpus, motion-language data is rather sparse with brief text on
+brief motion [22]. Ego4D [34] and EgoExo4D [35] offer large-scale descriptions of
+atomic actions, however, ground-truth motion is missing or without parametric
+representations. In our work, we provide in-context coarse-to-fine narration by
+annotators, with the amount of data a magnitude larger than prior works.
+
+
+
+
+Egocentric body tracking, synthesis and action recognition. Tracking one’s own
+body motion with wearable devices is challenging. Early approaches leverage
+dense body-worn IMUs [42,70,71]. Recent methods reduce IMUs to improve prac-
+ticality [48,109,113,114], assume IMU-enabled AR/VR devices [45,46], combine
+IMU with cameras [40,105,106,112,120], mobile phones [73] and wristbands [59].
+While sparse sensors are more practical, our work centers on constructing an of-
+fline dataset to serve “ground truth”. Consequently, we use dense IMUs to ensure
+high accuracy and correct global drift via optimization. Since full-body motion
+is ill-posed given insufficient observation from egocentric headset, motion syn-
+thesis is often used to produce plausible motion. To condition the generation,
+research explore sparse motion measures [20, 107, 108], headset motion [61] and
+eye gaze [119] and text [37,83,98]. The success of diffusion models lead to active
+develop in text-driven motion synthesis [21, 23, 52, 94, 99, 118]. Similarly LLMs
+inspire novel motion understanding algorithms [31,44,66,117] that tightly couple
+motion with natural language. Our work constructs a dataset with rich hierar-
+chical narrations to inspire further breakthroughs in the field.
+6      Lingni Ma et al.
+
+3     Building Nymeria Dataset
+3.1   Data collection setup
+Hardware. Each participant wears a mocap suit, a pair of glasses, two wrist-
+bands, and a synchronization device (cf . Fig. 2. XSens MVN Link [7] is adopted
+for mocap, which is a tight-fit body suit wired with 17 inertial trackers and a
+magnetometer. MVN Link supports on-device recording, making it ideal to col-
+lect in-the-wild data. We use Project Aria glasses [30] as a lightweight headset
+to record multimodal data. The sensor suite includes 1 RGB camera, 2 grayscale
+peripheral cameras, 2 ET cameras, 2 IMUs, 1 barometer, 1 magnetometer, 7 mi-
+crophones, 1 thermometer, GNSS, WiFi and BT. We repackaged the electronics
+and sensors of Project Aria into a new wristband device called miniAria, in order
+to closely resemble current AR/VR headsets and provide data to better constrain
+body tracking algorithms. The wristband matches Project Aria’s sensing ability,
+with exclusion of microphones, barometer, magnetometer and ET cameras. The
+supplementary provides detailed sensor configuration and recording profiles.
+
+Synchronization. Project Aria can record an externally provided time signal
+to aid synchronization. We further enable MVN Link to accept the same signal.
+A synchronization device is developed to supply the timestamps for all devices,
+which can optionally receive time from a wireless server located in radio range
+(∼100m). This facilitates synchronizing multiple devices with sub-millisecond
+accuracy. The alignment between XSens and Aria is within 1 motion frame i.e.
+4.2 ms. To capture multiple people simultaneously, we replicate the described
+setup per participant and leverage a common time server.
+
+Recording protocols. Data collection is managed by 2-3 onsite operators. In
+addition to participants, a trained observer wearing Project Aria is present to
+record participants from third-person perspective. All people interact naturally
+as per activity requires, contributing to rich dynamics as opposed to staged
+motion. To complete each recording, participants first perform a brief mocap
+calibration, then gaze calibration, and finally 15-20min activity. We collect 4-8
+recordings per person, where a bulk of data is captured at family houses.
+
+Scenarios. We define 20 scenarios (cf . examples in Fig. 1 and Fig. 3). For
+indoor activities, scenarios include cooking, working, entertaining, searching ob-
+jects etc. For outdoor activities, scenarios include hiking, biking, dining, sports
+etc. To encourage natural interactions and authentic motions, participants are
+instructed with high-level guidelines e.g. “grab food in the cafeteria and eat on
+the patio”. Operators also prompt in-context actions to increase dynamics.
+
+Privacy considerations. We follow Project Aria research guideline for respon-
+sible innovation. Prior to data collection, consents were obtained from partici-
+pants and home owners for recording and data usage. The SOTA de-identification
+algorithm EgoBlur [88] is used to blur faces and license plates for all videos.
+                                                              Nymeria Dataset          7
+
+
+
+
+      searching objects                 cooking                      laundry
+
+
+
+
+        playing soccer                   swing                 playing badminton
+
+
+
+
+         game night                party decoration             playing basketball
+
+Fig. 3: Diverse scenarios by diverse people. We show different participants per-
+forming different indoor/outdoor activities at different locations. In each subfigure, we
+show an egocentric view on the top left, a third-person view on the bottom left, and
+motion rendering on the right.
+
+
+
+3.2   Data processing
+
+To process data, we first use XSens software to obtain the skeleton motion, and
+Project Aria MPS [8] for device localization, scene representation and gaze esti-
+mation. Then motion is retarget to a parametric human model [4] and registered
+into the coordinates of Aria devices via optimization.
+
+
+Full-body mocap and retargetting. We record motion at 240Hz, following
+the recommended procedures: 1) carefully measuring body dimensions of par-
+ticipants; 2) performing calibration prior to every recording; and 3) processing
+XSens with the highest quality with single- or multi-floor specification.
+    XSens represents the body motion as the global transformation and 3D lo-
+cal joint angles of a template skeleton. The skeleton consists of 23 segments,
+where each segment matches the measured body dimensions of the subject. In
+addition, a set of K = 79 anatomical landmarks are defined on the skeleton
+model [75]. Their global positions, {pi }K , can be computed by evaluating the
+forward kinematics at each frame. We utilize these landmarks to retarget the
+body motion onto an anatomically-inspired human model for improved real-
+ism and visual validation. Our human model is parameterized by {θ, ϕ}, where
+the pose parameters θ define the global transformation and local joint angles,
+8       Lingni Ma et al.
+
+
+
+
+Fig. 4: Global aligned trajectories and point clouds by locations. We show
+examples of split-level residential house with gardens, where each contain ≈5 hours of
+recording. The left shows the top-down views of accumulated trajectories where red,
+green and blue indicate the head, the left and right wrist. On the right we sample
+closed-up views where the clusters emerge from human 3D motion distribution.
+
+
+and the shape parameters ϕ represent a global body scale and individual bone
+length. Given a motion of N frames, we solve the following inverse kinematics
+optimization problem:
+
+
+                        \underset {\boldsymbol {\phi }, \boldsymbol {\theta }_{0\cdots T-1}, \mathbf {v}^{0\cdots K-1}}{\arg \min } \sum _{t=0}^{N-1}\sum _{i=0}^{K-1}\left \|T^{i}(\boldsymbol {\phi }, \boldsymbol {\theta }_t)\mathbf {v}^i - \mathbf {p}_t^{i} \right \|^2 \;,    (1)
+
+
+where vi is the local offset of the ith landmark defined on our model, and T i is
+the global transformation of its parent joint. We initialize vi by manually placing
+them on the model. The supplementary provides more details about our human
+model and motion retargetting.
+
+6DoF localization and mapping with global alignment. Data recorded at
+the same location are globally aligned into a single metric 3D world via Project
+Aria MPS [8], which employs state-of-the-art visual inertial odometry (VIO),
+SLAM and mapping algorithms [29, 74, 76]. In a nutshell, first SLAM is run
+for each individual recording independently. Subsequently, the resulting maps
+are loop-closed and jointly optimized via visual-inertial bundle adjustment. The
+output are highly accurate 1KHz trajectories (cf . Fig. 4 and supplementary) –
+allowing for example to visualize head- and wrist-motion-clusters respectively.
+                                                                                                                                                                                  Nymeria Dataset                                            9
+
+
+
+
+Fig. 5: End-to-end quality assessment. We uniformly sample a 20min recording
+over 1.5Km moving distance and project skeleton in observer’s camera. The rendering
+and image aligns well, due to precise tracking and synchronization.
+
+
+
+    Given the device trajectories, we align the body poses into this same reference
+coordinates by correlating the dead-reckoned trajectory from XSens. Since the
+latter accumulates significant drift, there exists no static global transformation
+to align them. Instead, we assume a constant transformation THD between the
+user’s head segment from XSens H and the Aria device D (Aria is firmly held
+in place with straps and participants are asked to avoid adjusting the glasses
+during the recording). We then cut the trajectory into a large number of short
+4.2 ms segments, and solve the following optimization problem
+
+       \label {eq:handeye} \underset {T_{HD}}{\arg \min } \sum _t \left \|\log \left (\left ( {T_{OH}^t}^{-1} {T_{OH}^{t+1}} \right ) \cdot \left ( T_{HD} {T_{WD}^t}^{-1} T_{WD}^{t+1} {T_{HD}}^{-1} \right )^{-1} \right )\right \|^2,    (2)
+
+
+where O is the drifting odometry frame of XSens and W is the world coordinates
+of the MPS output. The is a HandEye calibration problem with closed-form
+solution [97]. Note the formulation effectively aligns a large number of local
+motion clips by comparing the local velocity. In practice, Aria is not completely
+rigid during recording, resulting in a main source of inaccuracy. Precision can
+be improved with a rolling window optimization. Figure 5 provides a qualitative
+end-to-end assessment of our multi-device location, XSens motion registration,
+and time synchronization.
+
+
+3.3         In-context motion-language description
+
+To build the connection between body motion, natural language and activity
+recognition, we ask human annotators to write textual descriptions of in-context
+human motion by viewing playback videos of the dataset. The annotators seg-
+ment the video into clips to write descriptions by answering predefined questions.
+To give annotators a holistic understanding of the motion, the playback video
+contains synchronized views of the egocentric video, third-person video, and hu-
+man motion rendered with 3D scene.
+   We define three annotation tasks to describe motion coarse to fine, and scale
+up human efforts in a meaningful way. The finest level is motion narration for
+detailed body posture, e.g. motion direction, velocity, interactions and attention.
+Next, we annotate for atomic action. Compared to motion narration, annotators
+are encouraged to use verbs whenever possible, e.g. using “dancing” instead of
+“swing both arms while rotating the body to the right with legs slightly apart”.
+10      Lingni Ma et al.
+
+
+
+
+Fig. 6: Hierarchical narration example. (left) motion narration of 5s clip – “C
+straightens the body to receive a badminton racket from his peer. C extends the right
+arms towards the bat, with the left arm slightly bent. C takes a step forward with the
+left foot. C focuses on the racket.” (middle) Atomic action of 5s clip – “C lifts the right
+leg to kick a soccer ball in front of a building.” (right) Activity summarization of 30s
+clip – “C bikes on the road with a peer.”
+
+
+
+
+motion narration (39h,   atomic action (207h,   summarization (196h,     combined (230h,
+117.2K, 2.72M, 3739)     170.6K, 5.47M, 5129)    22.6K, 0.45M, 3168)   310.5K, 8.64M, 6545)
+
+Fig. 7: Distribution of language descriptions. The word cloud visualizes annota-
+tions of each task in separation and with all data combined. The tuple (N, X, Y, Z)
+means N hours of data is described by X sentences, Y words, and Z vocabulary size.
+
+
+The two tasks are done for <5s clips. The last task activity summarization is
+to give one-sentence summary over 30s activity. Figure 6 provide examples of
+each annotation task. The figure shows the benefit of providing annotators three
+synchronized views. While the egocentric view captures closed-up hand-object
+interactions, the third-person and motion rendering help annotators grasp a
+holistic understanding of the actions.
+
+3.4   Statistics
+Data statistics. We collected 300 daily activities from 264 participants, which
+amounts to 1200 sequences with average 15min duration. The accumulated tra-
+jectory from all participants is 399Km for headset and 1053Km for both wrist-
+bands. Figure 8 shows the participant demographics w.r.t. the self-reported eth-
+nicity, age, height and weight. The statistics is split by gender, where 48.5%
+participants self-identified as female, and 51.4% as male. The dataset captures
+47 houses, where 31 are multi-floor. In total, there are 201 rooms and 45 gardens.
+We also capture three locations from an open campus, including 1 cafeteria with
+an outdoor patio, 1 office building, and a public parking connected to multiple
+                                                         Nymeria Dataset      11
+
+
+
+
+Fig. 8: Demographics by female and male. Meaning of symbols: Caucasian (Cau),
+Hispanic (His), African American (AA), East/South/Southeast Asian (EA/SA/SEA).
+
+
+
+biking/hiking trails. Approximately 15% recordings contain outdoor activities.
+Among all scenarios, the highest occurrences are cooking, searching objects and
+improvised actions. We provide detailed breakdown in supplementary.
+
+Annotation statistics. For language descriptions, we annotated 38.6 hours mo-
+tion narration, 207 hours atomic action and 196 hours activity summarization.
+The average video segment is 5 seconds for narration and atomic action and
+30 seconds for summarization. In total, the dataset provides 310.5K sentences
+8.64M words from a vocabulary of 6545 distinctive words. Note the average word
+per sentence is 27.8, which is significant longer than existing motion-language
+narrations. Figure 7 visualizes the language distribution.
+
+
+4     Benchmark Tasks and Baselines
+
+4.1   Research opportunities
+
+With an enormous amount of contextualized human motion, Nymeria dataste
+provides unprecedented research opportunities. Following, we highlight a few
+research domains. This is by no means complete, but to inspire novel directions
+and ideas by scratching the surface of full potential.
+
+Motion tasks. Nymeria is created to assist human motion understanding, with an
+emphasis on, but not limited to, egocentric perception. The data supports var-
+ious topics, e.g. full-body tracking, motion synthesis, motion forecasting, path
+planning, action recognition, human behavior analysis and etc. With a mul-
+timodal multi-device dataset, we encourage exploring unique algorithms with
+novel settings, e.g. gaze-conditioned motion prediction, action recognition from
+headset and wristbands, interaction generation from language etc.
+
+Multimodal spatial reasoning and video understanding. In addition to body mo-
+tion, Nymeria also provides extensive egocentric videos with precise localization
+and synchronization. Nymeria therefore is a great asset for algorithms requiring
+12      Lingni Ma et al.
+
+              MPJPE (cm)      Hand MPJVE                         MPJPE (cm)
+                                                                                FID
+            Mean Lower Upper PE(cm) (cm/s)                     Mean Lower Upper
+AMASS       4.20    8.06   1.88   2.34   28.23   BoDiffusion(A) 3.63 7.07      1.53   -
+Real        7.97   16.74   3.13   6.25   16.71   BoDiffusion     7.98 15.27   5.28 2.32
+Synthetic   7.31   15.97   2.51   3.47   16.63   EgoEgo         13.22 19.03   10.00 5.14
+
+Table 3: AvatarPoser [46] train/test with        Table 4: Motion synthesis with
+real vs. synthetic poses from Nymeria. The       EgoEgo [61] and BoDiffusion [20] on
+first row reports AvatarPoser train/test on      Nymeria. BoDiffusion(A) reports re-
+AMASS [69] for reference.                        sults train/test on AMASS [69].
+
+
+
+
+camera poses as priori, e.g. scene reconstruction [55, 72]. In this regard, the rich
+dynamics raise novel real-world challenges. Nymeria also facilitates video under-
+standing with numerous in-context narration. Image retrieval and relocalization
+also benefit from Nymeria , sincell we capture multiple videos per location and
+align them in global coordinates.
+
+Simulation. Simulation is a promising technique to gather massive data, how-
+ever, synthetic data is typically seed in real world [15, 47]. By design, Nymeria
+is naturally useful to drive in-context character animation. Since human motion
+is a function of the environment, we believe Nymeria also aid simulating 3D
+scene [111]. Sensor simulation can benefit from our data as well, especially for
+IMUs, magnetormeter, and barometer in combination with motion priors.
+
+4.2   Motion tasks baselines
+We use three case studies to showcase motion algorithms on Nymeria. The goal
+is to validate the data and provide future research with common baselines. Due
+to page limit, details of model training is present in supplementary.
+
+Motion tracking and synthesis from sparse inputs. In this case study,
+we take the 1-point/3-point body tracking problem in modern AR/VR, where
+people wear a headset and optionally controllers in VR, and a pair of glasses and
+optionally wristbands in AR. The task is to recover wearer’s full-body motion
+using only headset (1-point) [61, 67] or additional wrist devices (3-point) [20, 28,
+45, 46, 108]. The problem is considered mixture of tracking and synthesis, due to
+insufficient lower-body observation. Existing works simulate sensor inputs from
+motion datasets, which lack the noise characteristic of real data. Nymeria is
+the first large dataset with multimodal real data to support model training and
+evaluation. In particular, we provide raw IMU and device poses, as opposed to
+filtered [91] acceleration and velocity released in previous datasets [40, 103, 108].
+In the first experiment, we adapt the 3-point regression method AvatarPoser [46]
+to train on Nymeria with two variants – one model trained with “real” device
+poses from SLAM and the other trained with “synthetic” input mocked-up from
+body motion same as in the original work. The evaluation uses the same metric
+                                                           Nymeria Dataset       13
+
+as AvatarPoser, including mean per joint position error (MPJPE), hand position
+error and mean per joint velocity error (MPJVE). Results are shown in Tab. 3. As
+expected, “real” data lead to worse performance due to additional error-sources.
+However the gap is small, which indicates the quality of device tracking. Compare
+to the original AvatarPoser trained on AMASS [69], Nymeria yields reasonable
+but higher MPJPE, mainly from worse lower-body tracking. We hypothesize
+our data contain harder motion, e.g. hiking uneven terrain, taking stairs, playing
+sports and etc. The second experiment evaluates two diffusion models for motion
+synthesis, i.e. 3-point Bodiffusion [20] and 1-point EgoEgo [61]. In addition to
+MPJPE, we report the Frechet Inception Distance (FID) which measures the
+distribution distance between generated motion and real motion, following the
+same procedure in [39] (cf . Tab. 4). Results trained from our data are comparable
+with the original works trained on subset of AMASS, where 3-point diffusion
+yields better performance as expected.
+
+
+Representing human motion mani-
+fold. Learning the embedding space to
+model human motion manifold has many PQ CB Dim MPJPE PA-MPJPE ACC
+benefits, e.g. dimension reduction, learn-       *   512   -  55.80   40.10    7.50
+ing motion priors, motion denoising by           1 2048 512 51.60     37.55    1.09
+                                                 2 2048 512 39.63     29.77    0.71
+projection, motion synthesis by sampling         2 4096 512 39.20     29.66    0.82
+and interpolation etc. Previous attempts         2 16384 64   34.49   26.83    0.67
+mainly rely on AMASS [69] to learn the
+representation [64, 81, 89, 100], where the Table 5: Ablation of motion VQ-
+data heavily focused on isolated locomo- VAE trained on Nymeria (metric unit:
+tion or professional motion. By capturing mm). We compare product quantiza-
+                                               tion (PQ), codebook (CB) size and la-
+rich daily activities of common people in-
+                                               tent dimensions (Dim). The first row
+teracting with real world, our data dis- show results of AMASS as reported
+tribution can better represent the motion in [44]. PA stands for Procrustes-
+manifold concerning everyday human ac- aligned and ACC for joint position ac-
+tivities. To take a stab in this direction, we celeration.
+to train Vector-Quantized Variational Au-
+toencoder (VQ-VAE) [27, 77] for Nymeria
+motion data, following the previous work [44]. VQ-VAE can be used as a “motion
+tokenizer” to generate motion with auto-regression [66], and to de-noise motion
+by projecting the input onto the manifold [89]. An ablation is perform to study
+the impact of product quantization, codebook size and latent dimension. For
+evaluation, we adopt the same metrics in [44] and include the VQ-VAE trained
+on AMASS for comparison. As shown in Tab. 5, Nymeria motion data can be
+well tokenized to achieve similar performance as VQ-VAE trained with AMASS
+data. By leveraging product quantization, increasing the codebook size and de-
+creasing the latent dimension, the reconstruction quality is further improved.
+The resulting motion tokenizer can therefore be used with LLMs akin to lan-
+guage tokenizer to foster motion understanding [44, 117] as detailed in the next
+case study.
+14     Lingni Ma et al.
+
+Motion and language. While                       Bert Bleu@1 Bleu@4 CIDEr RougeL
+parametric human motion is use- TM2T             11.08 40.11  8.99  20.85 30.70
+ful for machine algorithms, natu- MotionGPT 14.09 42.22 10.31 37.27 32.33
+ral language description is a better
+interface with human. An valuable Table 6: Evaluation of motion-to-text. Mod-
+feature of Nymeria dataset is the els are trained with small subset of Nymeria.
+high-quality hierarchical narrations.
+Compared with existing data [36,
+63], our narrations are in longer natural sentences with context descriptions
+of objects and environments. It can be used to learn models for text-driven
+motion generation and motion-to-text descriptions. More importantly, the con-
+textual descriptions are not only paired with the human motion, but also with
+videos, point clouds, and other sensory data and annotations. The corrobora-
+tion of both 2D and 3D environment information with language offers exciting
+opportunities in grounding language and motion research in the physical world.
+Leveraging VQ-VAE experiment, we train MotionGPT [44] and TM2T [37] for
+the motion-to-text task with a subset of 30h motion narrations from Nymeria
+(cf . Tab. 6) to be directly comparable with previous results, using the same
+metrics of BERT [116], BLEU [80], CIDEr [104] and ROUGE-L [62]. TM2T
+performs worse than MotionGPT since it lacks strong language prior with the
+T5 [87] backbone. Compare to the original works trained with HumanML3D [36]
+and KIT [84], our results are worse as expected. Given similar hours of data,
+our narrations are much more complex and diverse. By using the full narration
+data, we expect the performance to be significantly better.
+
+
+5    Conclusions and Discussions
+
+We propose Nymeria dataset to accelerate research in egocentric motion under-
+standing. The dataset is the world’s largest collection of human motion in the
+wild with 300 hours daily activity, 260M body poses of 264 participants across
+50 locations. We provide accurate 6DoF tracking, 3D scene points and gaze,
+with all modalities synchronized and aligned into one metric 3D world. Col-
+lectively, the dataset captured 399Km of travel by the participants for a total
+of 201.2M egocentric images, 11.7B IMU samples and 10.8M gaze point. The
+Nymeria dataset also stands out as the world largest motion-language dataset
+with 310.5K sentences in 8.64M words with 38.6 hours of fine-grained motion
+narration, 207 hours atomic actions and 196 hours activity summarization.
+    Limitations. The mocap suit and wristbands lead to unnatural appearance
+in videos, and restrict certain range of motion. XSens quality is known to be
+affected by motion calibration and body measurements. Our dataset only covers
+a portion of daily activities, leaving out common public scenarios.
+    Social impact. Understanding egocentric full-body motion is crucial towards
+contextual AI, however it heavily involves personal data. We make best effort
+to respect privacy via consent, de-identification, minimum data retention and
+permissive research license.
+                                                         Nymeria Dataset      15
+
+Acknowledgements
+
+We gratefully acknowledge the following colleagues for their valuable discussions
+and technical support. Genesis Mendoza, Jacob Alibadi, Ivan Soeria-Atmadja,
+Elena Shchetinina, and Atishi Bali worked on data collection. Yusuf Mansour
+supported gaze estimation on Project Aria. Ahmed Elabbasy, Guru Somasun-
+daram, Omkar Pakhi, and Nikhil Raina supported EgoBlur as the solution
+to anonymize video and explored bounding box annotation. Evgeniy Oleinik,
+Maien Hamed, and Mark Schwesinger supported onboarding Nymeria dataset
+into Project Aria dataset explorer and data release. Melissa Hebra helped with
+coordinating narration annotation. Edward Miller served as research program
+manager. Pierre Moulon provided valuable guidance to open source code reposi-
+tory. Tassos Mourikis, Maurizio Monge, David Caruso, Duncan Frost, and Harry
+Lanaras provided technical support for SLAM. Daniel DeTone, Dan Barnes, Raul
+Mur Artal, Thomas Whelan, and Austin Kukay provided valuable discussions on
+annotating semantic bounding box. Julian Nubert adopted the dataset for early
+dogfooding. Pedro Cancel Rivera, Gustavo Solaira, Yang Lou, and Yuyang Zou
+provided support from Project Aria program. Svetoslav Kolev provided frequent
+feedback. Arjang Talattof supported MPS. Gerard Pons-Moll served as senior
+advisor. Carl Ren and Mingfei Yan served as senior managers.
+
+Contribution Statements. Lingni Ma led the project, developed the pipeline
+to construct the dataset, coordinated data collection/processing, and led the
+baseline evaluations. Yuting Ye developed the solution for human motion retar-
+getting, advised data collection and evaluations. Fangzhou Hong, Vladimir Gu-
+zov and Yifeng Jiang, validated the dataset and implemented baselines. Rowan
+Postyeni supported daily operations, processed XSens motion data and per-
+formed quality assessment for XSens motion and narration. Luis Pesqueria served
+the program manager for data collection and narration. Alexander Gamino was
+responsible for multi-device tracking. Vijay Baiyya was responsible to Project
+Aria MPS scaled processing. Hyo Jin Kim supported narration annotations.
+Kevin Bailey and David Soriano Fosas lead hardware development of miniAria
+wristband. C. Karen Liu and Ziwei Liu served as technical advisor to data col-
+lection, annotation and baseline evaluations. Jakob Engel, Renzo De Nardi and
+Richard Newcombe were the senior technical and scientific advisors.
+16       Lingni Ma et al.
+
+Appendix
+The appendix provides further details about the dataset and algorithms. The
+content is structured as follows. Appendix A gives more details about the capture
+setup. Appendix B provides descriptions about data processing, including a brief
+summary of Project Aria machine perception service (B.1), XSens human model
+retargetting (B.2), and motion-language annotation interface (B.3). Appendix C
+provides additional information of data recording scenarios (C.1) and locations
+(C.2). Appendix D presents details about the baseline experiments.
+
+
+A      Hardware
+
+Figure 9 compares camera viewpoints of Project Aria glasses and miniAria wrist-
+bands for 4 common body postures. The sensor suite of Project Aria is detailed
+in [30]. The miniAria wristbands uses almost identical electronics and sensors,
+with the exclusion of microphones, barometer, magnetometer and ET cameras.
+The dynamic range of IMUs on miniAria is increased to count for fast wrist mo-
+tion. For Project Aria, the left IMU accelerometer saturates at 4g and gyroscope
+at 500◦ /s, and the right IMU accelerometer saturates at 8g and gyroscope at
+1000◦ /s. The saturation range is doubled for both IMUs on miniAria accordingly.
+
+
+Recording profile. Project Aria glasses is set to record 30fps RGB video at
+1408×1408 pixel resolution, 30fps grayscale videos at 640×480 pixel resolution,
+10fps eye tracking videos at 320×240 pixel resolution, 1KHz IMU measurements
+for the right IMU, 800Hz IMU measurements for the left IMU, 10Hz magnetome-
+ter measurements, 50Hz barometer measurements, and 48KHz 7-channel audio.
+The GNSS, WiFi and BT are turned off for privacy consideration. Similarly,
+miniAria wristbands record 10fps RGB video at 1408×1408 pixel resolution,
+20fps grayscale videos at 640×480 pixel resolution, 1KHz and 800Hz IMU mea-
+surements for the right and left IMU respectively. miniAria does not have audio,
+magnetometer and barometer sensors. The XSens Analyse Pro records 1KHz
+IMUs and outputs 240Hz full-body motion.
+
+
+B      Data Processing
+
+B.1     Project Aria MPS
+
+Project Aria’s machine perception service (MPS) provides building-block algo-
+rithms to simplify the processing of the different sensor streams. These func-
+tionalities are likely to be available to run on device in real-time for future AR-
+or smart-glasses. We use the following core functionalities currently offered by
+Project Aria, and include their raw output as part of the dataset. See [30] and
+the technical documentation5 for more details.
+5
+     https://facebookresearch.github.io/projectaria_tools/docs/data_formats
+                                                            Nymeria Dataset        17
+
+
+
+
+Fig. 9: Viewpoints comparison of common body poses. In each sub-figure, we
+show the left grayscale camera, RGB camera, the right grayscale camera of Aria glasses
+(top), left miniAria wristband (middle) and the right miniAria wristband (bottom),
+respectively.
+18      Lingni Ma et al.
+
+Calibration. All Aria and miniAria sensors are intrinsically and extrinsically cali-
+brated. For cameras, we use a spherical (equidistant) base model, with additional
+coefficients for radial, tangential, and thin-prism distortion. Besides this fixed
+per-device factory calibration, MPS computes time-varying online-calibration
+as part of the output, that corrects for tiny deformations due to temperature
+changes or stress applied to the glasses frame.
+
+The 6 DoF localization. Every recording is localized precisely and robustly in a
+common, metric, gravity-aligned coordinate frame, using a state-of-the-art visual
+inertial odometry (VIO) and simultaneous localization and mapping (SLAM)
+algorithms. This provides millimeter-accurate 6 DoF poses for every captured
+frame and 1 KHz high-frequency motion in-between camera frames. We provide
+both a closed-loop trajectory that is aligned to this common coordinate frame,
+as well as the open-loop trajectory that is the result of VIO dead-reckoning by
+strictly causal computing.
+
+Eye gaze. The gaze direction of the user is estimated as a two outward-facing
+rays, anchored on the left and right eye respectively. This allows to compute
+both the direction in which the wearer is looking, as well as – approximately –
+the metric distance at which they are focusing their eyes. We use an optional
+eye gaze calibration procedure, where the mobile companion app directs the
+wearer to gaze at a pattern on the phone screen while performing specific head
+movements. This information was then used to generate a more accurate eye
+gaze direction, personalized to the particular wearer.
+
+Point cloud maps. The 3D point cloud of temporary static scene elements is tri-
+angulated from the moving Aria device, using the photometric stereo over con-
+secutive frames and across the left and right monochrome cameras. The output
+contains the triangulated 3D point clouds, as well as the raw, causally computed,
+2D observations of every point in the monochrome camera. The latter allows to
+compute when each triangulated point is observed – which can be important to
+account for, when objects of furniture is moved within scripts.
+
+
+B.2   Motion retargeting
+
+Here we present details on the human model used to represent the ground truth
+body motion, and the optimization solver for motion retargeting from XSens
+output. Examples of retargeting results are shown in Fig. 11. We will release the
+model and the solver library upon dataset release.
+
+Human model. Our human model showing in Fig. 10 (left) consists of 159 skeletal
+joints that deform a manifold quadrangle mesh through linear blend skinning
+(LBS). Among them, 28 joints control the face, such as eyes, jaw, and the tongue;
+and 42 joints control all fingers on both hands, 21 joints on each side. The
+remaining 89 joints that control the body are what we use in retargeting to
+                                                            Nymeria Dataset       19
+
+
+
+
+Fig. 10: Our anatomically inspired human model. Its joints are designed and
+placed to follow human anatomy. Left: frontal view of the skeleton (dark) and the
+body quadmesh (green). Middle: frontal view of the skeleton overlay on a skeleton
+model. Right: side view of the skeleton model.
+
+
+
+represent the body motion ground truth, while leaving the face and finger joints
+unchanged.
+    Among the 89 body joints, we use one joint to represent the global trans-
+formation in the world. 35 joints are designed to represent bones in the human
+body and they loosely follow the human anatomical structure (e.g. the forearm
+joint corresponds to the ulna and serves as the twist pivot of the wrist, which
+is located at the tip of what would be the radius). Figure 10 (middle, right)
+overlays the joints on a skeleton model for reference. In addition, we designed 53
+"helper" joints for the purpose of improving skinning deformation, as commonly
+done in computer graphics. These helper joints are driven by the 35 bones with
+a simple linear relationship. For example, there are five helper joints along each
+upper and lower limb respectively. Their purpose is to distribute the twist ro-
+tation values between the two end joints along the limbs, to avoid the "candy
+wrapper" artifact of linear blend skinning.
+
+Model parameterization. The body model is parameterized by identity parame-
+ters ϕ ∈ R12 and pose parameters θ ∈ R58 . They are designed manually from
+heuristics to follow anatomical principles while reducing mode complexity. The
+identity parameters consist of a global scale of the model, three end effector scales
+(i.e. hand, hands, and feet), and eight translations that represent bone lengths
+symmetrically for both sides (i.e. hip width, spine length, neck length, shoulder
+width, upper arm length, lower arm length, upper leg length, lower leg length).
+The translation values offset the position of a joint in its local space (i.e. parent
+space). The 58 pose parameters consist of 6 DoF for the global transformation,
+and 52 euler angles that represent local joint rotations. This is a reduced set
+of rotations for the 35 joints since we model limits and synergies of joints. For
+20     Lingni Ma et al.
+
+example, the elbows and knees only have one rotational DoF. And we control
+the four spine joints with only two groups of 3D rotations, which co-activate
+adjacent spine joints with a fall off for better postures. The specific definitions
+of these parameters will be released with the model.
+    Since XSens provides only skeletal poses with no body shape information,
+we do not change the body mesh from the template for an individual, except for
+skinning deformations from the identity parameters.
+
+Optimization solver. As described in the paper, we solve an inverse kinematics
+optimization problem using anatomical landmarks from XSens. We manually
+define the location of these landmarks on our human model and parent them
+rigidly under appropriate joints. We don’t expect our manual definition to be
+accurate, so we only use them as an initial guess, and aim to solve the local land-
+mark locations in the optimization. For every motion, XSens outputs the global
+locations of these landmarks, which we take as input, and solve for the identity
+parameters of the user, the landmark offsets, and the per-frame pose parameters
+using Equation (1). This non-linear least-square optimization is solved using the
+Levenberg–Marquardt algorithm.
+    The data from XSens often contain various artifacts. Two main sources of
+error are inaccurate body dimension measurements, and the simplified skeleton
+model XSens uses to solve for body motions from their sensor measurements.
+They result in body self-penetrations, especially between the hands and the
+body, and unnatural poses. To mitigate these artifacts, we incorporate two ad-
+ditional loss terms as the optimization objective: parameter limits and body
+collisions penalty. Parameter limits are defined as quadratic falloffs at the man-
+ually designed boundaries. Body collisions are computed from manually defined
+collision proxies (i.e. tapered capsules) for each body part. At every optimiza-
+tion step, we compute pairs of colliding bodies, and penalize the penetration
+distance. Optionally, we can also use a smoothness objective to penalize change
+of pose parameters between consecutive frames. Because these objectives are
+also expressed as least-square functions, they can be optimized using the Leven-
+berg–Marquardt algorithm as well.
+    In practice, a motion sequence can be several minutes long and it is difficult
+and expensive to solve the entire sequence all together. We instead solve Equation
+(1) from only a subset of uniformly sampled frames (e.g. 200 frames) from a long
+sequence to obtain the identify parameters and landmark offsets. We then use
+them to solve for pose parameters for the entire sequence frame-by-frame, which
+is much simpler and faster.
+
+B.3   In-context motion narration
+We employ 25 annotators to write text descriptions in English for the dataset.
+Compare to the existing motion-language narration, our goal is to obtain in-
+context annotations that aligns full-body motion, egocentric perception, and
+language by offering descriptions about body poses and how the wearers interact
+with objects, environments and other people.
+                                                                  Nymeria Dataset         21
+
+
+
+
+F/149/50   F/155/64   M/164/88   F/168/59   F/173/56   M/175/73     M/188/83   M/199/69
+
+
+Fig. 11: XSens retargetting for different body profiles. Each column shows the
+fitting results of different body shape profile. This is specified by the bottom text,
+where the tuple X/Y/Z specifies a X-gender subject with Ycm height and ZKg weight.
+The top row shows the XSens skeleton with 79 anatomical landmarks as defined in [75].
+The landmarks are colored-coded by the fitting errors, with the darker color the lower
+error. The second row shows the retargetted mesh in polygons. The last row shows the
+same mesh rendered with normal shading.
+
+
+
+Tool interface. To ground the narration, we develop the annotation tool to
+show annotators the synchronized videos of the egocentric RGB camera, the
+third-person RGB camera and the full-body motion rendered with scene point
+clouds. The tool interface is shown in Fig. 12. The tool allows annotators to
+segment the video into arbitrary length of clips. Then for each video segment,
+annotators write full-sentence answers to a set of predefined questions. We iden-
+tify three annotation tasks to control the granularity from coarse to fine. The
+same tool interface is used to produce annotation for each tasks, where the ques-
+tions are altered.
+
+
+
+Guidelines and narration questions. We train annotators to identify the
+participants from the appearance of mocap suit and 3D rendering. Annotators
+are required to give clear descriptions as if they are describing the scenario over
+the phone for the recipient to reconstruct the scene. Annotators are asked to
+make reasonable segments that aligns with motion transition, and their descrip-
+tions should include all actions during that segment.
+22      Lingni Ma et al.
+
+
+
+
+Fig. 12: The narration tool interface. Top right: annotators are presented with the
+synchronized egocentric RGB video, third-person RGB video and the rendering of the
+full-body motion. Bottom right: the video segmentation bar, where each yellow bar is
+one clip created by annotators to add description. Left: text boxes to enter answers to
+predefined questions. There is one text box per created segment. Following the Ego4D
+convention [34], participants are referred by C.
+
+
+Motion narration is the finest level of annotation, which focuses on detailed
+body poses. For this task, each segment is between 3-5s long where annotators
+answer the following questions about the participants, i.e. 1) “describe the full-
+body motion including the direction/intent of the motion and environment”; 2)
+“describe the hands/arms motion”; 3) “describe the detailed legs/feet motion”
+and 4) “describe the focus attention”.
+
+Atomic actions is the next level. For this task, segments are between 3-5s du-
+ration as well, however annotators only answer 1 question, i.e. “describe the ac-
+tions, including body posture, direction/intend of motion, and interaction with
+objects and other people”. Compare to the previous task, annotators are encour-
+aged to use verbs to describe actions whenever possible instead of focusing on
+body poses.
+
+Activity summarization is the coarsest level of annotation, where annotators
+create segments of 15-30s duration and answer 1 question, i.e. “summarize the
+major activity, including the interaction with people/objects and the scene”.
+
+C     Dataset Details
+C.1    Recording scenarios
+Definitions. The Nymeria dataset defines 20 scenarios of daily indoor and
+outdoor motion. They are defined as follows.
+                                                                 Nymeria Dataset        23
+
+
+script                       i.d. o.d. 2pt. pct/% dur./h H/Km L/Km R/Km
+S1 Relax at home               ✓                 2.40     9.02     2.97     3.11     3.59
+S2 Where is X                  ✓           ✓     9.80    36.87    30.25    37.90    41.49
+S3 Welcome to my place         ✓     ✓     ✓     5.00    18.80    57.94    64.89    66.44
+S4 Body stretch                ✓                 2.00     7.62    22.80    27.93    26.92
+S5 Cardio/workout              ✓                 2.20     8.39     5.03     8.42     8.68
+S6 Dancing                     ✓                 1.70     6.55     9.62    28.32    26.29
+S7 Cooking                     ✓           ✓    12.90    48.52     7.46    14.45    13.31
+S8 Having a meal               ✓     ✓           4.45    16.73    33.35    41.03    47.47
+S9 Making a mess               ✓                 1.83     6.90    14.09    15.18    15.21
+S10 Housekeeping               ✓           ✓     6.80    25.57     8.98    12.19    13.24
+S11 laundry and packing        ✓                 2.41     9.05    10.26    14.46    14.75
+S12 Game night                 ✓           ✓    10.39    39.08    21.60    22.90    29.58
+S13 Charades                   ✓                 2.43     9.15     7.47    14.63    15.27
+S14 By the desk                ✓                 1.52     5.73     2.39     2.25     2.46
+S15 Do as I command            ✓                 2.06     7.74     8.77    15.60    15.31
+S16 Simon says                 ✓     ✓          15.72    59.15    61.21    73.73    78.85
+S17 In the office              ✓                 1.90     7.16     5.31     6.80     7.92
+S18 Hike                             ✓     ✓     2.77    10.44    27.33    30.68    30.50
+S19 Fresh air                        ✓     ✓     5.76    21.66    56.17    67.98    72.77
+S20 Party time                 ✓           ✓     5.86    22.04    17.87    21.84    24.20
+sum                           18     5     8    100.0    376.2    411.0    524.4    554.4
+Table 7: Summary of scenarios. We mark scenarios for capturing indoor activities
+(i.d.), outdoor activities (o.d.), and two-participants collaborations (2pt). The recording
+hours and trajectory length is broke down by head(H), left wrist(L) and right wrist(R).
+The percentage of each scenario is computed from the overlapping recording time of all
+devices. The recording duration in this table also include time spent on eye calibrations
+at the start of each recording and additional data without low-quality motion. This is
+longer than 300 hours, which is the amount of clean data with all modalities.
+
+
+
+
+ – S1 Relaxing at home. In this script participants pretend to have a relaxing
+   evening at home after work. The common activities include sitting on couch
+   or laying on sofa to watch TV, finding books to read, looking for snacks or
+   beverage to enjoy etc. Operators are instructed to prompt participants to
+   change their activities if participants have been staying at one location for
+   more than 5min.
+ – S2 Where is X. In this script, participants look for objects left behind in
+   the house. The common activities include walking around the house, stand-
+   ing on toes or bending over to open cabinets and drawers, looking around,
+   communicating with operators etc. Participants usually found 5 - 10 objects
+   during a 15min recording. Operators are instructed to hide objects at places
+   where people commonly forgot them behind, e.g. phone under pillow, laptop
+   next to nightstand, keys in jacket pockets, toys under the bed etc.
+24     Lingni Ma et al.
+
+ – S3 Welcome to my home. In this script, participants pretend to be the home-
+   owners to give visitors a house tour. The common activities include greeting
+   guests, offering beverages, walking around the house, having natural conver-
+   sations etc. When there are two participants, they take turns to introduce
+   different rooms. Operators and observers are instructed to prompt partici-
+   pants by asking for water, to see different rooms and questions about the
+   house decorations etc.
+ – S4 Body stretch. In this script, participants follow video instruction to per-
+   form light body stretch exercises. We rotate different youtube videos to add
+   some diversity. A common stretching exercise is yoga alike motion. We al-
+   ways confirm with participants for their comfortable level of exercising before
+   proceeding.
+ – S5 Cardio/workout. Similar to S4, in this script participants follow video
+   instruction to for workout sessions. Compare to S4 which is designed to
+   record full body stretching, S5 captures faster body motions, e.g. jumping
+   jacks, kicking feet back into a plank position, squatting etc. A few houses are
+   equipped with indoor biking and treadmill, where participants are encour-
+   aged to leverage these workout tools instead of following videos. We always
+   confirm with participants for their comfortable level of exercising prior to
+   recording.
+ – S6 Dancing. Similar to S4 and S5, in this script participants mainly follow
+   video instructions to dance. To capture the natural reactions, participants
+   are not required to know how to dance prior to recording. we always confirm
+   with participants for their comfortable level before proceeding. Compare to
+   S4 and S5, S6 captures more frequent arm swings and body rotation. We
+   choose multiple dancing videos to include salsa, cha cha cha, rumba etc.
+ – S7 Cooking. In this script, participants are provided with cooking ingredients
+   to prepare a dish in the kitchen. The common activities include gathering
+   ingredients from fridge, looking for tools, washing and chopping vegetables,
+   stirring or frying with pans, seasoning, cleaning afterwards etc. The com-
+   monly used receipes for cooking include quesadilla, tacos, stir fry, baking,
+   salad, BLT sandiches etc.
+ – S8 Having a meal. In this script, participants have lunch with operators.
+   We capture this scenario at houses and in an large open-space cafeteria with
+   outdoor patio. The common activities include setting table, getting food and
+   drinks from buffet, having meal with friends, returning dishes, cleaning up
+   table, load/unload dishwasher etc.
+ – S9 Making a mess. This script is defined for participants to create natural
+   messy home. Typical activities include walking around the house, carrying
+   objects and misplacing them, throwing stuff around etc.
+ – S10 Housekeeping. This script is usually done in combination with S9, where
+   participants clean up the house. It is usually done by a different participant
+   who created messy home before. The common activities include ordering
+   objects, making bed, cleaning up floor etc.
+                                                        Nymeria Dataset       25
+
+– S11 Laundry and packing. In this script, participants are asked to do laun-
+  dry and packing for travel. The common activities include folding clothes,
+  load/unload washing machine, hanging up clothes, packing suitcase etc.
+– S12 Game night. In this script, participants playing various games with other
+  people. We also make use of existing entertaining facilities whenever possi-
+  ble. The common activities captured include playing poker, chess, gengar,
+  boardgames, puzzels as well as fussball, pacman, pooling, mini golf, dart etc.
+– S13 Charades. Similar to S12, this script is also defined for participants
+  to play games with other people, however, the focus is to act with body
+  language with participants being the performers. Depending on the charac-
+  ters of participants, either participants come up with various themes to act
+  themselves for the operators to guess or participants are prompted by the
+  operators. Operators are instructed to encourage participants to exaggerate
+  their body language and move around.
+– S14 By the desk. In this script, we focus on how people doing work from a
+  working from home setup. To simulate the real-life scene, participants are
+  often prompted to do computer-related tasks, e.g. typing speed test, solving
+  online quiz, browsing websites etc. We also capture participants writing or
+  doodling on a notebook and doing crafting such as origami.
+– S15 Do as I command. This is the only script designed to cover a set of
+  useful locomotion for algorithms to derive full-body pose prior instead of to
+  understand natural daily activities. Participants are asked to act according
+  to a predefined motion list, including walking, jogging, running, skipping,
+  jumping etc on the spot, in a circle and backwards, rotating head/upper
+  body/arms/ankle clockwise and anti-clockwise, kicking legs, bowling, touch-
+  ing toes, boxing, squatting, sitting down, taking stairs, lying flat etc.
+– S16 Simon says. This script shares the same spirit of S15, where participants
+  follow the instructions from operators to perform actions. However, the goal
+  is tailored towards a mini real-life events, e.g. making tea, taking picture
+  off the wall, measuring furniture, water plants, bring grocery from the car,
+  picking flowers from the garden etc. As the name suggest, the scenario is in-
+  spired by the children’s game, where a person always uses the phrase “Simon
+  says” to propose a action for everyone else to follow. This script helps us
+  better capture the long-tailed daily activities that are otherwise difficult to
+  incorporate into other recording scenarios. This is also one of the scenarios
+  where audio records the psuedo ground truth of action labels.
+– S17 In the office. This script is captured in an office building with multiple
+  meeting rooms. Compare to S14, this scenario focuses on working onsite. The
+  common activities include navigating in the building, taking stairs, having
+  conversation at different locations, finding meeting spaces, giving presenta-
+  tions, using whiteboard, working on a laptop, taking breaks etc.
+– S18 Hike. In this script, participants hike in the woods. We include multiple
+  hiking trails with easy flat ones and median hilly ones.
+– S19 Fresh air. This script focuses on outdoor refreshing activities, where
+  participants typically play badminton, soccer, swing, jogging, or biking. We
+  record most scenarios on a campus and in the backyard of houses.
+26      Lingni Ma et al.
+
+ – S20 Party time. This script is design for people to decorate a house for
+   party or holiday celebrations. The common activities include making balloon
+   (animals), setting up table, hanging decorations, arranging furniture etc.
+   Most of our party scenario are recorded with two participants.
+
+
+Statistics. The summary of recording statistics is given in Table 7. Note that
+the recording duration in Tab. 7 includes time spent on in-session eye calibration
+at the beginning of each recording and additional data where motion recording
+is poor quality. Therefore the summed value is longer than 300 hours, which is
+the amount of clean data with all modalities aligned with high-quality motion.
+
+
+C.2     Locations
+
+The Nymeria dataset contains 50 locations, with 47 houses, 1 cafeteria with an
+outdoor patio, 1 multistory office building and 1 campus ground with parking
+lot and multiple hiking/biking trails. The last 3 locations covers different spaces
+of the same campus, where all recordings are aligned into the same world coor-
+dinates. To achieve this, we collected extra basemap recordings which connect
+the disjoint locations. We refer this merged location by BX. Table 8 present the
+details of each location, and the accumulated trajectory length per location. In
+addition to Fig. 4 in the main submission, Fig. 13 provides visualizations of more
+locations.
+
+ loc.     day dur./h H/Km         L/Km R/Km m.f.       type liv. k&d        other
+ AB02       4    4.32      2.50    3.61   3.53   ✓    3b3b     2    1 yd.la.ga.re.
+ AB03       2    3.85      2.19    2.74   2.91   ✓    3b1b     1    1       yd.la.
+ AB04       3    6.62      3.77    3.86   4.54         2b2b    1    1       yd.la.
+ AB05       2    3.87      2.51    3.02   3.22   ✓    2b1b     1    2       yd.la.
+ AB06       3    4.94      4.35    4.84   5.58         3b2b    1    1          yd.
+ AB07       2    4.38      3.35    5.74   5.87         3b2b    1    1       yd.of.
+ AB08       3    6.74      6.41    11.0   11.7   ✓    3b1b     1    1    yd.la.of.
+ AB10       3    7.74      4.66    7.78   7.90         1b1b    1    1       yd.la.
+ AB11       4    10.8      8.20    12.8   13.2   ✓    3b2b     1    1          yd.
+ AB12       2    5.35      4.55    7.57   7.72   ✓    3b3b     2    2       yd.la.
+ AB13       3    8.06      8.61    14.9   15.2         2b1b    1    2
+ AB14       2    5.48      6.79    9.50   9.54         3b2b    1    1          yd.
+ AB15       3    6.67      6.10    8.74   8.97         3b2b    1    1    yd.la.re.
+ AB16       2    5.46      5.98    9.24   9.41   ✓    5b3b     2    1 yd.la.of.ga.
+ AB17       3    7.47      6.69    11.7   11.0   ✓   4b2.5b    1    2
+ AB18       2    5.26      4.96    7.67   7.67         3b1b    1    1          yd.
+ AB19       2    5.20      3.97    6.50   6.70         3b2b    2    2   yd.la.ga.
+ AB20       3    6.80      5.92    8.93   9.58   ✓    4b3b     1    1    yd.la.of.
+ AB21       2    5.45      4.69    8.36   8.31         2b1b    1    2       yd.la.
+ AB22       3    7.88      8.15    11.8   12.5   ✓    4b2b     1    2       yd.la.
+ AB23       2    4.00      3.58    4.78   5.14         3b2b    1    2          yd.
+                                                              Nymeria Dataset        27
+
+
+  loc.     day dur./h H/Km        L/Km R/Km m.f.           type liv. k&d       other
+  AB24       3 7.86     6.75        8.85  9.34 ✓          5b2b     1   2         yd.
+  AB25       2 5.35     5.72        6.79  7.16 ✓          4b2b     2   1         yd.
+  AB26       3 6.56     7.06        8.64  9.31 ✓         4b3.5b    2   4   yd.la.ga.
+  AB27       2 3.95     3.93        4.60  5.07 ✓         9b2.5b    1   2 yd.la.ga.re.
+  AB28       2 5.27     5.21        5.99  6.63             3b3b    2   2       yd.la.
+  AB29       3 8.01     8.68        10.9  11.2 ✓          4b2b     1   2       yd.la.
+  AB30       2 5.41     5.75        6.87  7.55 ✓          2b2b     1   2
+  AB31       3 8.27     12.1        15.0  16.6 ✓          5b2b     2   2   yd.la.ga.
+  AB32       2 5.12     7.09        7.76  8.91 ✓          4b3b     1   2   yd.of.ga.
+  AB33       3 8.13     10.3        12.8  13.0 ✓          4b2b     1   2       yd.re.
+  AB34       2 5.40     6.07        7.67  7.99 ✓          4b4b     1   2
+  AB35       3 8.15     9.02        10.4  10.8 ✓          5b3b     1   2
+  AB36       3 8.24     11.5        14.1  14.7 ✓          5b3b     1   2       yd.la.
+  AB37       2 5.45     6.91        8.24  9.08 ✓         4b2.5b    1   2    yd.la.re.
+  AB38       3 8.28     10.1        11.8  13.4           4b1.5b    1   2       yd.re.
+  AB39       2 4.11     3.75        4.28  5.11             4b2b    1   2       yd.la.
+  AB40*      4 15.3     14.0        16.7  17.8 ✓          4b3b     2   3    yd.la.re.
+  AB41       3 7.74     8.08        9.40  10.9 ✓         4b3.5b    1   2    yd.la.of.
+  AB42       2 5.45     5.82        6.60  8.03 ✓          4b3b     1   2         yd.
+  AB43*      3 7.73     7.34        8.40  9.32             5b2b    2   1         yd.
+  AB44*      2 8.24     7.12        8.20  9.16 ✓          5b2b     2   3         yd.
+  AB45*      3 12.9     9.20        11.6  12.7             2b2b    1   2       yd.la.
+  AB46*      2 8.52     6.76        8.01  8.73 ✓         6b3.5b    1   1    yd.la.of.
+  AB47*      3 11.8     12.1        15.8  17.0 ✓         4b2.5b    1   1    yd.la.of.
+  AB48*      2 6.30     4.95        5.96  6.78 ✓          3b2b     1   1         yd.
+  AB49*      3 12.9    12.98       15.88  16.8 ✓          3b3b     1   1 yd.la.re.of.
+  BX*       20 50.9    94.53       107.8 110.9 ✓
+  sum      122 377.8      411.0    524.4   554.4    32            58   79
+
+Table 8: Summary of locations. For each location, we report the number of days
+spent onsite, the recorded data duration in hour, the trajectory lengths in Km of
+head(H), left wrist(L) and right wrist(R), respectively. The table also summarizes the
+location layout. The prefix AB indicates houses and the location BX combines 3 areas
+on a large campus. Locations marked with * contain two-participant collections. The
+abbreviations have the following meanings: XbYb for X bedrooms and Y bathrooms,
+m.f. for multi-floor, liv. for living room, k&d for kitchen and dinning space, yd. for
+yard, la. for laundry room, ga. for garage, re. for recreation room, and of. for office
+room. Note the summed hour is longer than 300 for the same reason given in Table 7.
+
+
+
+D       Benchmarks
+
+In this section we provide details about how baseline methods are trained and
+evaluated with our dataset. We also provide qualitative results of the baseline
+algorithms in addition to the quantitative evaluations reported in the main sub-
+mission.
+28      Lingni Ma et al.
+
+
+
+
+Fig. 13: Additional visualization of the MPS output for multiple recording
+locations from the Nymeria dataset. Left: map and all trajectories aligned in it.
+Right: zoomed-in locations within the map, with and without trajectories. The observer
+and participant head trajectory is shown in red, and the left and right wrist trajectory
+are shown in green and blue respectively.
+                                                         Nymeria Dataset       29
+
+AvatarPoser. AvatarPoser [46] is a regressive method based on the trans-
+former architecture. It takes positional information about 3 body joints (head
+and hands) for the last 40 frames (0.66 s) and outputs full-body pose prediction
+for the last frame in a form of local rotations for each joint. The translation of
+the body is then inferred by using the input head joint position and traversing
+it up the kinematic chain to the model’s root joint. The model does not pre-
+dict the shape of the body and uses GT shape parameters to infer the position
+of the joints. The input positional information is encoded as a vector of the
+translation, rotation and linear and angular velocity of head and hands. Orig-
+inal model assumes SMPL [65] body model; to benchmark the method on our
+dataset, we adapted the inference pipeline to work with the Xsens kinematic tree
+and increased the number of predicted joints from 22 to 23; otherwise, we tried
+to maintain the original pipeline intact, reusing the original preprocessing and
+training scripts, and retrained the model from scratch.
+
+
+BoDifffusion. BoDiffusion [20] is a 3-point to full-body motion generation
+method based on a Diffusion framework. The method takes a sequence of 3
+point information frames and produces a window of full-body motions. BoDiffu-
+sion uses same input and output representations as AvatarPoser, sharing similar
+data preprocessing and motion inference pipelines. The architecture used in BoD-
+iffusion is DiT [82] – a Transformer-based architecture with global conditioning.
+Similar to AvatarPoser, we only modified the inference method to work with the
+Xsens skeleton and changed the output size, keeping other parts original. We
+retrained the model from scratch on our data – it took about 3 times longer to
+converge on our data compared to AMASS.
+
+
+EgoEgo. EgoEgo [61] method is a diffusion-based method which predicts the
+full-body motion from head-mounted camera images. It has a two-stage pipeline:
+the first stage is a visual localization network, predicting the head trajectory
+from a series of camera images. The second part is a diffusion-based method
+which generates the full-body motion given the head trajectory predicted on the
+previous stage. Since the localization of our SLAM system is very robust, we
+are only interested in benchmarking the performance of the full-body prediction
+stage, therefore we dropped the visual localization stage and supplied the head
+positions to the diffusion-based model directly. Similar to the other baselines,
+we adapted the method to work with Xsens skeleton instead of SMPL, keeping
+the original architecture of the model. To train the model from scratch we used
+BoDiffusion diffusion training pipeline and code base as it was easier to adapt
+for our data.
+
+
+VQ-VAE. VQ-VAE [27, 77] encodes high-dimensional data into discrete latent
+codes. With the large amount of motion data in this dataset, we are able to train
+a VQ-VAE that encodes motion representations into sequences of motion tokens,
+which has wide applications in motion generation and understanding [37,44,117].
+30     Lingni Ma et al.
+
+To train the VQ-VAE, we first represent human motions as sequences of poses
+and root joint translation velocity and rotation. Each pose is represented by
+joint angles and joint rotation velocity defined on a kinematic tree. The mo-
+tion VQ-VAE consists of fully convolutional encoder and decoder, which makes
+it capable of processing motions with arbitrary lengths. Both the encoder and
+decoder comprise three layers of 1-D convolution residual blocks. For the latent
+quantization, we use three techniques, including exponential moving average,
+codebook reset [27] and product quantization [66], to improve the codebook
+usage rate and expressiveness, which are important to the reconstruction perfor-
+mance. For training, we use motion batches with window size of 1 second, which
+is equivalent to 60 frames under 60 fps.
+
+
+TM2T. TM2T [37] is one of the early attempts that encodes motions into dis-
+crete tokens and use transformers for the generation and understanding of mo-
+tions. The method first trains a motion VQ-VAE to map contiguous motion rep-
+resentations into discrete motion tokens. Then a transformer-based architecture
+is trained to map motion tokens to language tokens for motion understanding,
+or the other around for text-to-motion generation. To benchmark the method
+on our dataset, we use the motion VQ-VAE described above as the motion to-
+kenizer. We adopt GPT-2 [86] tokenizer for motion narration tokenization. For
+each motion segment, we stack the motion narration for full body, upper body
+and lower body together to form the target motion narration. We are interested
+in the motion understanding part of the work. Therefore, we train the motion-
+to-text generation as the motion understanding baseline, using the offcial codes.
+
+
+MotionGPT. MotionGPT [44] uses language models to establish the joint dis-
+tribution of motion and language so that the model can be prompted with natural
+languages for different motion tasks, e.g., motion prediction, motion in-between,
+text-to-motion generation, motion understanding. Similarly, MotionGPT also
+trains a motion VQ-VAE to tokenize the motions. Then to establish the joint
+distribution, MotionGPT starts from a pre-trained language model T5 [87] and
+trains with motion-to-text and text-to-motion translation tasks as the second
+stage. Lastly, instruction tuning is performed to prompt the model for different
+downstream tasks. Similar to TM2T, we test motion understanding on Mo-
+tionGPT with our dataset. We use the same VQ-VAE described above as the
+motion tokenizer. We use the official codes and perform the second stage training
+with motion-to-text and text-to-motion tasks. Then we directly use the model
+from this stage to test motion understanding.
+                                                        Nymeria Dataset      31
+
+
+
+
+Fig. 14: VQ-VAE motion reconstruction. This visualization is produced by the
+best VQ-VAE we trained, which corresponds to the last line of main paper Tab. 4.
+32      Lingni Ma et al.
+
+
+
+
+     Fig. 15: Full-body tracking from 3-point and 1-point motion input.
+                                                  Nymeria Dataset       33
+
+
+
+
+Fig. 16: Full-body tracking from real 3-points v.s. mock-up 3-points.
+34   Lingni Ma et al.
+
+
+
+
+          Fig. 17: Motion understanding from 3-point input.
+                                                             Nymeria Dataset        35
+
+References
+ 1. Apple Vision Pro, https://www.apple.com/apple-vision-pro/ 2
+ 2. HTC VIVE, vive.com 2
+ 3. Magic Leap 2, https://www.magicleap.com/magic-leap-2 2
+ 4. Meta momentum library, https://github.com/facebookincubator/momentum/
+    7
+ 5. Meta Quest, https://www.meta.com/quest/ 2
+ 6. Microsoft HoloLens, https://learn.microsoft.com/en-us/hololens/ 2, 4
+ 7. Movella XSens MVN Link motion capture, https : / / www . movella . com /
+    products/motion-capture/xsens-mvn-link 2, 3, 6
+ 8. Project Aria Machine Perception Services, https://facebookresearch.github.
+    io/projectaria_tools/docs/ARK/mps 3, 7, 8
+ 9. Ray-Ban Meta smart glasses, https://www.meta.com/smart-glasses/ 2
+10. Rokoko, https://www.rokoko.com/ 2
+11. Vuzix smart glasses, https://www.vuzix.com/pages/smart-glasses 2
+12. Akada, H., Wang, J., Shimada, S., Takahashi, M., Theobalt, C., Golyanik, V.:
+    UnrealEgo: A new dataset for robust egocentric 3d human motion capture. In:
+    European Conference on Computer Vision (ECCV) (2022) 2, 4
+13. Araujo, J.P., Li, J., Vetrivel, K., Agarwal, R., Gopinath, D., Wu, J., Clegg, A.,
+    Liu, C.K.: Circle: Capture in rich contextual environments. CVPR (2023) 2, 4
+14. Banerjee, P., Shkodrani, S., Moulon, P., Hampali, S., Zhang, F., Fountain, J.,
+    Miller, E., Basol, S., Newcombe, R., Wang, R., Engel, J.J., Hodan, T.: Introducing
+    hot3d: An egocentric dataset for 3d hand and object tracking (2024) 4
+15. Black, M.J., Patel, P., Tesch, J., Yang, J.: BEDLAM: A synthetic dataset of
+    bodies exhibiting detailed lifelike animated motion. In: Proceedings IEEE/CVF
+    Conf. on Computer Vision and Pattern Recognition (CVPR) (2023) 4, 12
+16. Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J.D., Dhariwal, P., Nee-
+    lakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A.,
+    Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D., Wu, J., Winter,
+    C., Hesse, C., Chen, M., Sigler, E., Litwin, M., Gray, S., Chess, B., Clark, J.,
+    Berner, C., McCandlish, S., Radford, A., Sutskever, I., Amodei, D.: Language
+    models are few-shot learners. In: Advances in Neural Information Processing Sys-
+    tems. vol. 33, pp. 1877–1901 (2020) 3
+17. Cai, Z., Ren, D., Zeng, A., Lin, Z., Yu, T., Wang, W., Fan, X., Gao, Y., Yu, Y.,
+    Pan, L., et al.: Humman: Multi-modal 4d human dataset for versatile sensing and
+    modeling. In: European Conference on Computer Vision (2022) 5
+18. Cai, Z., Yin, W., Zeng, A., Wei, C., Sun, Q., Wang, Y., Pang, H.E., Mei, H., Zhang,
+    M., Zhang, L., Loy, C.C., Yang, L., Liu, Z.: Smpler-x: Scaling up expressive human
+    pose and shape estimation (2023) 3
+19. Cai, Z., Zhang, M., Ren, J., Wei, C., Ren, D., Lin, Z., Zhao, H., Yang, L., Loy,
+    C.C., Liu, Z.: Playing for 3d human recovery. arXiv preprint arXiv:2110.07588
+    (2021) 4
+20. Castillo, A., Escobar, M., Jeanneret, G., Pumarola, A., Arbeláez, P., Thabet, A.,
+    Sanakoyeu, A.: BoDiffusion: Diffusing sparse observations for full-body human
+    motion synthesis. ICCV (2023) 5, 12, 13, 29
+21. Chen, X., Jiang, B., Liu, W., Huang, Z., Fu, B., Chen, T., Yu, G.: Executing your
+    commands via motion diffusion in latent space. In: CVPR (2023) 5
+22. Cong, P., Wang, Z., Dou, Z., Ren, Y., Yin, W., Cheng, K., Sun, Y., Long, X., Zhu,
+    X., Ma, Y.: Laserhuman: Language-guided scene-aware human motion generation
+    in free environment (2024) 4, 5
+36     Lingni Ma et al.
+
+23. Dabral, R., Mughal, M.H., Golyanik, V., Theobalt, C.: Mofusion: A framework
+    for denoising-diffusion-based motion synthesis. In: Computer Vision and Pattern
+    Recognition (CVPR) (2023) 5
+24. Damen, D., Doughty, H., Farinella, G.M., Fidler, S., Furnari, A., Kazakos, E.,
+    Moltisanti, D., Munro, J., Perrett, T., Price, W., Wray, M.: Scaling egocentric
+    vision: The epic-kitchens dataset. In: ECCV (2018) 4
+25. Damen, D., Doughty, H., Farinella, G.M., Fidler, S., Furnari, A., Kazakos, E.,
+    Moltisanti, D., Munro, J., Perrett, T., Price, W., Wray, M.: The epic-kitchens
+    dataset: Collection, challenges and baselines. IEEE Transactions on Pattern Anal-
+    ysis and Machine Intelligence (TPAMI) 43(11), 4125–4141 (2021) 4
+26. Delmas, Ginger and Weinzaepfel, Philippe and Lucas, Thomas and Moreno-
+    Noguer, Francesc and Rogez, Grégory: PoseScript: 3D Human Poses from Natural
+    Language. In: ECCV (2022) 3
+27. Dhariwal, P., Jun, H., Payne, C., Kim, J.W., Radford, A., Sutskever, I.: Jukebox:
+    A generative model for music. arXiv preprint arXiv:2005.00341 (2020) 13, 29, 30
+28. Du, Y., Kips, R., Pumarola, A., Starke, S., Thabet, A., Sanakoyeu, A.: Avatars
+    grow legs: Generating smooth human motion from sparse tracking inputs with dif-
+    fusion model. In: Proceedings of the IEEE/CVF Conference on Computer Vision
+    and Pattern Recognition. pp. 481–490 (2023) 12
+29. Engel, J., Koltun, V., Cremers, D.: Direct sparse odometry (2016) 8
+30. Engel, J., Somasundaram, K., Goesele, M., Sun, A., Gamino, A., Turner, A.,
+    Talattof, A., Yuan, A., Souti, B., Meredith, B., Peng, C., Sweeney, C., Wilson,
+    C., Barnes, D., DeTone, D., Caruso, D., Valleroy, D., Ginjupalli, D., Frost, D.,
+    Miller, E., Mueggler, E., Oleinik, E., Zhang, F., Somasundaram, G., Solaira, G.,
+    Lanaras, H., Howard-Jenkins, H., Tang, H., Kim, H.J., Rivera, J., Luo, J., Dong,
+    J., Straub, J., Bailey, K., Eckenhoff, K., Ma, L., Pesqueira, L., Schwesinger, M.,
+    Monge, M., Yang, N., Charron, N., Raina, N., Parkhi, O., Borschowa, P., Moulon,
+    P., Gupta, P., Mur-Artal, R., Pennington, R., Kulkarni, S., Miglani, S., Gondi, S.,
+    Solanki, S., Diener, S., Cheng, S., Green, S., Saarinen, S., Patra, S., Mourikis, T.,
+    Whelan, T., Singh, T., Balntas, V., Baiyya, V., Dreewes, W., Pan, X., Lou, Y.,
+    Zhao, Y., Mansour, Y., Zou, Y., Lv, Z., Wang, Z., Yan, M., Ren, C., Nardi, R.D.,
+    Newcombe, R.: Project Aria: A new tool for egocentric multi-modal AI research
+    (2023) 2, 3, 4, 6, 16
+31. Feng, Y., Lin, J., Dwivedi, S.K., Sun, Y., Patel, P., Black, M.J.: Chatpose: Chat-
+    ting about 3d human pose. In: CVPR (2024) 5
+32. Ghorbani, S., Mahdaviani, K., Thaler, A., Kording, K., Cook, D.J., Blohm, G.,
+    Troje, N.F.: Movi: A large multi-purpose human motion and video dataset. Plos
+    one (2021) 5
+33. Goel, S., Pavlakos, G., Rajasegaran, J., Kanazawa*, A., Malik*, J.: Humans in
+    4D: Reconstructing and tracking humans with transformers. In: International
+    Conference on Computer Vision (ICCV) (2023) 3
+34. Grauman, K., Westbury, A., Byrne, E., Chavis, Z., Furnari, A., Girdhar, R., Ham-
+    burger, J., Jiang, H., Liu, M., Liu, X., Martin, M., Nagarajan, T., Radosavovic, I.,
+    Ramakrishnan, S.K., Ryan, F., Sharma, J., Wray, M., Xu, M., Xu, E.Z., Zhao, C.,
+    Bansal, S., Batra, D., Cartillier, V., Crane, S., Do, T., Doulaty, M., Erapalli, A.,
+    Feichtenhofer, C., Fragomeni, A., Fu, Q., Gebreselasie, A., González, C., Hillis, J.,
+    Huang, X., Huang, Y., Jia, W., Khoo, W., Kolář, J., Kottur, S., Kumar, A., Lan-
+    dini, F., Li, C., Li, Y., Li, Z., Mangalam, K., Modhugu, R., Munro, J., Murrell,
+    T., Nishiyasu, T., Price, W., Ruiz, P., Ramazanova, M., Sari, L., Somasundaram,
+    K., Southerland, A., Sugano, Y., Tao, R., Vo, M., Wang, Y., Wu, X., Yagi, T.,
+                                                            Nymeria Dataset        37
+
+    Zhao, Z., Zhu, Y., Arbeláez, P., Crandall, D., Damen, D., Farinella, G.M., Fue-
+    gen, C., Ghanem, B., Ithapu, V.K., Jawahar, C.V., Joo, H., Kitani, K., Li, H.,
+    Newcombe, R., Oliva, A., Park, H.S., Rehg, J.M., Sato, Y., Shi, J., Shou, M.Z.,
+    Torralba, A., Torresani, L., Yan, M., Malik, J.: Ego4D: Around the world in 3,000
+    hours of egocentric video. In: CVPR. pp. 18995–19012 (June 2022) 4, 5, 22
+35. Grauman, K., Westbury, A., Torresani, L., Kitani, K., Malik, J., Afouras, T.,
+    Ashutosh, K., Baiyya, V., Bansal, S., Boote, B., Byrne, E., Chavis, Z., Chen, J.,
+    Cheng, F., Chu, F.J., Crane, S., Dasgupta, A., Dong, J., Escobar, M., Forigua,
+    C., Gebreselasie, A., Haresh, S., Huang, J., Islam, M.M., Jain, S., Khirodkar,
+    R., Kukreja, D., Liang, K.J., Liu, J.W., Majumder, S., Mao, Y., Martin, M.,
+    Mavroudi, E., Nagarajan, T., Ragusa, F., Ramakrishnan, S.K., Seminara, L., So-
+    mayazulu, A., Song, Y., Su, S., Xue, Z., Zhang, E., Zhang, J., Castillo, A., Chen,
+    C., Fu, X., Furuta, R., Gonzalez, C., Gupta, P., Hu, J., Huang, Y., Huang, Y.,
+    Khoo, W., Kumar, A., Kuo, R., Lakhavani, S., Liu, M., Luo, M., Luo, Z., Mered-
+    ith, B., Miller, A., Oguntola, O., Pan, X., Peng, P., Pramanick, S., Ramazanova,
+    M., Ryan, F., Shan, W., Somasundaram, K., Song, C., Southerland, A., Tateno,
+    M., Wang, H., Wang, Y., Yagi, T., Yan, M., Yang, X., Yu, Z., Zha, S.C., Zhao,
+    C., Zhao, Z., Zhu, Z., Zhuo, J., Arbelaez, P., Bertasius, G., Crandall, D., Damen,
+    D., Engel, J., Farinella, G.M., Furnari, A., Ghanem, B., Hoffman, J., Jawahar,
+    C.V., Newcombe, R., Park, H.S., Rehg, J.M., Sato, Y., Savva, M., Shi, J., Shou,
+    M.Z., Wray, M.: Ego-Exo4D: Understanding skilled human activity from first-
+    and third-person perspectives. In: CVPR (2024) 2, 4, 5
+36. Guo, C., Zou, S., Zuo, X., Wang, S., Ji, W., Li, X., Cheng, L.: Generating diverse
+    and natural 3d human motions from text. In: Proceedings of the IEEE/CVF
+    Conference on Computer Vision and Pattern Recognition (CVPR). pp. 5152–
+    5161 (June 2022) 3, 4, 5, 14
+37. Guo, C., Zuo, X., Wang, S., Cheng, L.: Tm2t: Stochastic and tokenized model-
+    ing for the reciprocal generation of 3d human motions and texts. In: European
+    Conference on Computer Vision. pp. 580–597. Springer (2022) 5, 14, 29, 30
+38. Guo, C., Zuo, X., Wang, S., Zou, S., Sun, Q., Deng, A., Gong, M., Cheng, L.:
+    Action2motion: Conditioned generation of 3d human motions. In: Proceedings of
+    the 28th ACM International Conference on Multimedia. pp. 2021–2029 (2020) 5
+39. Guo, C., Zuo, X., Wang, S., Zou, S., Sun, Q., Deng, A., Gong, M., Cheng, L.:
+    Action2motion: Conditioned generation of 3d human motions. In: Proceedings of
+    the 28th ACM International Conference on Multimedia. pp. 2021–2029 (2020) 13
+40. Guzov, V., Mir, A., Sattler, T., Pons-Moll, G.: Human poseitioning system (HPS):
+    3d human pose estimation and self-localization in large scenes from body-mounted
+    sensors. In: IEEE Conference on Computer Vision and Pattern Recognition
+    (CVPR) (2021) 2, 4, 5, 12
+41. Harvey, F.G., Yurick, M., Nowrouzezahrai, D., Pal, C.: Robust motion in-
+    betweening. ACM Transactions on Graphics (TOG) 39(4), 60–1 (2020) 5
+42. Huang, Y., Kaufmann, M., Aksan, E., Black, M.J., Hilliges, O., Pons-Moll, G.:
+    Deep inertial poser: learning to reconstruct human pose from sparse inertial mea-
+    surements in real time. ACM Transactions on Graphics (TOG) 37(6), 1–15 (2018)
+    5
+43. Ionescu, C., Papava, D., Olaru, V., Sminchisescu, C.: Human3.6M: Large scale
+    datasets and predictive methods for 3d human sensing in natural environments.
+    IEEE transactions on pattern analysis and machine intelligence 36(7) (2013) 5
+38     Lingni Ma et al.
+
+44. Jiang, B., Chen, X., Liu, W., Yu, J., Yu, G., Chen, T.: Motiongpt: Human motion
+    as a foreign language. In: Advances in Neural Information Processing Systems
+    (2024) 5, 13, 14, 29, 30
+45. Jiang, J., Streli, P., Meier, M., Fender, A., Holz, C.: Egoposer: Robust real-time
+    ego-body pose estimation in large scenes. arXiv preprint arXiv:2308.06493 (2023)
+    5, 12
+46. Jiang, J., Streli, P., Qiu, H., Fender, A., Laich, L., Snape, P., Holz, C.: Avatar-
+    poser: Articulated full-body pose tracking from sparse motion sensing. In: Eu-
+    ropean Conference on Computer Vision. pp. 443–460. Springer (2022) 2, 5, 12,
+    29
+47. Jiang, N., Zhang, Z., Li, H., Ma, X., Wang, Z., Chen, Y., Liu, T., Zhu, Y., Huang,
+    S.: Scaling up dynamic human-scene interaction modeling. In: Proceedings of the
+    IEEE/CVF Conference on Computer Vision and Pattern Recognition (2024) 2,
+    3, 4, 12
+48. Jiang, Y., Ye, Y., Gopinath, D., Won, J., Winkler, A.W., Liu, C.K.: Transformer
+    inertial poser: Real-time human motion reconstruction from sparse imus with
+    simultaneous terrain generation. In: SIGGRAPH Asia 2022 Conference Papers.
+    pp. 1–9 (2022) 2, 5
+49. Joo, H., Liu, H., Tan, L., Gui, L., Nabbe, B., Matthews, I., Kanade, T., Nobuhara,
+    S., Sheikh, Y.: Panoptic studio: A massively multiview system for social motion
+    capture. In: The IEEE International Conference on Computer Vision (ICCV)
+    (2015) 4
+50. Joo, H., Simon, T., Li, X., Liu, H., Tan, L., Gui, L., Banerjee, S., Godisart, T.S.,
+    Nabbe, B., Matthews, I., Kanade, T., Nobuhara, S., Sheikh, Y.: Panoptic studio:
+    A massively multiview system for social interaction capture. IEEE Transactions
+    on Pattern Analysis and Machine Intelligence (2017) 4
+51. Kanazawa, A., Zhang, J.Y., Felsen, P., Malik, J.: Learning 3d human dynamics
+    from video. In: Proceedings of the IEEE/CVF conference on computer vision and
+    pattern recognition. pp. 5614–5623 (2019) 3
+52. Karunratanakul, K., Preechakul, K., Suwajanakorn, S., Tang, S.: Guided mo-
+    tion diffusion for controllable human motion synthesis. In: Proceedings of the
+    IEEE/CVF International Conference on Computer Vision. pp. 2151–2162 (2023)
+    5
+53. Kaufmann, M., Song, J., Guo, C., Shen, K., Jiang, T., Tang, C., Zárate, J.J.,
+    Hilliges, O.: EMDB: The Electromagnetic Database of Global 3D Human Pose
+    and Shape in the Wild. In: International Conference on Computer Vision (ICCV)
+    (2023) 4
+54. Kaufmann, M., Zhao, Y., Tang, C., Tao, L., Twigg, C., Song, J., Wang, R.,
+    Hilliges, O.: Em-pose: 3d human pose estimation from sparse electromagnetic
+    trackers. In: The IEEE International Conference on Computer Vision (ICCV)
+    (Oct 2021) 4
+55. Kerbl, B., Kopanas, G., Leimkühler, T., Drettakis, G.: 3d gaussian splatting for
+    real-time radiance field rendering. ACM Transactions on Graphics 42(4) (July
+    2023), https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/ 12
+56. Khirodkar, R., Bansal, A., Ma, L., Newcombe, R., Vo, M., Kitani, K.: EgoHumans:
+    An egocentric 3d multi-human benchmark. In: ICCV (2023) 2, 4
+57. Kim, J., Kim, J., Na, J., Joo, H.: Parahome: Parameterizing everyday home ac-
+    tivities towards 3d generative modeling of human-object interactions (2024) 2, 3,
+    4
+                                                             Nymeria Dataset        39
+
+58. Kwon, T., Tekin, B., Stühmer, J., Bogo, F., Pollefeys, M.: H2o: Two hands ma-
+    nipulating objects for first person interaction recognition. In: Proceedings of the
+    IEEE/CVF International Conference on Computer Vision (ICCV). pp. 10138–
+    10148 (October 2021) 4
+59. Lee, J., Joo, H.: Mocap everyone everywhere: Lightweight motion capture with
+    smartwatches and a head-mounted camera. arXiv preprint arXiv:2401.00847
+    (2024) 4, 5
+60. Li, G., Zhao, K., Zhang, S., Lyu, X., Dusmanu, M., Zhang, Y., Pollefeys, M.,
+    Tang, S.: Egogen: An egocentric synthetic data generator (2024) 2, 4
+61. Li, J., Liu, K., Wu, J.: Ego-body pose estimation via ego-head pose estimation.
+    In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+    Recognition. pp. 17142–17151 (2023) 5, 12, 13, 29
+62. Lin, C.Y.: Rouge: A package for automatic evaluation of summaries. In: Text
+    summarization branches out. pp. 74–81 (2004) 14
+63. Lin, J., Zeng, A., Lu, S., Cai, Y., Zhang, R., Wang, H., Zhang, L.: Motion-x: A
+    large-scale 3d expressive whole-body human motion dataset. Advances in Neural
+    Information Processing Systems (2023) 2, 3, 4, 5, 14
+64. Ling, H.Y., Zinno, F., Cheng, G., van de Panne, M.: Character controllers using
+    motion vaes. ACM Trans. Graph. 39(4) (2020) 13
+65. Loper, M., Mahmood, N., Romero, J., Pons-Moll, G., Black, M.J.: SMPL: A
+    skinned multi-person linear model. ACM Trans. Graphics (Proc. SIGGRAPH
+    Asia) 34(6), 248:1–248:16 (Oct 2015) 3, 29
+66. Lucas, T., Baradel, F., Weinzaepfel, P., Rogez, G.: Posegpt: Quantization-based
+    3d human motion generation and forecasting. In: European Conference on Com-
+    puter Vision. pp. 417–435. Springer (2022) 5, 13, 30
+67. Luo, Z., Hachiuma, R., Yuan, Y., Kitani, K.: Dynamics-regulated kinematic policy
+    for egocentric pose estimation. In: Neural Information Processing Systems (2021)
+    12
+68. Luvizon, D., Habermann, M., Golyanik, V., Kortylewski, A., Theobalt, C.: Scene-
+    Aware 3D Multi-Human Motion Capture from a Single Camera. Computer Graph-
+    ics Forum 42(2), 371–383 (2023) 3
+69. Mahmood, N., Ghorbani, N., Troje, N.F., Pons-Moll, G., Black, M.J.: AMASS:
+    Archive of motion capture as surface shapes. In: International Conference on
+    Computer Vision. pp. 5442–5451 (Oct 2019) 2, 3, 4, 5, 12, 13
+70. von Marcard, T., Henschel, R., Black, M.J., Rosenhahn, B., Pons-Moll, G.: Re-
+    covering accurate 3d human pose in the wild using imus and a moving camera. In:
+    Proceedings of the European Conference on Computer Vision (ECCV) (Septem-
+    ber 2018) 2, 4, 5
+71. Marcard, T., Rosenhahn, B., Black, M., Pons-Moll, G.: Sparse inertial poser: Au-
+    tomatic 3d human pose estimation from sparse imus. Computer Graphics Forum
+    36(2), Proceedings of the 38th Annual Conference of the European Association
+    for Computer Graphics (Eurographics), 2017 36 (02 2017) 5
+72. Mildenhall, B., Srinivasan, P.P., Tancik, M., Barron, J.T., Ramamoorthi, R., Ng,
+    R.: Nerf: Representing scenes as neural radiance fields for view synthesis. In:
+    ECCV (2020) 12
+73. Mollyn, V., Arakawa, R., Goel, M., Harrison, C., Ahuja, K.: Imuposer: Full-body
+    pose estimation using imus in phones, watches, and earbuds. In: Proceedings of
+    the 2023 CHI Conference on Human Factors in Computing Systems. CHI ’23,
+    Association for Computing Machinery, New York, NY, USA (2023) 5
+40     Lingni Ma et al.
+
+74. Mourikis, A.I., Roumeliotis, S.I.: A multi-state constraint kalman filter for vision-
+    aided inertial navigation. In: Proceedings 2007 IEEE international conference on
+    robotics and automation. pp. 3565–3572. IEEE (2007) 8
+75. Movella: MVN User Manual, https://www.movella.com/hubfs/MVN_User_
+    Manual.pdf 7, 21
+76. Mur-Artal, R., Montiel, J.M.M., Tardos, J.D.: ORB-SLAM: a versatile and accu-
+    rate monocular SLAM system. IEEE Transactions on Robotics 31(5), 1147–1163
+    (2015) 8
+77. van den Oord, A., Vinyals, O., Kavukcuoglu, K.: Neural discrete representation
+    learning. In: Proceedings of the 31st International Conference on Neural Informa-
+    tion Processing Systems (2017) 13, 29
+78. OpenAI, :, Achiam, J., Adler, S., Agarwal, S., Ahmad, L., Akkaya, I., Ale-
+    man, F.L., Almeida, D., Altenschmidt, J., Altman, S., Anadkat, S., Avila, R.,
+    Babuschkin, I., Balaji, S., Balcom, V., Baltescu, P., Bao, H., Bavarian, M., Bel-
+    gum, J., Bello, I., Berdine, J., Bernadett-Shapiro, G., Berner, C., Bogdonoff, L.,
+    Boiko, O., Boyd, M., Brakman, A.L., Brockman, G., Brooks, T., Brundage, M.,
+    Button, K., Cai, T., Campbell, R., Cann, A., Carey, B., Carlson, C., Carmichael,
+    R., Chan, B., Chang, C., Chantzis, F., Chen, D., Chen, S., Chen, R., Chen, J.,
+    Chen, M., Chess, B., Cho, C., Chu, C., Chung, H.W., Cummings, D., Currier, J.,
+    Dai, Y., Decareaux, C., Degry, T., Deutsch, N., Deville, D., Dhar, A., Dohan, D.,
+    Dowling, S., Dunning, S., Ecoffet, A., Eleti, A., Eloundou, T., Farhi, D., Fedus,
+    L., Felix, N., Fishman, S.P., Forte, J., Fulford, I., Gao, L., Georges, E., Gibson,
+    C., Goel, V., Gogineni, T., Goh, G., Gontijo-Lopes, R., Gordon, J., Grafstein, M.,
+    Gray, S., Greene, R., Gross, J., Gu, S.S., Guo, Y., Hallacy, C., Han, J., Harris, J.,
+    He, Y., Heaton, M., Heidecke, J., Hesse, C., Hickey, A., Hickey, W., Hoeschele, P.,
+    Houghton, B., Hsu, K., Hu, S., Hu, X., Huizinga, J., Jain, S., Jain, S., Jang, J.,
+    Jiang, A., Jiang, R., Jin, H., Jin, D., Jomoto, S., Jonn, B., Jun, H., Kaftan, T.,
+    Łukasz Kaiser, Kamali, A., Kanitscheider, I., Keskar, N.S., Khan, T., Kilpatrick,
+    L., Kim, J.W., Kim, C., Kim, Y., Kirchner, H., Kiros, J., Knight, M., Kokotajlo,
+    D., Łukasz Kondraciuk, Kondrich, A., Konstantinidis, A., Kosic, K., Krueger, G.,
+    Kuo, V., Lampe, M., Lan, I., Lee, T., Leike, J., Leung, J., Levy, D., Li, C.M.,
+    Lim, R., Lin, M., Lin, S., Litwin, M., Lopez, T., Lowe, R., Lue, P., Makanju, A.,
+    Malfacini, K., Manning, S., Markov, T., Markovski, Y., Martin, B., Mayer, K.,
+    Mayne, A., McGrew, B., McKinney, S.M., McLeavey, C., McMillan, P., McNeil,
+    J., Medina, D., Mehta, A., Menick, J., Metz, L., Mishchenko, A., Mishkin, P.,
+    Monaco, V., Morikawa, E., Mossing, D., Mu, T., Murati, M., Murk, O., Mély, D.,
+    Nair, A., Nakano, R., Nayak, R., Neelakantan, A., Ngo, R., Noh, H., Ouyang, L.,
+    O’Keefe, C., Pachocki, J., Paino, A., Palermo, J., Pantuliano, A., Parascandolo,
+    G., Parish, J., Parparita, E., Passos, A., Pavlov, M., Peng, A., Perelman, A.,
+    de Avila Belbute Peres, F., Petrov, M., de Oliveira Pinto, H.P., Michael, Pokorny,
+    Pokrass, M., Pong, V., Powell, T., Power, A., Power, B., Proehl, E., Puri, R.,
+    Radford, A., Rae, J., Ramesh, A., Raymond, C., Real, F., Rimbach, K., Ross,
+    C., Rotsted, B., Roussez, H., Ryder, N., Saltarelli, M., Sanders, T., Santurkar,
+    S., Sastry, G., Schmidt, H., Schnurr, D., Schulman, J., Selsam, D., Sheppard, K.,
+    Sherbakov, T., Shieh, J., Shoker, S., Shyam, P., Sidor, S., Sigler, E., Simens, M.,
+    Sitkin, J., Slama, K., Sohl, I., Sokolowsky, B., Song, Y., Staudacher, N., Such,
+    F.P., Summers, N., Sutskever, I., Tang, J., Tezak, N., Thompson, M., Tillet, P.,
+    Tootoonchian, A., Tseng, E., Tuggle, P., Turley, N., Tworek, J., Uribe, J.F.C.,
+    Vallone, A., Vijayvergiya, A., Voss, C., Wainwright, C., Wang, J.J., Wang, A.,
+    Wang, B., Ward, J., Wei, J., Weinmann, C., Welihinda, A., Welinder, P., Weng,
+                                                             Nymeria Dataset         41
+
+    J., Weng, L., Wiethoff, M., Willner, D., Winter, C., Wolrich, S., Wong, H., Work-
+    man, L., Wu, S., Wu, J., Wu, M., Xiao, K., Xu, T., Yoo, S., Yu, K., Yuan, Q.,
+    Zaremba, W., Zellers, R., Zhang, C., Zhang, M., Zhao, S., Zheng, T., Zhuang, J.,
+    Zhuk, W., Zoph, B.: Gpt-4 technical report (2023) 3
+79. Pan, X., Charron, N., Yang, Y., Peters, S., Whelan, T., Kong, C., Parkhi, O.,
+    Newcombe, R., Ren, C.Y.: Aria digital twin: A new benchmark dataset for ego-
+    centric 3d machine perception (2023) 2, 3, 4
+80. Papineni, K., Roukos, S., Ward, T., Zhu, W.J.: Bleu: a method for automatic
+    evaluation of machine translation. In: Proceedings of the 40th annual meeting of
+    the Association for Computational Linguistics. pp. 311–318 (2002) 14
+81. Pavlakos, G., Choutas, V., Ghorbani, N., Bolkart, T., Osman, A.A.A., Tzionas,
+    D., Black, M.J.: Expressive body capture: 3D hands, face, and body from a single
+    image. In: Proceedings IEEE Conf. on Computer Vision and Pattern Recognition
+    (CVPR). pp. 10975–10985 (2019) 3, 13
+82. Peebles, W., Xie, S.: Scalable diffusion models with transformers. In: Proceedings
+    of the IEEE/CVF International Conference on Computer Vision. pp. 4195–4205
+    (2023) 29
+83. Petrovich, M., Black, M.J., Varol, G.: Temos: Generating diverse human motions
+    from textual descriptions. In: ECCV. pp. 480–497. Springer Nature Switzerland,
+    Cham (2022) 5
+84. Plappert, M., Mandery, C., Asfour, T.: The KIT motion-language dataset. Big
+    Data 4(4), 236–252 (dec 2016) 3, 5, 14
+85. Punnakkal, A.R., Chandrasekaran, A., Athanasiou, N., Quiros-Ramirez, A.,
+    Black, M.J.: BABEL: Bodies, action and behavior with english labels. In: Proceed-
+    ings IEEE/CVF Conf. on Computer Vision and Pattern Recognition (CVPR). pp.
+    722–731 (Jun 2021) 5
+86. Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., Sutskever, I.: Language
+    models are unsupervised multitask learners (2019) 30
+87. Raffel, C., Shazeer, N., Roberts, A., Lee, K., Narang, S., Matena, M., Zhou, Y.,
+    Li, W., Liu, P.J.: Exploring the limits of transfer learning with a unified text-to-
+    text transformer. The Journal of Machine Learning Research 21(1), 5485–5551
+    (2020) 14, 30
+88. Raina, N., Somasundaram, G., Zheng, K., Saarinen, S., Messiner, J., Schwesinger,
+    M., Pesqueira, L., Prasad, I., Miller, E., Gupta, P., Yan, M., Newcombe,
+    R.A., Ren, C.Y., Parkhi, O.M.: Egoblur: Responsible innovation in aria. ArXiv
+    abs/2308.13093 (2023) 6
+89. Rempe, D., Birdal, T., Hertzmann, A., Yang, J., Sridhar, S., Guibas, L.J.: Humor:
+    3d human motion model for robust pose estimation. In: International Conference
+    on Computer Vision (ICCV) (2021) 13
+90. Riza Alp Gueler, Natalia Neverova, I.K.: Densepose: Dense human pose estima-
+    tion in the wild. In: The IEEE Conference on Computer Vision and Pattern
+    Recognition (CVPR) (2018) 3
+91. Roetenberg, D., Luinge, H., Slycke, P.: Xsens mvn: Full 6dof human motion track-
+    ing using miniature inertial sensors. Xsens Motion Technol. BV Tech. Rep. 3 (01
+    2009) 2, 12
+92. Rong, Y., Shiratori, T., Joo, H.: Frankmocap: A monocular 3d whole-body
+    pose estimation system via regression and integration. In: Proceedings of the
+    IEEE/CVF International Conference on Computer Vision. pp. 1749–1759 (2021)
+    3
+42      Lingni Ma et al.
+
+ 93. Sener, F., Chatterjee, D., Shelepov, D., He, K., Singhania, D., Wang, R., Yao, A.:
+     Assembly101: A large-scale multi-view video dataset for understanding procedural
+     activities. In: CVPR (2022) 4
+ 94. Shafir, Y., Tevet, G., Kapon, R., Bermano, A.H.: Human motion diffusion as a
+     generative prior. ICLR (2023) 5
+ 95. Shahroudy, A., Liu, J., Ng, T.T., Wang, G.: Ntu rgb+ d: A large scale dataset for
+     3d human activity analysis. In: Proceedings of the IEEE conference on computer
+     vision and pattern recognition. pp. 1010–1019 (2016) 5
+ 96. Shimada, S., Golyanik, V., Xu, W., Theobalt, C.: Physcap: Physically plausible
+     monocular 3d motion capture in real time. ACM Transactions on Graphics (ToG)
+     39(6), 1–16 (2020) 3
+ 97. Sorkine-Hornung, O., Rabinovich, M.: Least-squares rigid motion using svd. Com-
+     puting 1(1), 1–5 (2017) 9
+ 98. Tevet, G., Gordon, B., Hertz, A., Bermano, A.H., Cohen-Or, D.: Motionclip: Ex-
+     posing human motion generation to clip space. In: Computer Vision–ECCV 2022:
+     17th European Conference, Tel Aviv, Israel, October 23–27, 2022, Proceedings,
+     Part XXII. pp. 358–374. Springer (2022) 5
+ 99. Tevet, G., Raab, S., Gordon, B., Shafir, Y., Cohen-or, D., Bermano, A.H.: Human
+     motion diffusion model. In: ICLR (2023) 5
+100. Tiwari, G., Antic, D., Lenssen, J.E., Sarafianos, N., Tung, T., Pons-Moll, G.: Pose-
+     ndf: Modeling human pose manifolds with neural distance fields. In: European
+     Conference on Computer Vision (ECCV) (October 2022) 13
+101. Tome, D., Alldieck, T., Peluse, P., Pons-Moll, G., Agapito, L., Badino, H., de la
+     Torre, F.: Selfpose: 3d egocentric pose estimation from a headset mounted camera.
+     IEEE Transactions on Pattern Analysis and Machine Intelligence (Oct 2020) 2
+102. Touvron, H., Lavril, T., Izacard, G., Martinet, X., Lachaux, M.A., Lacroix, T.,
+     Rozière, B., Goyal, N., Hambro, E., Azhar, F., Rodriguez, A., Joulin, A., Grave,
+     E., Lample, G.: Llama: Open and efficient foundation language models (2023) 3
+103. Trumble, M., Gilbert, A., Malleson, C., Hilton, A., Collomosse, J.: Total capture:
+     3d human pose estimation fusing video and inertial sensors. In: Proceedings of
+     28th British Machine Vision Conference. pp. 1–13 (2017) 2, 4, 12
+104. Vedantam, R., Lawrence Zitnick, C., Parikh, D.: Cider: Consensus-based image
+     description evaluation. In: Proceedings of the IEEE conference on computer vision
+     and pattern recognition. pp. 4566–4575 (2015) 14
+105. Wang, J., Liu, L., Xu, W., Sarkar, K., Luvizon, D., Theobalt, C.: Estimating ego-
+     centric 3d human pose in the wild with external weak supervision. In: Proceed-
+     ings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition
+     (CVPR). pp. 13157–13166 (June 2022) 4, 5
+106. Wang, J., Luvizon, D., Xu, W., Liu, L., Sarkar, K., Theobalt, C.: Scene-aware
+     egocentric 3d human pose estimation. In: Proceedings of the IEEE/CVF Confer-
+     ence on Computer Vision and Pattern Recognition. pp. 13031–13040 (2023) 4,
+     5
+107. Wouwe, T., Lee, S., Falisse, A., Delp, S., Liu, C.: Diffusion inertial poser: Human
+     motion reconstruction from arbitrary sparse imu configurations. In: CVPR (2024)
+     5
+108. Yang, D., Kang, J., Ma, L., Greer, J., Ye, Y., Lee, S.H.: Divatrack: Diverse bod-
+     ies and motions from acceleration-enhanced three-point trackers. EuroGraphics
+     (2024) 2, 4, 5, 12
+109. Yang, D., Kim, D., Lee, S.H.: Lobstr: Real-time lower-body pose prediction from
+     sparse upper-body tracking signals. In: Computer Graphics Forum. vol. 40, pp.
+     265–275. Wiley Online Library (2021) 5
+                                                              Nymeria Dataset         43
+
+110. Ye, V., Pavlakos, G., Malik, J., Kanazawa, A.: Decoupling human and camera
+     motion from videos in the wild. In: IEEE Conference on Computer Vision and
+     Pattern Recognition (CVPR) (2023) 3
+111. Yi, H., Huang, C.H.P., Tripathi, S., Hering, L., Thies, J., Black, M.J.: MIME:
+     Human-aware 3D scene generation. In: IEEE Conference on Computer Vision
+     and Pattern Recognition (CVPR). pp. 12965–12976 (June 2023) 12
+112. Yi, X., Zhou, Y., Habermann, M., Golyanik, V., Pan, S., Theobalt, C., Xu, F.:
+     Egolocate: Real-time motion capture, localization, and mapping with sparse body-
+     mounted sensors. ACM Transactions on Graphics (TOG) 42(4) (2023) 4, 5
+113. Yi, X., Zhou, Y., Habermann, M., Shimada, S., Golyanik, V., Theobalt, C., Xu,
+     F.: Physical inertial poser (pip): Physics-aware real-time human motion tracking
+     from sparse inertial sensors. In: Proceedings of the IEEE/CVF Conference on
+     Computer Vision and Pattern Recognition. pp. 13167–13178 (2022) 5
+114. Yi, X., Zhou, Y., Xu, F.: Transpose: real-time 3d human translation and pose
+     estimation with six inertial sensors. ACM Transactions on Graphics (TOG) 40(4),
+     1–13 (2021) 5
+115. Zhang, S., Ma, Q., Zhang, Y., Qian, Z., Kwon, T., Pollefeys, M., Bogo, F., Tang,
+     S.: EgoBody: Human body shape and motion of interacting people from head-
+     mounted devices. In: European conference on computer vision (ECCV) (Oct 2022)
+     2, 4
+116. Zhang, T., Kishore, V., Wu, F., Weinberger, K.Q., Artzi, Y.: Bertscore: Evaluating
+     text generation with bert. arXiv preprint arXiv:1904.09675 (2019) 14
+117. Zhang, Y., Huang, D., Liu, B., Tang, S., Lu, Y., Chen, L., Bai, L., Chu, Q., Yu, N.,
+     Ouyang, W.: Motiongpt: Finetuned llms are general-purpose motion generators.
+     arXiv preprint arXiv:2306.10900 (2023) 5, 13, 29
+118. Zhang, Z., Liu, R., Aberman, K., Hanocka, R.: Tedi: Temporally-entangled diffu-
+     sion for long-term motion synthesis (2023) 5
+119. Zheng, Y., Yang, Y., Mo, K., Li, J., Yu, T., Liu, Y., Liu, K., Guibas, L.J.: Gimo:
+     Gaze-informed human motion prediction in context. ECCV (2022) 5
+120. Zheng, Z., Yu, T., Li, H., Guo, K., Dai, Q., Fang, L., Liu, Y.: Hybridfusion:
+     Real-time performance capture using a single depth sensor and sparse imus. In:
+     Proceedings of the European Conference on Computer Vision (ECCV) (2018) 5
+

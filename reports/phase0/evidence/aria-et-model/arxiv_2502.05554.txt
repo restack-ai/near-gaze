@@ -1,0 +1,985 @@
+Source: https://arxiv.org/pdf/2502.05554 (v1)
+Fetched: 2026-12-02 by the aria-et-model Phase 0 worker. Converted with pdftotext (default reading order) unless noted.
+----
+Evaluating Cross-Subject and Cross-Device Consistency
+in Visual Fixation Prediction
+1 , Henning Konermann
+
+1 , Emil Mededovic
+
+Abstract— Understanding cross-subject and cross-device
+consistency in visual fixation prediction is essential for
+advancing eye-tracking applications, including visual attention
+modeling and neuroprosthetics. This study evaluates fixation
+consistency using an embedded eye tracker integrated into
+regular-sized glasses, comparing its performance with high-end
+standalone eye-tracking systems. Nine participants viewed 300
+images from the MIT1003 dataset in subjective experiments,
+allowing us to analyze cross-device and cross-subject variations
+in fixation patterns with various evaluation metrics. Our
+findings indicate that average visual fixations can be reliably
+transferred across devices for relatively simple stimuli.
+However, individual-to-average consistency remains weak,
+highlighting the challenges of predicting individual fixations
+across devices. These results provide an empirical foundation
+for leveraging predicted average visual fixation data to enhance
+neuroprosthetic applications.
+Clinical relevance— Cross-device and cross-subject consistency in visual fixations can improve visual prosthetics for
+individuals with visual impairments by enabling reliable eyegaze-assisted functionality.
+
+I. INTRODUCTION
+Visual fixation patterns [1] serve as key indicators of
+attentional processes in visual tasks and are widely utilized
+in cognitive research [2]–[5]. Beyond cognition, they find
+applications in medical image analysis [6], autism identification [7], Parkinson’s disease diagnosis [8], and visual design
+assessment [9]. Recent studies leverage visual fixation information to enhance the precision of neuroprosthetics [10],
+[11], which can be integrated into existing neural encoding
+approaches for visual prosthetics, e.g., [12], [13]. Achieving
+this requires predicting average visual fixations from a group
+of subjects, as individuals with visual impairments may lack
+eye movements, as illustrated in Fig. 1.
+However, variability in device specifications, calibration
+methods, and sampling rates across different eye-tracking
+systems introduces inconsistencies in gaze data. Additionally,
+individual behavioral differences challenge the generalization
+of fixation patterns. This study hypothesizes that visual
+fixation patterns exhibit cross-device and cross-subject consistency when processed with standardized methods, as core
+This work was supported by Deutsche Forschungsgemeinschaft (DFG,
+German Research Foundation) with the grants GRK2610: InnoRetVision
+(HK, YW, project number 424556709) and FOR2591: Severity Assessment
+in Animal-Based Research (EM, project number 321137804).
+1 YW, HK, EM and JS are with the Institute of Imaging and Computer
+Vision, RWTH Aachen University, Aachen, Germany. Correspondence:
+
+yuli.wu@lfb.rwth-aachen.de
+2 PW is with the Department of Ophthalmology, RWTH Aachen Univer-
+
+sity, Aachen, Germany.
+
+1 , Peter Walter
+
+2
+
+and Johannes Stegmaier
+
+1
+
+visual attention mechanisms should lead to stable fixation
+trends regardless of device or participant variability.
+Deep learning-based gaze prediction, particularly the
+DeepGaze family, utilizes CNNs and Transformers to estimate gaze from eye images. Early models like DeepGaze I
+[14] relied on CNNs, while DeepGaze II [15] incorporated
+head pose and saliency maps. DeepGaze IIe [16] further enhanced performance with eye-region attention mechanisms.
+More recent models, such as DeepGaze III [17], leverage
+Transformers for improved generalization, achieving stateof-the-art performance without specialized hardware. Additionally, the self-attention maps in Transformer architectures
+[18] can be interpreted as saliency maps, enabling the
+adaptation of pre-trained foundation models like DINO [19]
+and DINOv2 [20] for saliency prediction.
+In this study, we conduct subjective experiments using
+eye trackers embedded in regular-sized glasses to evaluate
+visual fixation consistency in comparison to high-end standalone eye trackers. Additionally, we assess cross-subject
+consistency with this wearable eye-tracking device, laying
+the foundation for potential applications based on subjective
+assessments. To support further research, we have publicly
+released visual fixation data from 9 subjects on 300 images
+at http://doi.org/10.21227/y4m0-ka14 [21].
+
+t2
+t1
+
+t1
+
+t2
+
+t3
+
+t3
+Visual Fixations
+Visual Fixation
+Prediction
+
+arXiv:2502.05554v1 [cs.HC] 8 Feb 2025
+
+Yuli Wu
+
+t1
+
+Dog!
+
+t2
+
+t3
+
+Neuroprosthetics
+
+⚡
+
+⚡
+or
+
+Fig. 1: Application of the visual fixation prediction on
+neuroprosthetics.
+
+30Hz
+Embedded
+Eye Tracker
+
+240Hz
+Professional
+Eye Tracker
+
+Monochrome Camera
+
+Image Displayed
+
+Fixation Map
+
+Saliency Map
+
+Fig. 2: Pipeline of visual fixation prediction. Using recorded videos from the monochrome cameras embedded in the Aria
+Glasses, we generate both the fixation map and the saliency map.
+
+II. MATERIALS AND METHODS
+A. Eye Trackers
+In the experiments, we utilize Aria Glasses (Meta Platforms, Inc., Menlo Park, CA, USA), which are equipped with
+two monochrome, global-shutter, inward-facing cameras designed for eye-tracking. These cameras offer a diagonal field
+of view of 80° and capture images at a resolution of 320 ×
+240 pixels (internally downsampled from 640 × 480 pixels)
+[22]. The cameras will capture raw eye movement data for
+subsequent analysis. An additional RGB camera located at
+the front of the glasses captures the scenes perceived by
+the subject, with a resolution of 1408 × 1408 pixels and
+30Hz frame rate. Although the eye trackers on Aria Glasses
+(up to 90Hz) have lower accuracy compared to professional
+ones, which typically operate at frequencies up to 1000Hz
+and cost up to C20,000, they offer significant advantages in
+terms of size, cost, and portability. These factors make the
+device particularly well-suited for real-world applications,
+where small form factors and affordability are essential
+considerations. Furthermore, the Aria Glasses provide a more
+natural, unobtrusive method of eye-tracking, closer to how
+such technologies might be used in everyday contexts [23].
+This makes it an ideal tool for investigating eye-tracking
+applications outside the laboratory setting, where the constraints of high-precision equipment may be less critical.
+B. Dataset
+The MIT1003 dataset [24] is a widely used benchmark
+in visual attention research with the 240Hz eye tracker
+ISCAN ETL-400 (ISCAN Inc., Woburn, MA, USA), containing 1,003 natural images paired with eye-tracking data
+from 15 participants who viewed the images under freeviewing conditions. This dataset provides valuable insights
+into human visual fixation patterns and saliency modeling.
+For our subjective experiments, we uniformly selected 300
+images from the MIT1003 dataset to balance the diversity of
+visual content with the practical constraints of participant
+availability. This subset allows us to conduct meaningful
+analyses while ensuring the experiment remains manageable
+for our limited number of participants.
+C. Protocol
+In this section, we introduce the detailed protocol of
+the subjective experiments, which includes the design and
+
+the process until we obtain the raw recordings of the eye
+movements. The post-processing and the evaluation of the
+visual fixations are presented in Section III.
+We combine this study with a separate investigation focused on animal tracking [25], both of which are part of the
+subjective experiments described in this paper. These two
+experiments will use the same eye tracker system integrated
+into the Aria Glasses (Section II-A), ensuring consistent data
+collection methods across the two setups. Both the RGB
+camera and the eye-tracking camera are set to capture at
+30Hz to ensure better synchronization between the two.
+The experiments consist of six sessions, each containing
+50 images, with each image displayed for 3 seconds. A 1second interval follows each image, during which a neutral
+gray screen is shown. Participants will be presented with
+a variety of images displayed on a 55-inch 4K OLED TV
+(model OLED55G19LA, LG Electronics, Inc., Seoul, South
+Korea), ensuring high-quality visual stimuli. Participants are
+seated approximately 1 meter from the TV screen. According
+to the calculations in [24], one degree of visual angle
+corresponds to 27 pixels in our setup (cf. 35 pixels in [24]).
+Throughout the experiment, participants are instructed to
+freely view the images with the primary goal of memorizing
+them, although no formal memory test will be administered afterward. The design of the task encourages relaxed
+viewing without strict focus on performance following [26].
+The entire experiment lasts up to one hour, including the
+introduction, instructions, and breaks between the sessions.
+In total, 10 observers (age range 23-39 years) participated
+in our study. One result is omitted in this paper due to blurry
+recordings. In the following, the remaining 9 participants are
+denoted with S-1 to S-9.
+D. Evaluation Metrics
+Evaluating saliency map prediction requires several metrics to capture different aspects of model performance [27]–
+[29]. Commonly used metrics include AUC-Judd [24], Shuffled AUC (sAUC) [30], Normalized Scanpath Saliency (NSS)
+[31], Information Gain (IG) [32], Correlation Coefficient
+(CC) [33], Similarity (SIM) [26], and Kullback-Leibler Divergence (KLD), each highlighting unique features of the
+saliency map’s alignment with human gaze.
+AUC-Judd [24] measures how well the predicted saliency
+map ranks fixation points by computing the area under the
+
+receiver operating characteristic (ROC) curve:
+Z 1
+TPR(τ ) d(FPR(τ )),
+AUCJudd =
+0
+
+where TPR(τ ) and FPR(τ ) are the true positive and false
+positive rates at threshold τ . This metric is widely used for
+assessing how well saliency models predict fixation locations
+relative to random locations.
+sAUC [30] extends AUC-Judd using non-fixation points
+that are not randomly chosen from the image, but N shuffled
+images from other fixations across the dataset, which helps
+remove the center bias:
+N
+
+1 X
+AUCn .
+sAUC =
+N n=1
+The Normalized Scanpath Saliency (NSS) [31] evaluates
+saliency by comparing predicted saliency values at fixation
+points to the global mean and standard deviation:
+NSS =
+
+1 X S(t) − µS
+,
+|T |
+σS
+t∈T
+
+where µS and σS are the mean and standard deviation of the
+saliency map S, respectively. S(t) is the predicted saliency
+value at fixation location t and T is the set of all human
+fixation points in the image. Higher NSS (> 1.0) indicates
+the model assigns significantly higher saliency values to
+fixation locations than to random locations.
+Information Gain (IG) [32] quantifies how much information the saliency map provides about fixation locations,
+measuring the reduction in uncertainty between predicted
+and actual fixation distributions. It also accounts for Uniform
+(IG-uniform) and Center Bias (IG-centerbias), which are
+common patterns in human gaze behavior as the baseline
+(B(t)). The IG between the saliency map S(t) and the
+baseline map B(t) given the fixation locations t is calculated
+as:
+
+
+1 X
+S(t)
+IG =
+log2
+.
+|T |
+B(t)
+t∈T
+
+The addition of uniform and center biases allows IG to
+address the natural biases in human visual attention toward
+the center and uniform areas of the image. A higher IG
+indicates better prediction accuracy, but it also corrects for
+such biases.
+Following [27] and [29], AUC-Judd, sAUC, NSS, and
+IG are classified as location-based metrics, where saliency
+values in S are evaluated based on the locations t in a
+binary fixation map. Below, we introduce three distributionbased metrics, where two normalized saliency maps, S1 and
+S
+P2 , are treated
+P as probability distributions. This implies that
+S
+=
+1
+i
+i S2 = 1, where i iterates over all pixels.
+The Pearson’s Correlation Coefficient (CC) [33] measures
+the linear relationship between the predicted and ground truth
+saliency maps:
+P
+(S1 − µS1 )(S2 − µS2 )
+,
+CC = i
+σS1 σS2
+
+where µS1 , µS2 denote the mean values and σS1 , σS2 the
+standard deviations of S1 and S2 , respectively. CC measures
+the linear relationship between two saliency maps.
+SIM [26] evaluates spatial overlap between predicted and
+ground truth saliency maps:
+X
+SIM =
+min(S1 , S2 ).
+i
+
+A higher SIM score indicates better alignment.
+Finally, Kullback-Leibler Divergence (KLD) measures
+the difference between the predicted and the ground truth
+saliency map distributions:
+X
+S2
+KLD(S2 ||S1 ) =
+S2 log .
+S
+1
+i
+Since KLD is not symmetric, meaning KLD(S2 ||S1 ) ̸=
+KLD(S1 ||S2 ), we report KLD in both directions, denoted as
+KLD and KLD-rev. A lower KLD suggests better alignment
+between the predicted and actual saliency distributions.
+Together, these metrics provide a thorough evaluation of
+saliency models by assessing ranking performance (AUCJudd, sAUC), spatial alignment (NSS, SIM, CC), and information content (IG, KLD), offering a holistic view of
+how well the model predicts human visual attention. AUCJudd, sAUC and SIM range within [0, 1], CC ranges between
+[−1, 1], while NSS, IG, KLD are unbounded. We adopt the
+the MATLAB-based implementation from [24] and utilize
+the open-source python package Pysaliency1 .
+III. EXPERIMENTS AND RESULTS
+A. Eye Gaze Prediction
+The Project Aria Eye Tracking repository2 provides an
+open-source (under the Apache 2.0 license) PyTorch-based
+model designed to estimate eye gaze direction from images
+captured by the Aria device’s eye-tracking cameras. Trained
+on a substantial dataset comprising over 1,200 individuals
+and approximately 2 million frames, this model delivers accurate gaze estimations. The produced outputs are compatible
+with the Project Aria Tools Machine Perception Services
+(MPS) eye gaze output and visualizers, facilitating seamless
+integration into broader applications. It leverages a ResNet18 architecture [34], consisting of a feature extraction backbone and a prediction head, to predict the eye gaze in the
+world coordinate given the video frame recorded from two
+monochrome eye-tracking cameras.
+First, we use the model to predict the gaze coordinates
+from the eye movement videos. The gaze data, originally
+in the world coordinate system, is then transformed into
+the coordinate system of the images from the MIT1003
+dataset using a perspective transformation. This transformation maps the quadrilateral borders on the video recorded
+by the front RGB camera to the in the original image,
+after applying thresholding and Canny edge detection [35].
+1 https://github.com/matthias-k/pysaliency/
+2 https://github.com/facebookresearch/projectaria_
+eyetracking
+
+Original
+MIT1003 (GT)
+Aria Glasses
+Fixation
+Saliency
+Saliency
+
+Fixation
+
+Saliency
+
+Fixation
+
+Average Saliency
+Subject 3
+Subject 4
+Subject 8
+
+Fig. 3: Visualization of fixations and saliency maps. We showcase five images from the MIT1003 dataset, along with the
+average saliency maps derived from both the MIT1003 ground truth (15 subjects using the ETL 400 ISCAN eye tracker) and
+our own experiments (9 subjects using the Aria Glasses). For the comparison of visual fixations and corresponding saliency
+maps, three random subjects are selected from the experimental group.
+
+Metrics
+
+mean ± std
+
+Baseline [29]
+
+AUC-Judd ↑
+sAUC ↑
+NSS ↑
+IG-uniform ↑
+IG-centerbias ↑
+SIM ↑
+CC ↑
+KLD ↓
+KLD-rev ↓
+
+0.837 ± 0.051
+0.681 ± 0.073
+1.666 ± 0.552
+1.194 ± 0.556
+0.629 ± 0.982
+0.436 ± 0.051
+0.496 ± 0.094
+4.584 ± 1.033
+1.203 ± 0.213
+
+0.80
+0.64
+1.65
+-8.49
+0.38
+0.53
+6.19
+-
+
+AUC-Judd in % (mean ± std)
+
+TABLE I: Cross-Device Consistency. Evaluation metrics are
+calculated between the average fixation map of 9 subjects
+using the Aria Glasses and the ground truth average fixation
+map of 15 subjects using the ETL 400 ISCAN eye tracker in
+the MIT1003 dataset. The single-observer baseline from [29]
+on the complete MIT1003 dataset is included as a reference.
+
+Therefore, synchronizing the front RGB video with the
+eye-tracking cameras is crucial, as the homography matrix
+derived from the RGB videos is applied to the eye gaze
+coordinates predicted by the eye-tracking cameras. We also
+tested the Scale-Invariant Feature Transform (SIFT) [36], but
+it performed worse in comparison.
+To this end, we collected eye gaze data using a 30Hz eye
+tracker on 300 images from the MIT1003 dataset, with each
+image viewed for 3 seconds by 9 subjects, resulting in a total
+of 243,000 eye fixations.
+
+Similarity in % (mean ± std)
+
+Fig. 4: Cross-Subject Consistency. AUC-Judd (upper triangle
+in blue) and similarity scores (lower triangle in orange)
+are reported as mean ± standard deviation across individual
+subject pairs.
+S-1
+
+S-2
+
+S-3
+
+S-4
+
+S-5
+
+S-6
+
+S-7
+
+S-8
+
+S-9
+
+B. Cross-Subject Consistency
+Previous studies, e.g., [24] [26] [37], have shown that
+observers tend to fixate on similar locations within an image,
+particularly when the scene is not overly complex or contains
+salient objects such as people, animals, or text. In this
+work, we investigate this phenomenon using a wearable eyetracking device with a lower recording frequency. To assess cross-subject consistency, we report two complementary
+metrics: the location-based AUC-Judd and the distributionbased SIM [27]. As illustrated in Fig. 4, these metrics yield
+comparable values across different subject pairs, suggesting
+a degree of consistency among participants. Furthermore,
+Fig. 6 presents all evaluation metrics, comparing individual
+subjects’ fixation patterns against the average saliency map
+obtained using the Aria Glasses and the ground truth saliency
+of the MIT1003 dataset. The consistency in metric values
+across subjects further supports this observation.
+Qualitatively, fixation patterns tend to be more consistent
+in simple scenes (first three images in Fig. 3) and become
+less predictable in complex environments (last two images),
+aligning with prior findings. Additionally, Fig. 5 visualizes
+scanpaths from 9 subjects. Notably, the color of the scanpaths on the bird frequently appears green across subjects,
+indicating strong cross-subject fixation consistency, even in
+the temporal domain, when presented with a simple stimulus,
+such as the example image.
+
+Time
+0s
+
+1s
+
+2s
+
+3s
+
+Fig. 5: Scanpaths from 9 subjects on an example image.
+Fixation points are connected sequentially, with a temporal
+color gradient from red to violet. Best viewed in color and
+with zoom for details.
+
+Left: Average Aria Glasses; Right: Average MIT1003 GT
+
+0.9
+
+0.9
+
+0.8
+
+0.8
+
+0.7
+0.6
+0.5
+
+0.7
+0.6
+0.5
+
+0.4
+
+0.4
+
+0.3
+
+0.3
+
+S-1
+
+S-2
+
+S-3
+
+S-4
+
+S-5
+
+S-6
+
+S-7
+
+S-8
+
+S-9
+
+S-1
+
+S-2
+
+S-3
+
+S-4
+
+(a)
+
+S-5
+
+S-6
+
+S-7
+
+S-8
+
+6
+4
+2
+0
+
+S-9
+
+S-1
+
+S-2
+
+S-3
+
+S-4
+
+S-5
+
+S-6
+
+S-7
+
+S-8
+
+S-9
+
+(c)
+
+Left: Average Aria Glasses; Right: Average MIT1003 GT
+
+Left: Average Aria Glasses; Right: Average MIT1003 GT
+
+Left: Average Aria Glasses; Right: Average MIT1003 GT
+
+0.6
+
+0.4
+
+0.2
+
+0.0
+
+Information Gain - centerbias
+
+12.5
+
+Information Gain - uniform
+
+Correlation Coefficient
+
+8
+
+(b)
+
+0.8
+
+4
+2
+0
+−2
+−4
+−6
+
+S-1
+
+S-2
+
+S-3
+
+S-4
+
+S-5
+
+S-6
+
+S-7
+
+S-8
+
+S-9
+
+S-2
+
+S-3
+
+S-4
+
+S-5
+
+S-6
+
+S-7
+
+S-8
+
+0.2
+0.1
+
+S-5
+
+0.0
+−2.5
+−5.0
+
+S-1
+
+S-2
+
+S-3
+
+S-4
+
+S-6
+
+S-7
+
+S-8
+
+S-9
+
+12
+10
+8
+6
+
+S-2
+
+S-3
+
+S-4
+
+(g)
+
+S-5
+
+(h)
+
+S-6
+
+S-7
+
+S-8
+
+S-9
+
+Left: Average Aria Glasses; Right: Average MIT1003 GT
+
+14
+
+S-1
+
+S-5
+
+(f)
+
+0.0
+
+S-4
+
+2.5
+
+S-9
+
+Kullback-Leibler Divergence (rev.)
+
+Kullback-Leibler Divergence
+
+0.3
+
+S-3
+
+5.0
+
+Left: Average Aria Glasses; Right: Average MIT1003 GT
+
+0.4
+
+S-2
+
+7.5
+
+(e)
+
+Left: Average Aria Glasses; Right: Average MIT1003 GT
+
+S-1
+
+10.0
+
+−7.5
+
+S-1
+
+(d)
+
+Similarity
+
+Left: Average Aria Glasses; Right: Average MIT1003 GT
+
+10
+
+Normalized Scanpath Saliency
+
+1.0
+
+Shuffled AUC
+
+AUC-Judd
+
+Left: Average Aria Glasses; Right: Average MIT1003 GT
+1.0
+
+S-6
+
+S-7
+
+S-8
+
+S-9
+
+7
+6
+5
+4
+3
+2
+1
+
+S-1
+
+S-2
+
+S-3
+
+S-4
+
+S-5
+
+S-6
+
+S-7
+
+S-8
+
+S-9
+
+(i)
+
+Fig. 6: Evaluation metrics from the individual subject to the average using the Aria Glasses (left parts of the violin plots
+in darker colors) and to the ground truth average using the ETL 400 ISCAN eye tracker from the MIT1003 dataset (right
+parts of the violin plots in lighter colors).
+
+C. Cross-Device Consistency
+We first assess cross-device consistency by comparing two
+average saliency maps: one derived from our experiments
+with 9 subjects using the Aria Glasses and another from the
+MIT1003 dataset, which includes 15 subjects recorded with
+the ETL 400 ISCAN eye tracker. Table I reports the mean
+and standard deviation of various evaluation metrics using the
+single-observer baseline on the entire MIT1003 dataset from
+[29], serving as a reference for future studies. Qualitatively,
+the second and third rows of Fig. 3 illustrate cross-device
+consistency across five example images, showing a high
+degree of similarity between the saliency maps.
+Moreover, Fig. 6 compares individual subject saliency
+maps to the average maps from the Aria Glasses and the
+MIT1003 dataset. The noticeable difference between the left
+and right halves of the violin plot suggests that individualto-average consistency is weak, likely due to varying preferences among individuals regarding the complexity of the
+images in the dataset.
+IV. DISCUSSIONS AND CONCLUSIONS
+In our study, we conduct subjective experiments to evaluate cross-subject and cross-device consistency in visual
+fixation prediction. Our findings suggest that the average
+
+visual fixations obtained from one device can be transferred to another, provided the stimulus images are relatively
+simple. However, since individual-to-average consistency is
+not robust, eye-tracking data from a group of subjects is
+required to generate reliable average fixation and saliency
+maps. To support further advancements in this field, we have
+publicly released the eye gaze data from our experiments
+[21], enabling researchers to explore new methodologies and
+validation approaches.
+For future work, we plan to assess the performance of
+foundation models (such as DINO [19] and DINOv2 [20])
+in indirectly predicting visual fixations on larger datasets
+(such as SALICON [38]) and investigate their potential for
+improving gaze estimation. Additionally, we will explore
+the application of fixation information in neuroprosthetic
+use cases, aiming to enhance visual processing systems
+for individuals with visual impairments. For more complex
+scenes, we will first apply scene simplification techniques to
+generate simpler stimuli.
+Looking ahead, individuals with normal vision could store
+their visual fixation patterns through eye-tracking recordings
+and use them to train personalized fixation models, which
+may ultimately assist in the management of visual impairments.
+
+COMPLIANCE WITH ETHICAL STANDARDS
+This study was performed in line with the principles of the
+Declaration of Helsinki. Ethical approval was granted by the
+Interfaculty Ethics Committee of RWTH Aachen University
+(reference number 03/25).
+ACKNOWLEDGMENTS
+We gratefully acknowledge the Project Aria [22] from
+Meta Platforms, Inc. for donating the glasses used in this
+work. We gratefully acknowledge the time, effort, and cooperation of all participants in the subjective experiments.
+R EFERENCES
+[1] A. L. Yarbus, Eye movements and vision. Springer, 1967.
+[2] M. Land, N. Mennie, and J. Rusted, “The roles of vision and eye
+movements in the control of activities of daily living,” Perception,
+vol. 28, no. 11, pp. 1311–1328, 1999.
+[3] Z. Li, “A saliency map in primary visual cortex,” Trends in Cognitive
+Sciences, vol. 6, no. 1, pp. 9–16, 2002.
+[4] A. Torralba, A. Oliva, M. S. Castelhano, and J. M. Henderson,
+“Contextual guidance of eye movements and attention in real-world
+scenes: the role of global features in object search.” Psychological
+Review, vol. 113, no. 4, p. 766, 2006.
+[5] T. Golan, P. C. Raju, and N. Kriegeskorte, “Controversial stimuli:
+Pitting neural networks against each other as models of human
+cognition,” Proceedings of the National Academy of Sciences (PNAS),
+vol. 117, no. 47, pp. 29 330–29 337, 2020.
+[6] C. Ma, H. Jiang, W. Chen, Y. Li, Z. Wu, X. Yu, Z. Liu, L. Guo, D. Zhu,
+T. Zhang, D. Shen, T. Liu, and X. Li, “Eye-gaze guided multi-modal
+alignment for medical representation learning,” in The Thirty-eighth
+Annual Conference on Neural Information Processing Systems, 2024.
+[7] M. Jiang and Q. Zhao, “Learning visual attention to identify people
+with autism spectrum disorder,” in Proceedings of the IEEE International Conference on Computer Vision (ICCV), 2017, pp. 3267–3276.
+[8] N. A. Koch, P. Voss, J. M. Cisneros-Franco, A. Drouin-Picaro,
+F. Tounkara, S. Ducharme, D. Guitton, and É. de Villers-Sidani,
+“Eye movement function captured via an electronic tablet informs
+on cognition and disease severity in parkinson’s disease,” Scientific
+Reports, vol. 14, no. 1, p. 9082, 2024.
+[9] Y. Urano, A. Kurosu, G. Henselman-Petrusek, and A. Todorov, “Visual
+hierarchy relates to impressions of good design,” in ACM CHI ’21
+Workshop on Eye Movements as an Interface to Cognitive State, 2021.
+[10] E. G. Wu, N. Brackbill, C. Rhoades, A. Kling, A. R. Gogliettino, N. P.
+Shah, A. Sher, A. M. Litke, E. P. Simoncelli, and E. J. Chichilnisky,
+“Fixational eye movements enhance the precision of visual information
+transmitted by the primate retina,” Nature Communications, vol. 15,
+no. 1, p. 7964, 2024.
+[11] Y. Wu, D. D. T. Nguyen, H. Konermann, R. Yilmaz, P. Walter, and
+J. Stegmaier, “Visual fixation-based retinal prosthetic simulation,” in
+IEEE International Symposium on Biomedical Imaging (ISBI), 2025,
+pp. 1–5.
+[12] Y. Wu, I. Karetić, J. Stegmaier, P. Walter, and D. Merhof, “A
+deep learning-based in silico framework for optimization on retinal
+prosthetic stimulation,” in 45th Annual International Conference of
+the IEEE Engineering in Medicine & Biology Society (EMBC), 2023,
+pp. 1–4.
+[13] Y. Wu, J. Wittmann, P. Walter, and J. Stegmaier, “Optimizing retinal
+prosthetic stimuli with conditional invertible neural networks,” arXiv
+preprint arXiv:2403.04884, 2024.
+[14] M. Kümmerer, L. Theis, and M. Bethge, “Deep Gaze I: Boosting
+saliency prediction with feature maps trained on ImageNet,” in ICLR
+Workshop Track, 2015.
+[15] M. Kümmerer, T. S. A. Wallis, L. A. Gatys, and M. Bethge, “Understanding low- and high-level contributions to fixation prediction,” in
+Proceedings of the IEEE Conference on Computer Vision and Pattern
+Recognition (CVPR), 2017, pp. 4789–4798.
+[16] A. Linardos, M. Kümmerer, O. Press, and M. Bethge, “Calibrated prediction in and out-of-domain for state-of-the-art saliency modeling,”
+arXiv preprint arXiv:2105.12441, 2021.
+
+[17] M. Kümmerer, M. Bethge, and T. S. A. Wallis, “DeepGaze III:
+Modeling free-viewing human scanpaths with deep learning,” Journal
+of Vision, 2022.
+[18] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N.
+Gomez, L. u. Kaiser, and I. Polosukhin, “Attention is all you need,”
+in Advances in Neural Information Processing Systems, vol. 30, 2017.
+[19] M. Caron, H. Touvron, I. Misra, H. Jégou, J. Mairal, P. Bojanowski,
+and A. Joulin, “Emerging properties in self-supervised vision transformers,” in Proceedings of the IEEE/CVF International Conference
+on Computer Vision (ICCV), 2021, pp. 9650–9660.
+[20] M. Oquab, T. Darcet, T. Moutakanni, H. V. Vo, M. Szafraniec,
+V. Khalidov, P. Fernandez, D. HAZIZA, F. Massa, A. El-Nouby,
+et al., “DINOv2: Learning robust visual features without supervision,”
+Transactions on Machine Learning Research, 2024.
+[21] Y. Wu, H. Konermann, E. Mededovic, P. Walter, and J. Stegmaier,
+“Dataset for cross-device and cross-subject consistency evaluation in
+visual fixation prediction,” in IEEE Dataport, 2025.
+[22] J. Engel, K. Somasundaram, M. Goesele, A. Sun, A. Gamino,
+A. Turner, A. Talattof, A. Yuan, B. Souti, B. Meredith, et al., “Project
+Aria: A new tool for egocentric multi-modal AI research,” arXiv
+preprint arXiv:2308.13561, 2023.
+[23] Z. Lv, N. Charron, P. Moulon, A. Gamino, C. Peng, C. Sweeney,
+E. Miller, H. Tang, J. Meissner, J. Dong, et al., “Aria everyday
+activities dataset,” arXiv preprint arXiv:2402.13349, 2024.
+[24] T. Judd, K. Ehinger, F. Durand, and A. Torralba, “Learning to predict
+where humans look,” in IEEE 12th International Conference on
+Computer Vision (ICCV), 2009, pp. 2106–2113.
+[25] E. Mededovic, Y. Wu, H. Konermann, M. Kopaczka, M. Schulz,
+R. Tolba, and J. Stegmaier, “Eye on the target: eye tracking meets
+rodent tracking,” 2025, under review.
+[26] T. Judd, F. Durand, and A. Torralba, “A benchmark of computational
+models of saliency to predict human fixations,” in MIT Technical
+Report, 2012.
+[27] N. Riche, M. Duvinage, M. Mancas, B. Gosselin, and T. Dutoit,
+“Saliency and human fixations: State-of-the-art and study of comparison metrics,” in Proceedings of the IEEE International Conference on
+Computer Vision (ICCV), 2013, pp. 1153–1160.
+[28] M. Kümmerer, T. S. A. Wallis, and M. Bethge, “Saliency benchmarking made easy: Separating models, maps and metrics,” in Proceedings
+of the European Conference on Computer Vision (ECCV), 2018, pp.
+702–717.
+[29] Z. Bylinskii, T. Judd, A. Oliva, A. Torralba, and F. Durand, “What
+do different evaluation metrics tell us about saliency models?” IEEE
+Transactions on Pattern Analysis and Machine Intelligence, vol. 41,
+no. 3, pp. 740–757, 2018.
+[30] B. W. Tatler, R. J. Baddeley, and I. D. Gilchrist, “Visual correlates of
+fixation selection: Effects of scale and time,” Vision Research, vol. 45,
+no. 5, pp. 643–659, 2005.
+[31] R. J. Peters, A. Iyer, L. Itti, and C. Koch, “Components of bottom-up
+gaze allocation in natural images,” Vision Research, vol. 45, no. 18,
+pp. 2397–2416, 2005.
+[32] M. Kümmerer, T. S. A. Wallis, and M. Bethge, “Information-theoretic
+model comparison unifies saliency metrics,” Proceedings of the National Academy of Sciences (PNAS), vol. 112, no. 52, pp. 16 054–
+16 059, 2015.
+[33] T. Jost, N. Ouerhani, R. Von Wartburg, R. Müri, and H. Hügli,
+“Assessing the contribution of color in visual attention,” Computer
+Vision and Image Understanding, vol. 100, no. 1-2, pp. 107–123, 2005.
+[34] K. He, X. Zhang, S. Ren, and J. Sun, “Deep residual learning for image
+recognition,” in Proceedings of the IEEE Conference on Computer
+Vision and Pattern Recognition (CVPR), 2016, pp. 770–778.
+[35] J. Canny, “A computational approach to edge detection,” IEEE Transactions on Pattern Analysis and Machine Intelligence, no. 6, pp. 679–
+698, 1986.
+[36] D. G. Lowe, “Object recognition from local scale-invariant features,”
+in Proceedings of the seventh IEEE International Conference on
+Computer Vision (ICCV), vol. 2, 1999, pp. 1150–1157.
+[37] A. Volokitin, M. Gygli, and X. Boix, “Predicting when saliency maps
+are accurate and eye fixations consistent,” in Proceedings of the IEEE
+Conference on Computer Vision and Pattern Recognition (CVPR),
+2016, pp. 544–552.
+[38] M. Jiang, S. Huang, J. Duan, and Q. Zhao, “Salicon: Saliency in
+context,” in Proceedings of the IEEE Conference on Computer Vision
+and Pattern Recognition (CVPR), 2015, pp. 1072–1080.
+
+

@@ -1,0 +1,35 @@
+# Source: https://eval.ai/api/challenges/challenge/603/
+# EvalAI challenge API JSON, converted to text. Fields: description, terms_and_conditions, submission_guidelines, evaluation_details.
+
+id: 603
+title: OpenEDS Sparse Semantic Segmentation Challenge
+short_description: Sparse Eye Segmentation Challenge
+start_date: 2020-04-11T00:00:00Z
+end_date: 2020-07-31T23:59:59Z
+is_active: False
+is_registration_open: True
+manual_participant_approval: False
+allowed_email_domains: []
+
+===== description =====
+Many eye-tracking solutions require accurate estimation of eye-features in 2d images, typically per-pixel segmentation of the key eye regions: the sclera, the iris, the pupil, and everything else (background). In order to be able to generalize to unseen eye images from a diverse population under different eye-states (fully-open, half-open, closed) and different make-up conditions, the training stage of a semantic segmentation network requires large-scale hand-annotated training data that is costly and time-taking. Fortunately, it’s easy to setup data-acquisition setup that captures medium-to-short duration (5-25 seconds) video sequences of eye-images and label a handful of images (
+ Accurate and generalizable semantic segmentation propagation through sequences leveraging temporal information. 
+
+ Learning and respecting the natural representation, including the geometry, of human eyes for temporal label propagation. 
+
+ Leveraging synthetic data generation if and where appropriate (ex. UnityEyes, NVGaze).
+
+Detailed information on the challenge and how to participate can be obtained from [link: https://research.fb.com/programs/openeds-2020-challenge] https://research.fb.com/programs/openeds-2020-challenge
+
+===== terms_and_conditions =====
+NO PURCHASE NECESSARY TO ENTER OR WIN A PRIZE IN THIS CONTEST. A PURCHASE WILL NOT INCREASE YOUR CHANCES OF WINNING. VOID WHERE PROHIBITED BY LAW. WINNER MAY BE REQUIRED TO EXECUTE PRIZE ACCEPTANCE DOCUMENTS AND RETURN THEM WITHIN FOURTEEN (14) DAYS FROM DATE OF ISSUANCE OF NOTIFICATION (OR OTHER SPECIFIED TIMEFRAME IN NOTIFICATION) OR PRIZE MAY BE FORFEITED (IN SPONSOR’S SOLE DISCRETION), AS MORE FULLY DETAILED BELOW. INTERNET ACCESS AND A VALID EMAIL ADDRESS ARE REQUIRED TO PARTICIPATE. TRAVEL TO GLASGOW, SCOTLAND BETWEEN AUGUST 23, 2020 AND AUGUST 28, 2020 IS REQUIRED TO RECEIVE A PRIZE IN THIS CONTEST. IT IS THE ENTRANT’S SOLE RESPONSIBILITY TO COMPLY WITH ALL TRAVEL REQUIREMENTS, WHICH MAY INCLUDE NECESSARY IDENTIFICATION (SUCH AS A PASSPORT) AT THE TIME OF TRAVEL, AND OBTAINING VISAS. SPONSOR WILL COVER TRAVEL EXPENSES, AS DETAILED BELOW. BY ENTERING THIS CONTEST, ENTRANT (DEFINED BELOW) AGREES THAT HIS/HER/ITS MODEL (DEFINED BELOW) WILL BE MADE AVAILABLE TO SPONSOR FOR USE FREE-OF-CHARGE THROUGHOUT THE CONTEST PERIOD AND WINNER VERIFICATION, AS DESCRIBED IN MORE DETAIL BELOW. BY ENTERING THIS CONTEST, EACH ENTRANT AGREES TO THESE OFFICIAL RULES (“TERMS”), WHICH ARE A CONTRACT, SO ENTRANTS SHALL READ THEM CAREFULLY BEFORE ENTERING. WITHOUT LIMITATION, THIS CONTRACT INCLUDES INDEMNITIES TO THE SPONSOR FROM THE ENTRANTS (i.e., A REQUIREMENT THAT THE ENTRANTS DEFEND AND/OR REIMBURSE SPONSOR FROM/FOR CERTAIN LOSSES) AND A LIMITATION OF ENTRANT’S RIGHTS AND REMEDIES. IN ADDITION, THESE TERMS INCLUDE THE RIGHT OF SPONSOR AFFILIATES (e.g. FACEBOOK, INC.) TO CONTACT ENTRANTS DIRECTLY. SPONSOR MAY BE RUNNING MORE THAN ONE PROMOTION DURING THE CONTEST PERIOD, EACH IS INDEPENDENT, AND ENTRY IN ONE DOES NOT AFFECT ANOTHER. The Official Rules are a binding contract that govern your use of OpenEDS and are linked below [link: https://research.fb.com/wp-content/uploads/2020/04/Final_Sparse_Semantic_Segmentation.pdf] https://research.fb.com/programs/openeds-2020-challenge
+
+===== submission_guidelines =====
+Submission guidelines are available at: [link: https://research.fb.com/programs/openeds-2020-challenge] https://research.fb.com/programs/openeds-2020-challenge
+
+===== evaluation_details =====
+The winning entry will be evaluated using the performance metric mean intercestion-over-union (mIoU) over all classes for the test-set.
+Details can be obtained from [link: https://research.fb.com/programs/openeds-2020-challenge] https://research.fb.com/programs/openeds-2020-challenge
+
+===== challenge phases (source: https://eval.ai/api/challenges/challenge/603/challenge_phase) =====
+phase 1280: Test Phase | start_date 2020-04-11T00:00:00Z | end_date 2020-07-31T23:59:59Z | is_active False | is_public True

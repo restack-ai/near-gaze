@@ -1,0 +1,16 @@
+Source: https://api.github.com/repos/ycdhqzhiai/Gaze-PFLD/issues/8 (+ /comments). Fetched 2026-12-02 with gh api.
+2025-04-22T03:51:02Z gitqinxinyu: TeyeD数据集官方给的链接失效了，可以分享一份已下好的链接地址吗？
+null
+
+-- 2025-11-11T07:42:42Z aixiaoxin0410: Same question, have you found the dataset yet
+
+-- 2025-11-20T09:36:29Z ycdhqzhiai: https://es-cloud.cs.uni-tuebingen.de/d/8e2ab8c3fdd444e1a135/?p=%2FTEyeDS&mode=list
+
+-- 2025-11-25T06:24:54Z aixiaoxin0410: > https://es-cloud.cs.uni-tuebingen.de/d/8e2ab8c3fdd444e1a135/?p=%2FTEyeDS&mode=list
+
+thank you.
+
+-- 2025-11-26T03:42:57Z aixiaoxin0410: > https://es-cloud.cs.uni-tuebingen.de/d/8e2ab8c3fdd444e1a135/?p=%2FTEyeDS&mode=list
+
+I downloaded it to the Windows side. Later, when I encountered issues, I changed the suffix numbers, but the extraction failed. What's going on here？
+

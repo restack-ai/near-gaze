@@ -1,0 +1,784 @@
+                                              Aria Digital Twin: A New Benchmark Dataset for Egocentric 3D Machine
+                                                                           Perception
+
+
+                                            Xiaqing Pan1 , Nicholas Charron1 , Yongqian Yang1 , Scott Peters1 , Thomas Whelan1 , Chen Kong1 ,
+                                                              Omkar Parkhi1 , Richard Newcombe1 , and Carl Yuheng Ren1
+                                                                                            1
+                                                                       Meta Reality Labs
+arXiv:2306.06362v2 [cs.CV] 13 Jun 2023
+
+
+
+
+                                           {xiaqingp, nickcharron, yongqian, scpeters, twhelan, chenk, omkar,
+                                                               newcombe, carlren}@meta.com
+
+
+
+                                                                 Abstract                               plications require the co-existence of the real-world space
+                                                                                                        and a virtual space along with a contextual awareness of
+                                             We introduce the Aria Digital Twin (ADT) - an egocen-      the real surroundings. Complete contextual awareness can-
+                                         tric dataset captured using Aria glasses with extensive ob-    not be achieved without a full and accurate 3D digitization
+                                         ject, environment, and human level ground truth. This ADT      of three fundamental elements in the real-world space: hu-
+                                         release contains 200 sequences of real-world activities con-   mans, objects and the environment. Every object and en-
+                                         ducted by Aria wearers in two real indoor scenes with 398      vironmental component, including lighting, room structure
+                                         object instances (324 stationary and 74 dynamic). Each         and layout, has to be precisely digitized to unlock consis-
+                                         sequence consists of: a) raw data of two monochrome cam-       tent rendering of the virtual space within the real world.
+                                         era streams, one RGB camera stream, two IMU streams; b)        Dynamic object motion needs to be tracked in 3D to up-
+                                         complete sensor calibration; c) ground truth data including    date the state of the space via physical interactions. The
+                                         continuous 6-degree-of-freedom (6DoF) poses of the Aria        state of the human wearing AR glasses should be estimated
+                                         devices, object 6DoF poses, 3D eye gaze vectors, 3D hu-        and intersected with the digital space to derive the interac-
+                                         man poses, 2D image segmentations, image depth maps;           tion in both physical and virtual spaces. Achieving all of
+                                         and d) photo-realistic synthetic renderings. To the best of    this requires solutions to a number of core problems such
+                                         our knowledge, there is no existing egocentric dataset with    as 3D object detection, human pose estimation, and scene
+                                         a level of accuracy, photo-realism and comprehensiveness       reconstruction, where data is the key component.
+                                         comparable to ADT. By contributing ADT to the research
+                                                                                                            Existing datasets that aim at progressing the field of AR
+                                         community, our mission is to set a new standard for evalu-
+                                                                                                        do not focus holistically on the problem space, but rather
+                                         ation in the egocentric machine perception domain, which
+                                                                                                        on specific sub-problems. A significant amount of progress
+                                         includes very challenging research problems such as 3D ob-
+                                                                                                        in large scale static scene datasets [7, 35, 6] has helped to
+                                         ject detection and tracking, scene reconstruction and un-
+                                                                                                        advance 3D scene understanding tasks such as static object
+                                         derstanding, sim-to-real learning, human pose prediction -
+                                                                                                        detection, scene reconstruction and room layout estimation.
+                                         while also inspiring new machine perception tasks for aug-
+                                                                                                        Although the photo-realism of these reconstructed scenes
+                                         mented reality (AR) applications. To kick start exploration
+                                                                                                        is continuously improving [36], these datasets lack the mo-
+                                         of the ADT research use cases, we evaluated several existing
+                                                                                                        tion of objects introduced by hand interactions that com-
+                                         state-of-the-art methods for object detection, segmentation
+                                                                                                        monly occur in egocentric AR scenarios. Object-centric
+                                         and image translation tasks that demonstrate the usefulness
+                                                                                                        datasets [1, 41] that include increasingly complex occlu-
+                                         of ADT as a benchmarking dataset.
+                                                                                                        sions between objects, also require that objects be station-
+                                                                                                        ary to facilitate the annotation process. Dynamic object
+                                         1. Introduction                                                datasets [11, 12, 15] capture hand-object interaction but
+                                                                                                        the data is captured in controlled, simplified environments.
+                                            Egocentric data has become increasingly important to        Egocentric human motion datasets [30, 44] capture 3D hu-
+                                         the machine perception community in the past several years     man poses with annotation of 3D joint positions but with-
+                                         due to the rapid emergence of AR applications. Such ap-        out the digitization of the environment. Most importantly,
+                    (a) Top-down rendering of two spaces with the apartment on the left and the office on the right.
+
+
+
+
+(b) 2D visualization of ground truth projected onto Aria camera sensors. From top to bottom: the RGB, the left monochrome, the right
+monochrome camera sensors. From left to right: raw sensor image; photo-realistic synthetic rendering; 3D bounding boxes (cyan for
+stationary and red for dynamic objects), 2D bounding boxes, segmentation masks for all object instances; depth map.
+
+
+                                           Figure 1: An overview of the ADT dataset.
+
+
+none of the discussed datasets leverage an AR-style sensing            without addressing the challenges in 3D space.
+device that captures the unique challenges with egocentric                The availability of egocentric data capture devices has
+data such as fast ego motion, sub-optimal viewpoint, low-              been surging in recent years, e.g., Vuzix Blade, Pupil Labs,
+power sensing hardware, etc. Although some egocentric                  ORDRO EP6, etc. Among them, the popularity of Aria
+datasets [13, 37, 10] have emerged recently, they present              glasses is quickly growing due to its standard glasses-like
+only either narrative annotation or 2D object annotation               form factor and the full egocentric sensor suite including,
+but not limited to, a red-green-blue (RGB) camera, two
+monochrome cameras, two eye tracking cameras and two
+inertial measurement units (IMUs) which allows users to
+tackle a broad spectrum of machine perception tasks in real-
+world activities. The availability of Aria data has been ac-
+celerated by the recent release of the Aria Pilot Dataset [28].
+   Motivated by the gap in holistic egocentric 3D data
+highlighted above, we have created the Aria Digital Twin
+(ADT) dataset to accelerate egocentric machine perception
+research for AR applications. This dataset offers 200 se-
+quences collected by Aria-wearers performing real-world
+activities in two realistic spaces - an apartment and an of-
+fice, with a combined total of 350 stationary and 50 dy-          Figure 2: Left: A snapshot of the data recording process in
+namic object instances. Compared to existing work, each           the apartment. Right: A 3D visualization of ground truth
+ADT sequence offers more complete and accurate ground             for object bounding boxes and the collector’s body skeleton
+truth data for the digital space including: device calibra-       in green with eye gaze shown in orange.
+tions, device and object 6-degree-of-freedom (6DoF) poses,
+human poses, eye gaze vectors, object segmentation, depth
+maps and photo-realistic synthetic images. Figure 1a shows        of 15 cluttered objects placed on a table top with mark-
+top-down renderings of two spaces, and Figure 1b shows a          ers. T-LESS [17] introduces the challenge of handling tex-
+2D visualization of all object ground truth projected onto        tureless objects in the 3D pose estimation problem. YCB-
+the Aria camera sensors. Figure 2 shows a snapshot im-            V [41] provides RGB-D videos of 21 stationary cluttered
+age of the data capturing process and a 3D rendering of the       objects by means of a semi-automatic annotation process.
+human ground truth data.                                          All of the above works ignore human interactions with ob-
+   To build this dataset, we reconstructed every object and       jects which limits their utility for many real-world AR prob-
+the entire environment of the two spaces in a metric, photo-      lems.
+realistic pipeline. We integrated a motion capture system             Another common type of dataset focuses on only dy-
+with the digitized space and precisely synchronized it with       namic object 3D poses. FPHA [11] provides both hand
+the Aria glasses to track objects and humans while record-        pose and 6DoF object pose annotation for 25 dynamic mov-
+ing egocentric data in a spatio-temporally aligned environ-       ing objects captured by a shoulder-mounted RGB-D sen-
+ment. We demonstrate the quality of the 3D reconstruction         sor. The object poses are coarsely estimated by a magnetic
+via a qualitative evaluation and the accuracy of the object       sensor placed close to the approximated center of mass.
+tracking via a novel quantitative evaluation. We performed        ECVA [12] and Ho-3D [15] offer 6DoF object pose annota-
+evaluations on several existing state-of-the-art methods for      tion for dynamic objects in a table mounted RGB-D sensing
+object detection, segmentation and image translation tasks        setup. TUD-L [18] contains only 3 dynamic objects with
+to demonstrate the usefulness of ADT when testing AR re-          semi-automatically annotated 6DoF pose. Although hand-
+lated machine perception algorithms. Our contribution is          object interaction and occlusion are provided, these datasets
+the establishment of a new standard for both the quality and      have a limited number of objects, and do not have head-
+comprehensiveness of digitized real-world indoor spaces to        mount capture devices, limiting their relevance to AR-based
+advance fundamental AR research by means of an exem-              machine perception. HOI4D [27] and H2O [21] presented
+plary dataset and methodology for the creation of such a          data captured by a head-mounted RGB-D sensor, annotated
+dataset.                                                          with 2D segmentation and 3D object pose. However, the
+                                                                  level of geometric accuracy for the scene and objects, which
+2. Related Work                                                   is reconstructed using low fidelity sensors, falls short of that
+   Several works have been published that only provide            provided in ADT. Additionally, the absence of static scene
+static object 3D poses. Objectron [1] contains object-            modeling and photo-realistic reconstruction prevents them
+centric short videos captured by mobile phones with 6DoF          from being used for many AR tasks that need to bridge the
+pose annotations over nine categories of objects for 3D ob-       real and virtual world gap.
+ject detection tasks. The objects remains stationary and              Many works summarized above completely omit discus-
+rapid movement of the camera is avoided. The BOP chal-            sion of how accurate their ground truth data may or may
+lenge [18] is composed of several datasets for 6DoF object        not be, and those that have made an attempt, usually use
+pose estimation. The LM [16] and LM-O [4] datasets pro-           subjective approaches, or approaches prone to human error
+vide 6DoF poses of objects in stationary scenes in the form       and variability. For example, Objectron [1] compares an-
+notations across different annotators to see how much vari-       scene.
+ability there is in the results. They also only present results
+run on a small set of the object types which means other
+objects may have very different variability in ground truth       3.1. Stationary Scene Digitization
+data. Ho-3D [15] does a similar validation procedure where
+they manually annotate point clouds from the RGB-D sen-
+                                                                     Room digitization: Taking the apartment as an exam-
+sors, but this is also prone to human subjectivity error as
+                                                                  ple, the physical space is first emptied and scanned using
+well as sensor error since RGB-D sensors have errors on
+                                                                  a high-resolution scanner - FARO Focus S-150. The gen-
+the order of centimeters.
+                                                                  erated point cloud is then converted to a triangular mesh
+    A number of egocentric video datasets have been re-
+                                                                  by fitting planes based on the room topology. The error
+cently released that capture realistic activities. EpicK-
+                                                                  of the meshing process is measured against the raw source
+itchen [8, 9] and Charades-Ego [34] record a wearer’s
+                                                                  point cloud using a closest-point-to-mesh distance metric,
+daily indoor activities and annotate the data with action
+                                                                  resulting in a total 50th and 80th percentile (P50 & P80)
+segments and 2D object bounding boxes. EGTEA [22]
+                                                                  error of 0.688mm and 4.68mm respectively. We also re-
+contains eye gaze attention in addition to activity anno-
+                                                                  construct Physically-Based Rendering (PBR) materials in-
+tation. Ego4D [13] builds a notably large dataset par-
+                                                                  cluding albedo, roughness and metallic maps. Albedo maps
+tially composed of audio, 3D meshes of the environment
+                                                                  are extracted via photogrammetric reconstruction. Rough-
+and eye gaze with multi-camera sensors. TREK-150 [10]
+                                                                  ness and metallic values are manually assigned to different
+and EgoTracks [37], focusing on hand-object interactions,
+                                                                  portions of the space based on material properties such as
+are composed of egocentric videos with objects annotated
+                                                                  metal, glasses, etc. Each light source in the scene is param-
+by their 2D bounding boxes. Annotation in each of the
+                                                                  eterized by intensity, shape and color, and is tuned man-
+above mentioned datasets are at 2D image level without
+                                                                  ually by taking diffuse and chrome spheres as references.
+any understanding of the 3D world. Other datasets such as
+                                                                  To make sure the reconstructed materials and lighting are
+EgoCap[30] and EgoGlass[44] are proposed to address the
+                                                                  accurate enough to deliver photo-realistic quality, we im-
+egocentric human pose estimation task. However, the com-
+                                                                  plement a fully digital rendering using Nvidia’s Omniverse
+plexity of the environment and interactions with objects are
+                                                                  path tracing software and iteratively tune all of the material
+ignored. Mo2Cap2 [42] and UnrealEgo [2] introduce envi-
+                                                                  and lighting parameters against a real photographic refer-
+ronment complexity but are generated synthetically.
+                                                                  ence frame as shown in Figure 3a and 3b.
+    Scene datasets such as SUN-RGB-D [35], ScanNet [7]
+and Matterport3D [6], provide reconstructions of large scale         Object Digitization: The geometry of each object is ac-
+real indoor scenes. Videos of these scenes are typically          quired using the ATOS 5 Bluelight 3D scanner, which pro-
+recorded using RGB-D cameras. The videos are annotated            vides geometry data to an industrial standard for manufac-
+with 2D segmentation, 3D object bounding boxes and se-            turing. The material is reconstructed through a photogram-
+mantic scene information. Although they provide scene             metry process, similar to the room digitization process, but
+level ground truth, all objects in the scenes are static and      in a photo booth setup consisting of a turn table, four LED
+the capturing device is not egocentric. Their scene digitiza-     panels and three Canon 5D Mark IV cameras with cross-
+tion is also not optimized against reality and hence does not     polarization used to eliminate specularity of the material.
+meet the photo-realism bar. This limits the utility of these      Also similar to the room digitization process, we setup a
+datasets in training systems for the real world. Replica [36]     real-vs-synthetic comparison to tune the material of the ob-
+significantly improves on the reconstruction quality aspect       ject to match the real photo as shown in Figure 3c and 3d.
+but is once again not egocentric. Synthetic scene datasets
+such as HyperSim [31] and Openrooms [24] gather high-                Layout Digitization: After gathering the 3D models for
+quality 3D models online and fine-tune the models in post-        the room and objects, we physically furnished the space and
+processing to create visually convincing scenes. They do          set large furniture pieces to be stationary objects as they
+not have a real-world counterpart recordings so the gap be-       are not typically moved in day-to-day real-world scenarios.
+tween simulated and real data remains. Furthermore, the           We then perform a new FARO scan of the fully furnished
+lack of egocentric data in these spaces does not allow re-        space, initialize the 6DoF objects poses by manually plac-
+searchers to use these for solving AR tasks.                      ing the 3D models into the point cloud and use Iterative
+                                                                  Closest Point (ICP) [33] to optimize the geometry align-
+3. Dataset Generation Methodology                                 ment. Similar to the room digitization process, we mon-
+                                                                  itored the quality using the closest-point-to-mesh distance
+   Our dataset generation procedure starts by creating a sta-     metric and achieved 4.67mm at P50 and 20.51mm at P80
+tionary, photo-realistic digital scene followed by enabling       representing the combined geometrical error from object
+the tracking of Aria glasses, objects and humans within the       digital models and the layout for the entire scene.
+                                                                 the Optitrack’s frame, FOT , is represented as TOT ORBk 1 .
+                                                                 For an object k, our goal is to calculate TS OMk ex-
+                                                                 pressed in Eqn. 1, where FOM is the object model’s frame
+                                                                 set during scene digitization. To calculate the pose be-
+                                                                 tween each dynamic object’s RB frame and its model frame
+                                                                 (TORBk OMk ), we scan each object twice, one with markers
+                                                                 installed and the other without. We then register two gen-
+  (a) Real photo of a room.        (b) Rendering of a room.
+                                                                 erated meshes using point-set registration. To convert coor-
+                                                                 dinates in FO T to FS , we create a scene RB for each ADT
+                                                                 space by installing markers on the walls, followed by com-
+                                                                 putation of TS OT by aligning the scan-extracted 3D marker
+                                                                 positions to the Optitrack measured scene RB points using
+                                                                 a point-set registration method similar to ICP [33].
+
+
+                                                                        TS OMk =TS OT × TOT ORBk × TORBk OMk                          (1)
+
+                                                                     Aria Device Pose: Similar to the dynamic object pose
+                                                                 generation process, we use Optitrack to track each Aria de-
+(c) Real photo of a birdhouse.   (d) Rendering of a birdhouse.   vice’s RB frame, FARB , relative to FOT , and then com-
+                                                                 pute the pose of Aria’s device frame, FD , relative to the FS
+Figure 3: Real photos and their synthetic counterparts used
+                                                                 (TS ARB). We start with estimating the SE(3) transform
+to optimize the empty room digitization and individual ob-
+                                                                 from one IMU frame, FAI0 , to FARB (TARB AI0 ). This
+ject digitizations.
+                                                                 is estimated by collecting a dataset where we excited the
+                                                                 device about all 6DoF for approximately one minute while
+                                                                 Optitrack is tracking the RB. We fit the IMU data to a trajec-
+3.2. Pose Generation                                             tory, and solve for the TARB AI0 that best aligns this IMU
+                                                                 trajectory to Optitrack’s measured Aria RB trajectory. We
+    We track 3D poses of three dynamic components in an          further calibrate each Aria’s extrinsics and intrinsics includ-
+ADT space: objects, Aria glasses and human (Aria wear-           ing: 1) SE(3) transforms between all sensor frames and the
+ers). All of them are expressed in a single Scene frame          device frame, 2) calibrated camera models using Kannala
+of reference for all sequences captured in the same ADT          Brandt [38] and fisheye radial-tangental thin prism [40] pa-
+space, namely, FS . This allows us to plot object, device and    rameterizations, and 3) calibrated linear rectification mod-
+human poses from multiple captures collected at different        els for both accelerometers and gyroscopes.
+time frames or across different devices, in the same coor-
+dinate space. For simplicity, we make FS the same frame
+of reference as the one used in the stationary scene digi-                 TS AI0 =TS OT × TOT ARB × TARB AI0                         (2)
+tization process explained above so the 3D poses for sta-
+tionary objects are determined without an additional con-           Equally important to device calibration is Optitrack-Aria
+version. Figure 4 illustrates an example configuration with      time synchronization. We employ a continuous synchro-
+one dynamic object (drawn as a cube), one Aria device and        nization strategy based on the Society of Motion Picture
+two example Optitrack cameras. Figure 4 also shows all           and Television Engineer’s SMPTE timecode, a widely used
+the relevant frames of reference in a single ADT space, as       standard for synchronized timing between audio and video
+well as the system measurements used to provide the final        captures in the motion pictures industry. Our timecode solu-
+pose estimates. Note that since the final data contains all      tion uses a set of UltraSync One devices made by Timecode
+poses relative to the Scene frame, all Optitrack frames are      Systems which synchronizes our Optitrack machine to all
+removed from the final data. Our pose generation process         Aria devices, achieving a measured average accuracy of less
+relies on the Optitrack motion capture system, which pro-        than 10 microseconds according to our own Aria-Optitrack
+vides high rate sub-millimeter level precision poses [3], to     specific tests.
+track dynamic object and Aria poses.                                Human Pose: To track a person during data collec-
+    Dynamic Object Pose: Each object k, tracked by Opti-         tion, we use the Biomechanic57 template provided by Op-
+track, has its own coordinate frame that defines the rigid           1T
+                                                                       B A is a special Euclidean group (SE(3)) transformation matrix that
+body (RB) of that object. A RB is created by a set of            transforms coordinate frame A to coordinate frame B, expressed in frame
+markers rigidly attached to the object and its 3D pose in        B.
+                                                                                                                 −1
+                                                                                epk,j = T̂Cj OMk × [TCj OMk ]                 (4)
+                                                                      In Eqns. 3 & 4, T̂Cj OMk is known from Eqns. 1 & 2,
+                                                                   therefore the only unknowns are the true object poses
+                                                                   TCj OMk . To compute the true object poses relative to Aria
+                                                                   images, we propose labeling Optitrack markers in Aria im-
+                                                                   ages, and finding the object pose that minimises reprojec-
+                                                                   tion error between estimated marker projections and labeled
+                                                                   pixels. Since we have precise measurements of the object
+                                                                   pose from the ground truth results, we can create a non-
+                                                                   linear optimizer initialized with values close to the true val-
+                                                                   ues to ensure a high likelihood of convergence to a global
+                                                                   minimum. We therefore define our objective function, Φ,
+                                                                   as shown in Eqn. 5, where Udi is a 2 × 1 vector of labeled
+                                                                   marker pixels. We minimize Φ to solve for the object pose
+          Figure 4: ADT Scene System Diagram.                      using a Levenberg-Marquardt optimizer with a Huber Loss
+                                                                   function. Eqn. 5 shows the objective function for object k,
+                                                                   camera j, and at a specific Aria frame time.
+titrack’s Motive software which estimates the human skele-
+ton using a set of markers placed at specific locations on the                              I
+body. We output the human joints estimated by Motive, as
+                                                                                            X
+                                                                                                                      i
+                                                                   ΦCj ,OMk (TCj OMk ) =          [Udi − π(TCj OMk × POMk
+                                                                                                                          , κ)]
+well as the raw marker positions for researchers to perform                                 i=1
+their own body pose estimation. We also use the raw marker                                                                     (5)
+positions to compute 3D body meshes using our proprietary             Results: The validation dataset consists of a recording
+software.                                                          for each dynamic object used in ADT. To minimize sources
+                                                                   of error due to marker labeling in our proposed validation
+3.3. System Accuracy                                               methodology, we hold the objects within arms length of
+   We propose a novel evaluation pipeline for measuring            Aria during data capture. Since all pose data is captured
+the total system error in our 3D object pose ground truth          from Optitrack cameras, the system error is independent of
+data generation system. We argue that this proof of fidelity       the object distance away from the camera, therefore collect-
+significantly improves the value of our dataset as it gives        ing validation data of far away objects would provide no
+researchers, for the first time, additional signal as to the ex-   additional benefit. We collect such validation sequences in
+pected performance of their algorithms built off our data.         both ADT spaces, with multiple Aria devices, where the
+   Methodology: Since object ground truth data in ADT is           Aria and the objects are both moving at similar rates as
+correlated to Aria images, we propose to quantify the ob-          would be expected in the regular dataset releases. We then
+ject pose error, ep , and the reprojection error, er of objects    run approximately 10 frames of each object through our val-
+within view of any of the Aria images. Eqn. 3 describes the        idation pipeline. Table 1 shows a summary of the final sys-
+reprojection error of an ith point from object k projected         tem accuracy results. The results show average errors of
+into the image plane of camera j using the object pose and         6.78 pixels (measured with Aria RGB images at 1408x1408
+calibrated camera model. We denote T̂ as the measured ob-          resolution, 110 deg field of view), 1.29 deg and 6.83 mm for
+ject pose, T as the true object pose, π as the camera projec-      the measured reprojection error, rotation error, and transla-
+tion model which maps R3 →    − R2 , κ as the calibrated intrin-   tion error, respectively. It is important to note that measured
+sic parameters, and finally POMi
+                                     is the position of marker i   reprojection error is larger than should be expected for reg-
+                                   k
+expressed in the model frame of object k. Eqn. 4 describes         ular datasets since we only extract measurements when the
+the pose error for each k th object in each camera j. Since        object is close to the Aria camera, resulting in a higher than
+ep in Eqn. 4 is an SE(3) transformation between the true and       average reprojection error in pixel units. We also include
+measured frames, we extract the translation and rotation er-       the resulting optimized reprojection error, which is the re-
+rors as scalar values using the L2 norm of the translation         projection error after optimizing for the real object pose to
+and the magnitude of the angle value from an Axis-Angle            prove that our methodology generates accurate real poses.
+rotation representation.                                           3.4. Data Annotations
+                                                                      In this section, we will describe how the remaining
+                        i
+ erk,j,i = π(T̂Cj OMk ×POMk
+                            , κ)−π(T̂Cj OMk ×pi , κ) (3)           ground truth data is derived from the raw Aria sensor data
+                Measured          Optimized          Rot       Trans
+                Proj[pixel]       Proj[pixel]       [deg]      [mm]
+ Average           6.78              0.56            1.29       6.83
+ Median            6.00              0.46            0.91       5.18
+
+ Table 1: System accuracy results for all dynamic objects.
+
+
+and digital scene models along with the poses of 3D objects,
+                                                                                Figure 5: Occlusion between the chair and the table is ac-
+Aria glasses and human bodies.
+                                                                                counted for in the ground truth segmentation and 2D bound-
+   As described in Section 3.2, for every frame captured
+                                                                                ing box.
+by the Aria device we have the poses of all objects as well
+as the cameras and wearer within the scene. Coupled with
+the calibration parameters, this completes a full generative
+model that can be used to render a fully synthetic equivalent
+for every captured frame, as shown in Figure 3. We leverage
+a custom shader2 that instead of rendering object texture,
+renders the unique object integer IDs and metric depth per-
+pixel, for per-frame instance-level segmentation and depth
+respectively. We then directly calculate the 2D axis-aligned
+bounding boxes of each object instance in each image based
+on the segmentation image from the above process. This
+process results in ground truth 2D segmentations, depth
+maps, and 2D bounding boxes for each image frame. The
+dynamic object-to-object occlusion is automatically taken
+care of in this process. Figure 5 shows an example of such                      Figure 6: Number of unique object instances for the top 15
+cases. We also apply the same process to human-to-object                        categories following the COCO definition.
+occlusion cases using the approximated body mesh.
+   Furthermore, we provide eye gaze estimates using Aria
+eye tracking camera images collected at a rate of 30Hz.                                                  AP-box     AP-Mask
+Each pair of eye tracking images is processed using our pro-                                    FPN       21.36      19.81
+prietary eye tracking software to produce a per frame gaze                                     VIT-B      11.42      11.64
+direction vector. We then compute the ray depth by finding
+the intersection with the scene objects.                                        Table 2: AP-box and AP-Mask (in %) for the 2D object
+                                                                                detection and image segmentation tasks on the ADT dataset.
+4. Dataset Content
+    The ADT dataset was recorded in two spaces: an apart-
+ment and an office environment. The apartment is com-                           in these two spaces under the envisaged setting and selected
+posed of a living room, kitchen, dining room and bedroom,                       appropriate objects for these activities. Each object is anno-
+whereas the office space is a single room with very minimal                     tated with its category. The histogram of the top 15 object
+office furniture. The apartment has 281 unique stationary                       categories is shown in Figure 6 following the category defi-
+objects and the office room has 15 unique stationary objects.                   nition from the COCO [26] dataset.
+Given some objects have multiple instances that may differ                          We release 200 sequences in total with 150 sequences
+slightly, the apartment has a total of 324 stationary object                    in the apartment and 50 sequences in the office room. We
+instances and the office room has 20 stationary object in-                      designed 5 single-person activities and 3 dual-person activ-
+stances. In addition, there are 74 single-instance dynamic                      ities in the apartment. The single-person activities are room
+objects shared between two spaces.                                              decoration, meal preparation, work, object examination and
+    Strong emphasis was put on the realness of the ADT                          room cleaning. The dual-person activities include party-
+spaces and the diversity of objects so that we could collect                    ing, room cleaning and dining table cleaning. Every activ-
+data in plausible real-life scenarios instead of contrived lab-                 ity has 10 to 50 sequences which captures an abundance of
+oratory situations. We generated a list of common activities                    variation in the collectors’ motion and object interactions.
+    2 A shader is a small program that runs per-pixel during a typical graph-   For the office dataset, we include object examination as the
+ics rasterization routine.                                                      single-person activity.
+5. Benchmarking                                                                      chair     bed     table    fridge    sofa
+                                                                    Cube R-CNN        3.72    2.947    2.796    2.601    1.252
+   Having created a richly annotated dataset, we perform
+                                                                      Total3D        0.847    0.630    2.228    0.048    1.298
+an evaluation of various state-of-the-art methods for AR re-
+lated tasks including 2D object detection, 2D image seg-
+mentation, 3D object detection and image to image transla-         Table 3: AP (in %) of top 5 categories for the 3D object
+tion. With these experiments, we show that our dataset is          detection task.
+well suited for evaluating important perception tasks while
+also aiming at inspiring new machine perception use cases.                                PSNR ↑      SSIM ↑     LPIPS ↓
+                                                                        SyntheticADT      16.383       0.456      0.270
+5.1. 2D Object Detection and Image Segmentation
+                                                                           Pix2Pix        23.442       0.674      0.162
+    We select two state-of-the-art methods based on their                   TSIT          21.885       0.617      0.161
+performance on the MS-COCO [26] and LVIS [14]                               LDM           24.218       0.660      0.126
+datasets: the Feature Pyramid Network (FPN) [25], a
+seminal work using hierarchical backbones; and the VIT-
+Det [23], a transformer-based non-hierarchical backbone               Table 4: Image-to-Image translation benchmarking.
+framework. Both methods are tested on rectified Aria RGB
+images to maintain the consistency with their models pre-
+trained on MS-COCO. To perform the evaluation, we map
+ADT objects into relevant categories in the MS-COCO tax-
+onomy. We adopt the box average precision (AP-Box)
+and mask average precision (AP-Mask) defined in COCO
+evaluation protocol [26]. We aggregate the results for
+all frames in each sequence and then average them across
+all ADT sequences. The evaluation results, shown in Ta-
+                                                                   Figure 7: An example of the domain transfer task. From left
+ble 2, highlight the domain gap between models trained
+                                                                   to right: synthetic RGB (source), LDM, real RGB (target).
+on MS-COCO, a popular large-scale training dataset, and
+real world egocentric data present in the ADT. This poor
+performance may be attributed to the fast ego motion and           5.3. Image to Image Translation
+sub-optimal viewpoint in the ADT data, which was also ob-
+served by TREK-150 [10] for the 2D object tracking task               Given our capability of rendering a synthetic twin for
+on egocentric videos.                                              each ADT sequence, we explore the opportunity of clos-
+                                                                   ing the synthetic-to-real domain gap using image to image
+5.2. 3D Object Detection                                           translation methods. We use ADT synthetic-real paired im-
+   We evaluate two state-of-the-art 3D object detection            ages to train four state-of-the-art methods; Pix2Pix [19],
+methods, Total3D [29] and Cube R-CNN [5], pre-trained              TSIT [20], and LDM [32]. The methods are trained on
+on ScanNet [7] and Omni3D [5], respectively. Both meth-            43 sequences and evaluated on 102 unseen sequences. We
+ods are tested on rectified Aria RGB images similar to the         benchmark the synthetic to real image translation perfor-
+tasks in Section 5.1. Since Total3D requires 2D bounding           mance by quantifying pixel-level distance with peak signal-
+box input, we select MaskRCNN as its 2D detector for a             to-noise ratio (PSNR), structural similarity (SSIM) [39]
+fair comparison. Similar to Omni3D, we adopt average pre-          metrics, and a perceptual-level distance metric with the per-
+cision (AP) as the metric. We compute the AP across all            ceptual similarity metric (LPIPS) [43]. Results are pre-
+sequences covering 7 object categories3 and 1.6 million GT         sented in Table 4, while Figure 7 shows the qualitative re-
+3D bounding boxes in total, with a confidence threshold of         sults of an example frame.
+0.2 and IoU threshold at 0.25. The AP numbers of the top
+five categories are reported in Table 3. The results indicate      6. Conclusion
+the similar challenges to the tasks in Section 5.1. Addition-
+                                                                       We introduced ADT, the most comprehensive egocen-
+ally, we observe that the monocular sensor input, required
+                                                                   tric dataset available to date. ADT includes 200 sequences
+by both Total3D and Cube R-CNN, often yield wrong depth
+                                                                   captured with the sensor-rich Aria glasses in two fully dig-
+for object 3D poses that can be potentially improved by us-
+                                                                   itized spaces: an apartment and an office. We described the
+ing Aria’s multi-camera sensors.
+                                                                   state-of-the-art digitization process used to achieve photo-
+    3 The common categories between COCO2017, NYU and Omni3D are   realism allowing for synthetic-real twins of each sequence.
+television, book, refrigerator, sofa, bed, chair, table.           We described the precise ground truth generation procedure
+for object/Aria 6DoF poses, human poses and eye gazing,                pipeline and challenges for epic-kitchens-100. International
+with an in-depth analysis of the total system accuracy. We             Journal of Computer Vision (IJCV), 130:33–55, 2022.
+then demonstrated the usefulness of the dataset by bench-         [10] Matteo Dunnhofer, Antonino Furnari, Giovanni Maria
+marking important AR-related machine perception tasks in-              Farinella, and Christian Micheloni. Visual object tracking
+cluding object detection, segmentation, and image transla-             in first person vision. International Journal of Computer Vi-
+                                                                       sion (IJCV), 2022.
+tion. Overall, ADT pushes the boundaries of high quality,
+                                                                  [11] Guillermo Garcia-Hernando, Shanxin Yuan, Seungryul
+comprehensive egocentric datasets, unlocking new research
+                                                                       Baek, and Tae-Kyun Kim. First-person hand action bench-
+opportunities for the community that would not have been               mark with rgb-d videos and 3d hand pose annotations. In
+possible previously.                                                   Proceedings of the IEEE conference on computer vision and
+                                                                       pattern recognition, pages 409–419, 2018.
+References                                                        [12] Mathieu Garon, Denis Laurendeau, and Jean-François
+                                                                       Lalonde. A framework for evaluating 6-dof object trackers.
+ [1] Adel Ahmadyan, Liangkai Zhang, Artsiom Ablavatski, Jian-
+                                                                       In Proceedings of the European Conference on Computer Vi-
+     ing Wei, and Matthias Grundmann. Objectron: A large scale
+                                                                       sion (ECCV), pages 582–597, 2018.
+     dataset of object-centric videos in the wild with pose an-
+                                                                  [13] Kristen Grauman, Andrew Westbury, Eugene Byrne,
+     notations. In Proceedings of the IEEE/CVF conference on
+                                                                       Zachary Chavis, Antonino Furnari, Rohit Girdhar, Jackson
+     computer vision and pattern recognition, pages 7822–7831,
+                                                                       Hamburger, Hao Jiang, Miao Liu, Xingyu Liu, et al. Ego4d:
+     2021.
+                                                                       Around the world in 3,000 hours of egocentric video. In Pro-
+ [2] Hiroyasu Akada, Jian Wang, Soshi Shimada, Masaki Taka-
+                                                                       ceedings of the IEEE/CVF Conference on Computer Vision
+     hashi, Christian Theobalt, and Vladislav Golyanik. Un-
+                                                                       and Pattern Recognition, pages 18995–19012, 2022.
+     realego: A new dataset for robust egocentric 3d human mo-
+                                                                  [14] Agrim Gupta, Piotr Dollar, and Ross Girshick. Lvis: A
+     tion capture. In European Conference on Computer Vision
+                                                                       dataset for large vocabulary instance segmentation. In Pro-
+     (ECCV), 2022.
+                                                                       ceedings of the IEEE/CVF conference on computer vision
+ [3] Alexander M Aurand, Jonathan S Dufour, and William S              and pattern recognition, pages 5356–5364, 2019.
+     Marras. Accuracy map of an optical motion capture sys-       [15] Shreyas Hampali, Mahdi Rad, Markus Oberweger, and Vin-
+     tem with 42 or 21 cameras in a large measurement volume.          cent Lepetit. Honnotate: A method for 3d annotation of hand
+     Journal of biomechanics, 58:237–240, 2017.                        and object poses. In Proceedings of the IEEE/CVF con-
+ [4] Eric Brachmann, Alexander Krull, Frank Michel, Stefan             ference on computer vision and pattern recognition, pages
+     Gumhold, Jamie Shotton, and Carsten Rother. Learning              3196–3206, 2020.
+     6d object pose estimation using 3d object coordinates. In    [16] Stefan Hinterstoisser, Vincent Lepetit, Slobodan Ilic, Ste-
+     Computer Vision–ECCV 2014: 13th European Conference,              fan Holzer, Gary Bradski, Kurt Konolige, and Nassir Navab.
+     Zurich, Switzerland, September 6-12, 2014, Proceedings,           Model based training, detection and pose estimation of
+     Part II 13, pages 536–551. Springer, 2014.                        texture-less 3d objects in heavily cluttered scenes. In Com-
+ [5] Garrick Brazil, Julian Straub, Nikhila Ravi, Justin John-         puter Vision–ACCV 2012: 11th Asian Conference on Com-
+     son, and Georgia Gkioxari. Omni3D: A large bench-                 puter Vision, Daejeon, Korea, November 5-9, 2012, Revised
+     mark and model for 3D object detection in the wild.               Selected Papers, Part I 11, pages 548–562. Springer, 2013.
+     arXiv:2207.10660, 2022.                                      [17] Tomáš Hodan, Pavel Haluza, Štepán Obdržálek, Jiri Matas,
+ [6] Angel Chang, Angela Dai, Thomas Funkhouser, Maciej Hal-           Manolis Lourakis, and Xenophon Zabulis. T-less: An rgb-
+     ber, Matthias Niessner, Manolis Savva, Shuran Song, Andy          d dataset for 6d pose estimation of texture-less objects. In
+     Zeng, and Yinda Zhang. Matterport3d: Learning from rgb-           2017 IEEE Winter Conference on Applications of Computer
+     d data in indoor environments. International Conference on        Vision (WACV), pages 880–888. IEEE, 2017.
+     3D Vision (3DV), 2017.                                       [18] Tomáš Hodaň, Frank Michel, Eric Brachmann, Wadim Kehl,
+ [7] Angela Dai, Angel X. Chang, Manolis Savva, Maciej Hal-            Anders Glent Buch, Dirk Kraft, Bertram Drost, Joel Vidal,
+     ber, Thomas Funkhouser, and Matthias Nießner. Scannet:            Stephan Ihrke, Xenophon Zabulis, Caner Sahin, Fabian Man-
+     Richly-annotated 3d reconstructions of indoor scenes. In          hardt, Federico Tombari, Tae-Kyun Kim, Jiřı́ Matas, and
+     Proc. Computer Vision and Pattern Recognition (CVPR),             Carsten Rother. BOP: Benchmark for 6D object pose esti-
+     IEEE, 2017.                                                       mation. European Conference on Computer Vision (ECCV),
+ [8] Dima Damen, Hazel Doughty, Giovanni Maria Farinella,              2018.
+     Sanja Fidler, Antonino Furnari, Evangelos Kazakos, Da-       [19] Phillip Isola, Jun-Yan Zhu, Tinghui Zhou, and Alexei A
+     vide Moltisanti, Jonathan Munro, Toby Perrett, Will Price,        Efros. Image-to-image translation with conditional adver-
+     and Michael Wray. Scaling egocentric vision: The epic-            sarial networks. CVPR, 2017.
+     kitchens dataset. In European Conference on Computer Vi-     [20] Liming Jiang, Changxu Zhang, Mingyang Huang, Chunxiao
+     sion (ECCV), 2018.                                                Liu, Jianping Shi, and Chen Change Loy. TSIT: A simple
+ [9] Dima Damen, Hazel Doughty, Giovanni Maria Farinella,              and versatile framework for image-to-image translation. In
+     Antonino Furnari, Jian Ma, Evangelos Kazakos, Davide              ECCV, 2020.
+     Moltisanti, Jonathan Munro, Toby Perrett, Will Price, and    [21] Taein Kwon, Bugra Tekin, Jan Stühmer, Federica Bogo,
+     Michael Wray. Rescaling egocentric vision: Collection,            and Marc Pollefeys. H2o: Two hands manipulating objects
+     for first person interaction recognition. In Proceedings of         synthesis with latent diffusion models. In Proceedings of
+     the IEEE/CVF International Conference on Computer Vision            the IEEE/CVF Conference on Computer Vision and Pattern
+     (ICCV), pages 10138–10148, October 2021.                            Recognition, pages 10684–10695, 2022.
+[22] Yin Li, Miao Liu, and Jame Rehg. In the eye of the beholder:   [33] Aleksandr Segal, Dirk Haehnel, and Sebastian Thrun.
+     Gaze and actions in first person video. IEEE Transactions on        Generalized-icp. In Robotics: science and systems, vol-
+     Pattern Analysis and Machine Intelligence, 2021.                    ume 2, page 435. Seattle, WA, 2009.
+[23] Yanghao Li, Hanzi Mao, Ross Girshick, and Kaiming He.          [34] Gunnar A. Sigurdsson, Abhinav Kumar Gupta, Cordelia
+     Exploring plain vision transformer backbones for object de-         Schmid, Ali Farhadi, and Alahari Karteek. Actor and ob-
+     tection. In ECCV, 2022.                                             server: Joint modeling of first and third-person videos.
+[24] Zhengqin Li, Ting-Wei Yu, Shen Sang, Sarah Wang, Meng               2018 IEEE/CVF Conference on Computer Vision and Pat-
+     Song, Yuhan Liu, Yu-Ying Yeh, Rui Zhu, Nitesh Gun-                  tern Recognition, pages 7396–7404, 2018.
+     davarapu, Jia Shi, et al. Openrooms: An end-to-end open        [35] Shuran Song, Samuel P. Lichtenberg, and Jianxiong Xiao.
+     framework for photorealistic indoor scene datasets. arXiv           Sun rgb-d: A rgb-d scene understanding benchmark suite.
+     preprint arXiv:2007.12868, 2020.                                    In 2015 IEEE Conference on Computer Vision and Pattern
+[25] Tsung-Yi Lin, Piotr Dollár, Ross Girshick, Kaiming He,             Recognition (CVPR), pages 567–576, 2015.
+     Bharath Hariharan, and Serge Belongie. Feature pyramid         [36] Julian Straub, Thomas Whelan, Lingni Ma, Yufan Chen, Erik
+     networks for object detection. In ECCV, 2017.                       Wijmans, Simon Green, Jakob J. Engel, Raul Mur-Artal,
+[26] Tsung-Yi Lin, Michael Maire, Serge Belongie, James Hays,            Carl Ren, Shobhit Verma, Anton Clarkson, Mingfei Yan,
+     Pietro Perona, Deva Ramanan, Piotr Dollár, and C Lawrence          Brian Budge, Yajie Yan, Xiaqing Pan, June Yon, Yuyang
+     Zitnick. Microsoft coco: Common objects in context. In              Zou, Kimberly Leon, Nigel Carter, Jesus Briales, Tyler
+     Computer Vision–ECCV 2014: 13th European Conference,                Gillingham, Elias Mueggler, Luis Pesqueira, Manolis Savva,
+     Zurich, Switzerland, September 6-12, 2014, Proceedings,             Dhruv Batra, Hauke M. Strasdat, Renzo De Nardi, Michael
+     Part V 13, pages 740–755. Springer, 2014.                           Goesele, Steven Lovegrove, and Richard Newcombe. The
+[27] Yunze Liu, Yun Liu, Che Jiang, Kangbo Lyu, Weikang Wan,             Replica dataset: A digital replica of indoor spaces. arXiv
+     Hao Shen, Boqiang Liang, Zhoujie Fu, He Wang, and Li Yi.            preprint arXiv:1906.05797, 2019.
+     Hoi4d: A 4d egocentric dataset for category-level human-       [37] Hao Tang, Kevin Liang, Kristen Grauman, Matt Feiszli, and
+     object interaction. In Proceedings of the IEEE/CVF Con-             Weiyao Wang. Egotracks: A long-term egocentric visual
+     ference on Computer Vision and Pattern Recognition, pages           object tracking dataset. arXiv preprint arXiv:2301.03213,
+     21013–21022, 2022.                                                  2023.
+[28] Zhaoyang Lv, Edward Miller, Jeff Meissner, Luis Pesqueira,     [38] Vladyslav Usenko, Nikolaus Demmel, and Daniel Cremers.
+     Chris Sweeney, Jing Dong, Lingni Ma, Pratik Patel, Pierre           The double sphere camera model. In 2018 International
+     Moulon, Kiran Somasundaram, Omkar Parkhi, Yuyang                    Conference on 3D Vision (3DV), pages 552–560. IEEE,
+     Zou, Nikhil Raina, Steve Saarinen, Yusuf M Mansour, Po-             2018.
+     Kang Huang, Zijian Wang, Anton Troynikov, Raul Mur             [39] Zhou Wang, Alan C Bovik, Hamid R Sheikh, and Eero P Si-
+     Artal, Daniel DeTone, Daniel Barnes, Elizabeth Argall,              moncelli. Image quality assessment: from error visibility to
+     Andrey Lobanovskiy, David Jaeyun Kim, Philippe Bout-                structural similarity. IEEE transactions on image processing,
+     tefroy, Julian Straub, Jakob Julian Engel, Prince Gupta,            13(4):600–612, 2004.
+     Mingfei Yan, Renzo De Nardi, and Richard Newcombe.             [40] Juyang Weng, Paul Cohen, Marc Herniou, et al. Camera
+     Aria pilot dataset. https://about.facebook.com/                     calibration with distortion models and accuracy evaluation.
+     realitylabs/projectaria/datasets, 2022.                             IEEE Transactions on pattern analysis and machine intelli-
+[29] Yinyu Nie, Xiaoguang Han, Shihui Guo, Yujian Zheng, Jian            gence, 14(10):965–980, 1992.
+     Chang, and Jian Jun Zhang. Total3dunderstanding: Joint lay-    [41] Yu Xiang, Tanner Schmidt, Venkatraman Narayanan, and
+     out, object pose and mesh reconstruction for indoor scenes          Dieter Fox. Posecnn: A convolutional neural network for
+     from a single image. In Proceedings of the IEEE/CVF                 6d object pose estimation in cluttered scenes. arXiv preprint
+     Conference on Computer Vision and Pattern Recognition               arXiv:1711.00199, 2017.
+     (CVPR), June 2020.                                             [42] Weipeng Xu, Avishek Chatterjee, Michael Zollhoefer, Helge
+[30] Helge Rhodin, Christian Richardt, Dan Casas, Eldar Insafut-         Rhodin, Pascal Fua, Hans-Peter Seidel, and Christian
+     dinov, Mohammad Shafiei, Hans-Peter Seidel, Bernt Schiele,          Theobalt. Mo 2 cap 2: Real-time mobile 3d motion cap-
+     and Christian Theobalt. Egocap: egocentric marker-less mo-          ture with a cap-mounted fisheye camera. IEEE transactions
+     tion capture with two fisheye cameras. ACM Transactions on          on visualization and computer graphics, 25(5):2093–2101,
+     Graphics (TOG), 35(6):1–11, 2016.                                   2019.
+[31] Mike Roberts, Jason Ramapuram, Anurag Ranjan, Atulit           [43] Richard Zhang, Phillip Isola, Alexei A Efros, Eli Shecht-
+     Kumar, Miguel Angel Bautista, Nathan Paczan, Russ Webb,             man, and Oliver Wang. The unreasonable effectiveness of
+     and Joshua M. Susskind. Hypersim: A photorealistic syn-             deep features as a perceptual metric. In Proceedings of the
+     thetic dataset for holistic indoor scene understanding. In          IEEE conference on computer vision and pattern recogni-
+     ICCV, 2021.                                                         tion, pages 586–595, 2018.
+[32] Robin Rombach, Andreas Blattmann, Dominik Lorenz,              [44] Dongxu Zhao, Zhen Wei, Jisan Mahmud, and Jan-Michael
+     Patrick Esser, and Björn Ommer. High-resolution image              Frahm. Egoglass: Egocentric-view human pose estimation
+from an eyeglass frame. In 2021 International Conference
+on 3D Vision (3DV), pages 32–41. IEEE, 2021.
+7. Supplementary Material
+    In this section, we dive deep into the implementation of
+the system accuracy measurement and more detailed results
+of it. We perform more qualitative and quantitative analyses
+on the 2D object detection, image segmentation and 3D ob-
+ject detection tasks. Furthermore, we introduce another im-
+portant use case of the ADT dataset that can quantitatively
+evaluate a manual 3D bounding box annotation pipeline be-
+fore it is applied to large-scale egocentric data.
+
+7.1. System Accuracy
+    We provide additional information and figures in this
+section to better describe the methodology. We also pro-
+vide additional tables with results for the reader to better
+understand the data statistics and how the accuracy of the
+system depends on different factors.
+    Figures 8 and 9 illustrate the system accuracy analysis on
+an exemplar frame. Figure 8 shows a portion of a zoomed in
+RGB image where a wooden spoon is being moved in by an           Figure 8: Cropped version of example Aria image used for
+Aria wearer. As described in Section 3.3, we take this image     system accuracy tests.
+and manually label the centers of each marker. The system
+accuracy estimation pipeline then estimated the object pose
+relative to the image which best aligns the projection of the
+3D markers to the hand labels. Figure 9 shows the final re-
+sults after the optimization described in Section 3.3. The
+green crosses are the manual labels; the red crosses are the
+marker reprojections onto the image plane given all system
+measurements at the capture time for this frame; and the
+blue crosses are the reprojections of markers after applying
+the optimized object pose using Eqn.5 in Section 3.3. The
+misalignment between the green crosses and the red crosses
+indicates the error of the object pose. The alignment be-
+tween the green crosses and the blue crosses confirms that
+the estimation of the true object poses is correct.
+    Table 6 shows the system accuracy statistics for each of
+the two scenes. The accuracy in the office is slightly bet-
+ter than the accuracy in the Apartment. We expect the root
+cause to be the higher ceilings in the apartment, where the
+motion capture cameras are installed, yielding a slightly
+worse tracking accuracy. Table 5 shows the system ac-
+curacy measurement of 32 dynamic objects averaged on a
+per-object basis. The total system error comes from the 3D       Figure 9: Cropped version of example Aria image used for
+object reconstruction, motion capture system, Aria device        system accuracy tests with results. Red: system’s estimate
+poses and Aria device calibration.                               of where the markers should project. Green: hand labels of
+                                                                 where the markers are located in the image. Blue: system
+7.2. Performance Analysis on 2D Object Detection                 estimate of where the markers should be after optimizing
+      and Image Segmentation                                     for the true object relative pose.
+
+   The performance of the state-of-the-art models, namely
+FPN and VIT-Det, for 2D object detection and image seg-          between these two datasets, which is consistent with the
+mentation tasks on the ADT dataset is significantly lower        findings of [10]. Despite the rectification of the Aria fish-
+than their performance on the COCO dataset. We expect            eye RGB images to bring ADT closer to the distribution of
+this discrepancy is largely due to the domain difference         COCO, the egocentric nature of the data still remains a chal-
+                   Object Name                   Measurement     Translation     Rotation      Reprojection
+                                                   Count         Error [mm]     Error [deg]    Error[pixel]
+                   BlackCeramicBowl                  10              3.05          0.66            5.05
+                   Donut B                           11              3.61          1.06            4.84
+                   MuffinPan                         10              3.64          0.59            5.45
+                   RedClock                          10              3.72          1.03            4.19
+                   DecorativeBoxHexLarge             12              3.77          1.05            5.05
+                   CoffeeCan 2                       10              4.06          0.66            5.43
+                   Mortar                            11              4.19          0.74            6.45
+                   ChoppingBoard                     10              4.25          0.49            5.23
+                   BlackCeramicDishLarge             10              4.31          0.71            5.26
+                   WoodenFork                        13              4.53          1.65            6.71
+                   BirdhouseToy 2                    17              4.77          1.11            4.55
+                   BambooPlate                       10              4.82          0.67            7.34
+                   BirdHouseToy                      12              5.08          0.72            7.53
+                   Orange A                          14              5.22          2.28            8.19
+                   ToothBrushHolder                  12              5.32          1.66            7.24
+                   CakeMocha A                       15              5.62          0.69            6.14
+                   WoodenSpoon                       10              5.85          2.02            6.42
+                   WoodenBowl                        10              5.85          0.74            6.53
+                   BlackPictureFrame                 13              6.00          1.16            8.73
+                   BlackTablet                        7              6.19          1.11            6.69
+                   BlackCeramicMug                   10              6.53          1.69            6.59
+                   BookDeepLearning                  11              6.56          0.96           10.31
+                   WoodenBoxSmall                    12              6.73          1.28            8.83
+                   Flask                             14              7.17          1.49            5.71
+                   GreenDecorationTall               10              8.02          1.37            8.81
+                   BlackRoundTable                   11              8.43          0.65            5.72
+                   Cracker                           10              8.49          2.25            7.20
+                   BlackKitchenChair                  9             12.24          0.79            5.66
+                   WhiteChair                         6             12.35          0.77            6.83
+                   Jam                               14             12.57          1.52            7.32
+                   Cereal                             9             16.29          2.18           11.82
+                   DinoToy                           10             25.39          4.65            7.25
+
+                   Table 5: Mean system accuracy results for select objects ranked by the translation error.
+
+
+              Error                   Apartment     Office        ted plant, mouse, remote etc. Though this can be attributed
+    Object translation [mm]             6.94         4.48         to the scale of the objects present in the videos, it also high-
+      Object rotation [deg]              1.3         1.04         lights the challenges of building a real world index of ev-
+ Reprojection Measured [pixels]          6.9         4.18         eryday objects from in the wild recordings. Furthermore,
+ Reprojection Optimized [pixels]        0.56         0.47         in a qualitative analysis, Figure 10 show the performance
+                                                                  of both detectors along with the ground truth. FPN shows
+Table 6: Mean system accuracy results, split by scene loca-       better performance detecting large objects and objects un-
+tion.                                                             der viewpoint variance. Although VIT-Det seems to be bet-
+                                                                  ter at detecting small objects compared to FPN, its overall
+                                                                  inferior performance to FPN suggests a possible mismatch
+lenge for these algorithms. Table 7 shows the per-category        between the training scale and the sizes of the ADT images
+mAP. As can be seen from the table, large furniture, appli-       at the inference stage.
+ances categories such as couch, chair, refrigerator are typi-
+cally easier for the detectors to detect in these videos while
+their performance is poor on object categories such as pot-
+Figure 10: Each row is an example of the comparison among the ground-truth, FPN 2D detection result and VIT-Det 2D
+detection result. All three examples shows that FPN tends to detect larger objects better than that of VIT-Det, such as the
+dining table in the first and second example, and the sofa and armchairs in the third example. FPN also shows promising
+robustness results under view point variance such as the dining table in the second example and the leftmost armchair in the
+third example. In contrast, VIT-Det seems to be better at detecting smaller objects such as the bottles on the shelf behind the
+dining table in the first example and the fork in the second example.
+
+
+7.3. Performance Analysis of 3D Object Detection                  observations include two major failure cases: 1) 2D object
+                                                                  detection failure, 2) 3D pose prediction failure. Since we
+   The 3D object detection performance of Cube-RCNN               analyse 2D object detection failures in Section 7.2, we will
+and Total3d is significantly lower on the ADT dataset. We         focus on 3D pose prediction failures in this section. Fig-
+therefore conduct more analyses on the failure cases to en-       ure 11a shows a typical failure case of 3D pose prediction.
+lighten the challenges of 3D object detection research. Our
+   Category        FPN      FPN     VIT-Det     VIT-Det                                   Sofa     Photo Frame     Chair
+                    Box      Seg      Box         Seg            Center Prediction (m)    0.296       0.162        0.041
+   Frisbee         18.55    21.10     7.51       6.80               Rotation (deg)        3.869       1.952        1.553
+   Bottle           2.91    3.03      1.28       1.32               Relative Scale         0.15        0.27         0.10
+   Cup              5.67    5.64      4.56       4.83
+   Fork             8.12    2.85      4.25       1.13
+   Knife           14.50    10.58    10.82       7.93          Table 8: Benchmarking of the manual annotations. It shows
+                                                               error in manually annotated objects measured against the
+   Spoon           14.20    6.24      7.07       3.78
+                                                               accurate ground truth provided by the ADT. Smaller objects
+   Bowl            17.81    17.41     7.23       7.53
+                                                               are difficult to annotate with accuracy as can be seen from
+   Banana          16.87    12.73     8.25       6.32
+                                                               the higher relative scale error of the photo frames.
+   Apple           21.64    24.03    12.31       14.03
+   Sandwich        14.15    10.94     8.88       11.41
+   Orange          19.84    21.80     9.87       10.80         ident from the 3D visualizations, the predicted poses are
+   Carrot          37.08    53.02    38.84       29.75         significantly erroneous when compared to the ground truth.
+   Donut            3.93    4.57      2.29       2.54          This problem can be potentially solved by a more advanced
+   Cake            10.25    12.52     9.21       10.84         3D object detector using multi-camera sensors from Aria.
+   Chair           34.38    17.44    20.80       9.58
+   Couch           49.77    49.87    27.82       32.20         7.4. Comparison with Manual 3D Bounding Box
+   Potted Plant     0.51    0.48      0.40       0.38               Annotation
+   Bed              7.29    2.42      6.34       3.61             Accurate 3D bounding boxes in the ADT ground truth
+   Dining Table    25.02    7.63      2.37       0.75          dataset can be leveraged to benchmark the accuracy of a
+   TV              24.73    29.65    19.10       23.76         video-based manual annotation pipeline. To set up the eval-
+   Laptop          12.66    12.78     2.30       2.61          uation, we select 20 randomly sampled videos (10% of the
+   Mouse            1.11    0.98      0.20       0.17          total videos) from the dataset for manual annotation of 3D
+   Remote           1.47    0.30      1.82       0.54          bounding boxes using objects from 10 categories. Figure 12
+   Keyboard         4.01    3.31      0.44       0.30          shows examples of the manual annotations. We evaluate
+   Oven             0.05    0.01      0.61       0.37          each manual bounding box annotation of an object by com-
+   Toaster          0.09    0.11      2.22       2.54          puting the difference from the 6DoF ground truth pose in
+   Refrigerator    48.47    48.45    42.89       43.63         ADT, including translation, rotation and scale errors. The
+   Book            10.12    9.23      3.40       2.83          mean translation error is 0.329 meters; the mean rotation
+   Clock           34.33    34.97    32.21       33.37         error is 4.29 deg and the mean relative scale error is 0.32.
+   Vase             0.34    0.28      0.22       0.12          We show the evaluation results on three example categories
+   Scissors         7.52    0.14     10.92       0.33          in Table 8.
+                                                                  The experiment above introduces a distinct advantage for
+Table 7: Per-category 2D detection and segmentation mean       testing a semi-automatic annotation pipeline and for train-
+mAP computed across all videos in the dataset. Large fur-      ing annotators with continuous, quantified and visualized
+niture and appliances are easier to detect for the detectors   feedback before creating large-scale tasks. Visualizations
+than the smaller objects like remotes. This indicates the      such as those shown in Figure 12 can act as a quick refer-
+challenges in the constructing real world index of everyday    ence for educating annotation teams on the common failure
+objects.                                                       modes and patterns.
+
+
+
+Cube R-CNN roughly localizes the 3D position of eight
+chairs but fails in predicting 3D poses accurately enough
+to pass the IoU threshold of 0.25.
+   Additionally, we observed frequent failure cases with the
+depth estimation which is a fundamental limitation of 3D
+detection models based on single image inputs, since 3D
+data is challenging to infer from a single 2D image. Fig-
+ure 11b and Figure 11c show two failure examples for To-
+tal3D and Cube R-CNN, respectively. The reprojected 3D
+bounding boxes fit well on the 2D images. However as ev-
+                              (a) A failure example of Cube R-CNN on predicting 3D poses of chairs.
+
+
+
+
+                            (b) A failure example of Total3d on predicting the 3D pose of a TV object.
+
+
+
+
+                            (c) A failure example of Total3d on predicting the 3D pose of a book object.
+
+
+Figure 11: From left to right: 3D object detection in red bounding boxes; ground truth bounding boxes in green for the target
+object and in gray for other objects; predicted 3D bounding boxes from a top down view; predicted 3D bounding boxes from
+a side view.
+
+
+
+
+Figure 12: Examples of the manual annotation. Small and thin objects are typically more difficult to manually annotate com-
+pared to large and bulky objects. The error margin for annotating a photo frame is much smaller as compared to annotating
+bigger furniture objects such as the sofa and bed. Typically annotating the depth becomes a challenging task and is often the
+main cause of the error. The ADT dataset allows for an accurate estimate of these errors as shown in table 8
+

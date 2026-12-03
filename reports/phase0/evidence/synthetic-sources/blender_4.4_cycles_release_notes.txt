@@ -1,0 +1,2088 @@
+# https://developer.blender.org/docs/release_notes/4.4/cycles/ fetched 2026-12-02
+
+Cycles - Blender Developer Documentation
+[#blender-44-cycles]
+Skip to content
+navbar_global.diff
+```
+A copy of https://projects.blender.org/infrastructure/gitea-custom/src/branch/main/templates/custom/body_inner_pre.tmpl
+with the following changes (see `navbar_global.diff`):
+- Add "Heebo" font-face in second style block
+- Add color picker (light/dark theme toggle) and search button.
+- Add hamburger menu for small display sizes
+- Custom style overrides in the second style block (as indicated).
+-->
+[https://developer.blender.org/]
+Developer
+Developer
+[https://www.blender.org/roadmap/] Roadmap
+[https://projects.blender.org] Projects
+[https://developer.blender.org/docs/] Docs
+[https://code.blender.org] Blog
+[https://forum.blender.org/] Forum
+[https://builder.blender.org/download/daily/] Builds
+Initializing search
+[https://www.blender.org/?utm_medium=nav-global]
+BLENDER.ORG
+[https://www.blender.org/download/?utm_medium=nav-global]
+Download
+Get the latest Blender, older versions, or experimental builds.
+[https://www.blender.org/download/releases/?utm_medium=nav-global]
+What's New
+Stay up-to-date with the new features in the latest Blender releases.
+[https://studio.blender.org/?utm_medium=nav-global]
+LEARNING & RESOURCES
+[https://studio.blender.org/?utm_medium=nav-global]
+Blender Studio
+Access production assets and knowledge from the open movies.
+[https://docs.blender.org/manual/en/latest/?utm_medium=nav-global]
+Manual
+Documentation on the usage and features in Blender.
+[https://projects.blender.org/?utm_medium=nav-global]
+DEVELOPMENT
+[https://code.blender.org/?utm_medium=nav-global]
+Developers Blog
+Latest development updates, by Blender developers.
+[https://developer.blender.org/docs/?utm_medium=nav-global]
+Documentation
+Guidelines, release notes and development docs.
+[https://opendata.blender.org/?utm_medium=nav-global]
+Benchmark
+A platform to collect and share results of the Blender Benchmark.
+[https://conference.blender.org/?utm_medium=nav-global]
+Blender Conference
+The yearly event that brings the community together.
+[https://fund.blender.org/?utm_medium=nav-global]
+DONATE
+[https://fund.blender.org/?utm_medium=nav-global]
+Development Fund
+Support core development with a monthly contribution.
+[https://www.blender.org/about/donations/?utm_medium=nav-global]
+One-time Donations
+Perform a single donation with more payment options available.
+[../../..]
+Home
+[../../../handbook/]
+Developer Handbook
+[../../../features/]
+Features
+[../../compatibility/]
+Compatibility
+[../../]
+Release Notes
+[../../../programs/gsoc/]
+Summer of Code
+[../../../contribute/]
+Contribute Documentation
+[../../..]
+Blender Developer Documentation
+[https://projects.blender.org/blender/blender-developer-docs]
+projects.blender.org
+[../../..]
+Home
+[../../../handbook/]
+Developer Handbook
+Developer Handbook
+[../../../handbook/new_developers/]
+New Developers
+New Developers
+[../../../handbook/new_developers/setup/]
+Setup
+[../../../handbook/new_developers/contact/]
+Get in Contact
+[../../../handbook/new_developers/pick_a_project/]
+Pick a Project
+[../../../handbook/new_developers/navigate_code/]
+Navigating the Code
+[../../../handbook/new_developers/tips/]
+Tips
+[../../../handbook/new_developers/faq/]
+FAQ
+[../../../handbook/communication/]
+Communication
+Communication
+[../../../handbook/communication/chat/]
+Chat
+[../../../handbook/communication/forums/]
+Forums
+[../../../handbook/communication/meetings/]
+Meetings
+[../../../handbook/communication/weekly_updates/]
+Weekly Updates
+[../../../handbook/communication/user_feedback/]
+User Feedback
+[../../../handbook/communication/code_of_conduct/]
+Code of Conduct
+[../../../handbook/communication/copyright_rules/]
+Copyright Rules
+[../../../handbook/building_blender/]
+Building Blender
+Building Blender
+[../../../handbook/building_blender/linux/]
+Linux
+[../../../handbook/building_blender/mac/]
+macOS
+[../../../handbook/building_blender/windows/]
+Windows
+[../../../handbook/building_blender/troubleshooting/]
+Resolving Build Failures
+[../../../handbook/building_blender/options/]
+Build Options
+[../../../handbook/building_blender/cycles_gpu_binaries/]
+Cycles GPU Binaries
+[../../../handbook/building_blender/python_module/]
+Python Module
+[../../../handbook/development_environments/]
+Development Environments
+Development Environments
+[../../../handbook/development_environments/xcode/]
+Xcode
+[../../../handbook/development_environments/visual_studio/]
+Visual Studio
+[../../../handbook/development_environments/vscode/]
+Visual Studio Code
+[../../../handbook/development_environments/qtcreator/]
+QtCreator
+[../../../handbook/development_environments/vim/]
+Vim
+[../../../handbook/development_environments/emacs/]
+Emacs
+[../../../handbook/development_environments/sublime/]
+Sublime Text
+[../../../handbook/contributing/]
+Contributing Code
+Contributing Code
+[../../../handbook/contributing/pull_requests/]
+Pull Requests
+[../../../handbook/contributing/using_git/]
+Using Git
+Using Git
+[../../../handbook/contributing/using_git/clone_update/]
+Clone & Update
+[../../../handbook/contributing/using_git/configuration/]
+Configuration
+[../../../handbook/contributing/using_git/lfs/]
+Git LFS
+[../../../handbook/contributing/using_git/tips/]
+Tips
+[../../../handbook/contributing/subversion/]
+Using Subversion
+[../../../handbook/contributing/review_playbook/]
+Code Review Playbook
+[../../../handbook/contributing/commit_rights/]
+Commit Rights
+[../../../handbook/contributing/ai_contributions/]
+AI Contributions Policy
+[../../../handbook/organization/]
+Organization
+Organization
+[../../../handbook/organization/modules/]
+Modules
+[../../../handbook/organization/projects/]
+Projects
+[../../../handbook/organization/task_priorities/]
+Task Priorities
+[../../../handbook/organization/weekly_reports/]
+Weekly Reports
+[../../../handbook/guidelines/]
+Guidelines
+Guidelines
+[../../../handbook/guidelines/c_cpp/]
+C/C++ Style Guide
+[../../../handbook/guidelines/best_practice_c_cpp/]
+C/C++ Best Practices
+[../../../handbook/guidelines/python/]
+Python Style Guide
+[../../../handbook/guidelines/glsl/]
+GLSL Style Guide
+[../../../handbook/guidelines/commit_messages/]
+Commit Messages
+[../../../handbook/guidelines/release_notes/]
+Release Notes Guide
+[../../../handbook/guidelines/license_headers/]
+License Headers
+[../../../handbook/guidelines/code_quality_day/]
+Code Quality Day
+[../../../handbook/guidelines/compatibility_handling_for_blend_files/]
+Blend File Compatibility
+[../../../handbook/guidelines/new_committers/]
+New Committers
+[../../../handbook/guidelines/preferred_technologies/]
+Preferred Technologies
+[../../../handbook/guidelines/revert_a_commit/]
+Reverting Commits
+[../../../handbook/guidelines/testing_changes_refactors/]
+Testing New Code & Refactors
+Release Process
+Release Process
+[../../../handbook/release_process/release_cycle/]
+Release Cycle
+Release Branch
+Release Branch
+[../../../handbook/release_process/release_branch/]
+Release Branch
+[../../../handbook/release_process/release_branch_merge_playbook/]
+Merge Playbook
+[../../../handbook/release_process/lts/]
+LTS
+[../../../handbook/release_process/build/]
+Library Dependencies
+Library Dependencies
+[../../../handbook/release_process/build/macos/]
+macOS
+[../../../handbook/release_process/build/rocky_8/]
+Rocky Linux 8
+[../../../handbook/release_process/build/windows/]
+Windows x64
+[../../../handbook/release_process/release_checklist/]
+Release Checklist
+Release Checklist
+[../../../handbook/release_process/release_checklist/third_party_licenses/]
+Third Party Licenses
+Stores
+Stores
+[../../../handbook/release_process/stores/microsoft/]
+Microsoft
+[../../../handbook/release_process/stores/snap/]
+Snap
+[../../../handbook/release_process/stores/steam/]
+Steam
+[../../../handbook/testing/]
+Automated Tests
+Automated Tests
+[../../../handbook/testing/setup/]
+Setup
+[../../../handbook/testing/gtest/]
+C/C++ Tests
+[../../../handbook/testing/python/]
+Python Tests
+[../../../handbook/testing/geometry_nodes/]
+Geometry Node Tests
+[../../../handbook/testing/import_export/]
+Import/Export Tests
+[../../../handbook/testing/modifiers/]
+Modifier Tests
+[../../../handbook/testing/render/]
+Render Tests
+[../../../handbook/testing/performance/]
+Performance Tests
+[../../../handbook/testing/ui/]
+UI Tests
+[../../../handbook/testing/code_coverage/]
+Code Coverage
+[../../../handbook/tooling/]
+Tooling
+Tooling
+C/C++
+C/C++
+[../../../handbook/tooling/clangformat/]
+ClangFormat
+[../../../handbook/tooling/clangd/]
+clangd
+[../../../handbook/tooling/asan/]
+Address Sanitizer
+[../../../handbook/tooling/valgrind/]
+Valgrind
+[../../../handbook/tooling/gdb/]
+GDB
+[../../../handbook/tooling/clog/]
+Clog: Logging Library
+[../../../handbook/tooling/doxygen/]
+Doxygen
+[../../../handbook/tooling/tracy/]
+Tracy
+Python
+Python
+[../../../handbook/tooling/python_profile/]
+Profiling
+[../../../handbook/tooling/python_trace/]
+Tracing
+[../../../handbook/tooling/pyfromc/]
+Py from C
+Building
+Building
+[../../../handbook/tooling/buildbot/]
+BuildBot
+[../../../handbook/tooling/unity_builds/]
+Unity Builds
+[../../../handbook/tooling/distcc/]
+distcc
+Utilities
+Utilities
+[../../../handbook/tooling/blender_tools/]
+Blender Tools
+[../../../handbook/tooling/git_bisect_with_event_simulation/]
+Git Bisect with Event Simulation
+[../../../handbook/tooling/tea/]
+tea
+[../../../handbook/tooling/lldb/]
+Debugging with LLDB
+[../../../handbook/design/]
+Design
+Design
+[../../../handbook/design/decision_tree/]
+Decision Tree
+[../../../handbook/design/ideas_concept/]
+Idea, Concept, Design
+Communication and Presentation
+Communication and Presentation
+[../../../handbook/design/communication_presentation/]
+Communication and Presentation
+[../../../handbook/design/toolkit/]
+UI Toolkit
+UI Toolkit
+[../../../handbook/design/toolkit/icons/]
+Icons
+[../../../handbook/design/a4_design/]
+A4 Design
+[../../../handbook/design/examples/]
+Examples
+Examples
+Examples
+Examples
+[../../../handbook/design/examples/assets/]
+Assets
+[../../../handbook/design/examples/camera_lens/]
+Camera Lens
+[../../../handbook/design/examples/geometry_nodes/]
+Geometry Nodes
+[../../../handbook/bug_reports/]
+Bug Reports
+Bug Reports
+[../../../handbook/bug_reports/a_bugs_life/]
+The Life of a Bug
+[../../../handbook/bug_reports/hardware_list/]
+Hardware List
+[../../../handbook/bug_reports/help_triaging_bugs/]
+How to help triaging bugs?
+[../../../handbook/bug_reports/not_a_bug/]
+This is not a bug
+[../../../handbook/bug_reports/triaging_playbook/]
+Blender Bug Triaging Playbook
+[../../../handbook/bug_reports/vulnerability_reports/]
+Blender Vulnerability Reporting Policy
+[../../../handbook/bug_reports/making_good_bug_reports/]
+Making good bug reports
+Making good bug reports
+[../../../handbook/bug_reports/making_good_bug_reports/collect_system_information/]
+Manually Collecting System Information
+[../../../handbook/bug_reports/making_good_bug_reports/linux_information/]
+Linux System Information
+[../../../handbook/bug_reports/making_good_bug_reports/macos_information/]
+macOS System Information
+[../../../handbook/bug_reports/making_good_bug_reports/windows_information/]
+Windows System Information
+[../../../handbook/extensions/]
+Extensions
+Extensions
+[../../../handbook/extensions/addon_dev_setup/]
+Add-on Development Setup
+[../../../handbook/extensions/addon_dev_vscode/]
+VS Code for Add-on Development
+[../../../handbook/extensions/addon_guidelines/]
+Add-on Guidelines
+[../../../handbook/extensions/hosted/]
+Hosting on blender.org
+Translating
+Translating
+[../../../handbook/translating/developer_guide/]
+Developer Guide
+[../../../handbook/translating/translator_guide/]
+Translator Guide
+[../../../handbook/translating/french_team/]
+French Team
+[../../../handbook/translating/spanish_team/]
+Spanish Team
+[../../../features/]
+Features
+Features
+[../../../features/code_layout/]
+Code Layout
+[../../../features/core/]
+Core
+Core
+[../../../features/core/blenlib/]
+BLI: Blender Library
+BLI: Blender Library
+[../../../features/core/blenlib/any/]
+Any
+[../../../features/core/blenlib/bits/]
+Bits
+[../../../features/core/blenlib/containers/]
+Containers
+[../../../features/core/blenlib/cpp_type/]
+CPP Type
+[../../../features/core/blenlib/disjoint_set/]
+Disjoint-Set
+[../../../features/core/blenlib/functions/]
+Functions
+[../../../features/core/blenlib/index_mask/]
+Index Mask
+[../../../features/core/blenlib/index_range/]
+Index Range
+[../../../features/core/blenlib/spans/]
+Span
+[../../../features/core/blenlib/strings/]
+Strings
+[../../../features/core/blenlib/virtual_array/]
+Virtual Arrays
+[../../../features/core/blender_projects/]
+Blender Projects
+[../../../features/core/context/]
+Context
+[../../../features/core/depsgraph/]
+Dependency Graph
+[../../../features/core/dna/]
+DNA
+[../../../features/core/implicit_sharing/]
+Implicit Sharing
+[../../../features/core/memory_allocation_guardedalloc/]
+Memory Allocations
+[../../../features/core/rna/]
+RNA
+[../../../features/core/undo/]
+Undo System
+[../../../features/core/datablocks/]
+Datablocks
+Datablocks
+[../../../features/core/datablocks/embedded/]
+Embedded IDs
+[../../../features/core/datablocks/id_type/]
+ID Datablocks
+[../../../features/core/datablocks/main/]
+Main Data-Base
+[../../../features/core/datablocks/runtime/]
+Runtime IDs
+[../../../features/core/datablocks/management/]
+Management
+Management
+[../../../features/core/datablocks/management/file_paths/]
+IDs and File Paths
+[../../../features/core/datablocks/management/relationships/]
+Relationships Between IDs
+[../../../features/core/overrides/]
+Overrides
+Overrides
+[../../../features/core/overrides/library/]
+Library
+Library
+[../../../features/core/overrides/library/functional_design/]
+Functional Design Library Overrides
+[../../../features/core/overrides/library/usd_mapping/]
+Library Overrides and USD
+[../../../features/core/proposals/]
+Proposals
+Proposals
+[../../../features/core/proposals/extensibility/]
+Extensible Architecture Proposal
+[../../../features/asset_system/]
+Asset System
+Asset System
+[../../../features/asset_system/fundamentals/]
+Fundamentals
+Fundamentals
+[../../../features/asset_system/fundamentals/architectural_overview/]
+Architectural Overview
+[../../../features/asset_system/fundamentals/from_file_browser_to_asset_system/]
+From File Browser to Asset System
+[../../../features/asset_system/backend/]
+Backend
+Backend
+[../../../features/asset_system/backend/asset_catalogs/]
+Asset Catalogs
+[../../../features/asset_system/backend/asset_index/]
+Asset Indexing
+[../../../features/asset_system/backend/asset_list_api/]
+Asset List API
+User Interface
+User Interface
+[../../../features/asset_system/user_interface/asset_browser/]
+Asset Browser
+[../../../features/asset_system/user_interface/asset_shelf/]
+Asset Shelf
+[../../../features/asset_system/asset_editing/]
+Asset Editing
+[../../../features/asset_system/remote_asset_libraries/]
+Remote Libraries
+[../../../features/asset_system/asset_bundles/]
+Asset Bundles
+Asset Bundles
+[../../../features/asset_system/asset_bundles/guidelines/]
+Guidelines
+[../../../features/asset_system/asset_bundles/human_base_meshes/]
+Human Base Meshes Bundle
+[../../../features/asset_system/asset_bundles/lighting/]
+Lighting Bundle
+[../../../features/asset_system/asset_bundles/materials/]
+Materials Bundle
+[../../../features/asset_system/brush_assets/]
+Brush Assets
+[../../../features/asset_system/faq/]
+FAQ
+[../../../features/interface/]
+User Interface
+User Interface
+[../../../features/interface/human_interface_guidelines/]
+Human Interface Guidelines
+Human Interface Guidelines
+[../../../features/interface/human_interface_guidelines/paradigms/]
+Design Paradigms
+[../../../features/interface/human_interface_guidelines/general_patterns/]
+General Patterns
+General Patterns
+[../../../features/interface/human_interface_guidelines/best_practices/]
+Best Practices
+[../../../features/interface/human_interface_guidelines/writing_style/]
+Writing Style
+[../../../features/interface/human_interface_guidelines/layouts/]
+Layouts
+[../../../features/interface/human_interface_guidelines/accessibility/]
+Accessibility
+[../../../features/interface/human_interface_guidelines/selection/]
+Selection
+[../../../features/interface/human_interface_guidelines/icons/]
+Icons
+[../../../features/interface/human_interface_guidelines/color/]
+Color
+[../../../features/interface/human_interface_guidelines/modal_interfaces/]
+Modal Interfaces
+[../../../features/interface/human_interface_guidelines/user_feedback/]
+User Feedback
+User Feedback
+[../../../features/interface/human_interface_guidelines/reports/]
+Reports
+[../../../features/interface/human_interface_guidelines/animations/]
+Animations
+[../../../features/interface/human_interface_guidelines/components/]
+Components
+Components
+[../../../features/interface/human_interface_guidelines/editors/]
+Editors
+[../../../features/interface/human_interface_guidelines/dialogs/]
+Dialogs
+[../../../features/interface/human_interface_guidelines/menus/]
+Menus
+[../../../features/interface/human_interface_guidelines/sidebar_tabs/]
+Sidebar Tabs
+[../../../features/interface/human_interface_guidelines/tooltips/]
+Tooltips
+[../../../features/interface/human_interface_guidelines/glossary/]
+Glossary
+[../../../features/interface/asset_thumbnails/]
+Asset Thumbnails
+[../../../features/interface/editors/]
+Editors
+[../../../features/interface/experimental_features/]
+Experimental Features
+[../../../features/interface/icons/]
+Icons
+[../../../features/interface/internationalization/]
+Internationalization and localization
+[../../../features/interface/matcaps/]
+MatCaps
+[../../../features/interface/operators/]
+Operators
+[../../../features/interface/outliner/]
+Outliner
+[../../../features/interface/preferences_and_defaults/]
+Preferences & Defaults
+[../../../features/interface/screen/]
+Screen
+[../../../features/interface/text/]
+Interface Text Output
+[../../../features/interface/window/]
+Window
+[../../../features/interface/window_manager/]
+Window Manager
+Editors
+Editors
+[../../../features/interface/editors/spreadsheet/]
+Spreadsheet Editor
+[../../../features/interface/module/]
+Module
+Module
+[../../../features/interface/module/get_involved_as_designer/]
+Getting Involved as a Designer
+[../../../features/interface/module/ui_workboard_notes/]
+UI Workboard Notes
+[../../../features/interface/views/]
+Views
+Views
+[../../../features/interface/views/grid_views/]
+Grid Views
+[../../../features/interface/views/tree_views/]
+Tree-Views
+Scene & Objects
+Scene & Objects
+[../../../features/objects/attributes/]
+Attributes
+[../../../features/objects/curve/]
+Curve
+[../../../features/objects/curves/]
+Curves
+[../../../features/objects/geometry_sets/]
+Geometry Sets
+[../../../features/objects/instances/]
+Instances
+Meshes
+Meshes
+[../../../features/objects/mesh/mesh/]
+Mesh
+[../../../features/objects/mesh/bmesh/]
+BMesh
+[../../../features/objects/mesh/mesh_comparison/]
+Mesh Comparison
+[../../../features/objects/pointcloud/]
+Point Cloud
+[../../../features/objects/volume/]
+Volume
+[../../../features/objects/transform/]
+Transform
+I/O
+I/O
+[../../../features/objects/io/alembic/]
+Alembic
+[../../../features/objects/io/usd/]
+USD
+Sculpt & Paint
+Sculpt & Paint
+[../../../features/sculpt_paint/mesh_paint/]
+Mesh Painting & Sculpting
+[../../../features/nodes/]
+Geometry Nodes
+Geometry Nodes
+[../../../features/nodes/adding_a_node/]
+Adding a Geometry Node
+[../../../features/nodes/anonymous_attributes/]
+Anonymous Attributes
+[../../../features/nodes/fields/]
+Fields
+[../../../features/nodes/geometry_socket/]
+Geometry Socket
+[../../../features/nodes/viewer_node/]
+Viewer Node
+[../../../features/nodes/xpbd_simulation/]
+XPBD Simulation
+[../../../features/nodes/xpbd_solver/]
+XPBD Solver
+XPBD Solver
+[../../../features/nodes/xpbd_solver/xpbd_method/]
+XPBD Method
+[../../../features/nodes/proposals/]
+Old Proposals
+Old Proposals
+[../../../features/nodes/proposals/break_modifier_stack/]
+Breaking up the Modifier Stack
+[../../../features/nodes/proposals/caching/]
+Analysis: Caching
+[../../../features/nodes/proposals/collection_nodes/]
+Collection Nodes
+[../../../features/nodes/proposals/curve_nodes/]
+Curve Support in Geometry Nodes
+[../../../features/nodes/proposals/event_based_simulation_concept/]
+Event-Based Simulation Concept
+[../../../features/nodes/proposals/everything_nodes/]
+Everything nodes
+[../../../features/nodes/proposals/function_system/]
+Function System
+[../../../features/nodes/proposals/hair_nodes/]
+Hair Nodes
+[../../../features/nodes/proposals/initial_functions_system/]
+Functions System
+[../../../features/nodes/proposals/mesh_type_requirements/]
+Mesh Type Requirements
+[../../../features/nodes/proposals/node_interface_framework/]
+Node Interface Framework
+[../../../features/nodes/proposals/node_tools/]
+Node Tools Prototype
+[../../../features/nodes/proposals/particle_nodes_core_concepts/]
+Particle Nodes Core Concepts
+[../../../features/nodes/proposals/particle_system_code_architecture/]
+Particle System Code Architecture
+[../../../features/nodes/proposals/particle_system_nodes/]
+Representing Particle Systems with Nodes
+[../../../features/nodes/proposals/portals_and_pages/]
+Portals and Pages Prototype
+[../../../features/nodes/proposals/simulation_architecture/]
+Simulation Architecture Proposal
+[../../../features/nodes/proposals/simulation_framework_first_steps/]
+Simulation Framework - First Steps
+[../../../features/nodes/proposals/unified_simulation_system/]
+Unified Simulation System Proposal
+[../../../features/nodes/proposals/updated_particle_nodes_ui/]
+Updated Particle Nodes UI
+[../../../features/nodes/proposals/updated_particle_nodes_ui2/]
+Updated Particle Nodes UI 2
+[../../../features/animation/]
+Animation & Rigging
+Animation & Rigging
+[../../../features/animation/module/]
+Module
+Module
+[../../../features/animation/module/projects/]
+Projects
+[../../../features/animation/active_keyframe/]
+Active keyframe
+[../../../features/animation/animation_system/]
+Animation System
+Animation System
+[../../../features/animation/animation_system/animato/]
+Animato
+Animato
+[../../../features/animation/animation_system/layered/]
+Layered Actions
+[../../../features/animation/armatures/]
+Armatures
+Armatures
+[../../../features/animation/armatures/bone_collections/]
+Bone Collections
+[../../../features/animation/b-bone_vertex_mapping/]
+B-Bone Vertex Mapping
+[../../../features/animation/ik/]
+Inverse Kinematics
+[../../../features/animation/nla/]
+NLA
+[../../../features/animation/parenting/]
+Parenting
+Tools
+Tools
+[../../../features/animation/tools/action-editor-copy-paste/]
+Copy-Paste in Action Editor
+[../../../features/animation/tools/pose_library/]
+Pose library
+[../../../features/animation/rigify/]
+Rigify
+Rigify
+[../../../features/animation/rigify/feature_sets/]
+Feature Set Package Structure
+[../../../features/animation/rigify/generator/]
+Main Generator Engine
+[../../../features/animation/rigify/rig_class/]
+Implementing a Rig
+[../../../features/animation/rigify/script_generator/]
+UI Script Generator
+[../../../features/animation/rigify/skin/]
+Skin System
+Utils
+Utils
+[../../../features/animation/rigify/utils/bones/]
+Bone Utilities
+[../../../features/animation/rigify/utils/mechanism/]
+Mechanism Utilities
+[../../../features/animation/rigify/utils/naming/]
+Naming Utilities
+[../../../features/grease_pencil/]
+Grease Pencil
+Grease Pencil
+[../../../features/grease_pencil/architecture/]
+Architecture
+Line Art
+Line Art
+[../../../features/grease_pencil/line_art/code_structure/]
+Code Structure
+[../../../features/grease_pencil/line_art/desired_functionality/]
+Desired Functionality
+[../../../features/project_system/]
+Project System
+Project System
+[../../../features/project_system/files_overview/]
+Files Overview
+[../../../features/project_system/architecture/]
+Architecture
+Rendering
+Rendering
+[../../../features/cycles/]
+Cycles
+Cycles
+[../../../features/cycles/design_goals/]
+Design Goals
+[../../../features/cycles/node_guidelines/]
+Node Guidelines
+[../../../features/cycles/source_layout/]
+Source Layout
+[../../../features/cycles/standalone/]
+Standalone
+Scene Graph
+Scene Graph
+[../../../features/cycles/scene_graph/]
+Scene Graph
+[../../../features/cycles/bvh/]
+BVH
+Device Abstraction
+Device Abstraction
+[../../../features/cycles/devices/]
+Devices
+[../../../features/cycles/kernel_language/]
+Kernel Language
+Scheduling
+Scheduling
+[../../../features/cycles/render_scheduling/]
+Render Scheduling
+[../../../features/cycles/kernel_scheduling/]
+Kernel Scheduling
+[../../../features/cycles/multi_device_scheduling/]
+Multi Device Scheduling
+Output
+Output
+[../../../features/cycles/tiling/]
+Tiling and OpenEXR Cache
+[../../../features/cycles/drivers/]
+Output and Display Drivers
+Algorithms
+Algorithms
+[../../../features/cycles/sampling_patterns/]
+Sampling Patterns
+[../../../features/cycles/units/]
+Units & Colors
+[../../../features/cycles/light_linking/]
+Light and Shadow Linking
+Outdated
+Outdated
+[../../../features/cycles/threads/]
+Threads
+[../../../features/cycles/papers/]
+Papers
+[../../../features/cycles/optimization/]
+Optimization Ideas
+[../../../features/cycles/network_render/]
+Network Render
+[../../../features/cycles/volume/]
+Volume Render
+[../../../features/eevee/]
+EEVEE
+EEVEE
+Classes
+Classes
+[../../../features/eevee/view/]
+Views
+Modules
+Modules
+[../../../features/eevee/modules/world/]
+World
+[../../../features/eevee/modules/lightprobe_sphere/]
+Sphere Light-Probes
+[../../../features/eevee/modules/lookdev/]
+Lookdev
+[../../../features/eevee/modules/pipeline/]
+Pipeline
+[../../../features/eevee/modules/film/]
+Film
+[../../../features/eevee/modules/shadow/]
+Shadow
+[../../../features/eevee/pipelines/]
+Pipelines
+Pipelines
+[../../../features/eevee/pipelines/background/]
+Background
+[../../../features/eevee/pipelines/probe/]
+Probe
+[../../../features/eevee/pipelines/world/]
+World
+[../../../features/eevee/pipelines/deferred/]
+Deferred
+[../../../features/eevee/pipelines/shadow/]
+Shadow
+[../../../features/eevee/render_passes/]
+Render Passes
+[../../../features/workbench/]
+Workbench
+Workbench
+[../../../features/workbench/shadow/]
+Shadow
+Compositor
+Compositor
+[../../../features/compositor/glossary/]
+Glossary
+[../../../features/compositor/realtime/]
+Realtime
+Realtime
+[../../../features/compositor/realtime/userexperience/]
+Realtime Compositor UX
+[../../../features/sequencer/]
+Sequencer
+Sequencer
+[../../../features/sequencer/data_storage/]
+Data Storage
+[../../../features/sequencer/rendering/]
+Rendering
+[../../../features/sequencer/cache/]
+Cache
+[../../../features/sequencer/iterator/]
+Iterator
+[../../../features/sequencer/proxy_system/]
+Proxy System
+[../../../features/sequencer/prefetching/]
+Prefetching
+[../../../features/sequencer/retiming/]
+Retiming
+Render Pipeline
+Render Pipeline
+[../../../features/render_pipeline/color_management/]
+Color Management
+[../../../features/gpu/]
+GPU & Viewports
+GPU & Viewports
+[../../../features/gpu/overview/]
+Overview
+[../../../features/gpu/overview_legacy/]
+Overview (Legacy)
+[../../../features/gpu/glsl_cross_compilation/]
+GLSL Cross Compilation
+[../../../features/gpu/draw_manager/]
+Draw Manager
+Shading Language
+Shading Language
+[../../../features/gpu/shading_language/]
+Blender Shading Language
+[../../../features/gpu/bsl/cpp_differences/]
+Difference with C++
+[../../../features/gpu/bsl/resource_tables/]
+Resource Tables
+[../../../features/gpu/color_management/]
+Color Management
+Abstractions
+Abstractions
+[../../../features/gpu/abstractions/gpu_viewport/]
+GPU Viewport
+Viewports
+Viewports
+[../../../features/gpu/viewports/color_management/]
+Color Management
+[../../../features/gpu/viewports/image_engine/]
+Image Engine
+[../../../features/gpu/viewports/xr/]
+Virtual Reality
+Virtual Reality
+[../../../features/gpu/viewports/xr/openxr/]
+OpenXR-SDK Dependency
+[../../../features/gpu/vulkan/]
+Vulkan Backend
+Vulkan Backend
+[../../../features/gpu/vulkan/render_graph/]
+Render graph
+[../../../features/gpu/vulkan/barrier_management/]
+Barrier management
+[../../../features/gpu/vulkan/device_management/]
+Device management
+[../../../features/gpu/vulkan/descriptor_sets/]
+Descriptor Sets
+[../../../features/gpu/vulkan/pipelines/]
+Pipelines
+[../../../features/gpu/vulkan/push_constants/]
+Push Constants
+[../../../features/gpu/vulkan/workarounds/]
+Workarounds
+[../../../features/gpu/vulkan/swap_chain/]
+Swap chain
+[../../../features/gpu/vulkan/vk_vertex_buffer/]
+Vertex buffers
+[../../../features/gpu/vulkan/kosmic_krisp/]
+KosmicKrisp
+[../../../features/gpu/tools/]
+Tools
+Tools
+[../../../features/gpu/tools/renderdoc/]
+RenderDoc
+[../../../features/gpu/tools/shader_builder/]
+Shader Builder
+[../../../features/gpu/tools/cpp_shader_compilation/]
+Shader C++ Compilation
+[../../../features/gpu/tools/printf/]
+Shader printf
+[../../../features/gpu/tools/monado/]
+Monado
+[../../../features/gpu/tools/perfetto/]
+Perfetto
+[../../../features/gpu/tools/vulkan_configurator/]
+Vulkan Configurator
+[../../../features/extensions/]
+Extensions
+Extensions
+[../../../features/extensions/schema/]
+Manifest Schema
+Manifest Schema
+[../../../features/extensions/schema/1.0.0/]
+1.0.0
+[../../../features/extensions/api_listing/]
+Listing API
+Listing API
+[../../../features/extensions/api_listing/v1/]
+v1
+[../../../features/extensions/ci_cd/]
+CI/CD
+[../../../features/extensions/moderation/]
+Moderation
+Moderation
+[../../../features/extensions/moderation/canned_responses/]
+Canned Responses
+[../../../features/extensions/moderation/guidelines/]
+Guidelines
+[../../compatibility/]
+Compatibility
+Compatibility
+[../../]
+Release Notes
+Release Notes
+[../../5.4/]
+5.4 (alpha)
+5.4 (alpha)
+[../../5.4/animation_rigging/]
+Animation & Rigging
+[../../5.4/assets/]
+Assets
+[../../5.4/compositor/]
+Compositor
+[../../5.4/core/]
+Core
+[../../5.4/cycles/]
+Cycles
+[../../5.4/eevee/]
+EEVEE & Viewport
+[../../5.4/geometry_nodes/]
+Geometry Nodes
+[../../5.4/grease_pencil/]
+Grease Pencil
+[../../5.4/modeling/]
+Modeling & UV
+[../../5.4/motion_tracking/]
+Motion Tracking
+[../../5.4/physics/]
+Physics
+[../../5.4/pipeline_io/]
+Pipeline & I/O
+[../../5.4/python_api/]
+Python API
+[../../5.4/rendering/]
+Rendering
+[../../5.4/sculpt/]
+Sculpt, Paint, Texture
+[../../5.4/user_interface/]
+User Interface
+[../../5.4/sequencer/]
+Video Sequencer
+[../../5.4/virtual_reality/]
+Virtual Reality
+[../../5.3/]
+5.3
+5.3
+[../../5.3/animation_rigging/]
+Animation & Rigging
+[../../5.3/assets/]
+Assets
+[../../5.3/compositor/]
+Compositor
+[../../5.3/core/]
+Core
+[../../5.3/cycles/]
+Cycles
+[../../5.3/eevee/]
+EEVEE & Viewport
+[../../5.3/geometry_nodes/]
+Geometry Nodes
+[../../5.3/grease_pencil/]
+Grease Pencil
+[../../5.3/modeling/]
+Modeling & UV
+[../../5.3/pipeline_io/]
+Pipeline & I/O
+[../../5.3/python_api/]
+Python API
+[../../5.3/rendering/]
+Rendering
+[../../5.3/sculpt/]
+Sculpt, Paint, Texture
+[../../5.3/user_interface/]
+User Interface
+[../../5.3/sequencer/]
+Video Sequencer
+[../../5.2/]
+5.2 LTS
+5.2 LTS
+[../../5.2/animation_rigging/]
+Animation & Rigging
+[../../5.2/assets/]
+Assets
+[../../5.2/compositor/]
+Compositor
+[../../5.2/core/]
+Core
+[../../5.2/cycles/]
+Cycles
+[../../5.2/eevee/]
+EEVEE & Viewport
+[../../5.2/geometry_nodes/]
+Geometry Nodes
+[../../5.2/grease_pencil/]
+Grease Pencil
+[../../5.2/modeling/]
+Modeling & UV
+[../../5.2/motion_tracking/]
+Motion Tracking
+[../../5.2/physics/]
+Physics
+[../../5.2/pipeline_io/]
+Pipeline & I/O
+[../../5.2/python_api/]
+Python API
+[../../5.2/rendering/]
+Rendering
+[../../5.2/sculpt/]
+Sculpt, Paint, Texture
+[../../5.2/user_interface/]
+User Interface
+[../../5.2/sequencer/]
+Video Sequencer
+[../../5.2/virtual_reality/]
+Virtual Reality
+[../../5.2/bugfixes/]
+Bug Fixes
+[../../5.1/]
+5.1
+5.1
+[../../5.1/animation_rigging/]
+Animation & Rigging
+[../../5.1/assets/]
+Assets
+[../../5.1/compositor/]
+Compositor
+[../../5.1/core/]
+Core
+[../../5.1/cycles/]
+Cycles
+[../../5.1/eevee/]
+EEVEE & Viewport
+[../../5.1/geometry_nodes/]
+Geometry Nodes
+[../../5.1/grease_pencil/]
+Grease Pencil
+[../../5.1/modeling/]
+Modeling & UV
+[../../5.1/motion_tracking/]
+Motion Tracking
+[../../5.1/pipeline_io/]
+Pipeline & I/O
+[../../5.1/python_api/]
+Python API
+[../../5.1/rendering/]
+Rendering
+[../../5.1/sculpt/]
+Sculpt, Paint, Texture
+[../../5.1/user_interface/]
+User Interface
+[../../5.1/sequencer/]
+Video Sequencer
+[../../5.1/virtual_reality/]
+Virtual Reality
+[../../5.1/corrective_releases/]
+Corrective Releases
+[../../5.1/bugfixes/]
+Bug Fixes
+[../../5.0/]
+5.0
+5.0
+[../../5.0/animation_rigging/]
+Animation & Rigging
+[../../5.0/assets/]
+Assets
+[../../5.0/compositor/]
+Compositor
+[../../5.0/color_management/]
+Color Management
+[../../5.0/core/]
+Core
+[../../5.0/cycles/]
+Cycles
+[../../5.0/eevee/]
+EEVEE & Viewport
+[../../5.0/geometry_nodes/]
+Geometry Nodes
+[../../5.0/grease_pencil/]
+Grease Pencil
+[../../5.0/modeling/]
+Modeling & UV
+[../../5.0/motion_tracking/]
+Motion Tracking
+[../../5.0/physics/]
+Physics
+[../../5.0/pipeline_io/]
+Pipeline & I/O
+[../../5.0/python_api/]
+Python API
+[../../5.0/rendering/]
+Rendering
+[../../5.0/sculpt/]
+Sculpt, Paint, Texture
+[../../5.0/user_interface/]
+User Interface
+[../../5.0/sequencer/]
+Video Sequencer
+[../../5.0/virtual_reality/]
+Virtual Reality
+[../../5.0/corrective_releases/]
+Corrective Releases
+[../../5.0/bugfixes/]
+Bug Fixes
+[../../4.5/]
+4.5 LTS
+4.5 LTS
+[../../4.5/animation_rigging/]
+Animation & Rigging
+[../../4.5/compositor/]
+Compositor
+[../../4.5/core/]
+Core
+[../../4.5/cycles/]
+Cycles
+[../../4.5/eevee/]
+EEVEE & Viewport
+[../../4.5/geometry_nodes/]
+Geometry Nodes
+[../../4.5/grease_pencil/]
+Grease Pencil
+[../../4.5/modeling/]
+Modeling & UV
+[../../4.5/motion_tracking/]
+Motion Tracking
+[../../4.5/physics/]
+Physics
+[../../4.5/pipeline_assets_io/]
+Pipeline & I/O
+[../../4.5/python_api/]
+Python API
+[../../4.5/rendering/]
+Rendering
+[../../4.5/sculpt/]
+Sculpt, Paint, Texture
+[../../4.5/user_interface/]
+User Interface
+[../../4.5/sequencer/]
+Video Sequencer
+[../../4.5/bugfixes/]
+Bug Fixes
+[../]
+4.4
+4.4
+[../animation_rigging/]
+Animation & Rigging
+[../compositor/]
+Compositor
+[../core/]
+Core
+Cycles
+[./]
+Cycles
+Table of contents
+[#gpu-rendering]
+GPU Rendering
+[#nvidia]
+NVIDIA
+[#amd]
+AMD
+[#intel]
+Intel
+[#general]
+General
+[#other]
+Other
+[#optix-denoiser]
+OptiX Denoiser
+[#sample-subset]
+Sample Subset
+[../eevee/]
+EEVEE & Viewport
+[../geometry_nodes/]
+Geometry Nodes
+[../grease_pencil/]
+Grease Pencil
+[../modeling/]
+Modeling & UV
+[../pipeline_assets_io/]
+Pipeline & I/O
+[../python_api/]
+Python API
+[../sculpt/]
+Sculpt, Paint, Texture
+[../user_interface/]
+User Interface
+[../sequencer/]
+Video Sequencer
+Upgrading
+Upgrading
+[../upgrading/slotted_actions/]
+Slotted Actions
+[../bugfixes/]
+Bug Fixes
+[../corrective_releases/]
+Corrective Releases
+[../../4.3/]
+4.3
+4.3
+[../../4.3/animation_rigging/]
+Animation & Rigging
+[../../4.3/compositor/]
+Compositor
+[../../4.3/core/]
+Core
+[../../4.3/cycles/]
+Cycles
+[../../4.3/eevee/]
+EEVEE & Viewport
+[../../4.3/geometry_nodes/]
+Geometry Nodes
+Grease Pencil
+Grease Pencil
+[../../4.3/grease_pencil/]
+Blender 4.3: Grease Pencil
+[../../4.3/grease_pencil_migration/]
+Migration Process
+[../../4.3/modeling/]
+Modeling & UV
+[../../4.3/pipeline_assets_io/]
+Pipeline, Assets & I/O
+[../../4.3/python_api/]
+Python API & Text Editor
+[../../4.3/rendering/]
+Rendering
+[../../4.3/sculpt/]
+Sculpt, Paint, Texture
+[../../4.3/user_interface/]
+User Interface
+[../../4.3/sequencer/]
+Video Sequencer
+[../../4.3/bugfixes/]
+Bug Fixes
+[../../4.3/corrective_releases/]
+Corrective Releases
+[../../4.2/]
+4.2 LTS
+4.2 LTS
+[../../4.2/animation_rigging/]
+Animation & Rigging
+[../../4.2/rendering/]
+Color Management
+[../../4.2/compositor/]
+Compositor
+[../../4.2/core/]
+Core
+[../../4.2/cycles/]
+Cycles
+EEVEE
+EEVEE
+[../../4.2/eevee/]
+Blender 4.2 LTS: EEVEE
+[../../4.2/eevee_migration/]
+Migration Process
+[../../4.2/extensions/]
+Extensions
+[../../4.2/geometry_nodes/]
+Geometry Nodes
+[../../4.2/pipeline_assets_io/]
+Import & Export
+[../../4.2/modeling/]
+Modeling & UV
+[../../4.2/physics/]
+Physics
+[../../4.2/python_api/]
+Python API
+[../../4.2/sculpt/]
+Sculpt
+[../../4.2/user_interface/]
+User Interface
+[../../4.2/sequencer/]
+Video Sequencer
+[../../4.1/]
+4.1
+4.1
+[../../4.1/animation_rigging/]
+Animation & Rigging
+[../../4.1/compositor/]
+Compositor
+[../../4.1/cycles/]
+Cycles
+[../../4.1/eevee/]
+EEVEE
+[../../4.1/nodes_physics/]
+Geometry Nodes
+[../../4.1/pipeline_assets_io/]
+Import & Export
+[../../4.1/modeling/]
+Modeling
+[../../4.1/python_api/]
+Python API
+[../../4.1/rendering/]
+Rendering
+[../../4.1/sculpt/]
+Sculpting
+[../../4.1/sequencer/]
+Sequencer
+[../../4.1/user_interface/]
+User Interface
+[../../4.1/add_ons/]
+Add-ons
+[../../4.1/corrective_releases/]
+Corrective Releases
+[../../4.0/]
+4.0
+4.0
+[../../4.0/animation_rigging/]
+Animation & Rigging
+[../../4.0/geometry_nodes/]
+Geometry Nodes
+[../../4.0/modeling/]
+Modeling
+[../../4.0/sculpt/]
+Sculpt & Paint
+[../../4.0/shading/]
+Shading & Texturing
+[../../4.0/cycles/]
+Cycles
+[../../4.0/color_management/]
+Color Management
+[../../4.0/vfx/]
+Compositor & Sequencer
+[../../4.0/import_export/]
+Import & Export
+[../../4.0/core/]
+Core
+[../../4.0/user_interface/]
+User Interface
+[../../4.0/viewport/]
+3D Viewport
+[../../4.0/node_editor/]
+Node Editor
+[../../4.0/keymap/]
+Keymap
+[../../4.0/add_ons/]
+Add-ons
+[../../4.0/python_api/]
+Python API
+[../../4.0/asset_bundles/]
+Asset Bundles
+[../../4.0/corrective_releases/]
+Corrective Releases
+Upgrading
+Upgrading
+[../../4.0/upgrading/bone_collections/]
+Bone Collections & Colors
+[../../3.6/]
+3.6 LTS
+3.6 LTS
+[../../3.6/animation_rigging/]
+Animation & Rigging
+[../../3.6/asset_bundles/]
+Asset Bundles
+[../../3.6/core/]
+Core
+[../../3.6/cycles/]
+Cycles
+[../../3.6/eevee/]
+EEVEE
+[../../3.6/grease_pencil/]
+Grease Pencil
+[../../3.6/modeling/]
+Modeling
+[../../3.6/nodes_physics/]
+Nodes physics
+[../../3.6/pipeline_assets_io/]
+Pipeline, Assets & I/O
+[../../3.6/sculpt/]
+Sculpt
+[../../3.6/user_interface/]
+User Interface
+[../../3.6/add_ons/]
+Add-ons
+[../../3.6/python_api/]
+Python API
+[../../3.5/]
+3.5
+3.5
+[../../3.5/animation_rigging/]
+Animation & Rigging
+[../../3.5/core/]
+Core
+[../../3.5/cycles/]
+Cycles
+[../../3.5/eevee/]
+EEVEE
+[../../3.5/grease_pencil/]
+Grease Pencil
+[../../3.5/modeling/]
+Modeling
+[../../3.5/nodes_physics/]
+Nodes & Physics
+[../../3.5/pipeline_assets_io/]
+Pipeline, Assets & I/O
+[../../3.5/sculpt/]
+Sculpt
+[../../3.5/user_interface/]
+User Interface
+[../../3.5/vfx/]
+VFX
+[../../3.5/add_ons/]
+Add-ons
+[../../3.5/python_api/]
+Python API
+[../../3.5/corrective_releases/]
+Corrective releases
+[../../3.4/]
+3.4
+3.4
+[../../3.4/animation_rigging/]
+Animation & Rigging
+[../../3.4/core/]
+Core
+[../../3.4/cycles/]
+Cycles
+[../../3.4/eevee/]
+EEVEE
+[../../3.4/grease_pencil/]
+Grease Pencil
+[../../3.4/modeling/]
+Modeling
+[../../3.4/nodes_physics/]
+Nodes & Physics
+[../../3.4/pipeline_assets_io/]
+Pipeline, Assets & I/O
+[../../3.4/platforms/]
+Platforms
+[../../3.4/sculpt/]
+Sculpt
+[../../3.4/user_interface/]
+User Interface
+[../../3.4/add_ons/]
+Add-ons
+[../../3.4/python_api/]
+Python API
+[../../3.4/corrective_releases/]
+Corrective releases
+[../../3.3/]
+3.3 LTS
+3.3 LTS
+[../../3.3/animation_rigging/]
+Animation & Rigging
+[../../3.3/core/]
+Core
+[../../3.3/cycles/]
+Cycles
+[../../3.3/grease_pencil/]
+Grease Pencil
+[../../3.3/modeling/]
+Modeling
+[../../3.3/more_features/]
+More Features
+[../../3.3/nodes_physics/]
+Nodes & Physics
+[../../3.3/pipeline_assets_io/]
+Pipeline, Assets & I/O
+[../../3.3/sculpt/]
+Sculpt
+[../../3.3/user_interface/]
+User Interface
+[../../3.3/vfx/]
+VFX
+[../../3.3/add_ons/]
+Add-ons
+[../../3.3/python_api/]
+Python API
+[../../3.2/]
+3.2
+3.2
+[../../3.2/animation_rigging/]
+Animation & Rigging
+[../../3.2/core/]
+Core
+[../../3.2/cycles/]
+Cycles
+[../../3.2/eevee/]
+EEVEE
+[../../3.2/grease_pencil/]
+Grease Pencil
+[../../3.2/modeling/]
+Modeling
+[../../3.2/nodes_physics/]
+Nodes physics
+[../../3.2/pipeline_assets_io/]
+Pipeline, Assets & I/O
+[../../3.2/platforms/]
+Platforms
+[../../3.2/sculpt/]
+Sculpt
+[../../3.2/user_interface/]
+User Interface
+[../../3.2/vfx/]
+VFX
+[../../3.2/virtual_reality/]
+Virtual Reality
+[../../3.2/add_ons/]
+Add-ons
+[../../3.2/python_api/]
+Python API
+[../../3.2/corrective_releases/]
+Corrective Releases
+[../../3.1/]
+3.1
+3.1
+[../../3.1/animation_rigging/]
+Animation & Rigging
+[../../3.1/core/]
+Core
+[../../3.1/cycles/]
+Cycles
+[../../3.1/eevee/]
+EEVEE
+[../../3.1/grease_pencil/]
+Grease Pencil
+[../../3.1/modeling/]
+Modeling
+[../../3.1/nodes_physics/]
+Nodes & Physics
+[../../3.1/pipeline_assets_io/]
+Pipeline, Assets & I/O
+[../../3.1/sculpt/]
+Sculpt
+[../../3.1/user_interface/]
+User Interface
+[../../3.1/vfx/]
+VFX
+[../../3.1/add_ons/]
+Add-ons
+[../../3.1/python_api/]
+Python API
+[../../3.1/corrective_releases/]
+Corrective releases
+[../../3.0/]
+3.0
+3.0
+[../../3.0/animation_rigging/]
+Animation & Rigging
+[../../3.0/asset_browser/]
+Asset browser
+[../../3.0/core/]
+Core
+[../../3.0/cycles/]
+Cycles
+[../../3.0/eevee/]
+EEVEE
+[../../3.0/grease_pencil/]
+Grease Pencil
+[../../3.0/modeling/]
+Modeling
+[../../3.0/nodes_physics/]
+Nodes & Physics
+[../../3.0/pipeline_assets_io/]
+Pipeline, Assets & I/O
+[../../3.0/sculpt/]
+Sculpt
+[../../3.0/user_interface/]
+User Interface
+[../../3.0/vfx/]
+VFX
+[../../3.0/virtual_reality/]
+Virtual Reality
+[../../3.0/add_ons/]
+Add-ons
+[../../3.0/python_api/]
+Python API
+[../../3.0/corrective_releases/]
+Corrective Releases
+[../../2.93/]
+2.93 LTS
+2.93 LTS
+[../../2.93/animation_rigging/]
+Animation & Rigging
+[../../2.93/core/]
+Core
+[../../2.93/cycles/]
+Cycles
+[../../2.93/eevee/]
+EEVEE
+[../../2.93/geometry_nodes/]
+Geometry Nodes
+[../../2.93/grease_pencil/]
+Grease Pencil
+[../../2.93/io/]
+Import & Export
+[../../2.93/modeling/]
+Modeling
+[../../2.93/more_features/]
+More Features
+[../../2.93/physics/]
+Physics
+[../../2.93/sculpt/]
+Sculpt
+[../../2.93/user_interface/]
+User Interface
+[../../2.93/vfx/]
+VFX
+[../../2.93/add_ons/]
+Add-ons
+[../../2.93/python_api/]
+Python API
+[../../2.92/]
+2.92
+2.92
+[../../2.92/animation_rigging/]
+Animation & Rigging
+[../../2.92/asset_browser/]
+Asset Browser
+[../../2.92/cycles/]
+Cycles
+[../../2.92/eevee/]
+EEVEE
+[../../2.92/geometry_nodes/]
+Geometry Nodes
+[../../2.92/grease_pencil/]
+Grease Pencil
+[../../2.92/io/]
+Import & Export
+[../../2.92/modeling/]
+Modeling
+[../../2.92/more_features/]
+More Features
+[../../2.92/physics/]
+Physics
+[../../2.92/sculpt/]
+Sculpt
+[../../2.92/user_interface/]
+User Interface
+[../../2.92/add_ons/]
+Add-ons
+[../../2.92/python_api/]
+Python API
+[../../2.91/]
+2.91
+2.91
+[../../2.91/animation_rigging/]
+Animation & Rigging
+[../../2.91/eevee/]
+EEVEE
+[../../2.91/grease_pencil/]
+Grease Pencil
+[../../2.91/io/]
+Import & Export
+[../../2.91/modeling/]
+Modeling
+[../../2.91/more_features/]
+More Features
+[../../2.91/physics/]
+Physics
+[../../2.91/sculpt/]
+Sculpt
+[../../2.91/user_interface/]
+User Interface
+[../../2.91/volumes/]
+Volumes
+[../../2.91/add_ons/]
+Add-ons
+[../../2.91/python_api/]
+Python API
+[../../2.90/]
+2.90
+2.90
+[../../2.90/animation_rigging/]
+Animation & Rigging
+[../../2.90/cycles/]
+Cycles
+[../../2.90/eevee/]
+EEVEE
+[../../2.90/grease_pencil/]
+Grease Pencil
+[../../2.90/io/]
+Import & Export
+[../../2.90/modeling/]
+Modeling
+[../../2.90/physics/]
+Physics
+[../../2.90/sculpt/]
+Sculpt
+[../../2.90/user_interface/]
+User Interface
+[../../2.90/virtual_reality/]
+Virtual Reality
+[../../2.90/more_features/]
+More Features
+[../../2.90/add_ons/]
+Add-ons
+[../../2.90/python_api/]
+Python API
+[../../2.90/corrective_releases/]
+Corrective Releases
+[../../2.83/]
+2.83 LTS
+2.83 LTS
+[../../2.83/animation/]
+Animation
+[../../2.83/cycles/]
+Cycles
+[../../2.83/eevee/]
+EEVEE
+[../../2.83/grease_pencil/]
+Grease Pencil
+[../../2.83/modeling/]
+Modeling
+[../../2.83/physics/]
+Physics
+[../../2.83/sculpt/]
+Sculpt
+[../../2.83/user_interface/]
+User Interface
+[../../2.83/virtual_reality/]
+Virtual Reality
+[../../2.83/volumes/]
+Volumes
+[../../2.83/more_features/]
+More Features
+[../../2.83/add_ons/]
+Add-ons
+[../../2.83/python_api/]
+Python API
+[../../2.82/]
+2.82
+2.82
+[../../2.82/cycles/]
+Cycles
+[../../2.82/eevee/]
+EEVEE
+[../../2.82/grease_pencil/]
+Grease Pencil
+[../../2.82/import_%26_export/]
+Import & Export
+[../../2.82/modeling/]
+Modeling
+[../../2.82/physics/]
+Physics
+[../../2.82/rigging/]
+Rigging
+[../../2.82/sculpt/]
+Sculpt
+[../../2.82/textures/]
+Textures
+[../../2.82/ui/]
+User Interface
+[../../2.82/add_ons/]
+Add-ons
+[../../2.82/python_api/]
+Python API
+Corrective Releases
+Corrective Releases
+[../../2.82/a/]
+2.82a
+[../../2.81/]
+2.81
+2.81
+[../../2.81/cycles/]
+Cycles
+[../../2.81/eevee/]
+EEVEE
+[../../2.81/grease_pencil/]
+Grease Pencil
+[../../2.81/library_overrides/]
+Library Overrides
+[../../2.81/rigging/]
+Rigging
+[../../2.81/sculpt/]
+Sculpt
+[../../2.81/transform/]
+Transform
+[../../2.81/ui/]
+User Interface
+[../../2.81/viewport/]
+Viewport
+[../../2.81/more_features/]
+More Features
+[../../2.81/add_ons/]
+Add-ons
+[../../2.81/python_api/]
+Python API
+Corrective Releases
+Corrective Releases
+[../../2.81/a/]
+2.81a
+[../../2.80/]
+2.80
+2.80
+[../../2.80/ui/]
+User Interface
+[../../2.80/tools/]
+Tools
+[../../2.80/animation/]
+Animation
+[../../2.80/cycles/]
+Cycles
+[../../2.80/depsgraph/]
+Dependency Graph
+[../../2.80/eevee/]
+EEEVEE
+[../../2.80/grease_pencil/]
+Grease Pencil
+[../../2.80/import_export/]
+Import & Export
+[../../2.80/layers/]
+Layers
+[../../2.80/modeling/]
+Modeling
+[../../2.80/viewport/]
+Viewport
+[../../2.80/more_features/]
+More Features
+[../../2.80/removed_features/]
+Removed features
+[../../2.80/add_ons/]
+Add-ons
+[../../2.80/python_api/]
+Python API
+Python API
+[../../2.80/python_api/addons/]
+Addons
+[../../2.80/python_api/animation_api/]
+Animation
+[../../2.80/python_api/draw_api/]
+Draw
+[../../2.80/python_api/mesh_api/]
+Mesh
+[../../2.80/python_api/modules/]
+Modules
+[../../2.80/python_api/preferences_api/]
+Preferences
+[../../2.80/python_api/scene_and_object_api/]
+Scene and Object
+[../../2.80/python_api/timer_api/]
+Timer
+[../../2.80/python_api/ui_api/]
+User Interface
+[../../2.80/python_api/ui_design/]
+User Interface Design
+[../../2.79/]
+2.79
+2.79
+[../../2.79/alembic/]
+Alembic
+[../../2.79/animation/]
+Animation
+[../../2.79/cycles/]
+Cycles
+[../../2.79/gpencil/]
+Grease Pencil
+[../../2.79/modelling/]
+Modelling
+[../../2.79/ui/]
+User Interface
+[../../2.79/more_features/]
+More Features
+[../../2.79/add_ons/]
+Add-ons
+[../../2.79/pythonapi/]
+Python API
+[../../2.79/bug_fixes/]
+Bugfixes
+Corrective Releases
+Corrective Releases
+[../../2.79/a/]
+2.79a
+[../../2.79/b/]
+2.79b
+[https://www.blender.org/download/releases/]
+Release Archive
+[../../../programs/gsoc/]
+Summer of Code
+Summer of Code
+[../../../programs/gsoc/getting_started/]
+Getting Started
+[../../../programs/gsoc/ideas/]
+Project Ideas
+[../../../programs/gsoc/application_template/]
+Application Template
+[../../../programs/gsoc/2026/]
+2026
+Previous Years
+Previous Years
+[../../../programs/gsoc/2025/]
+2025
+[../../../programs/gsoc/2024/]
+2024
+[../../../programs/gsoc/2023/]
+2023
+[../../../programs/gsoc/2022/]
+2022
+[../../../programs/gsoc/2021/]
+2021
+[../../../programs/gsoc/2020/]
+2020
+[../../../programs/gsoc/2019/]
+2019
+[../../../contribute/]
+Contribute Documentation
+Contribute Documentation
+[../../../contribute/build_instructions/]
+Build Instructions
+[../../../contribute/editing/]
+Editing
+[../../../contribute/markdown_style_guide/]
+Markdown Style Guide
+[../../../contribute/submit_changes/]
+Submit Changes
+[../../../contribute/common_extensions_and_plugins/]
+Common Extensions and Plugins
+Table of contents
+[#gpu-rendering]
+GPU Rendering
+[#nvidia]
+NVIDIA
+[#amd]
+AMD
+[#intel]
+Intel
+[#general]
+General
+[#other]
+Other
+[#optix-denoiser]
+OptiX Denoiser
+[#sample-subset]
+Sample Subset
+[https://projects.blender.org/blender/blender-developer-docs/_edit/main/docs/release_notes/4.4/cycles.md]
+Blender 4.4: Cycles [#blender-44-cycles] ¶
+GPU Rendering [#gpu-rendering] ¶
+NVIDIA [#nvidia] ¶
+Support GeForce RTX 50x0 series (Blackwell). ( [https://projects.blender.org/blender/blender/pulls/134170] PR#134170 )
+AMD [#amd] ¶
+Support AMD RX 90x0 series (RDNA4). ( [https://projects.blender.org/blender/blender/pulls/133129] PR#133129 )
+HIP RT is no longer experimental, and will be enabled by default in the next release. The HIP RT library was upgraded to version 2.5 and many bugs were fixed. ( [https://projects.blender.org/blender/blender/pulls/133129] PR#133129 )
+HIP RT on RDNA1 GPUs is no longer available. These GPUs do not benefit from hardware ray-tracing, and there are stability issues. ( [https://projects.blender.org/blender/blender/pulls/135179] PR#135179 )
+The minimum required ROCm version on Linux has increased to 6.0 ( [https://projects.blender.org/blender/blender/pulls/133129] PR#133129 ) ( [https://projects.blender.org/blender/blender/pulls/130153] PR#130153 )
+The minimum required Windows GPU driver has increased to Adrenalin version 24.6.1 or Radeon Pro driver 24.Q2 ( [https://projects.blender.org/blender/blender/pulls/134965] PR#134965 )
+Intel [#intel] ¶
+The minimum driver version required on Intel GPUs has increased to 101.6557 on Windows and 31740.8 on Linux. ( [https://projects.blender.org/blender/blender/pulls/133457] PR#133457 )
+Improved image texture sampling performance. ( [https://projects.blender.org/blender/blender/pulls/133457] PR#133457 )
+Smaller Blender package size by compressing kernels. ( [https://projects.blender.org/blender/blender/pulls/134049] PR#134049 )
+General [#general] ¶
+More robust host memory fallback when the GPU runs out of memory. ( [https://projects.blender.org/blender/blender/pulls/132912] PR#132912 )
+Other [#other] ¶
+Bump Mapping : More accurately render sub-pixel bump mapping. This changes the look of some renders, but should typically provide more accurate results and be more stable in animations. However, if there is a sharp transition in the Height input, the look may differ significantly; to achieve a similar look as before, it is suggested to scale the Distance input by a factor of 0.1, or to use a smooth function instead. ( [https://projects.blender.org/blender/blender/pulls/133991] PR#133991 )
+Open Shading Language : Improved closure compatibility with MaterialX. ( [https://projects.blender.org/blender/blender/pulls/133612] PR#133612 , [https://projects.blender.org/blender/blender/pulls/133597] PR#133597 , [https://projects.blender.org/blender/blender/pulls/133575] PR#133575 , [https://projects.blender.org/blender/blender/pulls/133797] PR#133797 , [https://projects.blender.org/blender/blender/pulls/133845] PR#133845 )
+Baking : Speed up Selected to Active baking. ( [https://projects.blender.org/blender/blender/pulls/128964] PR#128964 )
+OptiX Denoiser [#optix-denoiser] ¶
+The NVIDIA OptiX denoiser was updated to improve denoising quality. When using recent drivers, the improved denoiser is already used automatically in older Blender versions.
+( [https://projects.blender.org/blender/blender/commit/793918f2b1ea0f46a8b0977fda46d508c87cfcf1] 793918f2b1 )
+Improvements in denoising quality can manifest as more consistent denoising,
+more accurate colours, better retention of detail, and less denoising blotching.
+In some situations denoising quality can decrease.
+Old Denoiser
+New Denoiser (Scene by Metin Seven)
+[../images/cycles_optix_denoiser_old.webp]
+[../images/cycles_optix_denoiser_new.webp]
+Sample Subset [#sample-subset] ¶
+To correctly distribute the blue noise sampling pattern across multiple computers,
+the sample offset feature has been modified. There is now a Sample Subset toggle
+with both an Offset and Sampling length. ( [https://projects.blender.org/blender/blender/commit/f09fd9bdef3242a726667eba12f96514d33aba0a] f09fd9bdef )
+Scripts for distributed rendering using this feature need to be updated.
+Please refer to the [https://docs.blender.org/manual/en/4.4/render/cycles/render_settings/sampling.html#advanced] Blender manual
+for details.
+Back to top
+[../core/]
+Previous
+Core
+[../eevee/]
+Next
+EEVEE & Viewport
+© [/docs/license] Copyright : Content is available under a CC-BY-SA 4.0 Int. license unless otherwise noted. ( [/docs/license] More Info )

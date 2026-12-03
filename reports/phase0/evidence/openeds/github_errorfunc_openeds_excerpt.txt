@@ -1,0 +1,54 @@
+# Source: https://github.com/errorfunc/openeds (third-party 1st-place gaze prediction code), fetched with gh api repos/errorfunc/openeds/contents/<path>
+
+## openeds/utils/dataset_utils.py (excerpt)
+import typing
+import pandas as pd
+
+from sklearn.model_selection import GroupKFold
+
+
+def strip_and_split(record: str) -> typing.Tuple[str, float, float, float]:
+    image_id, x, y, z = record.strip().split(',')
+    return image_id, float(x), float(y), float(z)
+
+
+def make_internal_id(seq_id: str, img_id: str) -> str:
+
+## openeds/scripts/assemble_dataset.py (excerpt)
+
+def get_image_split(record: pathlib.Path) -> str:
+    return record.parts[-4]
+
+
+def transform_target(file_path: pathlib.Path) -> typing.Dict[str, typing.Dict]:
+    stem = file_path.stem
+    record = {stem: dict()}
+
+    with open(str(file_path)) as target_file:
+        for line in target_file:
+            img_id, *vector = strip_and_split(line)
+            record[stem].update({img_id: vector})
+
+    return record
+
+
+def assemble_target(files: typing.List) -> ChainMap:
+    return ChainMap(*[transform_target(_file) for _file in files])
+
+
+def assemble_dataset(dataset_root_path: str) -> pd.DataFrame:
+    root_path = pathlib.Path(dataset_root_path)
+    if not check_path(root_path):
+        raise ValueError(f'wrong root path: {root_path}')
+
+    images = glob_by_extension(root_path, 'png')
+    labels = glob_by_extension(root_path, 'txt')
+    labels = assemble_target(labels)
+    dataset = list()
+
+## assets/challenge.md (excerpt)
+### Dataset structure:
+* Eye images and true gaze vectors were provided for training and validation parts
+* Test part of the dataset consists only of eye images without any gaze vectors 
+
+### Dataset size:

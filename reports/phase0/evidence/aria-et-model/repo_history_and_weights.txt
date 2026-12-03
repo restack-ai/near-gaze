@@ -1,0 +1,54 @@
+Source: gh api repos/facebookresearch/projectaria_eyetracking/commits and contents API, plus local clone at commit 0064a4d21cb51dc853d4392868ef5b5d4660b985
+Fetched: 2026-12-02 by the aria-et-model Phase 0 worker.
+----
+Commit history (all 5 commits on main):
+0064a4d21c	2026-11-06T15:43:44Z	Restore model inference compatibility (#5)
+3f2d226c34	2026-07-21T00:22:46Z	Migrate projectaria_tools to rerun-sdk 0.33
+3e5a9804b7	2026-01-12T07:16:49Z	apply Black 25.11.0 style in arvr/projects (2/92)
+02fdf2fdcf	2024-11-22T17:38:42Z	Convert directory arvr/projects/ariane to use the Ruff Formatter
+87f3ea8415	2024-05-01T19:08:16Z	Initial commit
+
+Commits that touched the weights or config:
+87f3ea8415: projectaria_eyetracking/inference/model/pretrained_weights/social_eyes_uncertainty_v1/config.yaml,projectaria_eyetracking/inference/model/pretrained_weights/social_eyes_uncertainty_v1/weights.pth
+02fdf2fdcf: 
+3e5a9804b7: 
+3f2d226c34: 
+0064a4d21c: 
+
+Pretrained weight directory listing (name, bytes, git blob sha):
+config.yaml	247	986296a4ce387390ed49e2dbde82128461f68bb3
+weights.pth	11333579	c716801f6947f478a8d2adf76c472d9b498105a9
+
+Local file:
+11333579 bytes (stat)
+sha256 0b6d280aad6adc42a873b58e0a9af78bf56bce64cbad324ec41d0214a66e9beb
+git-lfs: no .gitattributes in the repo; the clone with GIT_LFS_SKIP_SMUDGE=1 still holds the full 11333579-byte file, so the weights are a plain git blob.
+
+Repository metadata:
+{"created_at":"2024-05-01T17:10:43Z","description":"Project Aria Social Eye Tracking Model","license":"Apache-2.0","pushed_at":"2026-11-06T15:46:03Z"}
+
+PyPI: https://pypi.org/pypi/projectaria_eyetracking/json returned 404 (no PyPI package).
+
+Full file list of the clone at commit 0064a4d21cb51dc853d4392868ef5b5d4660b985 (path, bytes):
+./.github/CODE_OF_CONDUCT.md 3543
+./.github/CONTRIBUTING.md 1275
+./.github/workflows/test-inference.yml 992
+./.gitignore 40
+./LICENSE 11357
+./MANIFEST.in 202
+./projectaria_eyetracking/inference/data/data.py 1548
+./projectaria_eyetracking/inference/infer.py 3711
+./projectaria_eyetracking/inference/model/backbone.py 7275
+./projectaria_eyetracking/inference/model/head.py 3547
+./projectaria_eyetracking/inference/model/model_archs.py 744
+./projectaria_eyetracking/inference/model/model.py 1722
+./projectaria_eyetracking/inference/model/model_utils.py 7691
+./projectaria_eyetracking/inference/model/pretrained_weights/social_eyes_uncertainty_v1/config.yaml 247
+./projectaria_eyetracking/inference/model/pretrained_weights/social_eyes_uncertainty_v1/weights.pth 11333579
+./projectaria_eyetracking/model_inference_demo.py 9676
+./README.md 980
+./setup.py 1828
+./tests/test_model_inference_demo.py 4233
+./tests/test_model_utils.py 1925
+Training-code check: grep over all .py files for 'optim.', '.backward(', 'SmoothL1', 'pinball':
+(no matches)

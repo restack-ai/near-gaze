@@ -1,0 +1,966 @@
+                                          TEyeD: Over 20 million real-world eye images
+                                              with Pupil, Eyelid, and Iris 2D and 3D
+                                            Segmentations, 2D and 3D Landmarks, 3D
+arXiv:2102.02115v5 [eess.IV] 6 Jan 2026
+
+
+
+
+                                          Eyeball, Gaze Vector, and Eye Movement Types
+                                                                   Wolfgang fuhl
+                                                                 University Tübingen
+                                                          Wolfgang.Fuhl@uni-tuebingen.de
+
+                                                                  Gjergji Kasneci
+                                                          Technischen Universität München
+                                                               Gjergji.Kasneci@tum.de
+
+                                                                 Enkelejda Kasneci
+                                                          Technischen Universität München
+                                                              Enkelejda.Kasneci@tum.de
+
+                                                                    January 7, 2026
+
+
+                                                                         Abstract
+                                                We present TüEyeD, the world’s largest unified public data set of eye images
+                                            taken with head-mounted devices. TüEyeD was acquired with seven different
+                                            head-mounted eye trackers. Among them, two eye trackers were integrated into
+                                            virtual reality (VR) or augmented reality (AR) devices. The images in TüEyeD
+                                            were obtained from various tasks, including car rides, simulator rides, outdoor
+                                            sports activities, and daily indoor activities. The data set includes 2D&3D land-
+                                            marks, semantic segmentation, 3D eyeball annotation and the gaze vector and eye
+                                            movement types for all images. Landmarks and semantic segmentation are pro-
+                                            vided for the pupil, iris and eyelids. Video lengths vary from a few minutes to
+                                            several hours. With more than 20 million carefully annotated images, TüEyeD
+                                            provides a unique, coherent resource and a valuable foundation for advancing re-
+                                            search in the field of computer vision, eye tracking and gaze estimation in modern
+                                            VR and AR applications.
+                                            Download: https://es-cloud.cs.uni-tuebingen.de/d/8e2ab8c3fdd444e1a135/
+                                            ?p=%2FTEyeDS&mode=list.
+                                            Alternative Download: https://hctlsrva.edu.sot.tum.de/TEyeDS/.
+
+
+
+
+                                                                            1
+1    Introduction
+Image-based eye tracking is becoming increasingly important in today’s world, as hu-
+man eye movements [47, 57, 26, 27, 36] and scan path [24, 28] have the potential to
+revolutionize the way we interact with computer systems around us [65, 23] and give
+insights into the visual process of humans [42, 62]. Since our actions and intentions can
+be recognized and - to a certain degree - anticipated from the way we move our eyes,
+eye movement analysis can enable completely new applications, especially when cou-
+pled with modern display technologies like VR or AR. For example, the gaze signal,
+together with the associated possibility of human-machine interaction, enables people
+with disabilities to interact with their environment through the use of special devices
+tailored to the patient’s disability [1]. In the case of surgical microscopes where the sur-
+geon has to operate a multitude of controls, the visual signal can be used for automatic
+focusing [53, 58, 19, 17, 2]. Furthermore, in scenarios where it is important to identify
+the expertise of a person (e.g., surgery, image interpretation, etc.) the gaze signal can
+be used together with interaction patterns to predict the expertise of a subject in a given
+task [19, 18]. Gaze behavior can also be used to diagnose a variety of diseases [88],
+such as schizophrenia [64], autism [9], Alzheimer’s disease [88], glaucoma [67], and
+many more. Additionally, in VR/AR and gaming, the gaze signal can be used to reduce
+the computations of rendering resources [76].
+     A look at the human eye beyond the gaze information opens up further sources
+of information. For example, The gaze signal alone, however, is by no means the limit
+to information offered by the human eye [22]. The the frequency of eyelid closure, can
+be used to measure a person’s fatigue [15], an effective safety feature in driving [15]
+and aviation [14] scenarios. Of course, this applies to all safety critical tasks that are
+monitored by one or more persons [74]. Another significant source of information is
+the pupil size, which can serve as a basis to estimate the cognitive load of a person in
+a given task [16]. This may then be used for better adaption of the content (e.g. in
+media-based learning) to a person’s mental state. Finally, eye-related information can
+be used in identification processes [24, 28], not only through the unique imprint of the
+iris [4], but also through an individual’s gaze behavior [24, 28].
+     In the age of machine learning [25, 41, 38, 39], where there is an abundance of
+effective and scalable learning approaches [73, 84, 87, 6, 7, 21, 20], it is, in princi-
+ple, easier to develop algorithms or models which automatically retrieve the necessary
+information directly from the data. However, carefully annotated and curated data re-
+mains the central prerequisite for the development of machine learning - and especially
+deep learning - methods.
+     Providing such a prerequisite for a broad range of scenarios that involve eye-related
+information is exactly what the TüEyeD data set aims to achieve.
+     Our contribution to the state-of-the-art is as follows:
+     1 We provide the largest, unified, richly and coherently labeled data set of over 20
+       million eye images, collected using seven different eye trackers, ranging from 25
+       Hz to 200 Hz, including integration in VR- and AR-scenarios.
+     2 Moreover, TüEyeD covers a wide range of tasks and activities, such as car driv-
+       ing, driving in a simulator, indoor and outdoor activities including VR and AR
+       scenarios,
+
+
+                                             2
+    3 and provides careful annotations for 2D&3D segmentation, 2D&3D landmarks,
+      pupil center, the gaze vector, the eyeball model, and eye movement types (fixa-
+      tions or saccades).
+    4 TüEyeD was generated from recordings in real-world settings, thus containing
+      a wide range of realistic challenges, such as different resolutions, steep viewing
+      angles, varying lighting conditions or device slippage.
+
+    Broader impact of TüEyeD. We believe that our data set will boost the research
+and the application of gaze-related information in various fields. In computer vision
+and machine learning, TüEyeD can serve as an annotated data set for the development
+of (deep learning) models on eye segmentation, iris recognition and feature extraction.
+In eye-tracking research, TüEyeD can help to improve the quality of eye position and
+gaze estimation models and the automated classification of eye movement types. In
+cognitive sciences, TüEyeD can serve as a foundation for the development of models
+that assess the user’s cognitive state, such as cognitive load or fatigue, based on ob-
+servable measures, such as pupil fluctuations, eye closure, eye landmarks or eye move-
+ments. In the areas of VR and AR, eye tracking is considered a key enabling technology
+for two reasons. First, reliable gaze prediction can save substantial computational and
+rendering resources. Second, and most importantly, inferring the user’s intention can
+enable intuitive and immersive user experiences which adapt to the user requirements
+during interaction. Such application,s however, require as stated by Cavin at al.1 ”..
+eye-tracking to reliably work all the time for all individuals under all environmental
+conditions within the power and computational constraints imposed by the form factor
+of VR and AR devices”.
+
+
+2    Related work
+Various eye-image data sets generated by eye trackers already exist [70, 61, 46, 56, 55,
+54, 89, 93] including recordings from driver studies as well as simulators [46, 56, 55,
+54]. In addition, there are also recordings from specific challenges [93, 89]. While
+early data sets provided only the annotated pupil center [70, 61, 46, 56, 55, 54, 89, 93],
+newer data sets offer the segmented pupil, iris, and sclera [61, 33, 49], eventually ex-
+tended by the optical vector [31] which allows for a shift in invariant gaze estima-
+tion [90]. Such data sets are available for conventional eye trackers [70, 61, 46, 56,
+55, 54, 89, 93] and for VR [70, 61] and AR [70]. In addition to these annotations,
+segmented iris data sets with subject identification numbers are available for the devel-
+opment of personal identification systems [77, 79, 78]. Other annotations that contain
+important information are eye movement types such as fixation, saccades, and smooth
+pursuits [72]. However, in contrast to TüEyeD, all the mentioned data sets have a
+narrow, task-specific focus.
+    Since the manual annotation of eye images and eye movements is very complex,
+especially when a high accuracy is required, several procedures to generate synthetic
+  1 https://research.fb.com/wp-content/uploads/2019/05/Eye_Tracking_VR_
+
+AR_Proposal.pdf
+
+
+
+
+                                            3
+data have been proposed [70, 91, 95]. This includes synthesized image data [70], au-
+tomated rendering methods [91, 95], and eye movement simulations [57, 36, 47], as
+well as generative adversarial networks (GAN) [33]. The disadvantage of synthetic
+data sets is that they cannot represent relevant challenges of real-world imaging, e.g.,
+with regard to varying illumination conditions, physiological properties of the eyes,
+lighting sources, device slippage, and more. This is still an important part of research
+today, particularly in the development of novel interaction techniques and applications
+in VR/AR.
+    In summary, current published data sets are limited due to their focus on specific
+problems. To the best of our knowledge, there is no unified and coherent data set con-
+taining all the relevant annotations on eye-related information. Moreover, all data sets
+are generated using one specific type of eye-tracking device. In contrast, TüEyeD of-
+fers a carefully, coherently and richly labeled data set containing all relevant eye-related
+information on a wide range of tasks (such as car driving, driving in a simulator, in-
+door and outdoor activities including VR and AR scenarios). The tasks, in total, were
+recorded by seven different eye trackers with different recording frequencies (i.e. sam-
+pling rates ranging from 25 to 200 Hz): One for VR, one for AR, and five more from
+head-mounted devices. In addition, TüEyeD was generated from recordings containing
+a wide range of realistic challenges, such as different resolutions, steep viewing angles
+and varying lighting conditions or device slippage during outdoor and sports activities,
+to name a few. Theses challenges are known to be the limiting factor of eye-tracking
+in many real-world applications [59].
+
+
+3    Comparison with Existing Data Sets
+Table 1 provides an overview of existing data sets containing close-up eye images.
+Each data set deals with a specific issue, such as Casia and Ubiris, which are used to
+identify individuals by the iris. Direct gaze estimation, as in POG, NVGaze or NNVEC,
+is tackled by a more recent group of data sets. In NNVEC, the direct estimation of the
+optical vector and eyeball position make it possible to compensate for shifts of the
+head mounted eye tracker. In contrast to Casia and Ubiris, MASD focuses on the
+segmentation of the eye’s sclera. MASD can be used to improve iris segmentation
+while also helping to estimate the degree of eye opening, an indicator of blink rate.
+Different eye movement types are offered alongside images in GIW and BAY while
+additional annotations of eye movement types for worn eye trackers are published in
+HEV and HEI. Proving to be very challenging, GAN and 550k existing data sets, LPW,
+ExCuSe, Else, and PNET, were extended with segmentations for the pupil [60, 35, 58,
+44, 34, 32, 53, 30, 33, 49, 29] and sclera [51, 50, 52]. Originally, these data sets,
+together with the Swi data set, only provided the pupil center as annotation. OpenEDS
+was the first data set with segmentations for the pupil, iris, and sclera. Containing
+many subjects, OpenEDS was specifically acquired to enable VR-related research and
+applications. Additionally, two data sets (EWO and FRE) encompass 2D landmarks
+specific to worn eye trackers and were published together with real-time algorithms
+for the CPU. TüEyeD both combines and extends previously published data sets by
+utilizing seven different eye trackers, each with a different resolution, incorporating all
+
+
+                                             4
+available annotations offered by existing data sets, and broadening these sets with 3D
+segmentation and landmarks. More specifically, the data sets integrated in TüEyeD are
+NNGaze, LPW, GIW, ElSe, ExCuSe, and PNET. Additionally, the complete data from
+the study [68] was also carefully annotated. Additional annotated data was recorded
+with an eye tracker from Enke GmbH and the eye tracker from Look!. In total, TüEyeD
+contains more than 20 million images, making it, to our knowledge, the world’s largest
+data set of images taken by head mounted eye trackers. Similar to the OpenEDS data
+set, some data (6,379,400 samples collected from the Look! and Enke GmbH eye
+trackers) was withheld from TüEyeD in order to obtain a reliable evaluation beyond
+generalization of single eye trackers. By deploying trained models or pre-compiled
+programs, it is possible to achieve fair evaluation of the runtime and generalization of
+different eye trackers. Unfortunately, we could not consider eye images captured with
+Tobii eye trackers due to prohibitory license agreements.
+
+
+4    Further Data Set Details
+Figure 1 shows sample images of TüEyeD. The first and fifth column contain the input
+images. The second and sixth column show these images with overlaid segmentations
+of the sclera, iris and pupil. The third and seventh column show the landmarks on
+the input image with red landmarks belonging to the eyelids, green landmarks to the
+iris, and white landmarks to the pupil. In the fourth and eighth column, the calculated
+eyeball is displayed as well as the center of the eyeball and the gaze vector.
+     Table 2 shows rough statistics from the TüEyeD data set. Interestingly, our data
+set contains also images in which no eye is present. This can occur when the eye
+tracker is removed from the subject or when reflections in the near-infrared rage of
+the subject’s glasses are so strong that the eye is no longer visible. Finally, our data
+set contains images in which the pupil is annotated but no iris appears. Such images
+can occur when the eye tracker is removed from the subject or when reflections in the
+near-infrared rage of the subject’s glasses are so strong that the eye is no longer visible.
+
+    Figures 2 shows the logarithmic distribution of landmarks for the pupil (left), iris
+(middle), and eyelids (right). Since a large part of our image data comes from real
+images, we used the logarithm to show all occurrences, since this enables a better
+representation of the areas, which are underrepresented in normal gaze behavior. One
+such occurrence, for example, could be a subject driving a car. The logarithm accounts
+for the driver’s view mainly being directed forward. Hereby, our data set can also be
+used to evaluate tracking algorithms. In addition to the logarithmic distribution, black
+crosses represent the mean position of all landmarks in Figures 2, which are distributed
+over almost the entire image area. There are also individual landmarks located outside
+of the image area, especially in the corners of the eyelids and in the upper landmarks
+of the iris, as can be seen in Figure 2.
+    Figure 3 shows the area distribution (in pixels) of the pupil, iris, and the sclera as a
+whisker plot. The blue boxes represent the confidence intervals with the 25th and 75th
+percentiles. In the middle of the blue box, the red line represents the median. The red
+crosses represent. As exhibited here, our data set contains different camera distances
+
+
+                                             5
+due to the specificities of the individual eye trackers and the LPW data set’s special
+recordings which were taken at close range. TüEyeD also incorporates both large and
+small pupils, the result of different camera distances as well as a variety of lighting
+conditions.
+    Figure 4 shows the logarithmic gaze vector distribution, where all vectors are unit
+vectors and shifted to the same center. As this figure incorporates close-up images
+of the eye, the depth of every vector favors the direction of the camera. Thus, depth
+information is not shown separately. We decided to use a logarithmic representation,
+similar to the landmarks, because the gaze is typically consistent and centrally aligned
+during activities such as driving a car. This also allows for the evaluation of tracking
+algorithms on TüEyeD. As shown in Figure 4, the gaze vector is distributed over the
+entirety of the eye ball hemisphere.
+    Figure 5 shows the eyeball position (x,y) distribution as well as the eyeball radius
+in pixels as a whisker plot mapped to a fixed resolution of 192 × 144. The z position is
+not shown because we set the z position for the eye balls to zero. This means that the
+eyeball center is the origin for the 3D positions of the landmarks and 3D segmentations.
+As exhibited in Figure 5, most of the eyeball centers are located in the image. There
+are, however, some eyeball centers located outside of the image (Y position greater
+than 144). As is the case for some of the images in the LPW data set, this is due to the
+camera’s very close proximity to the eye. The wide variation in the eyeball’s radius is
+likewise a result of the camera’s different distances.
+
+
+5    Annotation Process
+For the annotation of the landmarks and semantic segmentation in TüEyeD, we used a
+semi-supervised approach together with the multiple annotation maturation (MAM) [29]
+algorithm. Unlike the original algorithm, we used CNNs [73, 84, 40] instead of SVMs [87]
+in combination with HOG [8] features. We also limited the iterations to five and used
+two competing models. One model consisted of a ResNet50 and was trained for land-
+mark regression using the validation loss function of [37]. This loss function enabled
+the CNN to detect whether the pupil, iris, and eyelids were present. The loss function
+also provided information about the accuracy of the individual landmarks. For the other
+model, we trained the semantic segmentation together with a U-Net [83] and residual
+blocks [63]. For both models, we also used the batch balancing of [37, 48].
+    Initially, we annotated 20,000 images with landmarks and converted them into se-
+mantic segmentations. Then we trained the CNNs and continuously improved them
+with the MAM algorithm. After five iterations, the ResNet50 landmarks were con-
+verted into semantic segmentations and compared to the U-Net results. For this step,
+we used the Jaccard index, i.e., ResNet50∩U-Net
+                                 ResNet50∪U-Net . If this value was less than 0.9, applicable
+images were marked and new images selected from the set for manual annotation. A
+total of four post-annotations were completed and the process was started again from
+scratch.
+    3D eyeball and optical vector were annotated based on the approach presented in
+[31]. However, instead of using the pupil ellipse, we used the iris ellipse since it is only
+partially affected by corneal refraction. Additionally, we used both approaches from
+
+
+                                            6
+[31], wherein one approach processes several ellipses in a neural network and the other
+approach calculates single vectors from single ellipses. For the second approach, we
+calculated the minimum intersection point of the individual vectors and the resulting
+radius. In regard to segmentation, we compared both approaches and accepted devia-
+tions of less than two pixels for the center and radius of the eyeball. In all other cases,
+we made manual correction utilizing the preceding and succeeding eyeball parameters.
+    3D landmarks and segmentation were calculated geometrically by combining the
+2D landmarks and segmentations with the 3D eyeball model. As the pupil is always
+physically located at the center of the iris, we accounted for two different 3D segmen-
+tations and 3D landmarks. We first considered how the pupil appears in the eye image.
+Due to corneal refractions and steep camera angles, the pupil appears often not in the
+center of the iris. Accordingly, we adjusted the 3D landmarks and 3D segmentation to
+the iris and, more specifically, to the center of the iris.
+    Eye movements are annotated as fixations (”still” eye), saccades (fast eye move-
+ment between fixations), smooth pursuits (slow eye movement), and blinks. Addition-
+ally, all images without an eye or with open eyes lacking valid pupil coverage were
+marked as errors. In the first step of our annotation, 50,000 individual images were
+annotated using the optical vector annotation. Then, semantic segmentation for eye
+movements was applied to the angular velocities of the optical vector [47]. On top of it,
+we applied the MAM approach for two iterations. Finally, the detected eye movement
+types were validated against biologically valid parameters [80] and manually corrected
+for errors.
+
+
+6    Baseline Evaluations
+Generalisation across eye trackers. To highlight some of the advantages that come
+with this large data set, in our first baseline experiment we analyzed the generalization
+performance for landmark regression and semantic segmentation across different
+eye trackers. Note that cross-eye-tracker generalization poses a key challenge for eye-
+tracking manufacturers for the mentioned tasks, since, as of now, changing eye-tracking
+devices involves the manual annotation of images generated by the new device.
+    In our experiment, we apply a leave-one-out cross validation, i.e., the data from ev-
+ery, but one, eye tracker is used for training. Data from the omitted eye tracker serves
+as the validation set. Additionally, we ensure that data from all the other eye trackers
+is also contained in the validation set. As a final step, the mean value for the F1 score
+as well as the mean Jaccard index (mJI) is calculated, where each data set is equally
+weighted. As a test data set, we hold back 6,379,400 images with annotations from
+the eye trackers Look! and Enke GmbH. In order to evaluate over this data, we used
+the models ResNet-34 [63], ResNet-50 [63], MobilNetV2 [85], and U-Net [83] with
+residual blocks [63] and batch normalization [66]. The training data was additionally
+augmented with 0-30% random noise, rotations between -45-45◦ , shifts of 0-20%, 1.0-
+2.0 standard deviation blure, overlaying with images to simulate reflections, adding
+vertical and horizontal noise to pixel lines, and adding 0-10 noisy squares or ellipses
+with random size and orientation. As optimizer for the semantic segmentation, we used
+SGD [81] with the parameters 5 ∗ 10−4 weight decay, 0.99 momentum, and 0.1 learn-
+
+
+                                            7
+ing rate. After every sequence one thousand epochs, the learning rate was reduced by
+a factor of 0.1. This was performed up to a learning rate of 10−5 . As a loss function
+for the pixel classes softmax was used. For landmark regression, Adam [71] was used
+with the parameters 5 ∗ 10−4 as weight decay, 0.9 and 0.99 for the first and second
+momentum, respectively, and learning rate of 10−4 . After every sequence of one thou-
+sand epochs, the learning rate was reduced by a factor of 0.1. This was enacted up to a
+learning rate of 10−8 . L2 was used as the loss function.
+     Evaluation environment We used the C++-based CuDNN framework for the neu-
+ral net models. The Evaluation was performed with pre-compiled executables. The
+hardware for the test environment involves an Intel i5-4570 CPU with 4 cores, 16 Gi-
+gabyte DDR4 memory and an NVIDIA 1050ti with 4 Gigabyte memory.
+     Results on landmark regression. Table 3 shows the results of the landmark re-
+gression. For this purpose, we trained different models that determine landmarks for
+the pupil, iris, and eyelids together. Note, however, that the results can be further im-
+proved by using individual models for estimating the landmarks of the pupil, iris, and
+the eyelids. This is largely because eyelids move independently of the pupil and the
+iris, and the pupil is displaced from the iris due to corneal refraction. As an evaluation
+measure we report the mean distance of the predictions from the ground truth annota-
+                                                     px
+tions, as pixels normalized by the diagonal (as diag    ). Table 3 shows, as expected, that
+larger models are more effective on the described regression tasks. The same conclu-
+sion can be drawn from Table 4, where the results of the eyeball parameter estimation
+are shown. For this purpose, we trained different models, each having received five
+consecutive images as input. Also in this case, larger models and higher resolutions
+are more effective. However, in both Tables 3 and 4 we can see the clear advantage
+of the TüEyeD data set in comparison to smaller existing data sets, as depicted by the
+topmost two models (highlighted in gray) which use the same model architecture, i.e.,
+ResNet-34, but are trained once on the LPW data set and once the full TüEyeD data
+set. Furthermore, the results also indicate, as expected, that cross-eye-tracker general-
+ization on images taken in real-world settings is a challenging task, which however can
+be approached using TüEyeD together with more complex architectures. Thus, now
+the key challenge of cross-eye-tracker generalization can be easily approached without
+the need for creating and annotating new data, whenever a new eye-tracking device is
+used.
+     Semantic segmentation. Table 5 shows the results for semantic segmentation. For
+the landmark regression models, we created the semantic segments using the OpenCV
+ellipse fit for the iris and the pupil, and the fillPolygon function for the eyelids. Also
+for this task, we conclude that despite the challenging eye images from different eye
+trackers and real-world scenarios, a fairly viable generalization can be achieved using
+TüEyeD together with larger models.
+     Recognition of eye movement types. Table 6 presents the results on eye movement
+recognition. The models had to predict the eye movement type in addition to the errors
+and blinks. For this purpose, they received the ground truth of the pupil in the upper part
+of the evaluation and the gaze vector in the second part of the evaluation. All models
+were applied in a window-based fashion and received 256 data points (raw eye-tacking
+data points) to classify 16 data points. These 16 data points to be predicted were exactly
+in the middle of the 256 data points. For each data point, we also appended the time
+
+
+                                            8
+in milliseconds (ms) from the previous data point. As it can be seen, the gaze vector
+(GV) is much more effective for eye-movement classification because it compensates
+for shifts of the eye tracker. Due to the difficulty of computing a robust signal of the
+gaze vector, the pupil center is still taken in conventional systems. Also in this case,
+TüEyeD can be used to achieve the generalization across different eye trackers and
+different real-world settings.
+
+
+7    Conclusion
+In this work, we presented TüEyeD, a rich and coherent data set of over 20 Million
+eye images along with their 2D and 3D annotations and other annotations including
+eye movement types, semantic segmentations, landmarks, elliptical parameters for the
+iris, the pupil, and the eyelid as well as eyeball parameters for shift invariant gaze
+estimation. Generated by a total of seven different eye trackers with different sampling
+rates and under challenging real-world conditions, TüEyeD is the most comprehensive
+and realistic data set of semantically annotated eye images to date. This data set should
+not only be seen as a new foundational resource in the field of computer vision and
+eye movement research. We are convinced that TüEyeD will also have a profound
+impact on other fields and communities, ranging from cognitive sciences to AR and
+VR applications as well as novel visualization techniques [69, 43, 45]. At the very
+least, it will unquestionably contribute to the application of eye-movement and gaze
+estimation techniques in challenging practical use cases.
+
+
+References
+ [1] Malek Adjouadi, Anaelis Sesin, Melvin Ayala, and Mercedes Cabrerizo. Remote eye gaze
+     tracking system as a computer interface for persons with severe motor disability. In In-
+     ternational conference on computers for handicapped persons, pages 761–769. Springer,
+     2004. 2
+ [2] H. Bahmani, W. Fuhl, E. Gutierrez, G. Kasneci, E. Kasneci, and S. Wahl. Feature-based
+     attentional influences on the accommodation response. In Vision Sciences Society Annual
+     Meeting Abstract, 2016. 2
+ [3] Thomas Bergmüller, Luca Debiasi, Andreas Uhl, and Zhenan Sun. Impact of sensor ageing
+     on iris recognition. In IEEE International Joint Conference on Biometrics, pages 1–8.
+     IEEE, 2014. 16
+ [4] Wageeh W Boles. A security system based on human iris identification using wavelet
+     transform. Engineering Applications of Artificial Intelligence, 11(1):77–85, 1998. 2
+ [5] G. Bradski. The OpenCV Library. Dr. Dobb’s Journal of Software Tools, 2000. 20
+ [6] Leo Breiman. Random forests. Machine learning, 45(1):5–32, 2001. 2
+ [7] Tianqi Chen and Carlos Guestrin. Xgboost: A scalable tree boosting system. In Proceed-
+     ings of the 22nd acm sigkdd international conference on knowledge discovery and data
+     mining, pages 785–794, 2016. 2
+ [8] Navneet Dalal and Bill Triggs. Histograms of oriented gradients for human detection.
+     In 2005 IEEE computer society conference on computer vision and pattern recognition
+     (CVPR’05), volume 1, pages 886–893. IEEE, 2005. 6
+
+
+
+                                             9
+ [9] Kim M Dalton, Brendon M Nacewicz, Tom Johnstone, Hillary S Schaefer, Morton Ann
+     Gernsbacher, Hill H Goldsmith, Andrew L Alexander, and Richard J Davidson. Gaze fixa-
+     tion and the neural circuitry of face processing in autism. Nature neuroscience, 8(4):519–
+     526, 2005. 2
+[10] Abhijit Das, Umapada Pal, Michael Blumenstein, Caiyong Wang, Yong He, Yuhao Zhu,
+     and Zhenan Sun. Sclera segmentation benchmarking competition in cross-resolution envi-
+     ronment. In 2019 International Conference on Biometrics (ICB), pages 1–7. IEEE, 2019.
+     16
+[11] Abhijit Das, Umapada Pal, Miguel A Ferrer, and Michael Blumenstein. Ssrbc 2016: Sclera
+     segmentation and recognition benchmarking competition. In 2016 International Confer-
+     ence on Biometrics (ICB), pages 1–6. IEEE, 2016. 16
+[12] Abhijit Das, Umapada Pal, Miguel A Ferrer, Michael Blumenstein, Dejan Štepec, Peter
+     Rot, Žiga Emeršič, Peter Peer, Vitomir Štruc, SV Aruna Kumar, et al. Sserbc 2017: Sclera
+     segmentation and eye recognition benchmarking competition. In 2017 IEEE International
+     Joint Conference on Biometrics (IJCB), pages 742–747. IEEE, 2017. 16
+[13] Erwan J David, Jesús Gutiérrez, Antoine Coutrot, Matthieu Perreira Da Silva, and
+     Patrick Le Callet. A dataset of head and eye movements for 360 videos. In Proceedings of
+     the 9th ACM Multimedia Systems Conference, pages 432–437, 2018. 16
+[14] David F Dinges, Greg Maislin, Rebecca M Brewster, Gerald P Krueger, and Robert J
+     Carroll. Pilot test of fatigue management technologies. Transportation research record,
+     1922(1):175–182, 2005. 2
+[15] Wenhui Dong and Xiaojuan Wu. Fatigue detection based on the distance of eyelid. In
+     Proceedings of 2005 IEEE International Workshop on VLSI Design and Video Technology,
+     2005., pages 365–368. IEEE, 2005. 2
+[16] Andrew T Duchowski, Krzysztof Krejtz, Izabela Krejtz, Cezary Biele, Anna Niedzielska,
+     Peter Kiefer, Martin Raubal, and Ioannis Giannopoulos. The index of pupillary activity:
+     Measuring cognitive load vis-à-vis task difficulty with pupil oscillation. In Proceedings of
+     the 2018 CHI Conference on Human Factors in Computing Systems, pages 1–13, 2018. 2
+[17] S Eivazi, W Fuhl, and E Kasneci. Towards intelligent surgical microscopes: Surgeons gaze
+     and instrument tracking. In Proceedings of the 22st International Conference on Intelligent
+     User Interfaces, IUI, 2017. 2
+[18] S. Eivazi, A. Hafez, W. Fuhl, H. Afkari, E. Kasneci, M. Lehecka, and R. Bednarik. Opti-
+     mal eye movement strategies: a comparison of neurosurgeons gaze patterns when using a
+     surgical microscope. Acta Neurochirurgica, 2017. 2
+[19] Shahram Eivazi, Michael Slupina, Wolfgang Fuhl, Hoorieh Afkari, Ahmad Hafez, and
+     Enkelejda Kasneci. Towards automatic skill evaluation in microsurgery. In Proceedings of
+     the 22st International Conference on Intelligent User Interfaces, IUI 2017. ACM, 03 2017.
+     2
+[20] Yoav Freund, Robert E Schapire, et al. Experiments with a new boosting algorithm. In
+     icml, volume 96, pages 148–156. Citeseer, 1996. 2
+[21] Jerome H Friedman. Stochastic gradient boosting. Computational statistics & data analy-
+     sis, 38(4):367–378, 2002. 2
+[22] W. Fuhl. Image-based extraction of eye features for robust eye tracking. PhD thesis,
+     University of Tübingen, 04 2019. 2
+[23] Wolfgang Fuhl. From perception to action using observed actions to learn gestures. User
+     Modeling and User-Adapted Interaction, pages 1–18, 08 2020. 2
+[24] Wolfgang Fuhl, Efe Bozkir, Benedikt Hosp, Nora Castner, David Geisler, Thiago C., and
+     Enkelejda Kasneci. Encodji: Encoding gaze data into emoji space for an amusing scanpath
+     classification approach ;). In Eye Tracking Research and Applications, 2019. 2
+
+
+                                               10
+[25] Wolfgang Fuhl, Efe Bozkir, and Enkelejda Kasneci. Reinforcement learning for the privacy
+     preservation and manipulation of eye tracking data. arXiv preprint arXiv:2002.06806, 08
+     2020. 2
+[26] W. Fuhl, N. Castner, and E. Kasneci. Histogram of oriented velocities for eye movement
+     detection. In International Conference on Multimodal Interaction Workshops, ICMIW,
+     2018. 2
+[27] W. Fuhl, N. Castner, and E. Kasneci. Rule based learning for eye movement type detection.
+     In International Conference on Multimodal Interaction Workshops, ICMIW, 2018. 2
+[28] W. Fuhl, N. Castner, T. C. Kübler, A. Lotz, W. Rosenstiel, and E. Kasneci. Ferns for area
+     of interest free scanpath classification. In Proceedings of the 2019 ACM Symposium on Eye
+     Tracking Research & Applications (ETRA), 06 2019. 2
+[29] W. Fuhl, N. Castner, L. Zhuang, M. Holzer, W. Rosenstiel, and E. Kasneci. Mam: Transfer
+     learning for fully automatic video annotation and specialized detector creation. In Interna-
+     tional Conference on Computer Vision Workshops, ICCVW, 2018. 4, 6
+[30] W. Fuhl, S. Eivazi, B. Hosp, A. Eivazi, W. Rosenstiel, and E. Kasneci. Bore: Boosted-
+     oriented edge optimization for robust, real time remote pupil center detection. In Eye
+     Tracking Research and Applications, ETRA, 2018. 4
+[31] W. Fuhl, H. Gao, and E. Kasneci. Neural networks for optical vector and eye ball parameter
+     estimation. In ACM Symposium on Eye Tracking Research & Applications, ETRA 2020.
+     ACM, 01 2020. 3, 6, 7, 16
+[32] W. Fuhl, H. Gao, and E. Kasneci. Tiny convolution, decision tree, and binary neuronal
+     networks for robust and real time pupil outline estimation. In ACM Symposium on Eye
+     Tracking Research & Applications, ETRA 2020. ACM, 01 2020. 4
+[33] W. Fuhl, D. Geisler, W. Rosenstiel, and E. Kasneci. The applicability of cycle gans for
+     pupil and eyelid segmentation, data generation and image refinement. In International
+     Conference on Computer Vision Workshops, ICCVW, 11 2019. 3, 4, 16
+[34] W. Fuhl, D. Geisler, T. Santini, T. Appel, W. Rosenstiel, and E. Kasneci. Cbf:circular
+     binary features for robust and real-time pupil center detection. In ACM Symposium on Eye
+     Tracking Research & Applications, 06 2018. 4
+[35] W. Fuhl, D. Geisler, T. Santini, and E. Kasneci. Evaluation of state-of-the-art pupil detec-
+     tion algorithms on remote eye images. In ACM International Joint Conference on Pervasive
+     and Ubiquitous Computing: Adjunct publication – PETMEI 2016, 09 2016. 4
+[36] W. Fuhl and E. Kasneci. Eye movement velocity and gaze data generator for evaluation,
+     robustness testing and assess of eye tracking software and visualization tools. In Poster at
+     Egocentric Perception, Interaction and Computing, EPIC, 2018. 2, 4
+[37] W. Fuhl and E. Kasneci. Learning to validate the quality of detected landmarks. In Inter-
+     national Conference on Machine Vision, ICMV, 11 2019. 6
+[38] Wolfgang Fuhl and Enkelejda Kasneci. Multi layer neural networks as replacement for
+     pooling operations. arXiv preprint arXiv:2006.06969, 08 2020. 2
+[39] Wolfgang Fuhl and Enkelejda Kasneci. Rotated ring, radial and depth wise separable radial
+     convolutions. arXiv, 08 2020. 2
+[40] Wolfgang Fuhl and Enkelejda Kasneci. Weight and gradient centralization in deep neural
+     networks. arXiv, 08 2020. 6
+[41] W. Fuhl, G. Kasneci, W. Rosenstiel, and E. Kasneci. Training decision trees as replacement
+     for convolution layers. In Conference on Artificial Intelligence, AAAI, 02 2020. 2
+[42] W. Fuhl, T. Kübler, T. Santini, and E. Kasneci. Automatic generation of saliency-based
+     areas of interest. In Symposium on Vision, Modeling and Visualization (VMV), 09 2018. 2
+[43] W. Fuhl, T. C. Kübler, H. Brinkmann, R. Rosenberg, W. Rosenstiel, and E. Kasneci. Region
+     of interest generation algorithms for eye tracking data. In Third Workshop on Eye Tracking
+     and Visualization (ETVIS), in conjunction with ACM ETRA, 06 2018. 9
+
+
+                                               11
+[44] W. Fuhl, T. C. Kübler, D. Hospach, O. Bringmann, W. Rosenstiel, and E. Kasneci. Ways
+     of improving the precision of eye tracking data: Controlling the influence of dirt and dust
+     on pupil detection. Journal of Eye Movement Research, 10(3), 05 2017. 4
+[45] W. Fuhl, T. C. Kübler, K. Sippel, W. Rosenstiel, and E. Kasneci. Arbitrarily shaped areas
+     of interest based on gaze density gradient. In European Conference on Eye Movements,
+     ECEM 2015, 08 2015. 9
+[46] W. Fuhl, T. C. Kübler, K. Sippel, W. Rosenstiel, and E. Kasneci. Excuse: Robust pupil
+     detection in real-world scenarios. In 16th International Conference on Computer Analysis
+     of Images and Patterns (CAIP 2015), 09 2015. 3, 16
+[47] Wolfgang Fuhl, Yao Rong, and Kasneci Enkelejda. Fully convolutional neural networks
+     for raw eye tracking data segmentation, generation, and reconstruction. In Proceedings of
+     the International Conference on Pattern Recognition, pages 0–0, 2020. 2, 4, 7
+[48] Wolfgang Fuhl, Yao Rong, Thomas Motz, Michael Scheidt, Andreas Hartel, Andreas Koch,
+     and Enkelejda Kasneci. Explainable online validation of machine learning models for
+     practical applications. arXiv, 08 2020. 6
+[49] W. Fuhl, W. Rosenstiel, and E. Kasneci. 500,000 images closer to eyelid and pupil seg-
+     mentation. In Computer Analysis of Images and Patterns, CAIP, 11 2019. 3, 4, 16
+[50] W. Fuhl, T. Santini, D. Geisler, T. C. Kübler, and E. Kasneci. Eyelad: Remote eye tracking
+     image labeling tool. In 12th Joint Conference on Computer Vision, Imaging and Computer
+     Graphics Theory and Applications (VISIGRAPP 2017), 02 2017. 4
+[51] W. Fuhl, T. Santini, D. Geisler, T. C. Kübler, W. Rosenstiel, and E. Kasneci. Eyes wide
+     open? eyelid location and eye aperture estimation for pervasive eye tracking in real-world
+     scenarios. In ACM International Joint Conference on Pervasive and Ubiquitous Comput-
+     ing: Adjunct publication – PETMEI 2016, 09 2016. 4, 16
+[52] W. Fuhl, T. Santini, and E. Kasneci. Fast and robust eyelid outline and aperture detection
+     in real-world scenarios. In IEEE Winter Conference on Applications of Computer Vision
+     (WACV 2017), 03 2017. 4, 16
+[53] W. Fuhl, T. Santini, and E. Kasneci. Fast camera focus estimation for gaze-based focus
+     control. In CoRR, 2017. 2, 4
+[54] W. Fuhl, T. Santini, G. Kasneci, and E. Kasneci. Pupilnet: Convolutional neural networks
+     for robust pupil detection. In CoRR, 2016. 3, 16
+[55] W. Fuhl, T. Santini, G. Kasneci, and E. Kasneci. Pupilnet v2.0: Convolutional neural
+     networks for robust pupil detection. In CoRR, 2017. 3, 16
+[56] W. Fuhl, T. Santini, T. C. Kübler, and E. Kasneci. Else: Ellipse selection for robust pupil
+     detection in real-world environments. In Proceedings of the Ninth Biennial ACM Sym-
+     posium on Eye Tracking Research & Applications (ETRA), pages 123–130, 03 2016. 3,
+     16
+[57] W. Fuhl, T. Santini, T. Kuebler, N. Castner, W. Rosenstiel, and E. Kasneci. Eye movement
+     simulation and detector creation to reduce laborious parameter adjustments. arXiv preprint
+     arXiv:1804.00970, 2018. 2, 4
+[58] W. Fuhl, T. Santini, C. Reichert, D. Claus, A. Herkommer, H. Bahmani, K. Rifai, S. Wahl,
+     and E. Kasneci. Non-intrusive practitioner pupil detection for unmodified microscope oc-
+     ulars. Elsevier Computers in Biology and Medicine, 79:36–44, 12 2016. 2, 4
+[59] Wolfgang Fuhl, Marc Tonsen, Andreas Bulling, and Enkelejda Kasneci. Pupil detection
+     for head-mounted eye tracking in the wild: an evaluation of the state of the art. Machine
+     Vision and Applications, 27(8):1275–1288, 2016. 4
+[60] Wolfgang Fuhl, Marc Tonsen, Andreas Bulling, and Enkelejda Kasneci. Pupil detection for
+     head-mounted eye tracking in the wild: An evaluation of the state of the art. In Machine
+     Vision and Applications, pages 1–14, 06 2016. 4
+
+
+                                               12
+[61] Stephan Joachim Garbin, Oleg Komogortsev, Robert Cavin, Gregory Hughes, Yiru Shen,
+     Immo Schuetz, and Sachin S Talathi. Dataset for eye tracking on a virtual reality platform.
+     In ACM Symposium on Eye Tracking Research and Applications, pages 1–10, 2020. 3, 16
+[62] D. Geisler, W. Fuhl, T. Santini, and E. Kasneci. Saliency sandbox: Bottom-up saliency
+     framework. In 12th Joint Conference on Computer Vision, Imaging and Computer Graph-
+     ics Theory and Applications (VISIGRAPP 2017), 02 2017. 2
+[63] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for
+     image recognition. In Proceedings of the IEEE conference on computer vision and pattern
+     recognition, pages 770–778, 2016. 6, 7
+[64] Christine Hooker and Sohee Park. You must be looking at me: The nature of gaze percep-
+     tion in schizophrenia patients. Cognitive neuropsychiatry, 10(5):327–345, 2005. 2
+[65] Thomas E Hutchinson, K Preston White, Worthy N Martin, Kelly C Reichert, and Lisa A
+     Frey. Human-computer interaction using eye-gaze input. IEEE Transactions on systems,
+     man, and cybernetics, 19(6):1527–1534, 1989. 2
+[66] Sergey Ioffe and Christian Szegedy. Batch normalization: Accelerating deep network train-
+     ing by reducing internal covariate shift. arXiv preprint arXiv:1502.03167, 2015. 7
+[67] Yukako Ishiyama, Hiroshi Murata, and Ryo Asaoka. The usefulness of gaze tracking as an
+     index of visual field reliability in glaucoma patients. Investigative ophthalmology & visual
+     science, 56(11):6233–6236, 2015. 2
+[68] Enkelejda Kasneci, Katrin Sippel, Kathrin Aehling, Martin Heister, Wolfgang Rosenstiel,
+     Ulrich Schiefer, and Elena Papageorgiou. Driving with binocular visual field loss? a study
+     on a supervised on-road parcours with simultaneous eye and head tracking. PloS one,
+     9(2):e87470, 2014. 5
+[69] T. C. Kübler, K. Sippel, W. Fuhl, G. Schievelbein, J. Aufreiter, R. Rosenberg, W. Rosen-
+     stiel, and E. Kasneci. Analysis of eye movements with Eyetrace, volume 574. Biomedical
+     Engineering Systems and Technologies. Communications in Computer and Information
+     Science (CCIS). Springer International Publishing, 2015. 9
+[70] Joohwan Kim, Michael Stengel, Alexander Majercik, Shalini De Mello, David Dunn,
+     Samuli Laine, Morgan McGuire, and David Luebke. Nvgaze: An anatomically-informed
+     dataset for low-latency, near-eye gaze estimation. In Proceedings of the 2019 CHI Confer-
+     ence on Human Factors in Computing Systems, pages 1–12, 2019. 3, 4, 16
+[71] Diederik P Kingma and Jimmy Ba. Adam: A method for stochastic optimization. arXiv
+     preprint arXiv:1412.6980, 2014. 8
+[72] Rakshit Kothari, Zhizhuo Yang, Christopher Kanan, Reynold Bailey, Jeff B Pelz, and
+     Gabriel J Diaz. Gaze-in-wild: A dataset for studying eye and head coordination in ev-
+     eryday activities. Scientific reports, 10(1):1–18, 2020. 3, 16
+[73] Yann LeCun, Yoshua Bengio, and Geoffrey Hinton. Deep learning. nature, 521(7553):436–
+     444, 2015. 2, 6
+[74] Matthew Luckiesh and Frank K Moss. The eyelid reflex as a criterion of ocular fatigue.
+     Journal of experimental Psychology, 20(6):589, 1937. 2
+[75] Christopher D McMurrough, Vangelis Metsis, Jonathan Rich, and Fillia Makedon. An
+     eye tracking dataset for point of gaze detection. In Proceedings of the Symposium on Eye
+     Tracking Research and Applications, pages 305–308, 2012. 16
+[76] Anjul Patney, Marco Salvi, Joohwan Kim, Anton Kaplanyan, Chris Wyman, Nir Benty,
+     David Luebke, and Aaron Lefohn. Towards foveated rendering for gaze-tracked virtual
+     reality. ACM Transactions on Graphics (TOG), 35(6):179, 2016. 2
+[77] P Jonathon Phillips, Kevin W Bowyer, and Patrick J Flynn. Comments on the casia ver-
+     sion 1.0 iris data set. IEEE Transactions on Pattern Analysis and Machine Intelligence,
+     29(10):1869–1870, 2007. 3, 16
+
+
+                                               13
+[78] Hugo Proença and Luı́s A Alexandre. Ubiris: A noisy iris image database. In International
+     Conference on Image Analysis and Processing, pages 970–977. Springer, 2005. 3, 16
+[79] Hugo Proenca, Silvio Filipe, Ricardo Santos, Joao Oliveira, and Luis A Alexandre. The
+     ubiris. v2: A database of visible wavelength iris images captured on-the-move and at-a-
+     distance. IEEE Transactions on Pattern Analysis and Machine Intelligence, 32(8):1529–
+     1535, 2009. 3, 16
+[80] Dale Purves, George J Augustine, David Fitzpatrick, Lawrence C Katz, Anthony-Samuel
+     LaMantia, James O McNamara, S Mark Williams, et al. Types of eye movements and their
+     functions. Neuroscience, pages 361–390, 2001. 7
+[81] Ning Qian. On the momentum term in gradient descent learning algorithms. Neural net-
+     works, 12(1):145–151, 1999. 7
+[82] Yashas Rai, Jesús Gutiérrez, and Patrick Le Callet. A dataset of head and eye movements
+     for 360 degree images. In Proceedings of the 8th ACM on Multimedia Systems Conference,
+     pages 205–210, 2017. 16
+[83] Olaf Ronneberger, Philipp Fischer, and Thomas Brox. U-net: Convolutional networks for
+     biomedical image segmentation. In International Conference on Medical image computing
+     and computer-assisted intervention, pages 234–241. Springer, 2015. 6, 7
+[84] Frank Rosenblatt. The perceptron: a probabilistic model for information storage and orga-
+     nization in the brain. Psychological review, 65(6):386, 1958. 2, 6
+[85] Mark Sandler, Andrew Howard, Menglong Zhu, Andrey Zhmoginov, and Liang-Chieh
+     Chen. Mobilenetv2: Inverted residuals and linear bottlenecks. In Proceedings of the IEEE
+     conference on computer vision and pattern recognition, pages 4510–4520, 2018. 7
+[86] Thiago Santini, Wolfgang Fuhl, Thomas Kübler, and Enkelejda Kasneci. Bayesian identi-
+     fication of fixations, saccades, and smooth pursuits. In Proceedings of the Ninth Biennial
+     ACM Symposium on Eye Tracking Research & Applications, pages 163–170, 2016. 16
+[87] Bernhard Schölkopf, Alexander J Smola, Francis Bach, et al. Learning with kernels: sup-
+     port vector machines, regularization, optimization, and beyond. MIT press, 2002. 2, 6
+[88] Virginia E Sturm, Megan E McCarthy, Ira Yun, Anita Madan, Joyce W Yuan, Sarah R
+     Holley, Elizabeth A Ascher, Adam L Boxer, Bruce L Miller, and Robert W Levenson.
+     Mutual gaze in alzheimer’s disease, frontotemporal and semantic dementia couples. Social
+     Cognitive and Affective Neuroscience, 6(3):359–367, 2011. 2
+[89] Lech Świrski, Andreas Bulling, and Neil Dodgson. Robust real-time pupil tracking in
+     highly off-axis images. In Proceedings of the Symposium on Eye Tracking Research and
+     Applications, pages 173–176, 2012. 3, 16
+[90] Lech Swirski and Neil Dodgson. A fully-automatic, temporal approach to single camera,
+     glint-free 3d eye model fitting. Proc. PETMEI, pages 1–11, 2013. 3
+[91] Lech Świrski and Neil Dodgson. Rendering synthetic ground truth images for eye tracker
+     evaluation. In Proceedings of the Symposium on Eye Tracking Research and Applications,
+     pages 219–222, 2014. 4
+[92] Tieniu Tan, Zhaofeng He, and Zhenan Sun. Efficient and robust segmentation of noisy iris
+     images for non-cooperative iris recognition. Image and vision computing, 28(2):223–230,
+     2010. 16
+[93] Marc Tonsen, Xucong Zhang, Yusuke Sugano, and Andreas Bulling. Labelled pupils in the
+     wild: a dataset for studying pupil detection in unconstrained environments. In Proceedings
+     of the Ninth Biennial ACM Symposium on Eye Tracking Research & Applications, pages
+     139–142, 2016. 3, 16
+[94] Peter Wild, James Ferryman, and Andreas Uhl. Impact of (segmentation) quality on long
+     vs. short-timespan assessments in iris recognition performance. IET Biometrics, 4(4):227–
+     235, 2015. 16
+
+
+                                              14
+[95] Erroll Wood, Tadas Baltrusaitis, Xucong Zhang, Yusuke Sugano, Peter Robinson, and An-
+     dreas Bulling. Rendering of eyes for eye-shape registration and gaze estimation. In Pro-
+     ceedings of the IEEE International Conference on Computer Vision, pages 3756–3764,
+     2015. 4
+
+
+
+
+                                             15
+Table 1: A list of the published data sets for virtual reality (VR), augmented reality
+(AR), and head mounted (HM) eye tracker. The table contains information on the
+number of subjects (Sub.), the type of eye tracker (AR,VR,HM), the acquisition fre-
+quency (FRQ), image resolution (Res.), the number of annotated images (Num. An-
+not), whether or not segmentations are present in 2D&3D (Seg 2D, Seg 3D), whether
+or not the pupil center is annotated (PC), whether or not landmarks are present in
+2D&3D (LM 2D,LM 3D), whether the position and radius of the eyeball is given
+(Eye), whether or not the gaze vector or gaze position is given (Ga), and whether or
+not the eye movement types are annotated (Mov.). The subtypes stand for I = Iris,
+P = P upil, Sc = Sclera, Lid = Eyelid, F = F ixation, S = Saccade,
+SP = Smooth P ursuits, and B = Blinks.
+
+     Data        Sub.      Tracker FRQ     Res.     Num.    Seg 2D Seg 3D PC LM 2D LM 3D Eye Ga Mov.
+                         VR AR HM                   Annot   P I Sc P I Sc    P I Lid P I Lid   F S SP B
+    POG[75]         20    - - 1    30Hz 768 × 480      -    - - - - - - - - - - - - - - Y - - - -
+   NNVEC[31]        20    - - 1    25Hz 384 × 288 866,069 - - - - - - - - - - - - - Y Y - - - -
+  NVGaze[70]        35    1 1 - 120Hz 640 × 480 2,500,000 - - - - - - - - - - - - - Y Y - - - -
+ Casia.v1[77, 92]   108   - - 1      -  320 × 280    756    - Y - - - - - - - - - - - - - - - - -
+ Casia.v2[77, 92]   60    - - 2      -  640 × 480   2,400   - Y - - - - - - - - - - - - - - - - -
+ Casia.v3[77, 92] ≈700 - - 3         -   Multiple   22,034  - Y - - - - - - - - - - - - - - - - -
+ Casia.v4[77, 92] ≈1,800 - - 4       -   Multiple   54,601  - Y - - - - - - - - - - - - - - - - -
+Casia.test[77, 92] 1,000 - - 1       -  640 × 480 10,000    - Y - - - - - - - - - - - - - - - - -
+ Casia.age[94, 3]   50    - - 2      -   Multiple ≈160,000 - Y - - - - - - - - - - - - - - - - -
+  Ubiris.v1[78]     241   - - Y 30Hz Multiple        877    - Y - - - - - - - - - - - - - - - - -
+  Ubiris.v2[79]     261   - - Y 200Hz 400 × 300 ≈11,000 - Y - - - - - - - - - - - - - - - - -
+MASD[12, 11, 10] 82       - - Y      -   Multiple   2,624   - - Y - - - - - - - - - - - - - - - -
+    GAN[33]         22    - - 1 120Hz 640 × 480 130,856 Y - Y - - - - - - - - - - - - - - - -
+    500k[49]        20    - - 1    25Hz 384 × 288 866,069 Y - Y - - - - - - - - - - - - - - - -
+  OpenEDS[61]       152   1 - - 200Hz 400 × 640 356,649 Y Y Y - - - - - - - - - - - - - - - -
+    GIW[72]         19    - - 1 120Hz 640 × 480 ≈2,016,000 - - - - - - - - - - - - - - - Y Y Y Y
+    BAY[86]          6    - - 1    30Hz 640 × 480 27,022    - - - - - - - - - - - - - - - YY Y -
+    HEV[13]         57    1 - - 24-30Hz     -     no images - - - - - - - - - - - - - - - Y Y - -
+     HEI[82]        63    1 - -    60Hz     -     no images - - - - - - - - - - - - - - - Y Y - -
+    LPW[93]         22    - - 1 120Hz 640 × 480 130,856 - - - - - - Y - - - - - - - - - - - -
+     Swi[89]         2    - - 1      -  620 × 460    600    - - - - - - Y - - - - - - - - - - - -
+   ExCuSe[46]        7    - - 1    25Hz 384 × 288 39,001    - - - - - - Y - - - - - - - - - - - -
+    Else[56]        17    - - 1    25Hz 384 × 288 55,712    - - - - - - Y - - - - - - - - - - - -
+  PNET[55, 54]       5    - - 1    25Hz 384 × 288 41,217    - - - - - - Y - - - - - - - - - - - -
+    EWO[51]         11    - - 1    25Hz 384 × 288   1,100   - - - - - - - - - Y - - - - - - - - -
+    FRE[52]         11    - - 1    25Hz 384 × 288   4,000   - - - - - - - - - Y - - - - - - - - -
+                    39    - - 1    25Hz 384 × 288 5,665,053 Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y
+      TüEyeD
+
+
+
+
+                     1    - - 1    60Hz 320 × 240 12,184 Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y
+                    22    - - 1    95Hz 640 × 480 130,856 Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y
+                    54    1 1 1 120Hz 640 × 480 8,691,764 Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y
+                    16    - - 1    60Hz 640 × 360 6,367,216 Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y
+
+
+
+
+                                         16
+           Figure 1: Example images from our data set with annotations.
+
+
+
+
+Figure 2: The logarithmic distribution of the pupil landmarks (left), iris landmarks
+(middle), and eyelid landmarks (right) in TüEyeD.
+
+
+
+                                        17
+                      Table 2: General statistics of our data set.
+
+                                      Pupils   19,927,927
+                                        Iris   19,756,546
+                                      Eyelid   20,666,096
+                              No eye images      200,977
+                                  Open eyes    19,859,456
+                                Closed eyes      806,640
+                               Blink images     1,890,816
+
+
+
+
+Figure 3: The area distribution for the pupil, iris, and eyelids on an 192 × 144 image
+resolution. The blue box corresponds to the 25th and 75th percentiles. Red crosses are
+the outlier and the red line corresponds to the median.
+
+
+
+
+Figure 4: The logarithmic distribution of the gaze vector centered and mapped to a unit
+sphere in our data set.
+
+
+
+
+                                          18
+Figure 5: The distributions for the eyeball center x and y as well as the distribution
+of the eyeball radius in our data set on a 192 × 144 image resolution. The blue box
+corresponds to the 25th and 75th percentiles. Red crosses are the outlier and the red
+line corresponds to the median.
+
+
+
+
+Table 3: Landmark regression results in average euclidean pixel distance divided by
+the image resolution diagonal and multiplied with the factor 102 for the pupil, iris, and
+eyelid 3D landmarks on TüEyeD. Best results in bold.
+
+                  Model Train Data                        Res.   Pupil Iris Eyelid
+                                                                  px    px    px
+                                                          px     diag  diag  diag
+                                                       192 × 144 3.23 2.70 2.51
+                    MobV2 Res-50 Res-34 Res-34
+
+
+
+                                                 LPW
+
+
+
+
+                                                       384 × 288 2.92 2.48 2.19
+                                                       768 × 576 2.45 2.07 1.83
+                                                       192 × 144 2.15 1.85 1.55
+                                                 ALL
+
+
+
+
+                                                       384 × 288 1.89 1.63 1.25
+                                                       768 × 576 1.76 1.46 1.13
+                                                       192 × 144 2.02 1.65 1.34
+                                                 ALL
+
+
+
+
+                                                       384 × 288 1.68 1.46 1.08
+                                                       768 × 576 1.54 1.34 1.01
+                                                       192 × 144 2.50 2.01 1.62
+                                                 ALL
+
+
+
+
+                                                       384 × 288 2.11 1.73 1.40
+                                                       768 × 576 1.94 1.54 1.20
+
+
+
+
+                                                          19
+Table 4: Eyeball parameter and gaze vector (GV) regression results in average eu-
+clidean pixel distance divided by the image resolution diagonal and multiplied with the
+factor 102 for the 3D position as well as for the radius and average angular difference
+for the gaze vector on TüEyeD. Each model received five consecutive images as input
+to estimate the eye ball parameters and the current gaze vector. Best results in bold.
+
+                Model Train Data                                               Res.   Eyeball Radius GV
+                                                                                        px      px
+                                                                               px      diag    diag
+                                                                                                     degree
+                                                                            192 × 144  2.41    2.19   5.37
+                  MobV2 Res-50 Res-34 Res-34
+
+
+
+                                                                      LPW
+                                                                            384 × 288  2.16    2.02   4.90
+                                                                            768 × 576  1.80    1.93   4.41
+                                                                            192 × 144  1.74    1.35   4.72
+                                                                      ALL
+
+
+
+                                                                            384 × 288  1.54    1.22   3.92
+                                                                            768 × 576  1.32    1.03   3.18
+                                                                            192 × 144  1.54    1.22   4.15
+                                                                      ALL
+
+
+
+
+                                                                            384 × 288  1.25    1.06   3.69
+                                                                            768 × 576  1.05    0.96   2.97
+                                                                            192 × 144  1.95    1.72   5.05
+                                                                      ALL
+
+
+
+
+                                                                            384 × 288  1.73    1.62   4.19
+                                                                            768 × 576  1.55    1.25   3.57
+
+
+
+
+Table 5: Semantic segmentation results as mean Jaccard index (mJI) on the test set. For
+the models ResNet-34 (Res-34), ResNet-50 (Res-50), and MbileNetV2 (MobV2) we
+converted the landmarks into segments using OpenCV [5]. Z is the average euclidean
+distance divided by the image resolution diagonal and multiplied with the factor 102
+for the 3D position of the segments. Best results in bold.
+
+                                               Model                      Res.   Pupil Iris Sclera  Z
+                                                                                                    px
+                                                                           px     mJI mJI    mJI   diag
+                                                                       192 × 144 0.52 0.58 0.67 2.73
+                                                U-Net
+
+
+
+
+                                                                       384 × 288 0.56 0.61 0.69 2.49
+                                                                       768 × 576 0.60 0.62 0.70 1.95
+                                                                       192 × 144 0.58 0.62 0.71 1.90
+                                                MobV2 Res-50 Res-34
+
+
+
+
+                                                                       384 × 288 0.60 0.64 0.73 1.45
+                                                                       768 × 576 0.63 0.68 0.76 1.12
+                                                                       192 × 144 0.61 0.65 0.75 1.71
+                                                                       384 × 288 0.64 0.66 0.77 1.22
+                                                                       768 × 576 0.65 0.70 0.78 0.85
+                                                                       192 × 144 0.56 0.60 0.70 2.07
+                                                                       384 × 288 0.59 0.62 0.72 1.75
+                                                                       768 × 576 0.61 0.65 0.74 1.46
+
+
+
+
+                                                                                  20
+Table 6: Eye movement segmentation results are provided as the mean Jaccard Index
+(mJI) on the test set. The models ResNet-34, ResNet-50, and MobileNetV2 are used
+in a window-based fashion on 256 consecutive input values from the ground truth, i.e.,
+pupil center (PC) or gaze vector (GV), and predict on 16 consecutive data points, i.e.
+the corresponding eye movement events: Fixations (Fix.), Saccades (Sacc.), Smooth
+Pursuits (Sm.Purs.), Errors and Blinks. Best results are highlighted in bold.
+
+               Input     Model       Fix. Sacc. Sm.Purs. Error Blink
+                        ResNet-34    0.81 0.73   0.83    0.92 0.81
+                PC
+
+
+
+
+                        ResNet-50    0.86 0.75   0.87    0.95 0.83
+                       MobileNetV2   0.78 0.70   0.81    0.89 0.74
+                        ResNet-34    0.92 0.87   0.91    0.98 0.90
+                GV
+
+
+
+
+                        ResNet-50    0.94 0.89   0.93    0.98 0.91
+                       MobileNetV2   0.85 0.82   0.89    0.97 0.88
+
+
+
+
+                                         21
+

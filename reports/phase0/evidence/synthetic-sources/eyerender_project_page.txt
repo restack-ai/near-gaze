@@ -1,0 +1,41 @@
+# https://www.cl.cam.ac.uk/research/rainbow/projects/eyerender/ fetched 2026-12-02
+
+Computer Laboratory – Projects: Rendering Eye Images
+[#skip-content] Skip to content  |  [https://www.cam.ac.uk/site/accesskeys.html] Access key help
+[https://www.cam.ac.uk/]
+Search
+[../../../../search/] Advanced search
+[../../../../az/] A–Z
+[../../../../contact/] Contact us
+[../../../../] Computer Laboratory
+[../../../../] Computer Laboratory
+[../../../] Research
+[../../] Graphics & Interaction
+[../] Projects
+[.] Rendering Eye Images
+Projects
+Rendering synthetic ground truth images for eye tracker evaluation
+[http://www.cl.cam.ac.uk/~ls426/] Lech Świrski
+[http://www.cl.cam.ac.uk/~nad10/] Neil A. Dodgson
+Computer Laboratory, University of Cambridge, United Kingdom
+ETRA 2014
+Abstract
+When evaluating eye tracking algorithms, a recurring issue is what metric to use and what data to compare against. User studies are informative when considering the entire eye tracking system, however they are often unsatisfactory for evaluating the gaze estimation algorithm in isolation. This is particularly an issue when evaluating a system's component parts, such as pupil detecAtion, pupil-to-gaze mapping or head pose estimation.
+Instead of user studies, eye tracking algorithms can be evaluated using simulated input video. We describe a computer graphics approach to creating realistic synthetic eye images, using a 3D model of the eye and head and a physically correct rendering technique. By using rendering, we have full control over the parameters of the scene such as the gaze vector or camera position, which allows the calculation of ground truth data, while creating a realistic input for a video-based gaze estimator.
+Downloads
+[files/Swirski, Dodgson - 2014 - Rendering synthetic ground truth images for eye tracker evaluation.pdf] Paper (PDF, 2.3MB)
+[files/Swirski, Dodgson - 2014 - Poster - Rendering ground truth eye images.pdf] Poster (PDF, 2.7MB)
+[https://github.com/LeszekSwirski/eyemodel] Blender Model and Python Module (Github) — requires [http://blender.org] Blender
+Bibtex
+@inproceedings{Swirski2014,
+author = {Lech \'Swirski and Neil A. Dodgson},
+title = {Rendering synthetic ground truth images for eye tracker evaluation},
+booktitle = {Proceedings of ETRA 2014},
+month = mar,
+year = {2014},
+location = {Safety Harbor, FL},
+pages = {219--222},
+url = {http://www.cl.cam.ac.uk/research/rainbow/projects/eyerender/},
+}
+© 2024 Computer Laboratory, University of Cambridge
+Information provided by [http://www.cl.cam.ac.uk/~ls426/] Lech Swirski – [https://svr-mgk25-web.cl.cam.ac.uk/cgi-bin/svnedit?svnurl=svn%2Bssh%3A%2F%2Fwwwsvn%40svn-www.cl.cam.ac.uk%2Fvh-cl%2Ftrunk%2Fhtml%2Fresearch%2Frainbow%2Fprojects%2Feyerender%2Findex-b.html&url=https%3A%2F%2Fwww.cl.cam.ac.uk%2Fresearch%2Frainbow%2Fprojects%2Feyerender%2F&style=ucam2008] edit page

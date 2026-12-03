@@ -1,0 +1,18 @@
+Source: https://github.com/facebookresearch/projectaria_eyetracking/blob/0064a4d21cb51dc853d4392868ef5b5d4660b985/projectaria_eyetracking/inference/model/pretrained_weights/social_eyes_uncertainty_v1/config.yaml
+Fetched: 2026-12-02 by the aria-et-model Phase 0 worker.
+----
+---
+MODEL:
+  BACKBONE:
+    type: ResNetSocialEye
+  HEAD:
+    final_height_width: [1, 1]
+    type: social_eye
+  arch: resnet-18
+  type: CNNModel
+RESIZED_IMAGE_SHAPE: [240, 320]
+SOCIAL_EYE:
+  normalize: true
+STATS:
+  mA: [0.0, 0.0]
+  sA: [1.0, 1.0]

@@ -1,0 +1,13 @@
+# Source: https://huggingface.co/api/datasets/gazeshift/VRGaze/discussions and /discussions/2 (fetched 2026-12-02)
+#2 [open] Improve dataset card: add paper link, GitHub link, and metadata (2026-03-10T14:02:07.000Z)
+#1 [open] [bot] Conversion to Parquet (2025-05-22T00:12:49.000Z)
+
+#2 author=nielsr isPullRequest=true status=open
+Hi! I'm Niels from the community science team at Hugging Face. I noticed this dataset is missing a detailed card.
+
+This PR improves the dataset documentation by:
+- Adding the `task_categories` metadata and relevant tags.
+- Linking the dataset to its corresponding paper: "GazeShift: Unsupervised Gaze Estimation and Dataset for VR".
+- Adding a link to the official GitHub repository.
+- Providing a summary of the dataset (2.1 million infrared images from 68 participants).
+- Including installation and training instructions derived from the official repository.

@@ -1,0 +1,20 @@
+Ego4D Dataset
+
+EgoExo Dataset
+
+ This information you enter below will be used to generate a data usage agreement.
+ You will receive an email from HelloSign which will step you through the process
+ of signing all the agreements. You can review the data usage agreement at —
+
+ [http://ego4d.github.io/pdfs/Ego-Exo4D-Model-License.pdf] ego4d.github.io/pdfs/Ego-Exo4D-Model-License.pdf
+
+ For the Ego4D Dataset license, please visit:
+ [/ego4d-license] Ego4D License
+
+Note: Only official signatories can sign as organisation
+
+ Individual
+
+ Organization
+
+Popup text

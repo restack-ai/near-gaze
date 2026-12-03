@@ -1,0 +1,12 @@
+Gaze-vector sign check, run 2026-12-02.
+Script: data/_phase0/teyed/scripts/gaze_sign_check.py (Pearson correlation over frames with validity==1; gaze sentinel (-1,-1,-1) rows counted and skipped).
+Input: sample_data CSVs from https://github.com/Morris88826/awesome-eye-data (commit 4c6a58e).
+Columns gaze_x/y/z come unchanged from TEyeD *gaze_vec.txt (X,Y,Z); pupil_center_x/y are TEyeD *pupil_eli.txt CENTER X/Y divided by a positive scale factor (see thirdparty_awesome-eye-data_preprocess.txt).
+Image axes: pupil_center_x grows to the image right, pupil_center_y grows downward.
+
+Dikablis/DikablisSA_1_1 n=52618 sentinel_-1_rows=0 corr(gx,px)=+0.988 corr(gy,py)=+0.924 gz_min=+0.801 gz_mean=+0.982 gx=[-0.57,+0.57] gy=[-0.31,+0.36]
+Dikablis/dikablisR_1_1 n=6033 sentinel_-1_rows=162 corr(gx,px)=+0.983 corr(gy,py)=+0.920 gz_min=+0.767 gz_mean=+0.955 gx=[-0.12,+0.60] gy=[-0.29,+0.27]
+GazeinTheWild/GW_1_1 n=64528 sentinel_-1_rows=0 corr(gx,px)=+0.990 corr(gy,py)=+0.906 gz_min=+0.704 gz_mean=+0.924 gx=[-0.71,+0.37] gy=[-0.40,+0.16]
+GazeinTheWild/GW_2_1 n=40871 sentinel_-1_rows=2 corr(gx,px)=+0.995 corr(gy,py)=+0.982 gz_min=+0.722 gz_mean=+0.928 gx=[-0.69,+0.44] gy=[-0.40,+0.31]
+LPW/LPW_1_1 n=2000 sentinel_-1_rows=0 corr(gx,px)=+0.995 corr(gy,py)=+0.962 gz_min=+0.811 gz_mean=+0.923 gx=[-0.16,+0.58] gy=[-0.33,+0.01]
+LPW/LPW_2_1 n=1979 sentinel_-1_rows=0 corr(gx,px)=+0.998 corr(gy,py)=+0.879 gz_min=+0.709 gz_mean=+0.843 gx=[+0.15,+0.67] gy=[-0.43,-0.11]

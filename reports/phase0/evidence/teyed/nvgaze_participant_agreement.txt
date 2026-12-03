@@ -1,0 +1,30 @@
+Source: https://docs.google.com/forms/d/e/1FAIpQLSfQc7CvZ75UWs2AywKao4XFhgfiDhB0VDEL2VmuFlo24P30QQ/viewform
+Fetched: 2026-12-02. Form header text extracted from FB_PUBLIC_LOAD_DATA_. Nothing was submitted.
+
+NVIDIA NvGaze Dataset
+
+Purpose
+The NVIDIA NvGaze Dataset is a resource for researchers in the field of eye tracking. The database was acquired at NVIDIA Corporation, 2701 San Tomas Expressway, Santa Clara, CA 95050, USA (hereafter NVIDIA). NVIDIA retains complete copyright ownership of the hand gesture (depth, color, and infra-red stereo pair videos and ground truth labels) data. NVIDIA makes the database publicly available solely for the purposes of research subject to the following restrictions.
+
+Restrictions
+User agrees to the following restrictions on use of images, model data and source code from the NVIDIA NvGaze Dataset:
+
+1. Usage: The NVIDIA NvGaze Dataset is intended for research purposes only and may not be used for any commercial purposes. The NVIDIA NvGaze Dataset is to be used only for research (development and testing) on algorithms for automated eye tracking. The images in the database must not be used in any way that could compromise the dignity of the human subject depicted in the image.
+
+2. Commercialization: The User will not promote or sell any part of the contents of the NVIDIA NvGaze Dataset, or associate any phrase or logo with the contents of the NVIDIA NvGaze Dataset, either directly or indirectly. The NVIDIA NvGaze Dataset is distributed on a not-for-profit basis and the User agrees to make no for-profit use or commercialization of the database without the written permission of legal counsel from NVIDIA.
+
+3. Duplication: The User is granted access to the database only for the purpose of their own internal research work. The User will not duplicate, share, publish, modify or copy the NVIDIA NvGaze Dataset in any way, even with other research or development groups within User’s organization or company. The User will not publish digital copies of any part of the NVIDIA Dynamic Hand Gesture Dataset on any digital recording medium, on any Internet web site or ftp site, or by email, without consent from NVIDIA.
+
+4. Citations: All manuscripts that are submitted for publication to any publisher or journal or conference or other venue, or that are posted on any Internet website or ftp site or sent by email, and that use images or contain images from the NVIDIA NvGaze Dataset, or that report on research results that made use of the videos or data within the NVIDIA NvGaze Dataset, must make the following appropriate citation to the database.
+
+J Kim, M Stengel, A Majercik, S Gupta, S Laine, M McGuire, D Luebke, "NVGaze: An Anatomically-Informed Dataset for Low-Latency, Near-Eye Gaze Estimation", in Proceedings of the Conference on Human Factors in Computing Systems (SIGCHI) 2019, May 2019, doi 10.1145/3290605.3300780.
+
+and
+
+E Wood and T Baltrusaitis and X Zhang and Y Sugano and P Robinson and A Bulling, "Rendering of Eyes for Eye-Shape Registration and Gaze Estimation", in Proceedings of the IEEE International Conference on Computer Vision (ICCV) 2015, December 2015.
+
+Any such publication must be sent in electronic format to NVIDIA at: mstengel@nvidia.com and sckim@nvidia.com upon public release or publication.
+
+5. Indemnification: NVIDIA gives no warranty as to the accuracy, identity, or verifiability of any of the videos or data within the NVIDIA NvGaze Dataset. User agrees to indemnify, defend, and hold harmless NVIDIA and its Board of Directors, officers, employees and agents, individually and collectively, from any and all losses, expenses, damages, demands and/or claims based upon any such injury or damage (real or alleged) and shall pay all damages, claims, judgments or expenses resulting from User’s use of the NVIDIA NvGaze Dataset.
+
+The User must abide by the provisions of this Participant Agreement or permission to use the images and data will be revoked. The NVIDIA NvGaze Dataset will be made available to User via an Internet site revealed upon acceptance of this Participant agreement by the User. There will be no charge for data made available and downloaded via the Internet.

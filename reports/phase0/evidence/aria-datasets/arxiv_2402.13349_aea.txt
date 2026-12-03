@@ -1,0 +1,701 @@
+                                                                                Aria Everyday Activities Dataset
+
+                                            Zhaoyang Lv, Nicholas Charron, Pierre Moulon, Alexander Gamino, Cheng Peng, Chris Sweeney,
+                                             Edward Miller, Huixuan Tang, Jeff Meissner, Jing Dong, Kiran Somasundaram, Luis Pesqueira,
+                                             Mark Schwesinger, Omkar Parkhi, Qiao Gu, Renzo De Nardi, Shangyi Cheng, Steve Saarinen,
+                                              Vijay Baiyya, Yuyang Zou, Richard Newcombe, Jakob Julian Engel, Xiaqing Pan, Carl Ren
+                                                                            Reality Labs Research, Meta
+arXiv:2402.13349v2 [cs.CV] 22 Feb 2024
+
+
+
+
+                                                                  Abstract                                 cantly more contextual data about the users, and be able to
+                                                                                                           reason with this data. Firstly, the AI should be able to suf-
+                                            We present Aria Everyday Activities (AEA) Dataset, an          ficiently leverage all rich sensor data about its wearer and
+                                         egocentric multimodal open dataset recorded using Project         environment using the sensors and hardware we expect in
+                                         Aria glasses. AEA contains 143 daily activity sequences           the future, including spatial audio, motion information and
+                                         recorded by multiple wearers in five geographically di-           long-duration videos. Secondly, the AI should be able to
+                                         verse indoor locations. Each of the recording contains            reason the space-time context in an underlying global coor-
+                                         multimodal sensor data recorded through the Project Aria          dinate space persistently. Thirdly, the AI should understand
+                                         glasses. In addition, AEA provides machine perception             the wearer’s intent by observing human eye gaze movement
+                                         data including high frequency globally aligned 3D trajec-         or physical interaction using hands.
+                                         tories, scene point cloud, per-frame 3D eye gaze vector               Empowering the research and applications in these areas
+                                         and time aligned speech transcription. In this paper, we          will require datasets that are truly representative and con-
+                                         demonstrate a few exemplar research applications enabled          tain sufficient contextual data to measure and train novel
+                                         by this dataset, including neural scene reconstruction and        capabilities. Existing egocentric datasets are primarily cap-
+                                         prompted segmentation. AEA is an open source dataset that         tured using traditional video cameras and do not contain all
+                                         can be downloaded from projectaria.com. We are also pro-          the sensor modalities needed for this research. They usually
+                                         viding open-source implementations and examples of how            lack the raw data expected from future AR glasses (such as
+                                         to use the dataset in Project Aria Tools.                         spatial audio, inertial data), precise 3D location data, time
+                                                                                                           synchronization between modalities and across devices, and
+                                                                                                           the additional personal context to infer the wearer’s action
+                                         1. Introduction                                                   or intent.
+                                                                                                               We introduce the Aria Everyday Activities (AEA)
+                                            The promise that augmented reality (AR) devices and
+                                                                                                           dataset, a 4D dataset with a rich suite of multi-modal sen-
+                                         personal wearable AI devices will be ubiquitous in the fu-
+                                                                                                           sory information and state-of-the-art machine perception
+                                         ture creates the opportunity to develop new technologies
+                                                                                                           outputs for AI and AR research. The AEA dataset was cap-
+                                         that will have profound impacts on people’s lives. New
+                                                                                                           tured using Project Aria devices [7], a sensor platform with
+                                         AR & AI devices that capture always-on multimodal data
+                                                                                                           unmatched capabilities for providing always-on egocentric
+                                         from the same egocentric point of view as the wearer pro-
+                                                                                                           data in an unobtrusive form factor. Aria data includes the
+                                         vide distinctly new data opportunities and challenges. By
+                                                                                                           following raw sensor data: high resolution RGB video, low
+                                         leveraging these egocentric devices’ continuous contextual
+                                                                                                           resolution global shutter monochrome videos for location
+                                         data, along with advances in machine learning such as large
+                                                                                                           tracking, eyetracking videos, two IMU data streams, spacial
+                                         language models, we will be able to build truely person-
+                                                                                                           audio from several microphones, magnetometer data and
+                                         alized and contextualized AI assistants that can act as an
+                                                                                                           barometer data. We further provide outputs from our state-
+                                         extension to the wearer’s mind.
+                                                                                                           of-the-art Machine Perception Services (MPS) 1 . MPS data
+                                            Today’s multimodal AI assistants demonstrate intelligent
+                                                                                                           aims to provide highly accurate and reliable results that can
+                                         capabilities by leveraging context from texts interleaved
+                                                                                                           be leveraged as contextual inputs to their models, or used as
+                                         with images or short videos, e.g. GPT-4v [18], Gemini [26],
+                                                                                                           pseudo ground truth to measure objectives with more strict
+                                         Llava [15]., but they only have access to public internet data,
+                                                                                                           input constraints.
+                                         plus any prompts the users consciously inputs. We believe
+                                         that future of AI assistants should be able to access signifi-      1 Machine Perception Services (MPS) documentation page
+Figure 1. An overview of Aria Everyday Activities (AEA) dataset using some exemplar activities recorded in Location 1. On the right
+column, we highlight a time-synchronized snapshot of two wearers talking to each other in one activity, with the following information
+representing each of the viewer in red and green: (1) their high-frequency 6DoF close-loop trajectories, (2) observed point cloud, (3) RGB
+camera view frustum, (4) monochrome scene cameras, (5) eyetracking cameras, (6) their projected eye gaze on all three camera streams and
+(7) transcribed speech. On the left side, we also highlight a diverse set of activities (e.g. dining, doing laundry, folding clothes, cooking)
+with the projected eyetracking (green dot) on the RGB streams. All of the recordings contain close-loop trajectories (white lines) spatially
+aligned on the environment point cloud (semi-dense points).
+
+
+   AEA is a 4D longitudinal dataset with all daily activity               datasets, including the Aria Digital Twin dataset [19], the
+recordings aligned spatial-temporally. AEA contains 143                   Aria Synthetic Environments dataset, and the Ego-Exo4D
+activities recorded by multiple wearers in 5 locations that               dataset [10]. Along these open data releases, Project Aria
+are representative for multi-person activities in a day. In               has improved the MPS and open-source tooling it provides
+additional to an on-device high frequency trajectory that                 [7].
+provides 6DoF poses, AEA contains globally aligned 3D
+context for all observations in the same location. In each                    In the AEA dataset, we provide three major updates to
+location, all the recordings from different wearers contain               the original pilot dataset. First, we updated the data formats
+the aligned trajectories and a global point cloud in the                  to be consistent with our new open-source tooling, allowing
+same 3D coordinate system. To indicate each wearer’s                      users to load and query data using a unified set of tooling
+intention, we provide the processed eye gazed calculated                  across all Aria public datasets. Secondly, we reprocessed
+from the eyetracking camera streams. We further provide                   the raw Aria recordings with most recent Machine Per-
+the time-aligned transcription of speeches in the record-                 ception Services, providing the following improvements:
+ings. For multi-person activities, all the recordings are time-           (1) more precise 6DoF pose information, (2) newly gen-
+synchronized accurately with external timecode, which en-                 erated semi-dense point cloud with 2D observations, (3)
+sures all the different observations are synchronized accu-               more precise calibrated eyegaze with 3D directional vector,
+rately not only in the space but also in the time domain.                 and (4) per-frame sensor extrinsic and intrinsic calibrations.
+                                                                          Thirdly, we augmented our open-source tooling with eas-
+    The AEA dataset is an updated version of the Everyday                 ier data loading capabilities in C++ and Python, and created
+Activities section of the Aria Pilot dataset (APD) [17], the              tools for running hands-on examples discussed in this paper.
+first publicly released Aria dataset. This dataset has served             Among the existing Project Aria datasets, AEA will con-
+as the first stop to attract researchers experimenting with               tinue to serve as a unique dataset that enables researchers to
+Project Aria data in various research areas. Since APD’s                  study the egocentric everyday activities with all the record-
+launch, Project Aria has been used in several new public                  ings and machine perception context aligned in the same
+space and time coordinate frames.                                systems. AEA also contains calibrated eye gaze information
+    To further illustrate the capabilities of the AEA dataset    for every recording. Existing dataset GTEA [14], EGTea
+in research, we have provided exemplar applications in neu-      [13], and a small subset of Ego4D dataset contain eye-gaze
+ral reconstruction and prompted segmentation. In neural          information, but they do not contain other 3D information,
+scene reconstruction, we demonstrate how to leverage the         which can create hurdles when contextualizing the wearers’
+closed loop trajectories and global point cloud to recon-        intention in a 3D environment.
+struct the observed scenes from either a single recording, or
+multi-recordings jointly using recent advances in Gaussian       Project Aria datasets: AEA is an updated dataset based
+Splatting [11]. Finally, we’ve provided two prompted seg-        on the Everyday Activities sequences in the Aria Pilot
+mentation examples using Efficient-SAM [29], a distilled         dataset [17]. Since the Aria Pilot dataset’s release, more
+variant of the powerful foundational model SAM [12], and         datasets have been recorded using Project Aria devices that
+grounding-DINO [16] to demonstrate how we can easily             feature different capabilities and tasks. Aria Digital Twin
+prompt the foundational model with wearer’s input using          (ADT) [19] contains real-world activities captured by Aria
+eye gaze and speech. We hope these exemplar applications         wearers in two environments that have been fully digitized
+can inspire researchers to explore more powerful AI with         with precise object and wearer poses. For all the Aria
+this rich context.                                               recordings, ADT contains the same raw sensor informa-
+    In summary, we present the AEA dataset, a multi-             tion, with additional ground truth rendered from the a mo-
+person everyday activities dataset recorded using Project        tion capture system (MCS) aligned with the digitized scene.
+Aria glasses, with multi-modal sensory data and 4D space-        There are also some visual artifacts in the dataset to enable
+time aligned machine perception information. In this tech-       the MCS. Creating such a dataset requires extensive efforts
+nical report, we will first discuss the related work in Sec.2.   and resources which can be difficult to scale up.
+We will describe the major aspects of this dataset in Sec.3          In contrast, AEA was recorded in five diverse fully
+and provide open source tools in Sec.4. Sec.5 provides a         consented environments with no other requirements in the
+few example research applications using this dataset.            scene. We record multiple daily activities and acquired
+                                                                 derived machine perception data using Project Aria’s Ma-
+2. Related Work                                                  chine Perception Services (MPS). AEA serves as example
+   In this section, we review prior work with a particular       for Project Aria recordings that can be easily scaled up for
+focus on datasets that have served the egocentric AI and 3D      research that requires extensive egocentric data capture.
+multimodal research community.                                       The recent effort of Ego-Exo4D dataset [10] features the
+                                                                 largest multi-modal egocentric datasets using Project Aria
+Egocentric datasets: The first-person vision (FPV) and           as the egocentric recording device. It contains both ego-
+egocentric datasets [1, 6, 9, 13] have served as an impor-       centric and exocentric devices accumulated in 1400 hours.
+tant role to drive research development in egocentric video      The dataset also uses MPS to generate per-recording ma-
+understanding and AI. The two seminal datasets EpicK-            chine perception data. The main differences between AEA
+itchen [5, 6] and Ego4D [9] set up a number of egocentric        and Ego-Exo4d are in the type of activities and environ-
+understanding benchmarks paired with extensive egocen-           ments being considered. Ego-Exo4d focuses on procedural
+tric videos and annotations. These datasets were primarily       activities, while AEA focuses on longitudinal daily activ-
+captured by video recording devices mounted on wearer’s          ities in a whole day in home locations. In AEA, we pro-
+head, e.g. a GoPro head-mounted camera rig. They lack            vide multi-person synchronized egocentric recordings, and
+other important sensor modalities required to more accu-         multi-trajectory recordings aligned in one home, while Ego-
+rately infer 3D information or wearer intention. Due to          Exo4d provided synchronized captures between the egocen-
+the nature of rapid head-motion in egocentric videos, pre-       tric videos with respect to the exocentric captures in a con-
+cisely and reliably estimating the 3D information in all the     strained cubic space observable from all cameras. We be-
+videos is still a very challenging research problem. A small     lieve AEA can serve as an important pilot egocentric dataset
+subset of Ego4D videos rely on relocalization using a pre-       for AI research that requires natural 3D environments and
+scanned 3D environment. EpicFields [27] recovered part of        long-range spatial-temporal aligned videos.
+the 3D environments and trajectories using COLMAP [22]
+and neural fields. In the AEA dataset, we provide 6DoF           Other 3D multimodal datasets: Recently, there have
+1KHz trajectories which approximate the continuous 6DoF          been a few other datasets introduced which were recorded
+trajectory of the egocentric observer for every single record-   using other head mounted devices in a more cumbersome
+ing generated by the foundational capabilities of the Project    form factor. Assembly101 [23] uses Meta Oculus Quest
+Aria device using the state-of-the-art visual-inertial odome-    devices and operate a series of assembly activities under a
+try (VIO) and simultaneous location and mapping (SLAM)           multi-view desktop environment. HoloAssist [28] features
+Figure 2. An overview of components on Project Aria device, with exemplar senor configuration of each. In this dataset, we use Profile9
+which include all the sensors of the device except the WiFi, Bluetooth & GNSS. We visualize a snapshot of all the sensors in one of the
+recordings on the right.
+
+
+  Location       Recording Scripts         Wearers        Recordings      Image Frames        RGB Frames        Total Duration (hours)
+  Location 1         Scripts 1-5         1-2 Wearers           29             230,487           115,235                               1.6
+  Location 2         Scripts 1-5         1-2 Wearers           43             339,650           169,824                               2.3
+  Location 3         Scripts 1-5         1-2 Wearers           38             259,027           129,514                               1.7
+  Location 4         Scripts 1-5         1-2 Wearers           19              94,029            47,015                               0.6
+  Location 5         Scripts 4-5          1 Wearer             14             168,428            84,214                               1.1
+  In total           Scripts 1-5         1-2 Wearers          143            1,091,621          545,802                               7.3
+
+Table 1. Data statistics for the recordings at each location. Refer to Appendix C to more details of the recording scripts. The total number
+of image frames account for a combination of all RGB image frames and monochrome scene camera frames.
+
+
+several two-human collaborative tasks using the Hololens                 leased dataset collected using Project Aria devices. It intro-
+headset. Compared to these datasets, AEA features more                   duces a 4D longitudinal dataset with all day activity record-
+natural human activities in indoor locations, with the bene-             ings captured by always-on form factor glasses with spatial-
+fits of non-obtrusive Project Aria form-factor.                          temporally aligned metadata. For the new AEA dataset, we
+    The study of multimodal research also extensively uses               updated all the machine perception data using the most re-
+Autonomous driving datasets [3,8,24], which provides very                cent Machine Perception Services (MPS) for all recordings,
+different scenarios and sensor modalities. The future of                 to provide the best 3D information possible. We describe
+multimodal learning in personal AI will require datasets                 the details of the AEA dataset below.
+collected using similar device form-factors to future AR
+glasses and datasets that closely resemble the human ac-
+tivities in one’s daily life. We believe AEA will serve as an            Dataset statistics: AEA contains 143 recordings of ev-
+exemplar dataset to drive research in this domain.                       eryday activities collected by multiple wearers in five in-
+                                                                         door locations. In total, it is composed of over 1 million
+3. Dataset Description                                                   frames with 7.3 accumulated recording hours. There are
+                                                                         over 2 million image frames accounting for RGB color im-
+   The Aria Everyday Activity (AEA) dataset is an up-                    ages and monochrome scene images. Tab. 1 shows the data
+dated version of Everyday Activity sequences within the                  statistics for the number of wearers, recordings and frame
+Aria Pilot Dataset (APD). APD was the first publicly re-                 numbers in each location.
+Figure 3. A visualization of the shared 3D global closed-loop trajectories and the semi-dense point clouds for multi-recording activities on
+every 5 location. Each color indicates the high frequency trajectory of one sequence recorded in this location. In each location, the point
+clouds are aggregated from all recordings. Location 3 and 5 are shown sideways to highlight the multi-floor scenarios.
+
+
+Dataset collection process: We created guidance scripts                  Aria raw sensor data: We used the recording Profile
+for wearers to represent all day longitudinal activities that            9 provided by Project Aria data collection configurations,
+can be observed with always-on sensing for one to two                    with 20 fps RGB camera at 1408 × 1408 resolution, 10 fps
+Project Aria device wearers. Each script contained multiple              monochrome scene cameras at 640 × 480 resolution, 10 fps
+scenarios that told a story about people going through their             eye tracking camera at 320 × 240 resolution, and all other
+day. The scripts only provided general guidance for an im-               sensors configured at their default settings. Refer to Ap-
+provised scenario. Wearers followed the provided prompts                 pendix A for more details of the raw senor description.
+and went with what felt most natural to them in each of the
+recordings. The scripts can be used as an open-vocabulary
+description for the egocentric activities. Some of the scripts           Machine perception data: This is a major feature up-
+scenarios are: cooking, daily cleaning, exercising, dining,              date in AEA dataset compared to recordings in Aria Pilot
+reading, playing games and spending time with friends. We                Dataset. AEA uses the current Machine Perception Services
+provide details about how the scripts correspond to specific             (MPS) provided to Project Aria academic partners. The data
+tasks in Appendix C.                                                     format has been updated to be consistent with the new of-
+                                                                         ficial Project Aria data format convention used in Project
+                                                                         Aria Tools, the new opens source tooling and documenta-
+tion repository. There are two major updates to the MPS
+data compared to the Aria Pilot dataset,
+  • 3D location: We’ve provided 6DoF trajectories
+    aligned with visible global point cloud for each record-
+    ing, which shares the same coordinate system with
+    all other recordings in the same location. The global
+    point cloud is a reconstruction using tracked feature
+    points of the static portion of the environment. We
+    call the 3D point cloud as semi-dense points and the
+    2D tracked points as semi-dense observations in MPS.
+    We only provided 1Khz trajectory for each recording
+    in the initial Aria Pilot Dataset. In this update, we      Figure 4. We manually blurred all the human faces in both RGB
+    have added semi-dense points aligned with each tra-        color video (right) and two monochrome scene camera videos
+    jectory in the global coordinate space, which we call      (cropped in the left two images).
+    close-loop trajectory. Fig. 3 shows the visualization of
+    all spatial aligned recordings in each location. We’ve
+    manually inspected the trajectories and point cloud for    a proprietary service that is not part of Project Aria MPS.
+    all recordings in the global aligned coordinate to en-     Similar results can be acquired via open-source ASR solu-
+    sure they are correct.                                     tions, such as [4, 21]. We hope the released speech tran-
+  • Eye gaze with 3D directional vector : AEA provides         scription can accelerate the research and applications that
+    calculated 3D eye gaze as a per-frame 3D ray anchored      require time aligned text input.
+    on the Central Pupil Frame. This provides more in-
+    formation in the 3D environment compared to the ini-       Privacy commitments: We strictly follow the Meta’s Re-
+    tial release of 2D reprojected eyegaze point in RGB        sponsible Innovation Principles for all data collection and
+    camera. We’ve also provided code examples in Project       processing. All of the recordings were captured in fully
+    Aria Tools to acquire the 2D eye gaze using device cal-    consented indoor environments with no personal identified
+    ibration.                                                  information. To ensure the highest quality of anonymiza-
+                                                               tion, we manually annotated and blurred all the faces and
+We’ve also provided on-device odometry, which we call
+                                                               licenses on all images in RGB and monochrome scene
+open-loop trajectory and online device calibration. Both of
+                                                               camera streams. We carefully verified the annotation re-
+these features were not available when we released the pi-
+                                                               sults with multiple rounds of quality analysis. Recordings
+lot datasets. For more details about the machine perception
+                                                               flagged with frames that did not pass quality check were
+data and MPS, please refer to Appendix B.
+                                                               completely excluded from the dataset. Fig 4 shows an ex-
+                                                               ample of the anonymization for RGB and monochrome sen-
+Time synchronization: AEA includes several multiple-           sor streams.
+person activities, such as two people having a conversa-
+tion. In multi-person scenarios, we captured the recordings
+with synchronized timestamps. Multiple Project Aria de-
+                                                               4. Dataset Tools
+vices that operate in proximity to each other (< 100m) can         To support the release of this dataset we updated Project
+leverage SMPTE LTC timecode to receive a synchronized          Aria Tools, which provides the open source data utilities
+time clock with sub-millisecond accuracy. In the VRS file,     for working with Aria data. This update provides data
+we’ve provided synchronized timecode timestamps shared         providers to consume the multimodal sensory data and their
+across multi-device captures in addition to the capture time   paired machine perception data from multiple devices. All
+of each device. Different recordings captured at the same      data modalities and metadata can be retrieved by their de-
+time can be associated using the device timecode. We also      vice timestamp. Manipulating single or multiple-person ac-
+provide a toolkit to visualize the synchronized recordings,    tivities can be done with ease. Project Aria Tools also pro-
+which we will illustrate in Sec. 4.                            vides convenient APIs to use the device & camera calibra-
+                                                               tion to manipulate the 6DoF pose transformation as well as
+Speech2text transcription: We’ve used the same text            2D/3D points projection and reprojection between the vari-
+transcription generated by Automatic Speech Recognition        ous sensors.
+(ASR) released in APD. All characters in text are aligned          Project Aria Tools provides a visualization tool to sup-
+with the device timestamp, and each output is also associ-     port users quickly exploring each sequence or multi-person
+ated with a confidence rating. The ASR annotation used         scenario with temporal scrubbing. Fig. 5 shows an example
+Figure 5. A snapshot of AEA dataset viewer (multiple-person activity) showing the synchronized rectified RGB streams with their devices
+trajectories (dark red and green of each), eye gaze vector direction (a red vector from each device frustum), the projected eye gaze on RGB
+image (red dot in each image), the aggregated 3D semi-dense point cloud for each recording (white) and the transcribed speech sentences
+(overlaid on each RGB image). We provide this viewer in project aria tools.
+
+
+of two time synchronized recordings with their 3D trajec-               Given one video sequence, they acquire the 6DoF cam-
+tory, environment as global point cloud and eye gaze vec-               era trajectory from a structure-from-motion (SfM) tool, e.g.
+tors visualization all in one shared coordinate. We also dis-           COLMAP [22], and then run neural reconstructions on the
+play the synchronized text from speech as an example of                 posed images. This can be challenging for egocentric ac-
+other temporal data, which is queried according to the de-              tivities, where the recordings are not carefully taken and
+vice time. This could be easily extended to display addi-               curated for the purpose of running SfM. Rapid head motion
+tional user metadata or more recordings for development                 or less observable areas can easily lead to failure of SfM or
+and debugging.                                                          similar localization algorithms, and fail further reconstruc-
+                                                                        tions. For multiple long recordings in the same environ-
+5. Applications                                                         ment, it can also be challenging to jointly localize all the
+                                                                        observations in a shared coordinate system.
+   We provide two main research applications of the AEA                     It is worth noting that the AEA dataset is activity-centric.
+dataset in this section, 3D neural scene reconstruction,                Every recording contains various egocentric motions and
+and prompted segmentation. These exemplar applications                  may also observe moving humans in multi-person activities.
+demonstrate strong use cases for using AEA multimodal                   All of the trajectories are free-view motions that are dras-
+egocentric observation and machine perception data. We                  tically different from traditional datasets made for object
+hope they can give a glimpse of research using this dataset.            or static scene oriented reconstruction purposes. Despite
+                                                                        these challenges, we demonstrate that we can successfully
+5.1. 3D Neural Scene Reconstruction
+                                                                        reconstruct scenes that are persistent across one or multi-
+   Reconstructing scenes for observable areas is one im-                ple recordings. We hope this can inspire future research to
+portant problem to create immersive photo-realistic vir-                improve the reconstruction quality when there are dynamic
+tual memories in AR/VR applications. Existing neural re-                motions, or improve activity & scene understanding with
+construction methods usually require a two-step approach.               fully immersive environments.
+   In this section, we demonstrate running neural recon-                 Location          PSNR (SR)       PSNR (MR)
+struction and address the aforementioned challenges us-
+ing 3D machine perception data from the AEA dataset, in                  Location 1        25.79               22.85
+particular the closed-loop trajectory and semi-dense point               Location 2        25.19               21.93
+cloud. We use Gaussian-splatting [11] as the primary base-               Location 3        24.85               22.06
+line and provide a full evaluation.                                      Location 4        23.70               21.83
+                                                                         Location 5        26.27               24.18
+                                                                         Locations all     25.12               22.35
+5.1.1   Gaussian splatting
+Implementation: We followed the official implementa-             Table 2. Quantitative evaluation of Gaussian-splatting on the held-
+tion of Gaussian Splatting, except for a few minor changes       out testing frames (The last frame out of every 5 frames). We
+                                                                 report the PSNR averaged for all frames in single recording (SR)
+to support multi-sequence reconstruction. Since we recon-
+                                                                 or multiple recordings (MR) scenarios.
+structed long trajectories which could not be loaded directly
+into memory, we used batch processing to randomly seek a
+batch of frames at runtime. We used Project Aria Tools to        recording (SR) and multi-recording (MR) settings. We re-
+rectify all the RGB images that fit in the requirements of       ported the PSNR number averaged for all the held-out test
+the default pinhole rasterizer. We initialized the point cloud   frames. The test-frames were the last-frame out of every 5
+using the AEA semi-dense points, and acquired per-frame          consecutive frames.
+poses using the pose with the nearest timestamp from the
+high-frequency closed-loop trajectory. For multi-recording
+reconstructions, we concatenate all the frames, and point        5.1.2   3D Reconstruction using NeRFstudio
+clouds together. We ran 30K iterations for single-recording      NeRFstudio [25] provides an Aria customized integration
+reconstruction and 100K iterations for multi-sequence re-        for processing Aria raw data using the trajectories and
+constructions. All reconstructions shared the same hyper-        global point cloud provided by MPS. The NeRF baselines,
+parameters and strategy for pruning and densification. On a      e.g. NeRFacto use the Aria closed-loop trajectories and raw
+single A100 80GB GPU, reconstructing a single recording          RGB images as input. Its Gaussian-splatting baseline (aka
+took about 3 hours, and 10 hours for multiple recordings in      Splatfacto) also uses semi-dense point cloud data to initial-
+one shared location.                                             ize the 3D Gaussians and rectify the RGB images as we
+                                                                 demonstrated. To achieve the best results on AEA, some
+Single Recording Results: This method successfully               adjustments in the current implementations were needed to
+converged on each recording individually, despite some           accommodate the length of recordings. We will continue to
+recordings having high dynamic motion or minimal head            support open-source implementation of scene reconstruc-
+motions. Fig. 6 shows a few rendering examples with              tion using Project Aria data, and plan to reconstruct AEA
+the nearest view in the 3D space. In the results, we saw         dataset with baselines in NeRFstudio in the future work.
+good quality reconstruction for all well-observed static ar-
+eas. The blurry areas rendered from Gaussians indicate the       5.2. Prompted Segmentation
+dynamic or unobserved areas in the original observation.
+                                                                     The ability to recognize and segment object instance
+                                                                 in the 3D environment is one of the fundamental compo-
+Multi-recording Results: We further ran Gaussian Splat-          nents in contextual AI applications. The recent progress
+ting on all recordings aggregated in each location. The num-     in 2D foundational models show a promising path to en-
+ber of recordings and frames can be found in Tab.1. For ex-      able zero-shot AI capabilities with good generalization, e.g.
+ample, location 2 contained the longest recordings accumu-       CLIP [20], DINO [2], SAM [12]. In this section, we use
+lated with total length of 2.3h, close to 170K RGB frames,       segmenting anything model (SAM) as an example to show
+and 5M initial points aggregated from the semi-dense point       multiple sensor modalities can be helpful for AI research.
+clouds. After 100K iteration of reconstruction, location 2       We use the EfficientSAM [29], which is a variant of SAM,
+converged to about 627K Gaussian points. Fig. 7 illustrates      as it provides a good balance between accuracy and real-
+a few rendered views. Given the abundance of observations        time performance when running on every RGB frame.
+in one location, we could reconstruct well-observed living           In this example we show two applications connecting Ef-
+areas and remove the image areas with dynamic motions as         ficientSAM with two different prompts from the machine
+outliers in each.                                                perception data. First, we show how to segment objects us-
+                                                                 ing the eye gaze as the prompt of wearer’s intention. Then,
+Quantitative Evaluations: Tab. 2 shows the quantitative          we further connect EfficientSAM with GroundingDino [16]
+reconstruction quality evaluated for each location, in single    to demonstrate speech grounded segmentation. Both ap-
+                                                          rendering views
+
+
+
+
+                                nearest neighbour views corresponding to above rendering views
+
+
+
+
+Figure 6. Novel rendering views of the Gaussian-splatting reconstruction (top) and their corresponding nearest neighbor views (bottom)
+using observations from a single recording.
+
+                                                          rendering views
+
+
+
+
+                                nearest neighbour views corresponding to above rendering views
+
+
+
+
+Figure 7. Novel rendering views of the Gaussian-splatting reconstruction using observations from all recordings in the shared location.
+The corresponding nearest neighbour views are shown on the second row.
+                                                                    resources to enable researchers exploring always-on multi-
+                                                                    modal contextual AI research.
+
+                                                                    Acknowledgement
+                                                                       The Aria Everyday Activities dataset is a collective ef-
+                                                                    fort from many contributors in Meta Reality Labs Research.
+                                                                    The dataset’s success depends on all the work and achieve-
+                                                                    ments of the entire Project Aria team and Machine Percep-
+        (a) Eye gaze prompt             (b) Speech prompt           tion Services. We sincerely thank all the team members
+                                                                    and partners who made this effort possible. In addition,
+Figure 8. We demonstrate multimodal prompted segmentation to        we thank David Bui, Thomas Soares, Michael Loudon and
+highlight what the wearer is looking at or talking about. The eye   Madalyn Bowen who participate in the data collection and
+gaze projection is used as point prompt to EfficientSAM [29] in     perform the quality analysis for this dataset.
+(a) and speech is used to prompt GroundingDino [16] to detect the
+object and further segment them out using EfficientSAM in (b).      References
+                                                                     [1] Siddhant Bansal, Chetan Arora, and C.V. Jawahar. My view
+plications are provided as implementation examples in the                is the best view: Procedure learning from egocentric videos.
+Project Aria Tools.                                                      In European Conference on Computer Vision (ECCV), 2022.
+                                                                         3
+                                                                     [2] Mathilde Caron, Hugo Touvron, Ishan Misra, Hervé Jégou,
+Eye-gazed prompted segmentation: Fig.8a shows the                        Julien Mairal, Piotr Bojanowski, and Armand Joulin. Emerg-
+visualization of segmentation using projected eye-gaze in                ing properties in self-supervised vision transformers. In Pro-
+one RGB image as a prompt. Given the eye gaze direc-                     ceedings of the International Conference on Computer Vi-
+tional vector and a virtual depth along this vector, we pro-             sion (ICCV), 2021. 8
+jected it into 2D RGB image stream using the device cal-             [3] Ming-Fang Chang, John Lambert, Patsorn Sangkloy, Jag-
+ibration, and then used the 2D reprojected eye gaze as the               jeet Singh, Slawomir Bak, Andrew Hartnett, De Wang, Peter
+                                                                         Carr, Simon Lucey, Deva Ramanan, and James Hays. Ar-
+location prompt to produce a segmentation mask with Effi-
+                                                                         goverse: 3d tracking and forecasting with rich maps, 2019.
+cientSAM. In this example, we set the virtual depth at 1.0               4
+meter. Future work can improve prompt accuracy by incor-             [4] Seamless Communication, Loı̈c Barrault, Yu-An Chung,
+porating a more accurate eye gaze depth estimator.                       Mariano Coria Meglioli, David Dale, Ning Dong, Mark Dup-
+                                                                         penthaler, Paul-Ambroise Duquenne, Brian Ellis, Hady El-
+Speech grounded segmentation: Fig.8b shows a visual                      sahar, Justin Haaheim, John Hoffman, Min-Jae Hwang, Hi-
+                                                                         rofumi Inaguma, Christopher Klaiber, Ilia Kulikov, Peng-
+grounding of an object mentioned in the speech. Given a
+                                                                         wei Li, Daniel Licht, Jean Maillard, Ruslan Mavlyutov, Al-
+time-aligned speech sentence, we first used GroundingDino                ice Rakotoarison, Kaushik Ram Sadagopan, Abinesh Ra-
+[16] align the text with the image and detect the objects in             makrishnan, Tuan Tran, Guillaume Wenzek, Yilin Yang,
+the sentence. If an object existed, the corresponding bound-             Ethan Ye, Ivan Evtimov, Pierre Fernandez, Cynthia Gao,
+ing box was used as the box prompt and EfficientSAM [29]                 Prangthip Hansanti, Elahe Kalbassi, Amanda Kallet, Artyom
+produced a segmentation mask within it.                                  Kozhevnikov, Gabriel Mejia Gonzalez, Robin San Ro-
+                                                                         man, Christophe Touret, Corinne Wong, Carleigh Wood,
+6. Conclusion                                                            Bokai Yu, Pierre Andrews, Can Balioglu, Peng-Jen Chen,
+                                                                         Marta R. Costa-jussà, Maha Elbayad, Hongyu Gong, Fran-
+   We introduce the Aria Everyday Activity (AEA) Dataset                 cisco Guzmán, Kevin Heffernan, Somya Jain, Justine Kao,
+for the research community to explore multimodal AI re-                  Ann Lee, Xutai Ma, Alex Mourachko, Benjamin Pelo-
+search with real world personal longitudinal activities that             quin, Juan Pino, Sravya Popuri, Christophe Ropers, Safiyyah
+have spatial-temporal alignment context. This dataset is an              Saleem, Holger Schwenk, Anna Sun, Paden Tomasello,
+updated version of the Everyday Activity sequences in the                Changhan Wang, Jeff Wang, Skyler Wang, and Mary
+                                                                         Williamson. Seamless: Multilingual expressive and stream-
+Aria Pilot Dataset. We updated the previous release using
+                                                                         ing speech translation, 2023. 6
+the most recent Machine Perception Services provided by
+                                                                     [5] Dima Damen, Hazel Doughty, Giovanni Maria Farinella,
+Project Aria team and demonstrate a few research appli-                  Sanja Fidler, Antonino Furnari, Evangelos Kazakos, Da-
+cations enabled by the machine perception data. We have                  vide Moltisanti, Jonathan Munro, Toby Perrett, Will Price,
+also updated the open source Project Aria Tools to be com-               and Michael Wray. Scaling egocentric vision: The epic-
+patible with this dataset and have provided a few research               kitchens dataset. In European Conference on Computer Vi-
+application examples. We believe AEA can serve as useful                 sion (ECCV), 2018. 3
+ [6] Dima Damen, Hazel Doughty, Giovanni Maria Farinella,                Ashutosh, Vijay Baiyya, Siddhant Bansal, Bikram Boote,
+     Antonino Furnari, Jian Ma, Evangelos Kazakos, Davide                Eugene Byrne, Zach Chavis, Joya Chen, Feng Cheng, Fu-
+     Moltisanti, Jonathan Munro, Toby Perrett, Will Price, and           Jen Chu, Sean Crane, Avijit Dasgupta, Jing Dong, Maria
+     Michael Wray. Rescaling egocentric vision: Collection,              Escobar, Cristhian Forigua, Abrham Gebreselasie, Sanjay
+     pipeline and challenges for epic-kitchens-100. International        Haresh, Jing Huang, Md Mohaiminul Islam, Suyog Jain,
+     Journal of Computer Vision (IJCV), 130:33–55, 2022. 3               Rawal Khirodkar, Devansh Kukreja, Kevin J Liang, Jia-
+ [7] Jakob Engel, Kiran Somasundaram, Michael Goesele, Al-               Wei Liu, Sagnik Majumder, Yongsen Mao, Miguel Martin,
+     bert Sun, Alexander Gamino, Andrew Turner, Arjang Talat-            Effrosyni Mavroudi, Tushar Nagarajan, Francesco Ragusa,
+     tof, Arnie Yuan, Bilal Souti, Brighid Meredith, Cheng Peng,         Santhosh Kumar Ramakrishnan, Luigi Seminara, Arjun So-
+     Chris Sweeney, Cole Wilson, Dan Barnes, Daniel DeTone,              mayazulu, Yale Song, Shan Su, Zihui Xue, Edward Zhang,
+     David Caruso, Derek Valleroy, Dinesh Ginjupalli, Duncan             Jinxu Zhang, Angela Castillo, Changan Chen, Xinzhu Fu,
+     Frost, Edward Miller, Elias Mueggler, Evgeniy Oleinik, Fan          Ryosuke Furuta, Cristina Gonzalez, Prince Gupta, Jiabo
+     Zhang, Guruprasad Somasundaram, Gustavo Solaira, Harry              Hu, Yifei Huang, Yiming Huang, Weslie Khoo, Anush Ku-
+     Lanaras, Henry Howard-Jenkins, Huixuan Tang, Hyo Jin                mar, Robert Kuo, Sach Lakhavani, Miao Liu, Mi Luo,
+     Kim, Jaime Rivera, Ji Luo, Jing Dong, Julian Straub,                Zhengyi Luo, Brighid Meredith, Austin Miller, Oluwatumin-
+     Kevin Bailey, Kevin Eckenhoff, Lingni Ma, Luis Pesqueira,           inu Oguntola, Xiaqing Pan, Penny Peng, Shraman Praman-
+     Mark Schwesinger, Maurizio Monge, Nan Yang, Nick Char-              ick, Merey Ramazanova, Fiona Ryan, Wei Shan, Kiran So-
+     ron, Nikhil Raina, Omkar Parkhi, Peter Borschowa, Pierre            masundaram, Chenan Song, Audrey Southerland, Masatoshi
+     Moulon, Prince Gupta, Raul Mur-Artal, Robbie Pennington,            Tateno, Huiyu Wang, Yuchen Wang, Takuma Yagi, Mingfei
+     Sachin Kulkarni, Sagar Miglani, Santosh Gondi, Saransh              Yan, Xitong Yang, Zecheng Yu, Shengxin Cindy Zha, Chen
+     Solanki, Sean Diener, Shangyi Cheng, Simon Green, Steve             Zhao, Ziwei Zhao, Zhifan Zhu, Jeff Zhuo, Pablo Arbelaez,
+     Saarinen, Suvam Patra, Tassos Mourikis, Thomas Whe-                 Gedas Bertasius, David Crandall, Dima Damen, Jakob En-
+     lan, Tripti Singh, Vasileios Balntas, Vijay Baiyya, Wilson          gel, Giovanni Maria Farinella, Antonino Furnari, Bernard
+     Dreewes, Xiaqing Pan, Yang Lou, Yipu Zhao, Yusuf Man-               Ghanem, Judy Hoffman, C. V. Jawahar, Richard Newcombe,
+     sour, Yuyang Zou, Zhaoyang Lv, Zijian Wang, Mingfei Yan,            Hyun Soo Park, James M. Rehg, Yoichi Sato, Manolis Savva,
+     Carl Ren, Renzo De Nardi, and Richard Newcombe. Project             Jianbo Shi, Mike Zheng Shou, and Michael Wray. Ego-
+     aria: A new tool for egocentric multi-modal ai research,            exo4d: Understanding skilled human activity from first- and
+     2023. 1, 2, 13                                                      third-person perspectives, 2023. 2, 3
+ [8] Andreas Geiger, Philip Lenz, Christoph Stiller, and Raquel     [11] Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler,
+     Urtasun. Vision meets robotics: The kitti dataset. Interna-         and George Drettakis. 3d gaussian splatting for real-time
+     tional Journal of Robotics Research (IJRR), 2013. 4                 radiance field rendering. ACM Transactions on Graphics,
+ [9] Kristen Grauman, Andrew Westbury, Eugene Byrne,                     42(4), July 2023. 3, 8
+     Zachary Chavis, Antonino Furnari, Rohit Girdhar, Jackson       [12] Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao,
+     Hamburger, Hao Jiang, Miao Liu, Xingyu Liu, Miguel Mar-             Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer White-
+     tin, Tushar Nagarajan, Ilija Radosavovic, Santhosh Kumar            head, Alexander C. Berg, Wan-Yen Lo, Piotr Dollár, and
+     Ramakrishnan, Fiona Ryan, Jayant Sharma, Michael Wray,              Ross Girshick. Segment anything. arXiv:2304.02643, 2023.
+     Mengmeng Xu, Eric Zhongcong Xu, Chen Zhao, Siddhant                 3, 8
+     Bansal, Dhruv Batra, Vincent Cartillier, Sean Crane, Tien      [13] Yin Li, Miao Liu, and James M. Rehg. In the eye of beholder:
+     Do, Morrie Doulaty, Akshay Erapalli, Christoph Feichten-            Joint learning of gaze and actions in first person video. In
+     hofer, Adriano Fragomeni, Qichen Fu, Abrham Gebrese-                Proceedings of the European Conference on Computer Vi-
+     lasie, Cristina Gonzalez, James Hillis, Xuhua Huang, Yifei          sion (ECCV), September 2018. 3
+     Huang, Wenqi Jia, Weslie Khoo, Jachym Kolar, Satwik Kot-       [14] Yin Li, Zhefan Ye, and James M Rehg. Delving into egocen-
+     tur, Anurag Kumar, Federico Landini, Chao Li, Yanghao               tric actions. In Proceedings of the IEEE conference on com-
+     Li, Zhenqiang Li, Karttikeya Mangalam, Raghava Modhugu,             puter vision and pattern recognition, pages 287–295, 2015.
+     Jonathan Munro, Tullie Murrell, Takumi Nishiyasu, Will              3
+     Price, Paola Ruiz Puentes, Merey Ramazanova, Leda Sari,        [15] Haotian Liu, Chunyuan Li, Qingyang Wu, and Yong Jae Lee.
+     Kiran Somasundaram, Audrey Southerland, Yusuke Sugano,              Visual instruction tuning, 2023. 1
+     Ruijie Tao, Minh Vo, Yuchen Wang, Xindi Wu, Takuma             [16] Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao
+     Yagi, Ziwei Zhao, Yunyi Zhu, Pablo Arbelaez, David Cran-            Zhang, Jie Yang, Chunyuan Li, Jianwei Yang, Hang Su, Jun
+     dall, Dima Damen, Giovanni Maria Farinella, Christian Fue-          Zhu, et al. Grounding dino: Marrying dino with grounded
+     gen, Bernard Ghanem, Vamsi Krishna Ithapu, C. V. Jawahar,           pre-training for open-set object detection. arXiv preprint
+     Hanbyul Joo, Kris Kitani, Haizhou Li, Richard Newcombe,             arXiv:2303.05499, 2023. 3, 8, 10
+     Aude Oliva, Hyun Soo Park, James M. Rehg, Yoichi Sato,         [17] Zhaoyang Lv, Edward Miller, Jeff Meissner, Luis Pesqueira,
+     Jianbo Shi, Mike Zheng Shou, Antonio Torralba, Lorenzo              Chris Sweeney, Jing Dong, Lingni Ma, Pratik Patel, Pierre
+     Torresani, Mingfei Yan, and Jitendra Malik. Ego4d: Around           Moulon, Kiran Somasundaram, Omkar Parkhi, Yuyang Zou,
+     the world in 3,000 hours of egocentric video, 2022. 3               Nikhil Raina, Steve Saarinen, Yusuf M Mansour, Po-Kang
+[10] Kristen Grauman, Andrew Westbury, Lorenzo Torresani,                Huang, Zijian Wang, Anton Troynikov, Raul Mur Artal,
+     Kris Kitani, Jitendra Malik, Triantafyllos Afouras, Kumar           Daniel DeTone, Daniel Barnes, Elizabeth Argall, Andrey
+     Lobanovskiy, David Jaeyun Kim, Philippe Bouttefroy, Ju-             beth Proehl, Raul Puri, Alec Radford, Jack Rae, Aditya
+     lian Straub, Jakob Julian Engel, Prince Gupta, Mingfei Yan,         Ramesh, Cameron Raymond, Francis Real, Kendra Rim-
+     Renzo De Nardi, and Richard Newcombe. Aria pilot dataset.           bach, Carl Ross, Bob Rotsted, Henri Roussez, Nick Ryder,
+     https://about.facebook.com/realitylabs/                             Mario Saltarelli, Ted Sanders, Shibani Santurkar, Girish Sas-
+     projectaria/datasets, 2022. 2, 3                                    try, Heather Schmidt, David Schnurr, John Schulman, Daniel
+[18] OpenAI, :, Josh Achiam, Steven Adler, Sandhini Agarwal,             Selsam, Kyla Sheppard, Toki Sherbakov, Jessica Shieh,
+     Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo              Sarah Shoker, Pranav Shyam, Szymon Sidor, Eric Sigler,
+     Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anad-              Maddie Simens, Jordan Sitkin, Katarina Slama, Ian Sohl,
+     kat, Red Avila, Igor Babuschkin, Suchir Balaji, Valerie Bal-        Benjamin Sokolowsky, Yang Song, Natalie Staudacher, Fe-
+     com, Paul Baltescu, Haiming Bao, Mo Bavarian, Jeff Bel-             lipe Petroski Such, Natalie Summers, Ilya Sutskever, Jie
+     gum, Irwan Bello, Jake Berdine, Gabriel Bernadett-Shapiro,          Tang, Nikolas Tezak, Madeleine Thompson, Phil Tillet,
+     Christopher Berner, Lenny Bogdonoff, Oleg Boiko, Made-              Amin Tootoonchian, Elizabeth Tseng, Preston Tuggle, Nick
+     laine Boyd, Anna-Luisa Brakman, Greg Brockman, Tim                  Turley, Jerry Tworek, Juan Felipe Cerón Uribe, Andrea Val-
+     Brooks, Miles Brundage, Kevin Button, Trevor Cai, Rosie             lone, Arun Vijayvergiya, Chelsea Voss, Carroll Wainwright,
+     Campbell, Andrew Cann, Brittany Carey, Chelsea Carlson,             Justin Jay Wang, Alvin Wang, Ben Wang, Jonathan Ward,
+     Rory Carmichael, Brooke Chan, Che Chang, Fotis Chantzis,            Jason Wei, CJ Weinmann, Akila Welihinda, Peter Welin-
+     Derek Chen, Sully Chen, Ruby Chen, Jason Chen, Mark                 der, Jiayi Weng, Lilian Weng, Matt Wiethoff, Dave Willner,
+     Chen, Ben Chess, Chester Cho, Casey Chu, Hyung Won                  Clemens Winter, Samuel Wolrich, Hannah Wong, Lauren
+     Chung, Dave Cummings, Jeremiah Currier, Yunxing Dai,                Workman, Sherwin Wu, Jeff Wu, Michael Wu, Kai Xiao,
+     Cory Decareaux, Thomas Degry, Noah Deutsch, Damien                  Tao Xu, Sarah Yoo, Kevin Yu, Qiming Yuan, Wojciech
+     Deville, Arka Dhar, David Dohan, Steve Dowling, Sheila              Zaremba, Rowan Zellers, Chong Zhang, Marvin Zhang,
+     Dunning, Adrien Ecoffet, Atty Eleti, Tyna Eloundou, David           Shengjia Zhao, Tianhao Zheng, Juntang Zhuang, William
+     Farhi, Liam Fedus, Niko Felix, Simón Posada Fishman, Jus-          Zhuk, and Barret Zoph. Gpt-4 technical report, 2023. 1
+     ton Forte, Isabella Fulford, Leo Gao, Elie Georges, Chris-     [19] Xiaqing Pan, Nicholas Charron, Yongqian Yang, Scott Pe-
+     tian Gibson, Vik Goel, Tarun Gogineni, Gabriel Goh, Rapha           ters, Thomas Whelan, Chen Kong, Omkar Parkhi, Richard
+     Gontijo-Lopes, Jonathan Gordon, Morgan Grafstein, Scott             Newcombe, and Carl Yuheng Ren. Aria digital twin: A
+     Gray, Ryan Greene, Joshua Gross, Shixiang Shane Gu,                 new benchmark dataset for egocentric 3d machine percep-
+     Yufei Guo, Chris Hallacy, Jesse Han, Jeff Harris, Yuchen            tion, 2023. 2, 3
+     He, Mike Heaton, Johannes Heidecke, Chris Hesse, Alan          [20] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya
+     Hickey, Wade Hickey, Peter Hoeschele, Brandon Houghton,             Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry,
+     Kenny Hsu, Shengli Hu, Xin Hu, Joost Huizinga, Shantanu             Amanda Askell, Pamela Mishkin, Jack Clark, Gretchen
+     Jain, Shawn Jain, Joanne Jang, Angela Jiang, Roger Jiang,           Krueger, and Ilya Sutskever. Learning transferable visual
+     Haozhun Jin, Denny Jin, Shino Jomoto, Billie Jonn, Hee-             models from natural language supervision, 2021. 8
+     woo Jun, Tomer Kaftan, Łukasz Kaiser, Ali Kamali, Ingmar       [21] Alec Radford, Jong Wook Kim, Tao Xu, Greg Brockman,
+     Kanitscheider, Nitish Shirish Keskar, Tabarak Khan, Logan           Christine McLeavey, and Ilya Sutskever. Robust speech
+     Kilpatrick, Jong Wook Kim, Christina Kim, Yongjik Kim,              recognition via large-scale weak supervision. In Inter-
+     Hendrik Kirchner, Jamie Kiros, Matt Knight, Daniel Koko-            national Conference on Machine Learning, pages 28492–
+     tajlo, Łukasz Kondraciuk, Andrew Kondrich, Aris Konstan-            28518. PMLR, 2023. 6
+     tinidis, Kyle Kosic, Gretchen Krueger, Vishal Kuo, Michael     [22] Johannes Lutz Schönberger and Jan-Michael Frahm.
+     Lampe, Ikai Lan, Teddy Lee, Jan Leike, Jade Leung, Daniel           Structure-from-motion revisited. In Conference on Com-
+     Levy, Chak Ming Li, Rachel Lim, Molly Lin, Stephanie                puter Vision and Pattern Recognition (CVPR), 2016. 3, 7
+     Lin, Mateusz Litwin, Theresa Lopez, Ryan Lowe, Patri-          [23] F. Sener, D. Chatterjee, D. Shelepov, K. He, D. Singhania, R.
+     cia Lue, Anna Makanju, Kim Malfacini, Sam Manning,                  Wang, and A. Yao. Assembly101: A large-scale multi-view
+     Todor Markov, Yaniv Markovski, Bianca Martin, Katie                 video dataset for understanding procedural activities. CVPR
+     Mayer, Andrew Mayne, Bob McGrew, Scott Mayer McK-                   2022, 2022. 3
+     inney, Christine McLeavey, Paul McMillan, Jake McNeil,         [24] Pei Sun, Henrik Kretzschmar, Xerxes Dotiwalla, Aurelien
+     David Medina, Aalok Mehta, Jacob Menick, Luke Metz, An-             Chouard, Vijaysai Patnaik, Paul Tsui, James Guo, Yin Zhou,
+     drey Mishchenko, Pamela Mishkin, Vinnie Monaco, Evan                Yuning Chai, Benjamin Caine, Vijay Vasudevan, Wei Han,
+     Morikawa, Daniel Mossing, Tong Mu, Mira Murati, Oleg                Jiquan Ngiam, Hang Zhao, Aleksei Timofeev, Scott Et-
+     Murk, David Mély, Ashvin Nair, Reiichiro Nakano, Ra-               tinger, Maxim Krivokon, Amy Gao, Aditya Joshi, Yu Zhang,
+     jeev Nayak, Arvind Neelakantan, Richard Ngo, Hyeon-                 Jonathon Shlens, Zhifeng Chen, and Dragomir Anguelov.
+     woo Noh, Long Ouyang, Cullen O’Keefe, Jakub Pachocki,               Scalability in perception for autonomous driving: Waymo
+     Alex Paino, Joe Palermo, Ashley Pantuliano, Giambattista            open dataset. In Proceedings of the IEEE/CVF Conference
+     Parascandolo, Joel Parish, Emy Parparita, Alex Passos,              on Computer Vision and Pattern Recognition (CVPR), June
+     Mikhail Pavlov, Andrew Peng, Adam Perelman, Filipe de               2020. 4
+     Avila Belbute Peres, Michael Petrov, Henrique Ponde de         [25] Matthew Tancik, Ethan Weber, Evonne Ng, Ruilong Li,
+     Oliveira Pinto, Michael, Pokorny, Michelle Pokrass, Vitchyr         Brent Yi, Justin Kerr, Terrance Wang, Alexander Kristof-
+     Pong, Tolly Powell, Alethea Power, Boris Power, Eliza-              fersen, Jake Austin, Kamyar Salahi, Abhik Ahuja, David
+     McAllister, and Angjoo Kanazawa. Nerfstudio: A modular           with a saturation limit of 4g (accelerometer) and 500◦ /s
+     framework for neural radiance field development. In ACM          (gyroscope). The right IMU samples at 1000 Hz with a sat-
+     SIGGRAPH 2023 Conference Proceedings, SIGGRAPH                   uration limit of 8g (accelerator) and 1000◦ /s (gyroscope).
+     ’23, 2023. 8
+[26] Gemini Team. Gemini: A family of highly capable multi-
+     modal models, 2023. 1                                            Microphone: There are 7 microphones in the glasses, five
+[27] Vadim Tschernezki, Ahmad Darkhalil, Zhifan Zhu, David
+                                                                      face the front plus one on each side. We captured spatial
+     Fouhey, Iro Larina, Diane Larlus, Dima Damen, and Andrea         audio with 7 channels using a sample rate of 48kHz.
+     Vedaldi. EPIC Fields: Marrying 3D Geometry and Video
+     Understanding. In Proceedings of the Neural Information          Other sensors: A magnetometer measured the ambient
+     Processing Systems (NeurIPS), 2023. 3                            magnetic field with a resolution of 0.1T at a sample rate of
+[28] Xin Wang, Taein Kwon, Mahdi Rad, Bowen Pan, Ishani               10 Hz. A barometer sensor captured local air pressure and
+     Chakraborty, Sean Andrist, Dan Bohus, Ashley Feniello, Bu-       temperature at a resolution of 0.66P a and 0.005C, respec-
+     gra Tekin, Felipe Vieira Frujeri, Neel Joshi, and Marc Polle-
+                                                                      tively at a sample rate of 50 Hz. We did not turn on GPS or
+     feys. Holoassist: an egocentric human interaction dataset for
+     interactive ai assistants in the real world. In Proceedings of
+                                                                      WiFi sensors during any of the recordings.
+     the IEEE/CVF International Conference on Computer Vision
+     (ICCV), pages 20270–20281, October 2023. 3                       B. Machine Perception Services (MPS)
+[29] Yunyang Xiong, Bala Varadarajan, Lemeng Wu, Xiaoyu Xi-
+                                                                          In addition to raw sensor data, we’ve provided a range
+     ang, Fanyi Xiao, Chenchen Zhu, Xiaoliang Dai, Dilin Wang,
+                                                                      of machine perception capabilities that further empower
+     Fei Sun, Forrest Iandola, Raghuraman Krishnamoorthi, and
+     Vikas Chandra. Efficientsam: Leveraged masked image pre-         downstream applications that require reliable 3D and eye-
+     training for efficient segment anything. 2023. 3, 8, 10          gaze information derived from the sensors. We acquire the
+                                                                      location and eye gaze information using the Machine Per-
+A. Project Aria Raw Sensor Data Description                           ception Services (MPS) provided by Project Aria, which
+                                                                      has superior accuracy and robustness compared existing off-
+   Project Aria devices integrate a variety of sensors that           the-shelf open source solutions. For speech transcription,
+record egocentric multimodal data that can be configured              we used an in-house speech recognition model. Please refer
+optionally at run-time by users. For a more comprehensive             to [7] for more details about Machine Perception Services.
+description of Project Aria devices, readers can refer to the
+device description in Project Aria white paper [7]).                  Open-loop trajectory: For each of the recording, we pro-
+   To fully empower multi-modal research in everyday sce-             vided a high frequency (1 kHz) 6DoF trajectory from the
+narios, we chose a recording configuration that provided a            real-time odometry estimation. This trajectory is suitable
+rich suite of sensors appropriate for an indoor setting. The          to be used to mimic any real-time applications that require
+sensors used to generate raw data were:                               on-device 6DoF pose information.
+
+RGB Camera: This is a rolling shuttle camera with 110◦                Close-loop trajectory: This is also a high frequency (1
+horizontal field of view (HFoV). We captured the RGB                  kHz) 6 DoF trajectory, but acquired via post-processing.
+stream at 20 fps with a resolution of 1408x1408 pixels.               Unlike open-loop trajectory, this trajectory shares the same
+                                                                      reference frame from all other sequences recorded at the
+Monochrome Scene / SLAM Cameras: These cameras                        same location. This ensures we can align all the trajectories
+are global-shutter monochrome cameras with 150◦ HFoV,                 from different recordings by multiple wearers doing multi-
+placed on left and right side of the glasses. These two cam-          ple activities in the same location.
+eras are primarily useful for visual SLAM and can also be
+helpful for hand tracking. We recorded each monochrome                Semi-dense Points: In addition to the close-loop trajec-
+video stream at 10 fps with a resolution of 640x480 pixels.           tory, we’ve provided semi-dense tracks and point cloud us-
+                                                                      ing the same global frame of reference, which is a partial re-
+Eye Tracking Cameras: There are two monochrome in-                    construction of the static portion of the environment. Fig. 3
+ward facing cameras with IR illumination used for eye                 shows the visualized point cloud together with closed-loop
+tracking purposes. They recorded at 10 fps with a resolution          trajectory from all different activities performed by one user
+of 320x240 pixels and 80◦ diagonal field of view (DFoV).              in the same location during a day.
+
+IMUs: There are two inertial measurements units (IMU)                 Eye-gaze tracking: We’ve provided calculated 3D eye
+on each side of the glasses. The left IMU runs at 800 Hz              gaze from the Project Aria device eye tracking cameras.
+This is represented as a per-frame 3D ray anchored to the
+central pupil frame. Using device calibration, we can also
+project the ray to each 2D camera and get an eye gaze lo-
+cation using an estimated depth along each ray. The gaze
+information is an important indicator of wearer’s attention,
+which can be helpful for a variety of contextual AI applica-
+tions.
+
+C. Activity Scripts in Data Collection                            Script ID     Sequence ID       Open World Activities
+                                                                      1              1            Health activity
+   We provided five main recordings scripts as guidance in            1              2            Watch TV
+the data collection. In each location, the wearers will per-          1              3            Clean the place
+form guided activities follow all the high-level scripts. Each        1              4            Room Decoration
+script contained multiple scenarios that told a story about           1              5            Video game break
+people going through their day.                                       1              6            Food and accomodations
+                                                                      1              7            Read and wait
+   • Script 1: A lazy morning before the party. – Single              2              1            Friends arrives at home
+     wearer                                                           2              2            The home tour
+   • Script 2: Catch up and have some fun. – Two wearers              2              3            Caffeination
+                                                                      2              4            Grab cream, sugar and snacks
+   • Script 3: What do you want for dinner? – Two wearers             2              5            Play a board game
+                                                                      2              6            Clean a spill
+   • Script 4: Easy like Sunday morning. – Single wearer              2              7            Share some vides
+   • Script 5: Get home then get going. – Single wearer               2              8            Time to go
+                                                                      3              1            Texting and Reading
+    Each script is connected by multiple sequential activities        3              2            Talk about the day
+in a day. We provide the guidance activity name paired with           3              3            Cooking
+each script ID and sequence ID in Tab.3.                              3              4            Set the table and eat
+    We provide downloading scripts for readers to down-               3              5            Clean up
+load the data in one location, which contain all available            4              1            Waking up
+sequences in all scripts. It is worth noting that not all ac-         4              2            Perk up with coffee
+tivities are available to be downloaded for each of the script        4              3            Morning exercise
+in every location. We have done a rigorous quality analysis           4              4            Prepare breakfast
+on the collected recordings, which have filtered out certain          4              5            Eating
+recordings that do not pass our quality analysis.                     4              6            Clean up
+    We further categorize the activities into a few common            4              7            Relaxing
+taxonomies and provide the list to identify where scenarios           5              1            Get home
+are used in scripts. The Wearer numbers indicate how many             5              2            Wash the clothes
+wearers were in a sequence. We provide the details of the             5              3            Straighten up
+activity to scripts mapping in Tab.4.                                 5              4            Dry your clothes
+                                                                      5              5            Catch up on what happened
+                                                                      5              6            Get and fold the laundry
+                                                                      5              7            Check the food provisions
+
+                                                                 Table 3. The activities mapped to each sequence in the recording
+                                                                 scripts.
+Task                                          Script ID                                               Number of Wearers
+Making coffee                                 Script 2: Caffeination                                         2
+Making coffee                                 Script 4: Perk up                                              1
+Prepare snacks                                Script 1: Set out food and drink                               1
+Prepare snacks                                Script 2: Grab the cream, sugar, and some snacks               2
+Cooking                                       Script 3: Cooking                                              2
+Cooking                                       Script 4: Breaking the Fast                                    1
+Cooking                                       Script 5: Check the provisions                                 1
+Clean the place                               Script 1: Clean the place                                      1
+Clean the place                               Script 2: Clean up spilled coffee                              2
+Clean the place                               Script 2: Time to go                                           2
+Clean the place                               Script 3: Clean up                                             2
+Clean the place                               Script 4: Cleaning up                                          1
+Dining                                        Script 3: Set the table                                        2
+Dining                                        Script 4: Eating                                               1
+Organization and laundry                      Script 1: Put up decorations                                   1
+Organization and laundry                      Script 5: Get home                                             1
+Organization and laundry                      Script 5: Wash clothes                                         1
+Organization and laundry                      Script 5: Straighten up                                        1
+Organization and laundry                      Script 5: Dry clothes                                          1
+Organization and laundry                      Script 5: Get and fold laundry                                 1
+Reading, games and exercise                   Script 1: Get the blood pumping                                1
+Reading, games and exercise                   Script 1: Watch a TV Show                                      1
+Reading, games and exercise                   Script 1: Video game break                                     1
+Reading, games and exercise                   Script 1: Read and wait                                        1
+Reading, games and exercise                   Script 4: Waking up                                            1
+Reading, games and exercise                   Script 4: Exercise                                             1
+Reading, games and exercise                   Script 4: Play console video game                              1
+Reading, games and exercise                   Script 5: Catch up on email and social media                   1
+Touring the room                              Script 2: Tour of the house                                    2
+Multi-person indoor activities                Script 2: Guest arrives                                        2
+Multi-person indoor activities                Script 2: play a board game                                    2
+Multi-person indoor activities                Script 2: Share videos                                         2
+Multi-person indoor activities                Script 3: Arriving home                                        2
+Activities with indoor outdoor transitions    Script 2: Guest arrives                                        2
+Activities with indoor outdoor transitions    Script 3: Arriving home                                        2
+Activities with indoor outdoor transitions    Script 5: Get home                                             1
+
+                            Table 4. The details of all activities mapped to each recording script.
+

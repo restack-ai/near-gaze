@@ -1,0 +1,845 @@
+                                                        GazeShift: Unsupervised Gaze Estimation and Dataset for VR
+
+                                                                         Gil Shapira1 Ishay Goldin1 Evgeny Artyomov1
+                                                                          Donghoon Kim2 Yosi Keller3 Niv Zehngut1
+                                                                         1
+                                                                             Samsung Semiconductor Israel R&D Center (SIRC)
+                                                                               2
+                                                                                 Samsung Electronics 3 Bar-Ilan University
+                                                           {gil.shapira, ishay.goldin, evgeny.a, dhoon.kim, niv.z}@samsung.com
+arXiv:2603.07832v3 [cs.CV] 24 Mar 2026
+
+
+
+
+                                                                                           yosi.keller@gmail.com
+
+
+
+                                                                  Abstract                                 periences. In XR, gaze supports foveated rendering [25],
+                                                                                                           intuitive input, and adaptive content delivery [6, 26], with
+                                         Gaze estimation is instrumental in modern virtual real-           further use in driver monitoring [17] and attention analysis
+                                         ity (VR) systems. Despite significant progress in remote-         [21].
+                                         camera gaze estimation, VR gaze research remains con-                 Training accurate gaze estimators requires large datasets
+                                         strained by data scarcity, particularly the lack of large-        with precise labels, yet gaze cannot be directly inferred
+                                         scale, accurately labeled datasets captured with the off-axis     from eye images. Labels derived from predefined targets
+                                         camera configurations typical of modern headsets. Gaze            are often unreliable due to fixation uncertainty and invol-
+                                         annotation is difficult since fixation on intended targets can-   untary saccades, making annotation time-consuming and
+                                         not be guaranteed. To address these challenges, we intro-         error-prone [35].
+                                         duce VRGaze, the first large-scale off-axis gaze estimation           Unsupervised learning, successfully applied to classifi-
+                                         dataset for VR, comprising 2.1 million near-eye infrared im-      cation [3, 9, 10], has been recently explored for gaze es-
+                                         ages collected from 68 participants. We further propose           timation [30, 33] to eliminate label dependence. However,
+                                         GazeShift, an attention-guided unsupervised framework for         existing methods are designed for remote RGB cameras that
+                                         learning gaze representations without labeled data. Un-           capture full faces and have not been adapted to the distinct
+                                         like prior redirection-based methods that rely on multi-view      near-eye infrared modality of VR.
+                                         or 3D geometry, GazeShift is tailored to near-eye imagery,
+                                                                                                               To address this gap, we introduce VRGaze, the first
+                                         achieving effective gaze-appearance disentanglement in a
+                                                                                                           large-scale near-eye off-axis gaze dataset, comprising 2.1M
+                                         compact, real-time model. GazeShift embeddings can
+                                                                                                           labeled images from 68 subjects. Off-axis cameras are stan-
+                                         be optionally adapted to individual users via lightweight
+                                                                                                           dard in modern VR headsets, yet no public dataset previ-
+                                         few-shot calibration, achieving a 1.84° mean error on
+                                                                                                           ously captured this geometry at comparable scale.
+                                         VRGaze. On the remote-camera MPIIGaze dataset, the
+                                         model achieves a 7.15° person-agnostic error, doing so with           We further propose GazeShift, an unsupervised frame-
+                                         10x fewer parameters and 35x fewer FLOPs than base-               work tailored to near-eye imaging but generalizable to re-
+                                         line methods. Deployed natively on a VR headset GPU,              mote settings. Unlike prior redirection-based methods re-
+                                         inference takes only 5 ms. Combined with demonstrated             lying on geometry [32] or complex warping fields [33],
+                                         robustness to illumination changes, these results highlight       GazeShift learns gaze representations through attention-
+                                         GazeShift as a label-efficient, real-time solution for VR         driven transformations between pairs of the same eye. In
+                                         gaze tracking. Project code and the VRGaze dataset are            VR-mounted cameras, most appearance variation arises
+                                         released at https://github.com/gazeshift3/                        from gaze changes; GazeShift models this relation via
+                                         gazeshift                                                         cross-attention between separately encoded latent represen-
+                                                                                                           tations, enabling clean gaze–appearance disentanglement
+                                                                                                           without geometric priors [30, 33].
+                                         1. Introduction
+                                                                                                               Head-mounted cameras inherently suppress external
+                                         Gaze estimation is a key component in human–computer              variation, making gaze the dominant source of temporal
+                                         interaction [18], extended reality (XR) [26], and assistive       change. GazeShift leverages this property with an attention-
+                                         technologies [4]. It enables hands-free interaction [28],         based reconstruction module producing spatial maps that
+                                         attention-aware interfaces [19], and personalized user ex-        highlight gaze-relevant regions. To suppress peripheral re-
+                                                                                          Train only         Train and Inference       Inference only       Loss
+
+
+
+
+                                    Encoder
+                                     Gaze
+                                                                                                                     Per person
+                                                                                                                                                gaze ∈ ℝ𝟐
+                                                                                                                     calibration
+                                                 gaze ∈ ℝ𝑪𝒈
+
+
+       Gaze Target                                                                                                                              Gaze Target
+                                                              Attention Map
+                                  Encoders
+       Appearance source                                                                                                                     Target −
+                                                                                                                                       ⊗
+                                                                                                                                           Reconstruction     2
+                                                                                          𝑸
+                                                                                                 ×N
+                                                                                                                                                Reconstruction
+                                   Appearance
+                                    Encoder
+
+
+
+
+                                                                 Self         𝑲, 𝑽    Cross
+                                                 𝑯 × 𝑾 × 𝑪𝒂                                             𝑯 × 𝑾 × 𝑪a           Decoder
+                                                               Attention             Attention
+                                                Appearance                                             Gaze redirected
+                                                                   Attention-Based Gaze
+                                                                                                        appearance
+                                                                        Redirection
+
+
+Figure 1. GazeShift architecture. The model is trained to reconstruct the appearance source image to match the gaze target, conditioned
+on the target’s gaze embedding. A lightweight gaze encoder extracts the embedding, while a separate appearance encoder preserves
+spatial structure. Appearance tokens undergo self-attention and cross-attention (conditioned on the gaze embedding) before being decoded.
+Attention maps also guide a gaze-aware loss focused on gaze-relevant regions. At inference, only the gaze encoder and a lightweight
+calibration module are used to predict gaze.
+
+
+construction noise, we introduce a gaze-aware loss that fo-                     proaches. Appearance-based methods [15] employ end-to-
+cuses learning on regions contributing most to gaze estima-                     end deep models to directly regress gaze direction from
+tion. This creates a feedback loop where refined attention                      raw eye images. Feature-based methods [22] first extract
+improves performance, which in turn sharpens attention lo-                      cues such as the pupil center and corneal reflections (glints)
+calization.                                                                     before estimating gaze in a subsequent regression stage.
+    Evaluated on VRGaze, GazeShift achieves a mean er-                          Geometry-based methods [14, 37] instead rely on explicit
+ror of 1.84◦ , nearing supervised accuracy, and general-                        eye models and calibrated setups; while highly accurate,
+izes to remote settings, reaching 7.15◦ on MPIIGaze with                        they depend on specialized hardware and detailed knowl-
+10× fewer parameters, suitable for deployment on resource-                      edge of the 3D camera–illumination configuration, which is
+limited headsets.                                                               often unavailable in commercial VR/XR headsets.
+    Our main contributions are:                                                 Remote cameras. Early gaze estimation methods fo-
+• The first large-scale off-axis VR gaze dataset (VRGaze)                       cused on predicting gaze direction from eye-region images
+   comprising 2.1M labeled images from 68 subjects.                             alone [5, 24]. Zhang et al. [34] showed that full-face images
+• An unsupervised framework that learns gaze redirec-                           could outperform eye-only approaches, leading subsequent
+   tion through cross-image attention and introduces a gaze-                    research to favor face-based models [1]. As a result, most
+   aware loss derived from internal attention, focusing learn-                  neural network–based methods in remote settings now rely
+   ing on gaze-relevant regions without external supervision.                   on face images as their primary input – limiting their ap-
+• Demonstrated state-of-the-art accuracy and cross-                             plicability to near-eye camera scenarios, where only partial
+   modality generalization across VR and remote camera                          facial context is available.
+   benchmarks. Underscoring its efficiency for edge de-
+   ployment, the system achieves real-time 5 ms inference                       2.2. Unsupervised Gaze Estimation
+   on a VR headset with 10x fewer parameters and 35x                            Unsupervised learning reduces annotation cost by leverag-
+   fewer FLOPs than the baseline.                                               ing proxy tasks. Yu & Odobez [33] first introduced gaze
+                                                                                representation learning through gaze redirection, but their
+2. Related Work                                                                 model depends on complex warping fields and geometric
+                                                                                priors. In contrast, GazeShift achieves similar redirection
+2.1. Supervised Gaze Estimation                                                 behavior using standard attention modules, with no task-
+Near-eye cameras. Supervised gaze estimation meth-                              specific components. Sun et al. [30] introduced Cross-
+ods for near-eye cameras can be broadly categorized into                        Encoder, which jointly encodes gaze and appearance into a
+appearance-based, feature-based, and geometry-based ap-                         shared latent space. While effective, this design exposes the
+          Table 1. Overview of VR eye-tracking datasets.                                         Table 2. VRGaze dataset statistics.
+
+Dataset             Year Gaze Ann.      Participants          Images                   Gender      Ethnicity               Age (years)
+                                                                                                                                                Train / Val
+                                                                                       (F / M)   (Asian / Cauc)   18–30 / 31–40 / 41–50 / 51+
+                           (PoR)     VR off-axis / Total VR off-axis / Total
+                                                                               Count   14 / 54      29 / 39        22   /   30   /   13   / 3      61 / 7
+NVGaze [15]         2018    Yes               14 / 49          260K / 2.5M
+OpenEDS2020 [23]    2020    Yes                0 / 80             0 / 550K
+TEyeD [7]           2021    No                14 / 132         260K / 20M
+VRGaze (ours)       2025    Yes               68 / 68          2.1M / 2.1M
+                                                                               ticipants using a custom modern VR headset equipped with
+                                                                               off-axis near-eye infrared cameras. Data were recorded at
+decoder to target appearance information, leading to partial                   30 fps with an image resolution of 400 × 400 pixels (sam-
+leakage and limited disentanglement. In contrast, GazeShift                    ple images are shown in Figure. 2). The participant pool is
+employs two dedicated encoders, one for gaze and one for                       diverse in terms of ethnicity, age, and gender (see Table 2),
+appearance, and connects them through a cross-attention                        and all individuals provided informed consent for public re-
+mechanism. The gaze vector modulates the source appear-                        lease of their eye imagery.
+ance features via attention, effectively acting as a buffer                        Data were collected as participants followed a moving
+layer that isolates the gaze encoder from the decoder and                      target on a VR display, alternating between pursuit and fix-
+prevents appearance information from contaminating the                         ation segments. The background brightness was varied to
+gaze representation.                                                           elicit a broad range of pupil dilations.
+   Other recent unsupervised frameworks [8, 13, 31] em-                            Recordings were conducted over multiple sessions. Each
+ploy contrastive or equivariant objectives on full-face in-                    participant began with a deterministic target trajectory de-
+puts, making them less applicable to headset-mounted cam-                      signed to simulate calibration, followed by sessions fea-
+eras. GazeShift addresses this gap by learning directly from                   turing randomized target movements to emulate natural-
+single-eye infrared imagery.                                                   istic viewing behavior. On average, seven sessions were
+                                                                               recorded per participant. Seven participants were held out
+3. VRGaze Dataset                                                              for validation, while the remaining were used for training.
+                                                                               The distribution of ground-truth gaze angles – both hori-
+Despite the growing popularity of VR and the central role                      zontal (yaw) and vertical (pitch) – is visualized in Figure
+of gaze estimation within it, only a limited number of pub-                    2. Gaze labels correspond to the 2D Point of Regard (PoR)
+licly available datasets address this task in VR settings.                     of the moving target on the VR display. These coordinates
+OpenEDS2020 [23] provides 550,400 gaze-labeled images                          are computed from the known geometry of the headset. For
+from 80 participants; however, all images are captured with                    validation, we consider only fixation intervals, where gaze
+on-axis cameras, which do not reflect the off-axis geometry                    remains stable and PoR annotations are the most reliable.
+typical of commercial VR headsets (Apple Vision Pro, Meta
+Quest Pro, HTC VIVE Pro Eye etc.) [2, 11, 20], where cam-                      4. Method
+eras are mounted at oblique angles to reduce visual obstruc-
+tion. This geometry introduces strong perspective distor-                      We introduce GazeShift, a simple yet general attention-
+tions absent from on-axis datasets such as OpenEDS, mak-                       based framework for unsupervised gaze representation
+ing off-axis data essential for realistic VR gaze estimation                   learning. Unlike prior gaze-redirection or disentanglement
+(Figure 2). In our experiments (section 5.1), we qualita-                      models that depend on geometric priors, multi-view con-
+tively show that on-axis data fail to transfer well to off-                    sistency, or complex regularization schemes [16, 32, 33],
+axis scenarios, underscoring the importance of our off-axis                    GazeShift relies solely on standard attention operations to
+VRGaze dataset.                                                                model transformations between eye images captured at dif-
+    NVGaze [15] offers a larger corpus of 2.5 million                          ferent gaze directions. Its core novelty lies in a generic at-
+frames, yet the majority are also on-axis. Only a small sub-                   tention architecture free of ad hoc gaze-specific modules,
+set of approximately 260K frames from 14 subjects contains                     and in a gaze-aware reconstruction loss that leverages the
+off-axis views, and these lack diversity in gaze directions.                   model’s own self-attention maps to automatically empha-
+TEyeD [7] is a large dataset of over 20 million eye images,                    size gaze-relevant regions. Together, these components en-
+but most of it was not collected in a VR environment. Addi-                    able effective learning of gaze-specific embeddings without
+tionally, it was annotated using computational methods and                     labels, auxiliary detectors, or handcrafted constraints, mak-
+may not provide accurate ground truth. These differences                       ing GazeShift both conceptually simple and broadly appli-
+are summarized in Table 1.                                                     cable across VR and remote-camera domains. The overall
+    To address the scarcity of large-scale off-axis data, we in-               architecture is illustrated in Figure 1.
+troduce VRGaze, a new dataset comprising 2.1 million syn-                          Assuming that, for a given subject and eye, gaze changes
+chronized left and right eye images captured from 68 par-                      are the dominant source of appearance variation across
+Figure 2. Sample images from our off-axis VRGaze dataset (left), example images from on-axis OpenEDS2020 dataset (center), 2D gaze
+angle distribution of VRGaze data (right).
+
+
+frames, we train a model to transform a source frame into a        plement the gaze encoder using inverted bottleneck blocks
+target frame, conditioned on an embedding extracted from           from MobileNetV2 [27]. Detailed architectural descriptions
+the target. The key idea is that this embedding must encode        of the encoders, attention modules, and decoder are pro-
+the information required to redirect the source gaze toward        vided in the supplementary material.
+the target gaze. If gaze indeed explains most inter-frame
+differences, the learned embedding will naturally become           4.2. Gaze-Conditioned Global Modulation
+rich in gaze-specific cues. To ensure that source–target vari-     The appearance encoder output, As , is first refined via
+ation is primarily gaze-related, we form training batches          multi-head self-attention to capture spatial interactions, pro-
+from pairs of frames sampled from the same eye of the same         ducing updated features A′s ∈ RH×W ×Ca :
+individual at different times.
+                                                                                        A′s = SelfAttn(As )                   (2)
+4.1. Separate Gaze and Appearance Encoders
+                                                                       To condition these features on the target gaze without
+To perform this generative pretext task, we extract appear-
+                                                                   disrupting their spatial structure, we employ a global modu-
+ance information from the source frame and gaze informa-
+                                                                   lation strategy. The target gaze embedding gt ∈ RCg is lin-
+tion from the target frame using two separate encoders.
+                                                                   early projected to dimension Ca and used as a single global
+   Let xs and xt denote the source and target frames, re-
+                                                                   query. Cross-attention is then applied with this gaze query
+spectively. We extract a source appearance feature map
+                                                                   and the spatial appearance features A′s as keys and values,
+As ∈ RH×W ×Ca from xs using the appearance encoder
+                                                                   yielding a gaze-conditioned global context vector c ∈ RCa :
+fapp (·), and a target gaze embedding gt ∈ RCg from xt
+using the gaze encoder fgaze (·):                                                   c = CrossAttn(qg , A′s , A′s )            (3)
+
+             As = fapp (xs ),    gt = fgaze (xt ).          (1)    where qg ∈ RCa denotes the projected gaze query. This
+                                                                   global context is then broadcast across the spatial dimen-
+   In contrast to prior work such as Cross-Encoder [30],           sions and added to the appearance features via a residual
+which uses a single shared encoder for both appearance and         connection, yielding the fused representation F:
+gaze, we explicitly separate the two. We observe that gaze
+is an abstract, non-spatial attribute (typically described by                              F = A′s + C,                       (4)
+2 or 3 real-valued angles per frame), requiring a deep gaze
+encoder to match its abstraction level. In contrast, appear-       where C ∈ RH×W ×Ca is obtained by spatially broad-
+ance is a spatial, concrete attribute, closely tied to the local   casting c. This residual addition acts as a feature-wise
+image structure. Thus, the appearance encoder is designed          global modulation: it steers the latent representation to-
+to be shallower and preserves the 2D structure of the source       ward the target gaze direction while preserving the struc-
+frame. The architectural separation between gaze and ap-           tural integrity and spatial resolution of the original appear-
+pearance not only reflects their fundamentally different na-       ance map.
+ture – but also facilitates effective disentanglement between
+them. This asymmetry further enables a lightweight gaze            4.3. Gaze-Focused Reconstruction Loss
+encoder and a heavier appearance encoder, with no runtime          In a standard gaze-redirection task, the model reconstructs
+penalty, as only the gaze encoder is used during inference.        the target image from the source using a per-pixel mean
+   While our framework is architecture-agnostic, we tar-           squared error loss. This uniform weighting treats all pixels
+get lightweight, real-time-compatible models to meet the           equally, forcing the model to also reconstruct regions unre-
+constraints of VR and edge devices. In particular, we im-          lated to gaze, such as background or boundary areas. As
+a result, the learned gaze embedding may encode unnec-           slippage or repositioning, ensuring consistent gaze align-
+essary appearance details that degrade its gaze specificity.     ment.
+To mitigate this issue, previous works have relied on ex-            For remote-camera datasets, no user-specific fitting is ap-
+ternally defined gaze masks or handcrafted geometric pri-        plied. Instead, a small MLP regressor is trained on a shared
+ors [12, 33]. In contrast, we exploit the model’s own self-      pool of 100–200 labeled samples aggregated across all sub-
+attention maps to derive adaptive spatial weights. Since in      jects, following [30, 33].
+our setting most appearance variation between source and
+target stems from gaze changes, these attention maps natu-       5. Experiments
+rally highlight gaze-relevant regions. We therefore use them
+                                                                 To evaluate the effectiveness of GazeShift, we conduct ex-
+as soft masks, emphasizing gaze-related pixels while down-
+                                                                 periments in two settings: a near-eye VR setup using our
+weighting non-gaze regions, encouraging the model to fo-
+                                                                 newly collected VRGaze off-axis dataset and the smaller
+cus reconstruction on the eye region that truly conveys gaze
+                                                                 OpenEDS2020 dataset [23] (550K on-axis eye images), and
+direction.
+                                                                 a remote-camera setup using the Columbia [29] and MPI-
+    Since the attention weight map w is computed at a lower      IGaze [35] datasets.
+resolution due to encoder downsampling, we first upsample           For the off-axis VR setting, we compare GazeShift
+w ∈ RH×W to match the spatial resolution of the target xt        against Cross-Encoder [30], the current leading unsuper-
+and reconstructed frame x̂t . The gaze-focused reconstruc-       vised gaze-estimation baseline for eye-only imagery. While
+tion loss with a sharpening parameter γ > 0 is defined as:       an earlier method by Yu and Odobez [33] also explores un-
+                                                                 supervised gaze learning for eye images, its source code is
+                          1 X γ                    2
+             Lfocus = P      γ   wi (xt,i − x̂t,i )       (5)    not publicly available and its reported results are notably in-
+                           w
+                          i i  i                                 ferior to Cross-Encoder. Consequently, Cross-Encoder re-
+                                                                 mains the only reproducible and competitive unsupervised
+   where i indexes pixel locations, wi denotes the upsam-        method applicable to eye-only input, making it the most
+pled attention weight at pixel i, and γ controls the sharpness   relevant baseline for this setting. (Other unsupervised ap-
+of the focus.                                                    proaches either require full-face or multi-view input, de-
+   Setting γ = 1 recovers the standard attention-weighted        pend on geometric priors, or lack publicly available imple-
+loss, while γ > 1 sharpens the attention map, increasing fo-     mentations, rendering them unsuitable for direct compari-
+cus on gaze-relevant regions, and γ < 1 softens it, distribut-   son in the off-axis VR setting.)
+ing supervision more broadly. This self-supervised weight-          All training details, including hyperparameters and im-
+ing scheme inherently couples attention maps with gaze           plementation specifics, are provided in the appendix.
+representation fidelity, eliminating thePneed for additional
+regularization. Formally, for Lfocus = i w̃i (x̂i −xi )2 with    5.1. VR Experiments
+         wγ
+w̃i = P iwγ and γ > 0, the per-pixel gradient magnitude          Supervised model. To compare GazeShift with super-
+         j   j
+                            wγ                                   vised methods, we train two supervised baselines following
+scales as ∂L       ∝ w̃i = P iwγ . Increasing γ thus ampli-
+               focus
+             ∂ x̂i                                               standard gaze-estimation paradigms: an appearance-based
+                            j  j
+fies gradients in high-attention (gaze-relevant) regions and     binocular Siamese network that fuses left- and right-eye fea-
+suppresses them elsewhere, providing a self-guided mech-         tures to predict gaze direction, and a feature-based model
+anism that focuses learning on gaze cues while reducing          that regresses pupil centers and glint positions, mapping the
+overfitting to peripheral variations.                            predicted features to gaze labels through linear fitting.
+                                                                 Calibration protocol. Calibration samples are extracted
+4.4. Gaze Calibration
+                                                                 from fixation intervals by selecting the frame whose gaze
+After unsupervised pretraining, the gaze encoder outputs         embedding was closest to the median within each interval.
+latent embeddings encoding gaze direction. To derive             Each selected sample consists of a synchronized left/right
+the final gaze estimation, calibration is performed differ-      image pair and a 2D point of regard label. Calibration and
+ently in near-eye and remote-camera configurations. In the       evaluation samples are strictly disjoint.
+VR setting, where high precision is required, we apply a            To evaluate gaze estimation accuracy, we map the un-
+lightweight few-shot calibration akin to adaptation steps in     supervised gaze embeddings to 2D gaze labels using ridge
+self-supervised learning. A small set of labeled fixation        regression under two settings:
+points is used to fit a linear regressor mapping embeddings         (1) Per-person: for each subject in the validation set,
+to 2D gaze angles. Because the kappa angle, the offset be-       K ∈ {17, 30, 40, 50, 60} fixation points are randomly sam-
+tween optical and visual axes, varies across individuals, per-   pled for calibration, and the remaining fixation points are
+person calibration is performed. Additionally, session-wise      used exclusively for evaluation. Results are averaged over
+calibration before each recording compensates for headset        10 random splits across K values and subjects.
+                  Table 3. Performance on VRGaze.
+
+                                        Calibration          Avg.
+   Supervision       Method
+                                        Type               Error [◦ ]
+                     Appearance Based                        1.54
+   Supervised
+                     Feature Based                           3.2
+                                        Per-person
+                     VAE                                     5.30
+                     Cross-Encoder                           2.15
+                     GazeShift                               1.84       Figure 3. Disentanglement analysis of learned embeddings. Left:
+   Unsupervised
+                     Cross-Encoder      Person-agnostic      2.83       appearance perturbations under fixed gaze. Right: gaze pertur-
+                     GazeShift          (K=100)              2.73       bations under fixed appearance. Gaze embeddings vary primarily
+                     Cross-Encoder      Person-agnostic      2.26       with gaze direction, while appearance embeddings remain com-
+                     GazeShift          (K=200)              2.13       paratively stable, indicating effective disentanglement.
+
+              Table 4. Performance on OpenEDS2020.
+                                                                        agnostic (K=100) calibration protocols. These results
+                                                                        demonstrate that the proposed attention-based representa-
+                                                       Avg.
+        Model                 Calibration Type                          tion and gaze-aware loss transfer effectively across differ-
+                                                      Error [°]
+                                                                        ent camera geometries and VR headset designs, highlight-
+        Cross-Encoder         Per-person                  3.69          ing the model’s robustness to geometric and photometric
+        GazeShift             Per-person                  3.43          variations in real-world conditions.
+
+        Cross-Encoder         Person-agnostic             5.20          Cross-Dataset generalization from on-axis to off-axis
+        GazeShift             Person-agnostic             4.20          data. To assess the importance of off-axis data, we eval-
+                                                                        uate whether a model trained on existing on-axis datasets
+          Table 5. GazeShift ablation study on VRGaze.                  can generalize to off-axis conditions. As illustrated in Fig-
+                                                                        ure 2, the appearance differences between on-axis and off-
+                         Attention-        Gaze-                        axis imagery are substantial, with strong perspective and
+          Separate                                         Avg.         illumination shifts. We train GazeShift on the on-axis
+    #                    Based             Focused
+          Encoders                                        Error [°]
+                         Redirection       Loss                         OpenEDS2020 dataset and test it on the VRGaze valida-
+    1     ×              ×                 ×                2.15        tion set, obtaining a mean error of 5.2◦ under the per-person
+    2     ✓              ×                 ×                2.10        calibration protocol, compared to 1.84◦ when trained di-
+    3     ✓              ✓                 ×                2.07        rectly on VRGaze. This large gap highlights that models
+    4     ✓              ✓                 ✓                1.84
+                                                                        trained on on-axis data fail to capture the geometric distor-
+                                                                        tions characteristic of off-axis near-eye cameras, underscor-
+                                                                        ing the necessity of dedicated datasets such as VRGaze for
+   (2) Person-agnostic: a single regressor is trained using             accurate and robust VR gaze estimation.
+K ∈ {100, 200} labeled fixation points pooled across vali-
+dation subjects, with the remaining samples used for evalu-             Validating gaze–appearance disentanglement To ex-
+ation. Results are averaged over 10 runs.                               amine GazeShift’s assumption that inter-frame appearance
+                                                                        variation primarily reflects gaze shifts, we analyze embed-
+VRGaze results. As shown in Table 3, GazeShift consis-
+                                                                        ding sensitivity to both gaze and appearance perturbations
+tently outperforms prior unsupervised baselines across all
+                                                                        (Figure 3). For appearance perturbations, we augment a
+calibration settings, reaching a mean error of 1.84◦ under
+                                                                        single eye image with 100 illumination and contrast vari-
+per-person calibration and maintaining competitive accu-
+                                                                        ations, keeping gaze fixed. For gaze perturbations we sam-
+racy under person-agnostic evaluation. These results con-
+                                                                        pled 80 images of the same eye with distinct gaze direc-
+firm that the attention-based redirection and gaze-aware loss
+                                                                        tions but similar lighting. In both experiments, we com-
+are particularly effective for handling the geometric distor-
+                                                                        pute the average cosine distances across all gaze embed-
+tions and illumination variability characteristic of off-axis
+                                                                        dings and all appearance embeddings. Under appearance
+headset-mounted sensors.
+                                                                        perturbations, gaze embeddings remained stable (0.08 av-
+OpenEDS2020 results. To evaluate GazeShift under on-                    erage cosine distance) while appearance embeddings var-
+axis conditions, we trained it on the OpenEDS2020 dataset               ied moderately (0.12). Under gaze perturbations, gaze em-
+using Cross-Encoder as the baseline. As summarized in Ta-               beddings changed substantially (0.17) whereas appearance
+ble 4, GazeShift consistently outperforms Cross-Encoder,                embeddings remained nearly constant (0.04). This analysis
+achieving lower errors in both per-person and person-                   show that GazeShift disentangles gaze from appearance.
+        Table 6. Average error under different γ settings.
+
+        γ                  0.5     1.0      2.0      4.0
+
+        Avg. Error [◦ ]   2.03     1.84     2.19     2.41
+
+
+
+Attention visualization. Figure 4 presents example
+source appearance images alongside their corresponding
+self-attention maps. The model learns to focus on regions
+that exhibit the greatest appearance differences between the       Figure 4. Appearance source frames and their associated self-
+                                                                   attention maps. The model learns to focus on regions that exhibit
+source and target images, primarily the gaze-relevant areas
+                                                                   the greatest differences between the source and target images—
+around the iris.
+                                                                   primarily the gaze-relevant areas around the iris.
+Model efficiency and on-device runtime. Our
+lightweight gaze encoder contains 342K parameters
+and requires 55 MFLOPs. To assess deployment feasibility,          is driven by changes in gaze direction. In remote camera
+we implemented GazeShift gaze encoder on our custom VR             settings, however, this assumption is less reliable due to in-
+headset equipped with an Exynos 2200 chipset. Running              creased variation from inconsistent eye cropping, illumina-
+on the Xclipse 920 mobile GPU, average runtime for                 tion changes, and other in-the-wild factors.
+both eyes was measured at 5 ms, confirming GazeShift’s                To evaluate GazeShift in this regime, we aim to max-
+suitability for real-time, on-device gaze applications.            imize gaze-induced variation while minimizing irrelevant
+                                                                   appearance differences. We use two publicly available
+Ablations studies. We systematically evaluate each com-
+                                                                   datasets representing different levels of environmental con-
+ponent of the GazeShift framework on the VRGaze dataset,
+                                                                   trol.
+with results summarized in Table 5. The baseline configura-
+                                                                      Columbia Gaze consists of 6,000 face images from 56
+tion uses a single shared encoder for both gaze and appear-
+                                                                   subjects captured in a controlled laboratory environment.
+ance, with concatenated features and a standard ℓ2 recon-
+                                                                   Each image is labeled with one of five discrete head poses
+struction loss, yielding an average error of 2.15◦ . Splitting
+                                                                   and 21 gaze directions. To ensure that pairwise variation is
+the encoder into distinct gaze and appearance branches re-
+                                                                   gaze-specific, during training, we sample redirection pairs
+duces the error to 2.10◦ , confirming the benefit of disentan-
+                                                                   from within the same head pose category.
+gled representations. Incorporating cross-attention further
+                                                                      MPIIGaze contains 213,659 images of 15 subjects
+lowers the error to 2.07◦ , as it enables direct conditioning of
+                                                                   recorded in everyday conditions while seated in front of a
+appearance features on gaze information. Crucially, this at-
+                                                                   laptop screen. Since the dataset was collected in uncon-
+tention mechanism also makes possible the gaze-focused re-
+                                                                   trolled environments, it exhibits significant variation in non-
+construction loss, which leverages attention maps to weight
+                                                                   gaze factors such as lighting and background. To mitigate
+supervision on gaze-relevant regions, yielding the largest
+                                                                   this, we sample training pairs from the same video using
+improvement, down to 1.84◦
+                                                                   a short temporal window, promoting appearance similarity
+Gaze-focused loss sensitivity. We experimented with                outside of gaze.
+various γ values. The results are presented in Table 6.               The input images have a resolution of 64×32, in contrast
+When γ = 1, the weighting follows the model’s raw at-              to the 400×400 resolution of VRGaze. Consequently, we
+tention, giving a balanced emphasis on gaze-relevant re-           construct the gaze encoder with a different configuration of
+gions. For γ > 1, supervision becomes too narrow: the loss         MobileNetV2 blocks. For appearance encoding, we employ
+overshoots and neglects surrounding contextual cues (eye-          a ResNet-18, consistent with the Cross-Encoder paper [30].
+lid edges, glints, etc.), which actually hurts the gaze embed-        In our first experiment, we train the model on the
+ding stability. For γ < 1, it’s too diffused, blurring gaze vs.    Columbia Gaze dataset in an unsupervised manner and eval-
+appearance signals.                                                uate its performance on MPIIGaze. Following the evalua-
+                                                                   tion protocol used by Cross-Encoder, we adopt a leave-one-
+5.2. Remote Camera Experiments                                     subject-out cross-validation scheme. Specifically, for each
+As demonstrated, GazeShift performs well on our VR off-            test subject, we train a shallow MLP regressor in a 100-shot
+axis dataset. We next establish its ability to generalize to       supervised setting: 100 embeddings are randomly sampled
+the remote-camera setting.                                         from the remaining subjects and used as training data. This
+   The core idea behind GazeShift is that the pretext task         procedure is repeated for all 15 subjects in MPIIGaze, and
+of gaze redirection can produce meaningful gaze embed-             we report the average angular error across all folds.
+dings when the primary variation between paired images                We compare our method to Cross-Encoder and a su-
+Table 7. Calibration results on MPIIGaze using embeddings                             Table 8. Unsupervised fine-tuning results on MPIIGaze.
+trained on Columbia Gaze.
+                                                                                              Model                               Avg. Error [◦ ]      Params
+                                                      ◦
+ Supervision    Method                    Avg. Error [ ]   Params   FLOPS                     ResNet-18 (ImageNet)                     10.60                11M
+ Supervised     Resnet-18                     8.35          11M     75M                       Auto-encoder                              9.50                11M
+                                                                                              Auto-encoder (EFC)                        9.20                11M
+                Cross-Encoder                 8.32          11M     75M
+                                                                                              SimCLR                                   10.00                25M
+ Unsupervised   GazeShift (MobileNetV2)       8.00          1M      2M
+                                                                                              BYOL                                     11.10                25M
+                GazeShift (ResNet-18)         7.56          11M     75M
+                                                                                              Cross-Encoder                             7.20                11M
+                                                                                              GazeShift (MobileNetV2)                  7.15                 1M
+
+
+pervised baseline using ResNet-18 trained on three pub-
+                                                                                                    Gaze Target 1 (𝑥𝑡1 )                                      Gaze Target 2 (𝑥𝑡2 )
+lic datasets (Columbia, UTMultiview, and XGaze [36])
+as described in [30]. The results are shown in Table 7.
+To comprehensively evaluate our architecture, we con-                                Appearance
+                                                                                                          𝑔𝑡1
+                                                                                                                           Linear Interpolation 𝑔𝑡1 ⇔ 𝑔𝑡2
+                                                                                                                                                                         𝑔𝑡2
+                                                                                       Source
+ducted two experiments with GazeShift: one equipped with
+                                                                                                  𝐴𝑠1
+                                                                            (𝑥𝑠1 )
+our lightweight MobileNetV2-based gaze encoder and an-
+other utilizing a ResNet-18 gaze encoder. The lightweight                   (𝑥𝑠2 )
+                                                                                                  𝐴𝑠2
+
+GazeShift achieves an error of 8.00◦ , outperforming Cross-
+                                                                                                  𝐴𝑠3
+Encoder (8.32◦ ) and the supervised baseline (8.35◦ ) while                 (𝑥𝑠3 )
+
+operating with 35x fewer FLOPS and 10x fewer parameters
+than Cross-Encoder. Furthermore, when scaling GazeShift                     Figure 5. Latent space interpolation and gaze redirection.
+gaze encoder to use ResNet-18, our accuracy improves to                     We interpolate between two target gaze embeddings (gt1 →
+7.56◦ , demonstrating superior representation learning while                gt2 , top green boxes) while keeping the appearance embeddings
+utilizing the exact same compute budget as Cross-Encoder.                   (As1 , As2 , As3 , left blue boxes) fixed for each row. The smooth
+    In the second experiment, we follow the Cross-Encoder                   eye movement between the gaze targets, combined with the preser-
+protocol and fine-tune the model – initially trained on                     vation of the source images’ unique appearance, visually confirms
+Columbia Gaze – on MPIIGaze using unsupervised learn-                       effective disentanglement and a continuous latent manifold.
+ing. For each fold, we train the model on 14 subjects and
+evaluate on the held-out subject using the 100-shot proto-
+col, where a supervised MLP is trained on 100 embeddings                    dilation, occur infrequently and thus have minimal effect on
+sampled from the training subjects. Table 8 summarizes the                  model performance. However, in augmented reality (AR)
+results. The results of all models except GazeShift are taken               or mixed-reality settings, where lighting conditions and re-
+from [30]. GazeShift achieves the best performance while                    flections are less constrained, the impact of such non-gaze
+using 10x fewer parameters.                                                 appearance variations remains an open question for future
+                                                                            investigation.
+5.2.1. Qualitative Results on Gaze Representation
+To visually evaluate the continuity of the latent space
+and gaze-appearance disentanglement, we perform a latent                    7. Conclusion
+space interpolation experiment (Figure S6). By linearly in-
+terpolating between two target gaze vectors while condi-                    Despite the growing XR market, progress in VR gaze es-
+tioning on fixed appearance embeddings, the generated se-                   timation remains hindered by the lack of suitable datasets
+quences produce a smooth, continuous eye movement. Cru-                     and methods. We address both challenges by introducing
+cially, the model preserves the unique features of the source               VRGaze, a large-scale off-axis VR dataset, and GazeShift,
+identity without allowing appearance characteristics from                   an unsupervised method that eliminates the need for accu-
+the target gaze image to leak into the reconstruction. This                 rate labels while achieving sub-2◦ error, making it suitable
+confirms that GazeShift learns a continuous, disentangled                   for practical deployment. Implemented directly on a VR
+manifold.                                                                   device, our gaze encoder runs in 5 ms on the device GPU,
+                                                                            demonstrating its value for real-time inference on edge
+6. Limitations                                                              hardware. Beyond gaze estimation, GazeShift provides a
+                                                                            general framework for unsupervised representation learn-
+GazeShift assumes that most inter-frame appearance varia-                   ing from paired transformations. Its attention-guided redi-
+tion reflects gaze changes. In the VR domain, this assump-                  rection and self-supervised loss formulation can extend to
+tion largely holds, as illumination and camera placement are                other domains where appearance changes encode structured
+tightly controlled. Appearance variations that do not corre-                variation, such as facial motion, head-pose, or viewpoint-
+spond to gaze, such as brief blinks, eyelid motion, or pupil                conditioned representations.
+References                                                            [13] Swati Jindal and Roberto Manduchi. Contrastive represen-
+                                                                           tation learning for gaze estimation. In Gaze Meets Machine
+ [1] Yiwei Bao, Yihua Cheng, Yunfei Liu, and Feng Lu. Adaptive             Learning Workshop, pages 37–49. PMLR, 2023. 3
+     feature fusion network for gaze tracking in mobile tablets. In
+                                                                      [14] Harsimran Kaur, Swati Jindal, and Roberto Manduchi. Re-
+     2020 25th International Conference on Pattern Recognition
+                                                                           thinking model-based gaze estimation. Proceedings of the
+     (ICPR), pages 9936–9943. IEEE, 2021. 2
+                                                                           ACM on Computer Graphics and Interactive Techniques, 5
+ [2] Kathrin Berkner-Cieslicki, Ricardo J. Motta, Se Hoon Lim,             (2):1–17, 2022. 2
+     Minwoong Kim, Kenichi Saito, Branko Petljanski, Jason C.
+                                                                      [15] Joohwan Kim, Michael Stengel, Alexander Majercik, Shalini
+     Sauers, and Yoshikazu Shinohara. Eye tracking system,
+                                                                           De Mello, David Dunn, Samuli Laine, Morgan McGuire, and
+     2020. US Patent 10,877,556. Assignee: Apple Inc. 3
+                                                                           David Luebke. Nvgaze: An anatomically-informed dataset
+ [3] Mathilde Caron, Hugo Touvron, Ishan Misra, Hervé Jégou,             for low-latency, near-eye gaze estimation. In Proceedings of
+     Julien Mairal, Piotr Bojanowski, and Armand Joulin. Emerg-            the 2019 CHI Conference on Human Factors in Computing
+     ing properties in self-supervised vision transformers. In             Systems, pages 1–12, 2019. 2, 3
+     Proceedings of the IEEE/CVF International Conference on          [16] Kuno Kurzhals, Fabian Göbel, Katrin Angerbauer, Michael
+     Computer Vision (ICCV), pages 9650–9660, 2021. 1                      Sedlmair, and Martin Raubal. A view on the viewer: Gaze-
+ [4] H. Cecotti, Y. K. Meena, B. Bhushan, A. Dutta, and G.                 adaptive captions for videos. In Proceedings of the 2020 CHI
+     Prasad. A multiscript gaze-based assistive virtual key-               Conference on Human Factors in Computing Systems, pages
+     board. In 2019 41st Annual International Conference of the            1–12, 2020. 3
+     IEEE Engineering in Medicine and Biology Society (EMBC),         [17] Zequan Lian, Tao Xu, Zhen Yuan, Junhua Li, Nitish Thakor,
+     pages 1306–1309, 2019. 1                                              and Hongtao Wang. Driving fatigue detection based on hy-
+ [5] Yihua Cheng, Xucong Zhang, Feng Lu, and Yoichi Sato.                  brid electroencephalography and eye tracking. IEEE Journal
+     Gaze estimation by exploring two-eye asymmetry. IEEE                  of Biomedical and Health Informatics, 2024. 1
+     Transactions on Image Processing, 29:5259–5272, 2020. 2          [18] Poika Majaranta and Andreas Bulling. Eye tracking and eye-
+ [6] Andrew T. Duchowski. Eye Tracking Methodology: Theory                 based human–computer interaction. In Advances in Physio-
+     and Practice. Springer, 2017. 1                                       logical Computing, pages 39–65. Springer, 2014. 1
+ [7] Wolfgang Fuhl, Gjergji Kasneci, and Enkelejda Kasneci.           [19] Katerina Mania, Ann McNamara, and Andreas Polychron-
+     Teyed: Over 20 million real-world eye images with pupil,              akis. Gaze-aware displays and interaction. In ACM SIG-
+     eyelid, and iris 2d and 3d segmentations, 2d and 3d land-             GRAPH 2021 Courses, pages 1–67. 2021. 1
+     marks, 3d eyeball, gaze vector, and eye movement types.          [20] Meta Platforms, Inc. Building eye tracking on meta quest
+     In IEEE International Symposium on Mixed and Augmented                pro responsibly. https://securecdn.oculus.com/
+     Reality (ISMAR), pages 367–375, 2021. 3                               sr / meta - quest - pro - eye - tracking - white -
+ [8] John Gideon, Shan Su, and Simon Stent. Unsupervised                   paper. Accessed: 2026-02-24. 3
+     multi-view gaze representation learning. In Proceedings of       [21] Francisco Muñoz-Leiva, Marı́a Eugenia Rodrı́guez-López,
+     the IEEE/CVF Conference on Computer Vision and Pattern                and Bárbara Garcı́a-Martı́. Discovering prominent themes
+     Recognition Workshops (CVPRW), pages 4997–5005, 2022.                 of the application of eye tracking technology in marketing
+     3                                                                     research. Cuadernos de Gestión, 22(1):97–113, 2022. 1
+ [9] Jean-Bastien Grill, Florian Strub, Florent Altché, Corentin     [22] Jaekwang Oh, Youngkeun Lee, Jisang Yoo, and Soonchul
+     Tallec, Pierre Richemond, Elena Buchatskaya, Carl Doersch,            Kwon. Improved feature-based gaze estimation using self-
+     Bernardo Avila Pires, Zhaohan Guo, Mohammad Ghesh-                    attention module and synthetic eye images. Sensors, 22(11):
+     laghi Azar, Bilal Piot, Koray Kavukcuoglu, Remi Munos,                4026, 2022. 2
+     and Michal Valko. Bootstrap your own latent: A new ap-           [23] Cristina Palmero, Abhishek Sharma, Karsten Behrendt,
+     proach to self-supervised learning. In Advances in Neural             Kapil Krishnakumar, Oleg V. Komogortsev, and Sachin S.
+     Information Processing Systems, pages 21271–21284. Cur-               Talathi. Openeds2020: Open eyes dataset. arXiv preprint
+     ran Associates, Inc., 2020. 1                                         arXiv:2005.03876, 2020. 3, 5
+[10] Kaiming He, Haoqi Fan, Yuxin Wu, Saining Xie, and Ross           [24] Seonwook Park, Adrian Spurr, and Otmar Hilliges. Deep
+     Girshick. Momentum contrast for unsupervised visual repre-            pictorial gaze estimation. In Proceedings of the European
+     sentation learning. In Proceedings of the IEEE/CVF Confer-            Conference on Computer Vision (ECCV), pages 721–738,
+     ence on Computer Vision and Pattern Recognition (CVPR),               2018. 2
+     pages 9729–9738, 2020. 1                                         [25] Anjul Patney, Marco Salvi, Jae-Pil Kim, Anton Kaplanyan,
+[11] HTC Corporation. Htc vive pro eye – technical spec-                   Chris Wyman, Nate Benty, Aaron Lefohn, and David Lue-
+     ifications.     https : / / developer . vive . com /                  bke. Towards foveated rendering for gaze-tracked virtual
+     resources/hardware- guides/vive- pro- eye-                            reality. In ACM SIGGRAPH 2016 Emerging Technologies.
+     specs-user-guide/. Accessed: 2026-02-24. 3                            ACM, 2016. 1
+[12] Yangzhou Jiang, Yinxin Lin, Yaoming Wang, Teng Li, Bil-          [26] Ken Pfeuffer, Michael Geiger, Daniel Buschek, and Florian
+     ian Ke, and Bingbing Ni. Learning unsupervised gaze repre-            Alt. Gaze+pinch interaction in virtual reality. In Proceed-
+     sentation via eye mask driven information bottleneck. arXiv           ings of the 30th Annual ACM Symposium on User Interface
+     preprint arXiv:2407.00315, 2024. 5                                    Software and Technology, pages 547–559. ACM, 2017. 1
+[27] Mark Sandler, Andrew Howard, Menglong Zhu, Andrey Zh-
+     moginov, and Liang-Chieh Chen. Mobilenetv2: Inverted
+     residuals and linear bottlenecks. In Proceedings of the IEEE
+     Conference on Computer Vision and Pattern Recognition,
+     pages 4510–4520, 2018. 4
+[28] Ludwig Sidenmark, Dominic Potts, Bill Bapisch, and Hans
+     Gellersen. Radi-eye: Hands-free radial interfaces for 3d in-
+     teraction using gaze-activated head-crossing. In Proceedings
+     of the 2021 CHI Conference on Human Factors in Comput-
+     ing Systems, pages 1–11, 2021. 1
+[29] Brian A. Smith, Qi Yin, Steven K. Feiner, and Shree K.
+     Nayar. Gaze locking: Passive eye contact detection for
+     human-object interaction. In Proceedings of the 26th Annual
+     ACM Symposium on User Interface Software and Technol-
+     ogy, pages 271–280, 2013. 5
+[30] Yunjia Sun, Jiabei Zeng, Shiguang Shan, and Xilin Chen.
+     Cross-encoder for unsupervised gaze representation learn-
+     ing. In ICCV, pages 3702–3711, 2021. 1, 2, 4, 5, 7, 8
+[31] Yaoming Wang, Jin Li, Wenrui Dai, Bowen Shi, Xiaopeng
+     Zhang, Chenglin Li, and Hongkai Xiong. Bootstrap autoen-
+     coders with contrastive paradigm for self-supervised gaze
+     estimation. In Proceedings of the 41st International Con-
+     ference on Machine Learning, pages 50794–50806. PMLR,
+     2024. 3
+[32] Xiaobao Wei, Peng Chen, Guangyu Li, Ming Lu, Hui Chen,
+     and Feng Tian. Gazegaussian: High-fidelity gaze redirection
+     with 3d gaussian splatting. In ICCV, pages 13293–13303,
+     2025. 1, 3
+[33] Yu Yu and Jean-Marc Odobez. Unsupervised representation
+     learning for gaze estimation. In CVPR, pages 7314–7324,
+     2020. 1, 2, 3, 5
+[34] Xucong Zhang, Yusuke Sugano, Mario Fritz, and Andreas
+     Bulling. It’s written all over your face: Full-face appearance-
+     based gaze estimation. In Proceedings of the IEEE Con-
+     ference on Computer Vision and Pattern Recognition Work-
+     shops, pages 51–60, 2017. 2
+[35] Xucong Zhang, Yusuke Sugano, Mario Fritz, and Andreas
+     Bulling. Mpiigaze: Real-world dataset and deep appearance-
+     based gaze estimation. IEEE Transactions on Pattern Anal-
+     ysis and Machine Intelligence, 41(1):162–175, 2019. 1, 5
+[36] Xucong Zhang, Seonwook Park, Thabo Beeler, Derek
+     Bradley, Siyu Tang, and Otmar Hilliges. Eth-xgaze: A large
+     scale dataset for gaze estimation under extreme head pose
+     and gaze variation. In ECCV, pages 365–381. Springer,
+     2020. 8
+[37] Xiaolong Zhou, Haibin Cai, Youfu Li, and Honghai Liu.
+     Two-eye model-based gaze estimation from a kinect sensor.
+     In 2017 IEEE International Conference on Robotics and Au-
+     tomation (ICRA), pages 1646–1653. IEEE, 2017. 2
+                                             Supplementary Material
+
+
+
+A. GazeShift: Implementation Details and                          ing. The resulting embeddings are concatenated and passed
+   Qualitative Results                                            through a regression head to predict 3D gaze direction.
+
+As VRGaze and remote-camera datasets such as Columbia
+and MPIIGaze differ in input resolution, we adopt archi-          Calibration aware loss. In conventional gaze regression
+tecture variations tailored to each. All experiments were         models, the training loss is computed directly on raw out-
+conducted on a single NVIDIA RTX A5000 GPU. Our                   puts, ignoring the calibration step typically performed at
+GazeShift code and VRGaze dataset are available here:             inference. We propose integrating calibration directly into
+https://github.com/gazeshift3/gazeshift                           training by applying the loss to calibrated outputs. Specifi-
+                                                                  cally, we implement a linear calibration module in PyTorch
+A.1. VR Experimental Details                                      that fits polynomial features to the batch-level predictions.
+The VRGaze input resolution is 1 × 400 × 400. To sup-             This module is treated as a differentiable layer, allowing the
+port real-time inference on a VR headset, the gaze encoder        model to optimize for post-calibration accuracy and better
+is designed to be lightweight: it consists of 6 stride-2 Mo-      align with real-world inference behavior. Calibration aware
+bileNetV2 blocks, each repeated twice and configured with         loss reduced the average error from 1.64◦ to 1.54◦ . Fig. S1
+a width multiplier of 2. A final linear layer projects the out-   depicts our supervised model architecture.
+put to a gaze embedding of dimension Cd .
+   The appearance encoder consists of a stride-2 convolu-         A.2. Remote Camera Experimental Details
+tion, followed by four MobileNetV2 blocks, each repeated
+                                                                  In the remote camera setting, the input resolution of each
+six times, and a final stride-1 convolutional layer, produc-
+                                                                  eye crop is 64 × 32. The gaze encoder consists of 3 Mo-
+ing a feature map of size 10 × 10 × Ca . The attention
+                                                                  bileNetV2 blocks, while the appearance encoder follows a
+module employs a single-layer, single-head attention mech-
+                                                                  ResNet-18 backbone, similar to the configuration used in
+anism. The decoder is composed of transposed convolu-
+                                                                  Cross-Encoder. The attention module uses 2 layers with 2
+tional blocks, each followed by batch normalization and a
+                                                                  heads, and the decoder is implemented using a DenseNet
+tanh activation.
+                                                                  architecture.
+   The model is trained for 20 epochs with a batch size of
+30 using the AdamW optimizer, a learning rate of 0.0001,              Unlike the near-eye setting, both eye crops in the remote
+and a weight decay of 0.05.                                       setup are extracted from the same image, resulting in sim-
+                                                                  ilar appearance characteristics. We leverage this symmetry
+A.1.1. VAE baseline details                                       by generating source–target pairs not only from different
+The VAE baseline (Table 3 in the paper) employs an archi-         time steps of the same eye, but also by using synchronized
+tecture analogous to GazeShift, utilizing a MobileNetV2-          left/right eye pairs – where one image is horizontally flipped
+based image encoder and a matching decoder. It is trained         to simulate a plausible gaze shift.
+strictly via a standard image reconstruction objective on the
+input frames.                                                     B. VRGaze Dataset: Additional Characteris-
+A.1.2. Supervised Appearance-based Model
+                                                                      tics and Collection Information
+To contextualize the performance of GazeShift, we train a         Target motion pattern. Figure S2 illustrates the distribu-
+supervised binocular model using the same lightweight gaze        tion of gaze targets for a single person over multiple ses-
+encoder architecture. Training samples are selected from          sions. Linear segments are formed by a slowly moving ball
+intervals where the gaze target remains stationary for three      to induce smooth pursuit eye movements. The nodes at the
+seconds, ensuring higher label reliability compared to peri-      ends of the segments are stationary points intended to elicit
+ods of target motion. We adopt a simple Siamese configu-          eye fixations. Thus, each session consists of a ball mov-
+ration: synchronized left and right eye images serve as in-       ing slowly along straight trajectories, followed by an abrupt
+put, with the right-eye images horizontally flipped to reduce     stop lasting three seconds. During each stop, the ball grad-
+appearance asymmetry and improve representation learn-            ually changes in size to enhance the fixation.
+  𝑺𝒚𝒏𝒄𝒓𝒐𝒏𝒊𝒛𝒆𝒅 𝑩𝒊𝒏𝒐𝒄𝒖𝒍𝒂𝒓 𝒑𝒂𝒊𝒓𝒔
+
+        𝑹𝒊𝒈𝒉𝒕 𝒆𝒚𝒆 𝒇𝒍𝒊𝒑𝒑𝒆𝒅
+             𝒊𝒎𝒂𝒈𝒆𝒔                                                        Train only      Train and Inference      Inference only      Loss
+                                              𝒇 ∈ ℝ𝟔𝟒
+
+
+
+
+                                 Encoder
+                                                               𝒇 ∈ ℝ𝟏𝟐𝟖
+
+
+
+
+                                  Gaze
+                                                                                              𝒈𝒂𝒛𝒆 ∈ ℝ𝟐
+                                                                            Regression                       Per person         𝑷𝒐𝒊𝒏𝒕 𝒐𝒇 ∈ ℝ𝟐
+                                                                              Head                           calibration        𝑹𝒆𝒈𝒂𝒓𝒅
+                                 Encoder      𝒇 ∈ ℝ𝟔𝟒
+                                  Gaze
+                                                                                               Inline
+                                                                                             Calibration
+                                                        𝑮𝒂𝒛𝒆 𝒍𝒂𝒃𝒆𝒍𝒔 ∈ ℝ𝟐
+         𝑳𝒆𝒇𝒕 𝒆𝒚𝒆 𝒊𝒎𝒂𝒈𝒆𝒔
+                                                                                𝒅𝒊𝒔𝒕𝒄𝒐𝒔𝒊𝒏𝒆 (𝑮𝒂𝒛𝒆 𝒍𝒂𝒃𝒆𝒍𝒔, 𝒈𝒂𝒛𝒆)
+
+
+
+
+                                             Figure S1. Supervised model architecture.
+
+
+
+
+                                            Figure S2. Single person data visualization.
+
+
+Gaze direction diversity. To illustrate the range of gaze            Pupil dilation diversity. To ensure the robustness of gaze
+directions captured, we present in Fig. S3 nine example eye          tracking under varying lighting conditions and physiolog-
+images corresponding to different target positions, includ-          ical responses, we collected eye images exhibiting a wide
+ing center, corners, and cardinal directions (left, right, up,       range of pupil sizes. This was achieved by varying the back-
+down). This visualization demonstrates how eye appear-               ground brightness during data collection sessions in VR,
+ance varies with gaze angle, providing qualitative insight           prompting natural pupil dilation and constriction. Fig. S4
+into VRGaze dataset.                                                 illustrates examples of eye images with different pupil di-
+                                                                     ameters, highlighting the captured diversity. Such variation
+                                                                     is essential for training models that generalize well across
+                                              Figure S3. Gaze direction visualization.
+
+
+users and lighting environments.                                     nation is supplied by an array of 10 near-infrared LEDs per
+                                                                     eye. The camera sensor is mounted at a steep oblique angle
+                                                                     below the eye (Figure S8) to mimic the restrictive internal
+Pupil Center and Glint Annotations IR LED reflections
+                                                                     layouts required by modern, slim VR form factors. Finally,
+(glints) are typically visible in VR cameras and may also
+                                                                     strict temporal synchronization between the display render-
+be used for gaze estimation. To promote future research,
+                                                                     ing the visual stimulus and the camera’s capture trigger en-
+we also release coordinates of pupil center and glints for
+                                                                     sures precise 2D Point of Regard ground truth labels across
+each image in VRGaze. To obtain the pupil and glints co-
+                                                                     all 2.1 million recorded frames.
+ordinates for the entire dataset, we manually annotated 32k
+images which were used to train a feature detection model
+to annotate the rest. We trained the model on 28k images
+and evaluated it on a validation set of 4k images, achiev-
+ing mean accuracies of 0.54 and 0.96 pixels for pupil and
+glint detection, respectively. Fig. S5 illustrates annotated
+and predicted features. The pupil center is illustrated with a
+blue circle, visible glints with green circles, and undetected
+glints with red circles.
+
+C. VR Device specifications
+The VRGaze dataset was collected using a custom virtual
+reality headset prototype equipped with a dedicated off-axis
+eye tracking system. To validate the real-time capabili-
+ties of the GazeShift architecture, all on-device processing
+and inference benchmarking were executed on a Samsung
+Exynos 2200 System-on-Chip featuring an Xclipse 920 mo-
+bile GPU. This setup accurately reflects the thermal and
+computational constraints of modern standalone extended
+reality devices. The camera operates at 30 frames per sec-
+ond with a spatial resolution of 400x400 pixels, and the de-
+vice provides a 90° horizontal field of view. Active illumi-
+                                                  Figure S4. Pupils dilation illustration.
+
+
+
+
+                     Figure S5. Pupil center and glints from manual annotations (left) and model predictions (right).
+
+
+
+
+Figure S6. Gaze embeddings across directions. Each quadrant shows two eye images with similar gaze directions, along with their
+corresponding 12D gaze embeddings. Within a quadrant, the embeddings align closely, while embeddings across quadrants differ, reflecting
+distinct gaze directions. Notably, in the top-left quadrant, the gaze embeddings remain similar despite clear differences in eye appearance.
+                              t-SNE Projection of Left Eye Embeddings by Subject                                             t-SNE Projection of Left Eye Embeddings by Subject
+                    60
+                                                                                                                   30
+
+                    40                                                                                             20
+
+
+                    20                                                                                             10
+t-SNE Dimension 2
+
+
+
+
+                                                                                               t-SNE Dimension 2
+                                                                                                                   0
+                    0
+
+                                                                                                                   10
+                    20
+                                                                                                                   20
+
+                    40
+                                                                                                                   30
+
+                    60                                                                                             40
+                         40              20             0           20             40                                   60     40         20           0           20      40     60
+                                                t-SNE Dimension 1                                                                              t-SNE Dimension 1
+                                     (a) Appearance embeddings                                                                         (b) Gaze embeddings
+
+ Figure S7. Latent space visualization. A t-SNE projection of the representations extracted by GazeShift. Each point corresponds to
+ an eye image from the Columbia Gaze dataset and is colored according to the subject’s identity, illustrating the clustering of appearance
+ features.
+
+
+
+
+                                              Near IR LEDs
+
+
+
+
+                                                                                   Off-Axis Eye Camera
+
+
+ Figure S8. VRGaze hardware setup. The internal view of the custom virtual reality headset used for data collection. The ring of 850
+ nm near-infrared LEDs (visible as purple lights) provides active illumination for robust corneal glint formation, while the restrictive form
+ factor necessitates the off-axis camera placement.
+

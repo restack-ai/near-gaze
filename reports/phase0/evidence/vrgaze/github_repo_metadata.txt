@@ -1,0 +1,31 @@
+# Source: gh api repos/gazeshift3/gazeshift (fetched 2026-12-02)
+{"created_at":"2025-05-14T07:42:47Z","default_branch":"main","full_name":"gazeshift3/gazeshift","html_url":"https://github.com/gazeshift3/gazeshift","license":null,"pushed_at":"2026-09-15T12:29:21Z","visibility":"public"}
+
+# Source: gh api repos/gazeshift3/gazeshift/license
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/licenses/licenses#get-the-license-for-a-repository","status":"404"}gh: Not Found (HTTP 404)
+
+# Source: gh api repos/gazeshift3/gazeshift/contents (root listing)
+dir	Datasets
+file	README.md
+file	Train.sh
+file	config.py
+file	cross_encoder.py
+file	gaze_shift.py
+dir	models
+file	val.sh
+
+# Commit history (git clone of https://github.com/gazeshift3/gazeshift, HEAD)
+6d2c7e4 2026-09-15 README update
+a756783 2026-09-15 Merge branch 'validation-from-ckpt'
+65bb842 2026-09-15 Support for validation from ckpt
+d39b1f7 2025-05-29 ready
+ad27c1d 2025-05-29 ready
+92ddec6 2025-05-27 8 head 8 layers
+7857a4b 2025-05-27 4 head 4 layers
+a206ed5 2025-05-27 detach
+c5d1b9f 2025-05-27 no detach
+bae947b 2025-05-27 att_maps = torch.cat(att_maps, dim=1).mean(dim=1)
+49d7ef4 2025-05-27 2 head 2 layers
+7fbed00 2025-05-26 batch multi person bf
+3978921 2025-05-26 batch multi person
+3432b85 2025-05-22 Initial commit

@@ -1,0 +1,53 @@
+Source: https://github.com/jtlicardo/teyed-utils (commit c35bad4), file annotations/DikablisT_26_13.mp4gaze_vec.txt, first 6 lines; ffprobe of videos/DikablisT_26_13.mp4. Run 2026-12-02.
+FRAME;X;Y;Z;
+1;0.209885;-0.101340;0.972460;
+2;0.208727;-0.100749;0.972771;
+3;0.207237;-0.099229;0.973245;
+4;0.204360;-0.095631;0.974213;
+5;-1;-1;-1;
+
+ffprobe videos/DikablisT_26_13.mp4:
+codec_name=mjpeg
+width=384
+height=288
+r_frame_rate=25/1
+nb_frames=282
+size=5110652
+
+splits/*.txt line counts (videos in the Dikablis folder as split by this third party):
+  64 data/_phase0/teyed/repos/teyed-utils/splits/test.txt
+ 296 data/_phase0/teyed/repos/teyed-utils/splits/train.txt
+  63 data/_phase0/teyed/repos/teyed-utils/splits/val.txt
+ 423 total
+
+make_splits.py:
+"""
+Splits all .mp4 videos in the given folder into train/val/test splits
+and writes the filenames into train.txt, val.txt, and test.txt.
+
+NOTE: Update 'videos_dir' to point to the correct videos directory.
+"""
+
+import random
+from pathlib import Path
+
+random.seed(42)
+
+videos_dir = Path("/content/drive/MyDrive/TEyeD_unzipped/Dikablis/VIDEOS")
+all_videos = sorted([v.name for v in videos_dir.glob("*.mp4")])
+num_videos = len(all_videos)
+
+random.shuffle(all_videos)
+
+train_ratio = 0.7
+val_ratio = 0.15
+test_ratio = 0.15
+
+n_train = int(num_videos * train_ratio)
+n_val = int(num_videos * val_ratio)
+n_test = num_videos - n_train - n_val
+
+train_videos = all_videos[:n_train]
+val_videos = all_videos[n_train : n_train + n_val]
+test_videos = all_videos[n_train + n_val :]
+

@@ -1,0 +1,43 @@
+Training configuration embedded in the public Aria eye-tracking checkpoint.
+Source file: projectaria_eyetracking/inference/model/pretrained_weights/social_eyes_uncertainty_v1/weights.pth
+Repository: github.com/facebookresearch/projectaria_eyetracking, commit 0064a4d21cb51dc853d4392868ef5b5d4660b985
+sha256: 0b6d280aad6adc42a873b58e0a9af78bf56bce64cbad324ec41d0214a66e9beb
+Loaded with torch.load(weights_only=True), easydict.EasyDict mapped to OrderedDict (as the repo's load_checkpoint does).
+A personal username inside the LOGGER paths was replaced with <redacted-username>. Nothing else was changed.
+
+top-level keys: ['opt', 'model', 'optimizer', 'epoch', 'train_len', 'val_len']
+epoch: 100
+train_len: None
+val_len: None
+
+opt (one key per line):
+CRITERION: {"THETA": 0.1, "type": "SmoothL1OutlierRejectionLoss", "BETA": 0.1, "K": 0.1, "REDUCTION": "mean"}
+EVAL: {"enable_calibration": true, "eval_with_train_dataset": false, "evaluate_in_train": true}
+METRICS: {"VisualAxisError": {"type": "VisualAxisError"}}
+MODEL: {"BACKBONE": {"type": "ResNetSocialEye", "cma_stage_positions": null}, "HEAD": {"final_height_width": [1, 1], "type": "social_eye"}, "arch": "resnet-18", "type": "CNNModel"}
+RESIZED_IMAGE_SHAPE: [320, 240]
+STATS: {"sA": [1.0, 1.0], "sB": 1.0, "mA": [0.0, 0.0], "mB": 0.0}
+DS_SNAPSHOT_CFG: [50, 32, 1024, 6]
+WEIGHT_LOSSES: {"main": 2, "lower": 0.5, "upper": 0.5}
+SOCIAL_EYE: {"coord_conv": false, "normalize": true, "use_visual_axis": true, "xyz_output": false}
+INV_VAL_ERROR: false
+NUM_INV: 2
+THRESHOLD: 10
+TEST_DATASETS: {"skymobile": {"filter_eye_temporal": true, "pgh_val_only": false, "slim_dataset": true, "type": "SocialEye"}}
+TRAIN_DATASETS: {"skymobile": {"filter_eye_closed": true, "slim_dataset": true, "type": "SocialEye"}}
+USE_SLAM_COORD: false
+SAVE_ON_MANIFOLD: true
+data_random_crop: false
+data_random_rotation: 10
+gain: [0.8, 2.0]
+gamma: [0.8, 1.2]
+uncertainty: true
+low_percentile: 0.03
+up_percentile: 0.97
+TRAIN_GAIAID: "295439435882541"
+VAL_GAIAID: "5193119440738796"
+EXTRA_ARGS: {}
+DATALOADER: {"TEST_BATCH_SIZE": 128, "NUM_WORKERS": 8, "TRAIN_BATCH_SIZE": 128}
+OPTIM: {"TYPE": "sgd", "LR": 0.05, "LR_MIN_MUL": 0.01, "WEIGHT_DECAY": 5e-05, "MOMENTUM": 0.95, "PRECISION": 32}
+TRAINER: {"EPOCHS": 100, "PRINT_FREQ": 8, "SAVE_FREQ": 10, "GPUS": [0], "MAIN_DEVICE": 0, "NUM_AGG_STEPS": 0, "NUM_AGG_EPOCHS": 0, "BYPASS_VAL": false}
+LOGGER: {"LOGDIR": "manifold://frl_eyetracking/nodes/root/datasets/ariane/flow_result/skymobile/<redacted-username>/test_pinball_uncertainty_f2_true___", "TB_LOGDIR": "manifold://frl_eyetracking/nodes/root/datasets/ariane/flow_result/skymobile/<redacted-username>/test_pinball_uncertainty_f2_true___/tb_log"}

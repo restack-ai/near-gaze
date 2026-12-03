@@ -1,0 +1,66 @@
+# Source: gh api repos/gazeshift3/gazeshift/issues/N and /comments (fetched 2026-12-02)
+=== ISSUE #1 https://github.com/gazeshift3/gazeshift/issues/1
+state: open
+[NielsRogge 2026-03-10T13:35:33Z] Release GazeShift pre-trained models on Hugging Face
+Hi @gazeshift3 🤗
+
+I'm Niels and work as part of the open-source team at Hugging Face. I discovered your work on Arxiv and was wondering whether you would like to submit it to [hf.co/papers](https://hf.co/papers) to improve its discoverability. If you are one of the authors, you can submit it at https://huggingface.co/papers/submit.
+
+The paper page lets people discuss about your paper and lets them find artifacts about it (your dataset for instance), you can also claim the paper as yours which will show up on your public profile at HF, add Github and project page URLs.
+
+It's fantastic to see that you've already hosted the **VRGaze** dataset on the Hub (https://huggingface.co/datasets/gazeshift/VRGaze)! This is very helpful for the community.
+
+Would you also like to host the pre-trained **GazeShift** model checkpoints on https://huggingface.co/models? 
+Hosting on Hugging Face will give your work even more visibility and enable better discoverability. We can add tags in the model cards so that people find the models easier, link them to the paper page, and connect them to the dataset.
+
+If you're down, leaving a guide [here](https://huggingface.co/docs/hub/models-uploading). If it's a custom PyTorch model, you can use the [PyTorchModelHubMixin](https://huggingface.co/docs/huggingface_hub/package_reference/mixins#huggingface_hub.PyTorchModelHubMixin) class which adds `from_pretrained` and `push_to_hub` to the model, allowing people to download and use the models right away. Alternatively, you can upload weights through the UI and people can use [hf_hub_download](https://huggingface.co/docs/huggingface_hub/en/guides/download#download-a-single-file).
+
+You can also build a demo for your model on [Spaces](https://huggingface.co/spaces), and we can provide you a ZeroGPU [grant](https://huggingface.co/docs/hub/en/spaces-gpus#community-gpu-grants), which gives you free access to A100 GPUs.
+
+Let me know if you're interested or need any guidance!
+
+Kind regards,
+
+Niels
+
+=== ISSUE #2 https://github.com/gazeshift3/gazeshift/issues/2
+state: open
+[TKTSWalker 2026-04-10T19:32:55Z] Interest In Using GazeShift For Tracking System
+Hello! 
+
+I'm looking to use the tracking system for something i'm working on but am having trouble understanding how to interpret the pitch/yaw! 
+
+Would you have any suggestions?
+
+=== ISSUE #3 https://github.com/gazeshift3/gazeshift/issues/3
+state: closed
+[sedimentsix 2026-09-09T03:50:52Z] pretrained checkpoint for GazeShift
+Could the authors please provide or share the pretrained checkpoint for GazeShift? I could not find a download link in the repository. Thank you!
+--- comment [gazeshift3 2026-09-15T12:40:54Z]
+Added pretrained checkpoint and a validation script.
+
+=== ISSUE #4 https://github.com/gazeshift3/gazeshift/issues/4
+state: open
+[windring 2026-10-16T02:16:01Z] Request for Columbia-trained checkpoint and remote-camera implementation
+Hi, thank you for sharing GazeShift!
+
+We would like to evaluate its gaze-redirection capability on remote-camera single-eye images using pretrained weights, without additional fine-tuning.
+
+Section 5.2 describes training on Columbia, and Appendix A.2 describes a remote-camera architecture that differs from the VRGaze version. However, the checkpoint currently linked in the README appears to be the  VRGaze model.
+
+Would you be able to share:
+
+  1. The Columbia-trained checkpoint, including the appearance encoder, gaze encoder, attention module, and
+  decoder needed for image reconstruction—not just the gaze-estimation components.
+  2. The corresponding remote-camera model implementation and inference configuration.
+  3. The expected preprocessing for the 64×32 eye crops, including color channels, normalization, and left/
+  right-eye flipping conventions.
+  4. The Columbia training subjects/split, so we can identify any overlap with our evaluation data.
+
+Our intended inference setup is source appearance + target-image gaze embedding → redirected eye image. We will explicitly report the use of target-image conditioning.
+
+If these resources are already available elsewhere, a link would be greatly appreciated.
+
+Thank you!
+
+

@@ -1,0 +1,192 @@
+Reading Recognition in the Wild | Project Aria
+
+ [/] 
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+ [/releases/] Releases
+ [/news/] News
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+ [/releases/] Releases
+ [/news/] News
+
+ [https://www.meta.com/blog/aria-gen-2-updates/] Aria Gen 2 applications are open. Our next generation hardware unlocks new possibilities.  [https://www.meta.com/blog/aria-gen-2-updates/] 
+
+INTRODUCING
+Reading Recognition in the Wild
+
+100 hours of egocentric RGB video, eye gaze, and head pose data of reading and non-reading activities collected in diverse and realistic scenarios.
+
+WHAT IS IT?
+100 hours of reading recognition in-the-wild
+
+A first-of-its-kind dataset, Reading Recognition in the Wild is designed to help solve the task of reading recognition by wearable devices in diverse environments. Reading Recognition in the Wild is a large-scale multimodal dataset comprising 100 hours of reading and non-reading videos captured in diverse and realistic scenarios using Aria Gen 1 glasses. The dataset features video, eye gaze, and head pose sensor outputs, created to help solve the task of reading recognition from a wearable device. [https://explorer.projectaria.com/ritw] EXPLORE THE DATA IN ARIA DATASET EXPLORER [https://github.com/facebookresearch/reading_in_the_wild] ACCESS READING RECOGNITION IN THE WILD GITHUB REPO [#download-dataset] DOWNLOAD THE DATASET
+
+Dataset Contents
+
+100 hours of video data
+1716 sequences
+111 participants
+60 Hz high-frequency eye tracking
+19 high-level scenarios of reading and non-reading activities
+150+ Reading materials
+Includes non-reading activities containing both daily activities and hard negatives (where text is present but is not being read).
+
+Sensor Data
+
+1 x 110 degree FOV + 30 Hz Rolling Shutter RGB camera
+2 x 80 degree FOV + 60 Hz, Global Shutter mono cameras for eye-tracking with IR illumination
+2 x 150 degree FOV + 30 Hz Global Shutter mono cameras for SLAM and hand tracking
+1 kHz + 800 Hz IMUs + barometer & magnetometer environmental sensors
+7 x 48 KHz spatial microphones
+
+Annotations
+
+Start and end time of reading activities in each sequences 
+Type of Reading material used
+Type of reading 
+The participant’s description of the reading material
+3D eye gaze
+6DoF device trajectory
+
+WHAT MAKES IT SPECIAL?
+Real-world multimodal egocentric data for reading recognition in the wild
+
+Diverse scenes and scenarios
+
+19 high-level scenarios of reading and non-reading activities*
+Various indoor and outdoor locations: Offices, Libraries, Lounges, Homes, Stores, Balconies, Patios, Roads, Trails, In the Woods. 
+
+Various Reading Modes
+Our dataset includes multiple reading modes including:
+
+Engaged reading
+Skimming
+Scanning
+Reading out loud
+Multi-tasking (While walking, Writing/typing) 
+
+Comprehensive Reading Materials
+150+ Reading materials in different mediums and text lengths.
+
+Annotations
+
+The recordings were processed by Aria Machine Perception Service to obtain accurate 6 DoF device trajectory, semi-dense point clouds, and 3D eye gaze ray estimation with depth.
+ In addition, the annotation contains
+
+Start and end time of reading activities in each sequences
+Type of reading material used 
+Type of reading mode
+The participant’s description of the reading material
+
+Seattle and Columbus subsets
+
+The Reading Recognition in the Wild dataset contains two distinct subsets, one captured in Columbus and the other captured in Seattle. The Seattle subset focuses on diversity, while the Columbus subset aims to test our model’s ability to generalize in unseen settings, as well as identify edge cases where the model fails.
+
+Seattle subset
+The Seattle subset emphasizes diversity, comprising 80 hours of data from 80 participants engaged in various reading and non-reading activities across multiple indoor and outdoor settings. [#download-dataset] DOWNLOAD THE DATASET
+
+Columbus subset
+The Columbus subset is designed to evaluate edge cases, comprising approximately 20 hours of data from 31 subjects containing reading and non-reading activities in indoor settings. It also features 4 different languages. [https://github.com/AIoT-MLSys-Lab/Reading-in-the-Wild-Columbus/] ACCESS COLUMBUS SUBSET ON GITHUB REPO
+
+Discover the datasets you need, with Aria Dataset Explorer
+Aria Dataset Explorer makes it easy to discover, visualize, filter, and download Project Aria public datasets from the Project Aria team, all in one place. [https://explorer.projectaria.com/ritw] DISCOVER DATASETS
+
+Read the Reading Recognition in the Wild Research Paper
+For more information about our motivations, methods, and dataset details read our research paper on arXiv. [https://arxiv.org/abs/2505.24848] READ THE RESEARCH PAPER
+
+Access Reading Recognition in the Wild Dataset
+If you are a researcher interested in recreating our method of scene reconstruction, access the Aria Scene Reconstruction Dataset to get started.
+
+ACCESS THE DATASETS
+
+By submitting your email and accessing the Reading Recognition in the Wild dataset, you agree to abide by the [https://creativecommons.org/licenses/by-nc/4.0/legalcode] Creative Commons Attribution-NonCommercial 4.0 International License (CC BY_NC 4.0) and [https://www.apache.org/licenses/LICENSE-2.0] Apache 2.0 License, and to receive emails in relation to the dataset.
+
+Subscribe to Project Aria Updates
+
+Stay in the loop with the latest news from Project Aria.
+
+Sign up for Email Updates
+By providing your email, you agree to receive marketing related electronic communications from Meta, including news, events, updates, and promotional emails related to Project Aria. You may withdraw your consent and unsubscribe from these at any time, for example, by clicking the unsubscribe link included on our emails. For more information about how Meta handles your data please read our [https://www.facebook.com/privacy/policy/] Data Policy.
+
+ [/] 
+
+Follow Us
+
+ [https://www.facebook.com/AIatMeta/] 
+ [https://www.youtube.com/@FacebookOpenSource/featured] 
+ [https://x.com/meta_aria] 
+ [https://www.linkedin.com/showcase/aiatmeta/posts/?feedView=all] 
+
+Project Aria
+
+ [/] Home [/glasses/] Glasses [/our-work/] Our Work [/partners/] Partners [/research-kit/] Research Kit [/resources/#resources-datasets] Datasets [/resources/#resources-tools] Tools and Models [/releases/] Releases [/news/] News [/contact/] Contact
+
+Resources
+
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Docs (Gen 1) [https://facebookresearch.github.io/projectaria_tools/gen2/] Docs (Gen 2) [https://github.com/facebookresearch/projectaria_tools] GitHub [https://arxiv.org/abs/2308.13561] Paper [/notices/] Health and Safety [/notices/#regulatory] Regulatory Disclosures
+
+© 2026 Meta [https://www.facebook.com/privacy/policy/] Privacy Policy [https://www.facebook.com/terms.php/] Terms
+
+ [#] Language English (US) [/datasets/reading-in-the-wild/]

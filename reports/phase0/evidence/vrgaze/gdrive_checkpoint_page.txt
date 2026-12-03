@@ -1,0 +1,5 @@
+# Source: https://drive.usercontent.google.com/download?id=1U-txJpQUm7YTXd13n2lYXAQ8zkz3iieC&export=download (fetched 2026-12-02), page text with tags removed
+Google Drive - Virus scan warning Google Drive can't scan this file for viruses. epoch=10-step=400650.ckpt (355M) is too large for Google to scan for viruses. Would you still like to download this file?
+
+# Source: https://drive.google.com/file/d/1U-txJpQUm7YTXd13n2lYXAQ8zkz3iieC/view?usp=drive_link page <title>:
+epoch=10-step=400650.ckpt - Google Drive

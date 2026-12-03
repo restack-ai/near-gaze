@@ -1,0 +1,80 @@
+Getting Started | Ego-Exo4D Documentation
+
+ [#__docusaurus_skipToContent_fallback] Skip to main content
+
+Ego4D and Ego-Exo4D access has moved to Lab22. [https://lab22.ai] Learn more →
+
+ [/] 
+Ego-Exo4D
+
+Search⌘K
+
+ [/] Welcome to Ego-Exo4D!
+ [/getting-started/] Getting Started
+ [/overview/] Overview
+
+ [/data/] Data
+
+ [/annotations/] Annotations
+
+ [/benchmarks/] Benchmarks
+ [/download/] CLI Downloader
+
+ [/tutorials/] Tutorials
+ [/challenge/] EgoExo4D Challenge 2026
+ [/changelog/] Change Log
+ [/contact/] Contact Us
+
+ [/] 
+Getting Started
+On this page
+
+Getting Started
+To gain access and start using the dataset, follow these steps:
+ [#license-agreement] Review and accept the terms of our license agreement (required)
+DO THIS FIRST: it will take 48 hours to receive credentials
+ [#browse-dataset] Browse the Dataset (optional, but recommended)
+ [#download-dataset] Download the Dataset
+License Agreement [#license-agreement] ​
+To obtain access to the Ego-Exo4D dataset or any annotations, you must first review and accept the terms of our license agreement. This agreement covers the use of the dataset for research purposes and commercial use, along with restrictions on redistribution and other activities. There are no fees associated with using the dataset.
+To review and execute the license agreement, go to [https://lab22.ai] lab22.ai. Once your agreement is approved, which typically takes around 48 hours, you will be emailed a set of AWS access credentials. In the meantime, you can explore the [/overview/] data overview and the [https://github.com/facebookresearch/Ego4d/tree/main/notebooks/egoexo] sample notebooks to get familiar with the dataset, and download the CLI to get setup in advance.
+Note that the license agreement can be signed as an individual or on behalf of your institution. Typically, only institutional signatories at a director or executive level can agree to license terms on behalf of an entire organization.
+Once you have obtained your AWS access credentials, you can access the Ego-Exo4D dataset by following the [#download-dataset] download steps.
+Note that your access credentials will expire in 14 days, so it's important to download the dataset locally and not consume it from AWS. If you need continued access to the dataset after your credentials expire, you can easily renew your license by requesting it again at [https://lab22.ai] lab22.ai. If previously approved, your access will be immediately re-activated.
+Browse The Dataset [#browse-dataset] ​
+Refer to [/overview/] Overview to see what's available
+Use the [https://visualize.ego4d-data.org/?v=%22EgoExo+v1%22] Visualization Tool to browse the dataset
+Download The Dataset [#download-dataset] ​
+You can download the dataset using the [/download/] Downloader CLI (shared with Ego4D).
+A summary of the steps to take are:
+ [https://github.com/facebookresearch/Ego4d?tab=readme-ov-file#setup] Obtain the EgoExo4D Downloader CLI:
+Please follow the [https://github.com/facebookresearch/Ego4d?tab=readme-ov-file#setup] Setup
+instructions on the [https://github.com/facebookresearch/Ego4d?tab=readme-ov-file#setup] README of the Ego4D repository
+Select a subset of the data to download
+By default the downloader CLI will download a "recommended" set/parts of
+the dataset for general research purposes, this set is approximately 14 TiB.
+If you wish to filter/download only specific parts of the dataset, then
+please refer to the [/download/] documentation
+ [/download/] Download The Data
+Run the CLI, for example egoexo -o <out-dir> or with specific parts
+egoexo -o <out-dir> --parts metadata annotations takes point_cloud [/] 
+Previous
+Welcome to Ego-Exo4D! [/overview/] 
+Next
+Overview
+
+ [#license-agreement] License Agreement
+ [#browse-dataset] Browse The Dataset
+ [#download-dataset] Download The Dataset
+
+Docs
+ [/] Introduction
+ [/challenge/] EgoExo4D Challenge
+ [/contact/] Contact Us
+
+More
+ [https://github.com/EgoExo4D] GitHub
+ [http://ego-exo4d-data.org/] EgoExo4D Main Site
+ [http://ego4d-data.org/] Ego4D (Related Dataset)
+
+Copyright © 2026 EgoExo4D

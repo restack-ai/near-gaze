@@ -1,0 +1,1221 @@
+Source: https://arxiv.org/pdf/2503.16742 (v1, the only version)
+Fetched: 2026-12-02 by the aria-et-model Phase 0 worker. Converted with pdftotext (default reading order) unless noted.
+----
+arXiv:2503.16742v1 [cs.CV] 20 Mar 2025
+
+Digitally Prototype Your Eye Tracker: Simulating Hardware Performance using
+3D Synthetic Data
+Esther Y. H. Lin
+
+Yimin Ding
+
+Jogendra Kundu
+
+Yatong An
+
+lin@cs.toronto.edu
+
+yiminding@meta.com
+
+jogendrak@meta.com
+
+yatong@meta.com
+
+Mohamed T. El-Haddad
+
+Alexander Fix
+
+mthaddad@meta.com
+
+alexander.fix@meta.com
+
+Abstract
+
+celerate this challenging design process, due to their proven
+scalability and robustness. Our goal is to enable rapid prototyping of ET camera designs and placements, and evaluate
+them using ML-based pipelines. However, this goal faces
+significant obstacles. First, the time and monetary cost associated with acquiring the training data needed to evaluate each early design is substantial. Second, ET ML models are inherently tied to the specific hardware configuration
+on which they were trained [11], and there is currently no
+reliable method to extrapolate their performance to alternative hardware setups. Overall, these challenges necessitate a
+costly procedure of collecting distinct real datasets for each
+hardware configuration under consideration.
+
+Eye tracking (ET) is a key enabler for Augmented and Virtual Reality (AR/VR). Prototyping new ET hardware requires assessing the impact of hardware choices on eye
+tracking performance. This task is compounded by the high
+cost of obtaining data from sufficiently many variations of
+real hardware, especially for machine learning, which requires large training datasets. We propose a method for
+end-to-end evaluation of how hardware changes impact
+machine learning-based ET performance using only synthetic data. We utilize a dataset of real 3D eyes, reconstructed from light dome data using neural radiance fields
+(NeRF), to synthesize captured eyes from novel viewpoints
+and camera parameters. Using this framework, we demonstrate that we can predict the relative performance across
+various hardware configurations, accounting for variations
+in sensor noise, illumination brightness, and optical blur.
+We also compare our simulator with the publicly available eye tracking dataset from the Project Aria glasses,
+demonstrating a strong correlation with real-world performance. Finally, we present a first-of-its-kind analysis in
+which we vary ET camera positions, evaluating ET performance ranging from on-axis direct views of the eye to peripheral views on the frame. Such an analysis would have
+previously required manufacturing physical devices to capture evaluation data. In short, our method enables faster
+prototyping of ET hardware.
+
+Synthetic data generation aims to alleviate the high cost
+of acquiring real data. We exploit this to reduce the high
+cost of iterating on ET hardware design. For ET, previous
+synthetic data leveraged meshes to reconstruct the eye and
+surrounding facial regions [5, 25, 35, 47]. While meshbased methods can support arbitrary camera views, they
+struggle to capture local high-frequency details, such as
+eyelashes, which are critical in ET. More recently, EyeNeRF [22] leveraged 3D implicit models to produce visuallypleasing and detailed reconstructions of the eye, but did not
+address synthetic data generation or improved ET as a use
+case.
+Our approach adapts these 3D implicit methods to generate ET-specific synthetic data. It features a two-component
+simulator: (1) a mesh-NeRF hybrid representation for eye
+modeling, tailored to ET applications with considerations
+such as illumination wavelength and high resolution on the
+eye; and (2) an optical simulator that incorporates effects
+such as blur, brightness, and signal-to-noise ratio (SNR)
+from the ET camera. We demonstrate that our simulator predicts relative performance metrics for ET hardware
+architecture choices when its renders are used as training
+data for ET ML models. We emphasize that this work
+does not seek to innovate on ML models for eye tracking. Instead, we use a fixed state-of-the-art ML model
+
+1. Introduction
+Eye tracking (ET) is a cornerstone of AR/VR and enables
+applications like foveated rendering and gaze-based interactions [17, 32, 34]. Building ET cameras for AR/VR devices
+is a challenging dance: camera specifications and placement directly impact performance [14], while form-factor
+and near-eye design constraints impose tradeoffs. In this
+work, we leverage data-driven ML ET pipelines [7] to ac1
+
+Orientation
+f
+
+Position
+(x, y, z)
+
+Focal Length /
+Field of View
+
+Optical Effects
+Brightness T
+Blur r
+,
+
+,
+
+Noise
+
+inputs
+
+Hybrid Representation
+
+B) Digital Eye Tracker Prototyper
+Render from Hybrid NeRF + Mesh Representations of Eye Region
+gaze2
+gaze3
+gazen
+gaze1
+
+...
+
+Synthetic Render
+
+A) Hardware Design Considerations
+Camera Configurations
+
+...
+
+C) ML-based Evaluation
+with Scalable Data
+ML Gaze Estimator
+gaze
+
+output
+
+Population Metrics
+P50, P75, P95
+
+Figure 1. Overview. The Digital Eye Tracker Prototyper receives (A) hardware design considerations—both camera configurations and
+optical effects—as input. It employs a collection of (B) 3D hybrid representations (NeRFs and meshes) of the eye and periocular region to
+render images for each gaze. There are 114 gaze representations per identity across 195 identities in the digital eye tracker prototyper. The
+renders are fed to (C) an evaluator that trains a deep gaze estimator and evaluates performance for the given hardware design considerations.
+
+2. Related Works
+
+from the open-source Project Aria [7] and show that we
+can predict how the model will perform as we change camera parameters and optical properties of the underlying ET
+hardware. Our findings show that our synthetically-trained
+models are highly correlated in performance with real-datatrained models, as a function of various camera properties.
+This means, if a simulated hardware change degrades performance by X%, we expect real hardware performance to
+shift by approximately the same amount. This is useful for
+quick, scalable comparisons between prototype ET hardware designs.
+
+Evaluating Eye Trackers Eye tracker evaluations have primarily focused on gaze estimation algorithms [20, 52], leaving hardware parameters like camera placement and optical
+effects largely unexplored. To the best of our knowledge,
+we present the first framework for assessing hardware and
+optical considerations in eye trackers.
+A starting assumption in hardware design is that images
+with higher optical quality result in better performance. But
+the key question is “how much?” Prior computer vision
+works show that better performance on optical metrics does
+not guarantee improved outcomes in tasks outside eye tracking, such as image matching [6], depth estimation [50],
+automotive object detection [44], or hyperspectral imaging [41], especially when the captured data is ultimately
+fed into an ML-based evaluation system, which can exhibit
+nonlinear responses to input quality. We bridge this gap by
+developing an optical simulator that probes ML-based eye
+tracker performance using synthetic data.
+
+More broadly, evaluating computer vision hardware designs is a nuanced problem because designs are indirectly
+influenced by downstream applications. Optical metrics
+such as the modulation transfer function and SNR are traditionally used to evaluate camera designs because they offer
+explicit design rules. However, when deep, black-box ML
+models evaluate aggregate system performance, deciphering their contributions becomes challenging because the design signals are implicit. We bridge this gap by developing
+an optical simulator to probe ML-based ET performance using various optical metrics as input.
+
+End-to-End Gaze Estimation There are two overall approaches to gaze estimation. Traditional 3D geometric
+gaze estimation approaches relied on detecting eye features
+and combining them with an eye geometry model (e.g.,
+an elliptical model) to extract eye positions and estimate
+gaze [8, 9, 18, 21]. These approaches are difficult to extend to arbitrary camera positions and often lack robustness
+with occlusions, poor pupil visibility, or strong specular reflections from surrounding skin [16, 18, 26, 52]. Later MLbased approaches, particularly those based on convolutional
+neural network (CNN) architectures, emerged as state-ofthe-art for gaze estimation [20, 26, 45, 46, 48, 51]. They
+demonstrate robust performance under challenging conditions, including extreme gaze angles, poor pupil visibility,
+and strong reflections [20, 26, 48]. Notably, the open-source
+
+In summary, our contributions include:
+• A light dome capture setup tailored for eye tracking that
+provides reconstructions of real identities and the ability
+to synthetize novel views of those identities for arbitrary
+camera configurations.
+• Demonstration through multiple comparisons between
+real- and synthetic-trained models that this simulator
+gives highly correlated relative signal on eye tracking
+hardware architecture choices.
+• A first-of-its-kind evaluation of how camera position affects ET performance, enabled by our framework’s ability
+to support novel view synthesis.
+2
+
+Project Aria ET model [7], which employs a ResNet-18
+backbone, has been validated on thousands of real-world
+users [7, 30]. We find the end-to-end gaze estimation approach most suitable for evaluating our hardware variation
+experiments, as its minimal input requirements allow for direct application across arbitrary camera positions.
+Gaze Datasets Training CNNs for gaze estimation requires
+a large corpus of annotated eye images [10, 26]. Publiclyavailable labeled datasets specific for AR/VR gaze estimation purposes include OpenEDS, with 12,759 off-axis images of real eyes, captured using infrared (IR) eye cameras
+in a head-mounted display [10]; and NVGaze with 2 million synthetic eye images with a near-eye camera configuration [20]. However, there is no clear method to adapt
+these datasets to simulate ET cameras at arbitrary positions.
+Eye and Periocular Region Modeling for Synthetic Data
+Generation We look at methods which support synthesizing data for arbitrary cameras. We want methods based on
+real captures of human eyes to minimize the domain gap
+between synthetic and real datasets.
+Previously, parametric models that use ellipses for the
+pupil [8, 9, 15, 18, 21], or spheres for the eyeball [12], have
+been desirable due to their explicitness. However, they cannot model the surrounding periocular region or capture the
+full complexity of the eye [37].
+Mesh-based representations, however, can model the
+anatomical attributes of the eye [2–4] and the periocular
+area [27, 40], as well as support rendering from arbitrary
+camera views. Meshes of the eye and facial regions are
+readily available in the 3D artistry domain1 , where highresolution scan assets can be used to generate data [26].
+However, mesh-based representations struggle to model
+fine structures such as eyelashes [22] and do not fully
+capture the complex reflectance of the eye and surrounding skin [1, 29], limiting their ability to generate highquality synthetic images under controlled lighting conditions [22]. Artist-application-driven meshes may also lack
+anatomical accuracy. For example, capturing eyelash details and simulating the skin’s IR response require extra
+modeling [20, 26, 52] that may not fully reproduce the realism and diversity of actual features.
+Implicit volumetric representations solve many of these
+challenges: NeRFs [23] showed that neural network-based
+volumetric reconstructions from multi-view images can
+achieve photorealistic novel view synthesis while retaining high-frequency details [43]. EyeNeRF [22] combines
+an implicit deformable volumetric representation for face
+and eye interior with an explicit mesh representation for the
+eyeball surface, allowing it to capture complex reflectance
+and fine-scale geometry for animatable and relightable 3D
+avatars. The present work builds upon ideas from EyeNeRF to create an eye-tracking-specific system by employing
+
+near-infrared (NIR) cameras, maximizing resolution on the
+eye, and capturing a dense sampling of gaze directions.
+Synthetic Data Domain Gap Synthetic data typically has
+a domain gap with real data. For example, NVGaze [20]
+demonstrated that models trained solely on synthetic data
+do not perform equivalently when evaluated on real data.
+This gap can be alleviated by augmenting the synthetic data
+with a few real-world images [31] or by using domain adaptation methods to close the sim-to-real gap [28]. However,
+all these approaches require at least some real data. In the
+case of early hardware prototyping, getting even one image from a new hardware configuration requires a complete
+hardware build. Instead the present work focuses on what
+can be done with zero real data, to predict the relative performance resulting from hardware changes.
+
+3. Method
+To shortcut the process of predicting performance of prototype ET hardware, we present a digital twin framework [33], where we simulate a digital version (digital twin)
+of the desired hardware, generate a synthetic training set
+appropriate for training an ML ET model, and then estimate the performance of the hardware change from the
+performance of the synthetically-trained model. Our synthetic data generator, based on data-driven 3D reconstructions of real eyes, enables the exploration of various parameters—including optical characteristics, camera placements, lighting configurations, and even glasses slippage.
+The framework is illustrated in Fig.1.
+We discuss the capture setup for 3D reconstructions of
+real eyes (Sec. 3.1), constructing hybrid representations for
+each gaze (Sec. 3.2), and the image formation model for
+incorporating optical effects (Sec. 3.3). Finally, we leverage our digital twins to evaluate ET performance of various hardware design choices by training and end-to-end ML
+models on each dataset (Sec. 3.4).
+
+3.1. Capture System
+In this section, we describe the choices made to build a light
+dome specifically targeted to 3D reconstruction for synthetic eye tracking data. At a high level, the system maximizes the number of pixels on the eye, uses the same near
+infrared (NIR) wavelengths as eye tracking hardware, and
+includes static gaze targets to get a repeatable large set of
+gaze directions for each person scanned.
+The setup (Fig. 2) is composed of 20 NIR cameras
+(model type: IDS UI-3370CP-NIR) and 16 point lights of
+NIR LEDs at 850 nm (OSRAM LZ1-10R702), held together rigidly in a desk-mounted frame. A custom LED
+driving circuit was designed to maintain an irradiance <9
+W/m2 at the nominal pupil position, well below the eyesafe limit of 25 W/m2 for chronic exposure set by the
+IEC62471 standard. A narrowband filter (Edmund Optics
+
+1 https://blendswap.com/blend/5877
+
+3
+
+3.2. 3D Reconstruction and Rendering
+Cameras
+
+From our captures, we develop a simulator that can render
+images of the eye from any viewpoint. This allows flexible
+and realistic simulation of various ET scenarios.
+Hybrid representation We construct a hybrid representation for each gaze target using our captures, similar to EyeNerf [22]. This representation is termed “hybrid” because
+it leverages both NeRFs and meshes to reconstruct the eye
+and its surrounding regions. We depart from the approach of
+EyeNeRF by performing 114 static reconstructions at each
+gaze direction for each identity, rather than learning one dynamic (animated) reconstruction per identity. In early prototyping of our method, we found that the static reconstructions had higher image quality than dynamic models, and
+that 114 selectable gaze directions per identity was sufficient for generating synthetic training data.
+For the mesh, we utilize a personalized 3D eyeball, obtained through a separate 3D scan of the eye to account for
+refractive effects during intraocular ray tracing and to explicitly calculate specular reflections of light rays, i.e., the
+glints. To ensure precise ocular pose estimation, we employ
+a geometric ET pipeline that optimizes the 3D eye position
+by solving for the rigid transformation of the eyeball mesh
+through simultaneous refinement of pupil boundary correspondences and glint alignment across camera viewpoints.
+Rendering with varying camera configurations To simulate novel hardware, we input camera viewpoints (specified
+in device coordinates) into the hybrid representation, which
+then renders images at the specified viewpoints. The simulated camera positions are taken from real device calibrations, e.g., those from Aria glasses available at [36]. Novel
+cameras are simulated by inputting the device parameters
+from optical/CAD design software.
+Head mounted eye trackers are designed with a nominal
+“fitment” of the device on the user’s head. When donning
+the eye tracker, users do not position the device precisely
+at the nominal position due to preference in “device fit”,
+and normal motions of the head and body cause the headset
+to “slip” relative to this initial position. We simulate fitment and slippage by introducing a transformation matrix
+between ideal device fit and simulated device fit, with the
+amount of translation sampled from a distribution obtained
+by measuring displacements during real usage.
+
+LEDs
+
+chin rest
+
+Figure 2. Light dome capture setup with cameras, NIR LEDs
+and a chin rest rigidly mounted to a frame. Captures are used to
+construct 3D models of the eye and periocular region.
+
+Inc, 66-235) is applied to the cameras to capture only 850
+nm light. As noted in [20], there is a domain gap between
+RGB images and NIR images used for eye tracking, so
+it is important to capture at the final wavelength used for
+dataset generation. The setup additionally features a chin
+rest to minimize head movement, with participants aligned
+via translation stages to the center of field of view and with
+iris centered in the depth of field.
+The number of cameras and placement were chosen to
+maximize the number of pixels on the eye and periocular
+region visible from in-headset eye tracking cameras, while
+fitting within the USB bandwidth and disk-write limits of a
+single collection PC. Due to mechanical constraints of fitting the required cameras in the collection rig, only the participant’s right eye (OD) is captured. The left eye (OS) is
+rendered by mirroring the 3D reconstruction.
+The camera intrinsics and extrinsics are calibrated before
+each collection session using a robotic calibration target,
+and light positions are calibrated using a reflective sphere.
+This calibration is used during the NeRF reconstruction instead of using COLMAP [38, 39] for bundle-adjustment on
+the scene, as is often done as the first step of NeRF.
+To prompt the user to look at a diversity of gaze directions, we use 114 gaze targets on a flat board with cut-outs
+for the cameras. These are arranged within a ±35◦ pitch
+and yaw field of view. The user is prompted to look at each
+target sequentially via a visible-light LED at each target location. While the participant is gazing at a target, all cameras capture images of the eye from different angles. This
+approach differs from the camera-on-a-stick method employed by EyeNerf [22] for gaze targets, providing a more
+controlled and repeatable environment for data collection.
+
+3.3. Optical Effects Simulator
+After rendering images from our 3D reconstructions, we incorporate optical effects with an optical simulator. Traditionally, optical metrics like the modulation transfer function (MTF) and signal-to-noise ratio (SNR) provide explicit
+design rules for camera systems [19, 42, 49]. These factors manifest in three key eye tracker design parameters:
+blur, noise, and brightness. Due to form factor, cost, and
+power constraints, eye trackers use small, inexpensive cam4
+
+Rendered Image
+
+eras that often suffer from significant blur, high noise, and
+low brightness. The optical simulator incorporates these optical effects into generated synthetic data.
+We model an output image from the optical simulator as:
+Z T
+I(x, y) =
+O(x, y) ⊛ PSF(x, y) dt + η,
+(1)
+
+Add Blur
+
+Add Noise
+
+Figure 3. Order of operations in optical simulator. Input is the
+linear rendered image from the hybrid reconstruction. The output
+is an image with modified brightness, aperture blur, and noise.
+
+0
+
+where O(x, y) is the linear scene irradiance rendered from
+our hybrid representations, PSF(x, y) is the point spread
+function, ⊛ denotes convolution, η represents noise, and T
+is the exposure time. This image formation process is linear since we render outputs to a float32 array instead of
+quantizing to 8-bit images. This enables later linear rescaling for brightness modulation without loss of precision.
+Next, we discuss the sequence of operations in our optical simulator, as depicted in Fig. 3.
+Brightness Before applying noise and blur, we adjust the
+brightness of the digital twin render by leveraging its linear float32 format. This enables a linear adjustment of
+O(x, y) via scalar multiplication. In physical AR glasses,
+brightness is controlled by ambient illumination, ET LED
+intensities, and camera exposure.
+Blur Next, we apply spatially-invariant aperture blur to the
+image, utilizing the Fourier domain and the convolution theorem for efficient computation. We perform blurring on the
+linear float32 image—before incorporating sensor saturation modeling—thereby capturing the effect of blur from
+bright specularities frequently observed on the eye.
+Noise Finally, we apply noise. We follow the physicsinspired noise model derived from Monakova et al [24] and
+Hasinoff et al [13], modeling noise η as
+
+3.4. Machine Learning Performance Evaluation
+Project Aria gaze estimation model For eye tracker evaluation, we adopt a CNN-based gaze estimation approach, as
+these are agnostic to camera view, ensuring that the synthetic data generated from our method can be evaluated
+across a range of setups. We use the state-of-the-art opensource Project Aria ET model [7] to evaluate our hardware
+designs. The model features a ResNet-18-based CNN backbone, accepts input images of size 240 × 320 pixels for both
+the left and right eyes, and outputs an estimated 3D gaze
+vector.
+Training details We train independent Project Aria gaze
+estimation networks on each of our datasets. We use the default hyperparameters provided by Project Aria: 50 epochs,
+batch size = 64, learning rate = 5 × 10−4 , and Adam optimizer. Each model is trained on a single NVIDIA A100.
+
+4. Experiments
+
+η = ηshot + ηread + ηthermal + ηquantization + ηfixed pattern , (2)
+
+In this section, we present results demonstrating that
+synthetically-trained models are predictive of relative differences in model performance with respect to changing camera parameters: when synthetic data shows performance degradation of X% as a camera parameter is
+changed, then real-data trained models show a similar
+degradation. In all experiments, the only variable that is
+changed is the training set and test set used for evaluation. All other hyperparameters of the model are held constant. By isolating the effect of the dataset on the model
+performance, a high correlation indicates that syntheticallytrained models are predictive of relative difference in realtrained model performance.
+
+where ηshot , ηread , ηthermal , ηquantization , and ηfixed pattern approximate the contributions of shot noise, read noise, thermal
+noise, quantization noise, and fixed pattern noise, respectively. Shot and thermal noise can be modeled with a Poisson random variable, while read noise is modeled with a
+normal distribution [13].
+We experimentally verify the contributions of these noise
+sources with the camera sensors in Project Aria glasses. We
+find that for the Project Aria glasses, the contributions of
+ηthermal and ηfixed pattern are negligible. Additionally, by the
+central limit theorem, the Poisson distribution converges to
+a normal distribution for large event counts, which allows
+us to simplify our noise model to
+η = ηnormal + ηquantization ,
+
+Adjust Brightness
+
+Note that we still see a domain gap between real and
+synthetic data: models trained on synthetic data do not have
+good performance when evaluated on real data, and vice
+versa. Additionally, there is an overall scale difference in
+the performance metrics between synthetically- and realtrained models, which we attribute to different “difficulty”
+in the overall prediction tasks.
+
+(3)
+
+where ηnormal = ηread + ηshot . We apply ηnormal , modeled as
+a Gaussian random variable. As the final step before saving
+the image, we add ηquantization using an 8-bit quantization
+scheme consistent with the Project Aria camera sensors.
+5
+
+Aria Glasses (Gen 1)
+
+Synth.
+
+Real (Aria)
+
+Dataset
+Big Aria
+Small Aria
+Aria Test
+Synth Train
+Synth Test
+
+ET camera
+
+Figure 4. Synthetic and Real Images. We compare synthetic
+(Synth.) images simulated using the configurations of the ET camera on Aria glasses with real ET images captured by the glasses.
+The synthetic images are able to capture details such as eyelashes
+and skin texture.
+
+Identities
+1550
+155
+388
+155
+40
+
+Number of Images (M)
+4.11
+0.46
+1.11
+0.42
+0.11
+
+Table 1. Dataset Sizes. Number of identities and images (M =
+million) per dataset. Each identity in all datasets (both synthetic
+and Aria) has an average of 2727 frames.
+
+with a comparable number of images to the with the real-life
+Small Aria dataset, we render 24 uniformly-sampled random slippage variations (∆x, ∆y, ∆z) in 3D per gaze target, giving a total of 2,736 images per identity for the synthetic data. This achieves a similar total number of identities
+and total images for the Synth Train and Small Aria datasets
+(Tab. 1). Our slippage ranges of ∆x, ∆y ∈ [−3, 3]mm and
+∆z ∈ [−6, 6]mm cover 2 standard deviations of slippages
+extracted from Aria accelerometer data. Finally, we take
+camera calibrations provided by Project Aria [36] and input them into our framework to generate images at Aria ET
+camera viewpoints in device coordinates. A visualization of
+synthetic and real images is given in Fig. 4.
+
+4.1. Comparing Real- and Synthetic-trained Model
+Perfomance
+4.1.1. Comparison metrics
+To compare the results from trained models, we compute
+the average and standard deviations over 3 trials for all experiments, with each trial trained on a different randomized
+training and test set split. We report the 50th, 75th, and
+95th percentiles of gaze error respectively for all results.
+We particularly emphasize the 95th percentile results, because users will encounter many such errors during a session of typical eye tracking applications (such as foveated
+rendering and gaze-based interactions [17, 32, 34]), and
+these dominate the quality of user experience.
+
+4.1.3. Baseline comparison
+We first evaluate the the performance of models trained on
+synthetic data versus models trained real-life Aria data with
+no additional optical effects from Sec. 3.3 applied. We train
+a model on the Big Aria, Small Aria, and Synth datasets,
+and test on both the Aria and Synth test sets. Results are
+reported in Tab. 2.
+
+4.1.2. Datasets
+For a summary of dataset sizes and number of identities,
+please refer to Tab. 1.
+Real-life dataset We leverage the open-source dataset
+from Project Aria, which includes ET camera images from
+over 2100 identities with 6.11 million frames. Each frame
+is labelled with a 3D gaze vector. We split the Project Aria
+dataset into three non-overlapping datasets (Big Aria, Small
+Aria, Aria Test) to control the effect of dataset size and
+number of identities on training performance. Because we
+are limited in the number of real identities we were able to
+scan in our light-dome, the Small Aria dataset was created
+to have an equal number of identities for training between
+the synthetic and real datasets. Then, the Big Aria dataset
+contains 10 times the number of identities to compare the
+effect of having much greater identity diversity. Finally, a
+separate Aria test set is created for evaluation, with a ratio
+of 1:4 compared to the Big Aria set. This split allows for
+a comprehensive evaluation of model performance on both
+small and large datasets.
+
+Training Set
+Big Aria
+
+Small Aria
+
+Synth
+
+Metric
+P50 ↓
+P75 ↓
+P95 ↓
+P50 ↓
+P75 ↓
+P95 ↓
+P50 ↓
+P75 ↓
+P95 ↓
+
+Synth Test
+8.45 ± 0.89
+11.70 ± 0.93
+19.05 ± 1.00
+11.79 ± 2.50
+17.05 ± 3.54
+27.43 ± 4.72
+2.99 ± 0.10
+4.46 ± 0.16
+8.06 ± 0.51
+
+Aria Test
+2.72 ± 0.16
+4.10 ± 0.23
+8.84 ± 0.99
+3.96 ± 0.20
+5.93 ± 0.29
+13.42 ± 1.14
+12.24 ± 1.07
+18.35 ± 1.28
+32.30 ± 1.49
+
+Table 2. Baseline comparison. Gaze estimation results on Synth
+and Aria test sets, without optical effects. All errors in degrees.
+
+Direct comparison of errors First, we consider the “same
+domain” results, of real-trained models evaluated on real
+data, and synthetic-trained models evaluated on synthetic,
+from Tab. 2. We observe comparable performance between
+Synth and Big Aria, when tested on their respective test
+sets. Overall, the P50, P75 and P95 of both models are
+within standard deviations of each other. The discrepancies
+are larger with the P95 result, which could indicate that the
+
+Synthetic Dataset Our synthetic dataset comes from
+scans of 195 identities, each with hybrid reconstructions
+of 114 gaze targets. We employ a 4:1 training and testing dataset split on the identities. Test sets are composed of
+identities unseen during training. In order to create a dataset
+6
+
+P75
+
+P95
+
+R = 0.996
+
+R = 0.998
+
+R = 0.849
+
+R = 0.819
+
+R = 0.738
+
+like blur, brightness and noise. The synthetic datasets add
+these effects as described in Sec. 3.3. For the Aria datasets,
+all of these optical effects can be accomplished with 2D image manipulation, so we apply them identically to the synthetic images. Due to the high compute time for training
+Big Aria models, in this section we only compare between
+Small Aria and Synth datasets. Visualizations of sample input images are in the Supplement Sec. 6.1-6.3.
+
+Brightness
+
+Blur
+
+P50
+R = 0.991
+
+R = 0.970
+
+R = 0.996
+
+Noise
+
+R = 0.966
+
+Blur In this experiment, we blur our training and test set
+pairs with increasing blur, from a range of 0 to 32 pixels.
+Fig. 5 shows degrading performance for models trained on
+both Synth and Aria datasets as blur increases. This is expected as the loss of high-frequency information provides
+less information for determining the exact gaze direction.
+Qualitatively, the shape of the performance degradation in
+the graph is very similar between Aria-trained models and
+Synth-trained models, except for an overall scale factor.
+Quantitatively, the correlation between synthetic and real
+trained results is above 0.99 R-score (Fig. 5). With such a
+high correlation, a degradation of X% for a given amount
+of blur in a synthetically trained model is very predictive
+of what we see in the real-trained model. We additionally
+present cross-testing results in Supplement Sec. 7.1, where
+models are trained on one dataset (Aria or Synth) and tested
+on the other.
+
+Real (Project Aria)
+
+Synthetic
+
+Figure 5. Optical trends.
+Model performance with respect
+to changing blur, brightness and noise are plotted, separately for
+each percentile metric. Correlation R-scores between real-trained
+and synthetic-trained models are given above each graph, showing
+high degree of correlation.
+
+Brightness In this experiment, we consider the effect of
+modifying illumination brightness on eye tracking. Brightness is modified in the range [0.01, 100], which for 8-bit images ranges from very dark to almost completely saturated.
+Fig. 5 shows degrading performance for models trained on
+both Synth and Aria datasets at both extremas, when the image signal is weak and or saturated (respectively). We again
+see relatively high correlation between the synthetic and
+real results, with scores above 0.7. We hypothesize that the
+correlations are negatively impacted by the extrema where
+performance “falls off a cliff”, with median error above 15
+degrees not being much better than random chance. Qualitatively, the threshold-value of brightness change at which
+performance rapidly decreases is similar between real and
+synthetic results.
+
+synthetic training set still needs more identities and more
+diversity to include hard test cases. Errors on the Small
+Aria trained models (evaluated on Aria) are higher, which
+is expected for a model trained on fewer identities trying to
+generalize to a test set with many unseen identities.
+There are many factors affecting the absolute performance numbers of a model, so these experiments primarily demonstrate that the synthetically-trained models are
+of similar magnitude to real-trained model error. Because
+there is a difference in scale of the errors, the remaining experiments focus on showing that relative performance differences are preserved.
+We briefly note the results on the “different domain”
+case where Aria-trained models are evaluated on Synth data
+and vice-versa. These are uniformly higher than the samedomain case, demonstrating that a domain gap between the
+two datasets does exist. Ideally synthetic data would be realistic enough to have zero domain gap with real data, but
+we do not require this to be predictive of relative performance differences.
+
+Noise In this experiment, we add increasing amounts of
+gaussian noise to our training and test set images. Fig. 5
+shows that eye tracking performance degrades as noise levels increase (PSNR decreases). While the brightness experiments degrade SNR via saturation or quantization, adding
+gaussian noise leads to more predictable changes in performance, and we again see high correlation between real and
+synthetic data with R-score greater than 0.96. In Supplement Sec. 7.2, we present additional results that investigate
+
+4.2. Effect of Optical Trends on Performance
+In this section, we investigate the extent to which our synthetic data generator can predict relative performance differences in model performance, as we vary optical effects
+7
+
+Camera Placements
+
+Displacement in y
+
+on-axis
+y=0
+peripheral
+
+y
+z
+
+x
+
+Gaze error (degrees)
+
+Peripheral to on-axis
+
+Figure 6. Novel camera experiments. At left, schematic of moving cameras vertically (blue) and from peripheral to on-axis (orange). The
+first two graphs show model performance as a result of this changing camera location. The final graph shows results of model perfomance
+with changing focal length, but fixed camera location. No comparison with Aria data given, since all results require novel views.
+
+performance trends for images corrupted by noise at different brightness levels.
+
+In these experiments, we do not claim to find an optimal
+configuration for eye tracking. The system designer must
+trade off performance of the system predicted by our simulator versus other constraints like system integration within
+the glasses frame. For example, in the first two experiments,
+the camera locations are not physically located on the frame
+of the glasses, and in the third experiment, smaller field of
+view may be desirable for eye tracking, but prevents use of
+the cameras for other applications like face tracking. Instead, we provide a tool whereby system designers can get
+signal as to what designs are good or bad, without having to
+do a complete build of a prototype to gather data.
+
+4.3. Novel viewpoint simulation
+The above experiments all have simulated data for which
+comparable real data exists, through 2D postprocessing of
+the Aria images to add optical effects. In this section, we
+demonstrate the extrapolation of the simulator beyond situations where we can compare with real data. Here, we rely
+on the 3D nature of the reconstructions, and the ability to do
+novel view synthesis from arbitrary input camera locations.
+We perform 3 experiments, with results in Fig. 6.
+In the first two experiments, we vary the camera location. The first experiment moves the camera in the vertical
+direction, upwards and downwards from the nominal Aria
+camera location in steps of 1mm. The second experiment
+takes camera locations equally spaced along a straight line
+in 3D, starting from the nominal Aria camera location and
+ending at an on-axis camera directly in front of the eye. The
+camera locations for these experiments are shown in Fig. 6.
+The Aria camera is positioned well off-axis, to the side
+(temporally) and downwards from a direct view of the eye.
+ET is more difficult from this oblique viewpoint. Both
+of these experiments confirm that as the camera is moved
+closer to on-axis (upwards in the first experiment, and towards the center in the second experiment) the performance
+improves. Additionally, we see the performance saturate for
+the second experiment, indicating that an intermediate on
+axis view is as good or better than a directly on-axis view.
+In the third experiment, we vary the focal length of the
+camera from 200 pixels to 600 pixels, (original Aria focal
+length is 270 pixels). By increasing the focal length, we reduce the field of view (FoV) from one that is wider than the
+original Aria configuration to a significantly more zoomedin view. We see that performance improves slightly as we
+increase the resolution on the eye itself, up to a point where
+performance begins to degrade due to loss of FoV where the
+eye is not always visible.
+
+5. Discussion
+While this work focuses solely on data generation, highquality, diverse, and representative data is fundamental to
+improving ML-based gaze estimation quality [45], which in
+turn enables the development of faster, better networks [20].
+We envision that our synthetic data generator can be leveraged to develop gaze estimators for novel camera designs.
+One advantage of our method based on NeRF is that we
+can render with flexible camera projections, including nonpinhole models and complex PSFs by sampling multiple
+rays per pixel. This flexibility is crucial because, as our experiments confirm, optimizing optical metrics like the PSF
+blur in isolation does not directly enhance end-to-end performance in computer vision systems [6, 44, 50]. Instead,
+it requires balancing with constraints such as form factor,
+weight, power consumption, and cost.
+Limitations Since our framework is built upon real identities, it is subject to the population diversity captured,
+reducing its direct generalizability to real-world settings.
+Furthermore, the system is constrained to gaze directions
+within the range captured from the participants of ±35◦
+due to the design of the light dome. It does not support
+extrapolation beyond this limit. Our capture setup employs
+LEDs with a wavelength of 850 nm, and would require
+further work to simulate alternative wavelength conditions,
+8
+
+such as narrow-band illumination or different spectral
+configurations. This consideration is important because
+human skin exhibits differing reflections under infrared
+illumination [26], and our system is limited to capturing
+only at 850 nm. Finally, our framework primarily addresses
+monocular scenarios by capturing only the right eye.
+Extension to binocular eye tracking remains to be explored.
+
+Computer Vision and Pattern Recognition, pages 553–560,
+2010. 5
+[14] Kenneth Holmqvist, Marcus Nyström, Richard Andersson,
+Richard Dewhurst, Halszka Jarodzka, and Joost Van de Weijer. Eye tracking: A comprehensive guide to methods and
+measures. oup Oxford, 2011. 1
+[15] Kiyoshi Hoshino, Satoshi Shimanoe, Yuya Nakai, Yuki
+Noguchi, and Maki Nakamura. Estimation of the line of
+sight from eye images with eyelashes. In Proceedings of the
+2020 5th International Conference on Intelligent Information Technology, page 116–120, New York, NY, USA, 2020.
+Association for Computing Machinery. 3
+[16] Amir-Homayoun Javadi, Zahra Hakimi, Morteza Barati,
+Vincent Walsh, and Lili Tcheang. Set: a pupil detection
+method using sinusoidal approximation. Frontiers in Neuroengineering, 8, 2015. 2
+[17] Xin Jin, Suyu Chai, Jie Tang, Xianda Zhou, and Kai Wang.
+Eye-tracking in ar/vr: A technological review and future directions. IEEE Open Journal on Immersive Displays, 2024.
+1, 6
+[18] Moritz Kassner, William Patera, and Andreas Bulling. Pupil:
+an open source platform for pervasive eye tracking and mobile gaze-based interaction. In Proceedings of the 2014
+ACM International Joint Conference on Pervasive and Ubiquitous Computing: Adjunct Publication, page 1151–1160,
+New York, NY, USA, 2014. Association for Computing Machinery. 2, 3
+[19] Michael J Kidger. Fundamental optical design. SPIE Optical
+Engineering Press, 2001. 4
+[20] Joohwan Kim, Michael Stengel, Alexander Majercik, Shalini
+De Mello, David Dunn, Samuli Laine, Morgan McGuire, and
+David Luebke. Nvgaze: An anatomically-informed dataset
+for low-latency, near-eye gaze estimation. In Proceedings of
+the 2019 CHI Conference on Human Factors in Computing
+Systems, page 1–12, New York, NY, USA, 2019. Association
+for Computing Machinery. 2, 3, 4, 8
+[21] Dongheng Li, D. Winfield, and D.J. Parkhurst. Starburst:
+A hybrid algorithm for video-based eye tracking combining feature-based and model-based approaches. In 2005
+IEEE Computer Society Conference on Computer Vision and
+Pattern Recognition (CVPR’05) - Workshops, pages 79–79,
+2005. 2, 3
+[22] Gengyan Li, Abhimitra Meka, Franziska Mueller, Marcel C.
+Buehler, Otmar Hilliges, and Thabo Beeler. Eyenerf: A
+hybrid representation for photorealistic synthesis, animation
+and relighting of human eyes. ACM Trans. Graph., 41(4),
+2022. 1, 3, 4
+[23] Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik,
+Jonathan T. Barron, Ravi Ramamoorthi, and Ren Ng. Nerf:
+Representing scenes as neural radiance fields for view synthesis. In ECCV, 2020. 3
+[24] Kristina Monakhova, Stephan R. Richter, Laura Waller, and
+Vladlen Koltun. Dancing under the stars: video denoising in
+starlight, 2022. 5
+[25] Nitinraj Nair, Rakshit Kothari, Aayush K Chaudhary,
+Zhizhuo Yang, Gabriel J Diaz, Jeff B Pelz, and Reynold J
+Bailey. Rit-eyes: Rendering of near-eye images for eye-
+
+References
+[1] Hadi Alzayer, Kevin Zhang, Brandon Feng, Christopher
+Metzler, and Jia-Bin Huang. Seeing the world through your
+eyes, 2024. 3
+[2] Pascal Bérard, Derek Bradley, Maurizio Nitti, Thabo Beeler,
+and Markus Gross. High-quality capture of eyes. ACM
+Trans. Graph., 33(6), 2014. 3
+[3] Pascal Bérard, Derek Bradley, Markus Gross, and Thabo
+Beeler. Lightweight eye capture using a parametric model.
+ACM Trans. Graph., 35(4), 2016.
+[4] Pascal Bérard, Derek Bradley, Markus Gross, and Thabo
+Beeler. Practical person-specific eye rigging. Computer
+Graphics Forum, 38(2), 2019. 3
+[5] Amit Bermano, Thabo Beeler, Yeara Kozlov, Derek Bradley,
+Bernd Bickel, and Markus Gross. Detailed spatio-temporal
+reconstruction of eyelids. ACM Transactions on Graphics
+(TOG), 34(4):1–11, 2015. 1
+[6] Bingkun Chen, Zheng Ren, Jingwen Zhou, Haoying Li, Hao
+Xu, Nan Xu, Huajun Feng, and Shiqi Chen. Isotropic psf
+modification for optimized optical lens design in imagematching tasks. Optics Express, 33(5):10538–10554, 2025.
+2, 8
+[7] Jakob Engel et al. Project aria: A new tool for egocentric
+multi-modal ai research, 2023. 1, 2, 3, 5
+[8] Wolfgang Fuhl, Thomas Kübler, Katrin Sippel, Wolfgang
+Rosenstiel, and Enkelejda Kasneci. Excuse: Robust pupil
+detection in real-world scenarios. In Computer Analysis of
+Images and Patterns, pages 39–51, Cham, 2015. Springer
+International Publishing. 2, 3
+[9] Wolfgang Fuhl, Thiago C. Santini, Thomas Kübler, and
+Enkelejda Kasneci. Else: ellipse selection for robust pupil
+detection in real-world environments. In Proceedings of the
+Ninth Biennial ACM Symposium on Eye Tracking Research
+& Applications, page 123–130, New York, NY, USA, 2016.
+Association for Computing Machinery. 2, 3
+[10] Stephan J. Garbin, Yiru Shen, Immo Schuetz, Robert Cavin,
+Gregory Hughes, and Sachin S. Talathi. Openeds: Open eye
+dataset, 2019. 3
+[11] Shreya Ghosh, Abhinav Dhall, Munawar Hayat, Jarrod
+Knibbe, and Qiang Ji. Automatic gaze analysis: A survey of
+deep learning based approaches. IEEE Transactions on Pattern Analysis and Machine Intelligence, 46(1):61–84, 2023.
+1
+[12] Y.L. Grand. Light, Colour and Vision. Chapman & Hall;
+label on t.p.: Dover Publications, New York, 1957. 3
+[13] Samuel W. Hasinoff, Frédo Durand, and William T. Freeman. Noise-optimal capture for high dynamic range photography. In 2010 IEEE Computer Society Conference on
+
+9
+
+[38] Johannes Lutz Schönberger and Jan-Michael Frahm.
+Structure-from-motion revisited. In Conference on Computer Vision and Pattern Recognition (CVPR), 2016. 4
+[39] Johannes Lutz Schönberger, Enliang Zheng, Marc Pollefeys,
+and Jan-Michael Frahm. Pixelwise view selection for unstructured multi-view stereo. In European Conference on
+Computer Vision (ECCV), 2016. 4
+[40] Gabriel Schwartz, Shih-En Wei, Te-Li Wang, Stephen Lombardi, Tomas Simon, Jason Saragih, and Yaser Sheikh. The
+eyes have it: an integrated eye and face model for photorealistic facial animation. ACM Trans. Graph., 39(4), 2020.
+3
+[41] Zheng Shi, Xiong Dun, Haoyu Wei, Siyu Dong, Zhanshan
+Wang, Xinbin Cheng, Felix Heide, and Yifan Peng. Learned
+multi-aperture color-coded optics for snapshot hyperspectral
+imaging. ACM Transactions on Graphics (TOG), 43(6):1–
+11, 2024. 2
+[42] Libin Sun, Brian Guenter, Neel Joshi, Patrick Therien, and
+James Hays. Lens factory: Automatic lens generation using
+off-the-shelf components. arXiv preprint arXiv:1506.08956,
+2015. 4
+[43] Matthew Tancik, Pratul P. Srinivasan, Ben Mildenhall, Sara
+Fridovich-Keil, Nithin Raghavan, Utkarsh Singhal, Ravi Ramamoorthi, Jonathan T. Barron, and Ren Ng. Fourier features let networks learn high frequency functions in low dimensional domains. NeurIPS, 2020. 3
+[44] Ethan Tseng, Ali Mosleh, Fahim Mannan, Karl St-Arnaud,
+Avinash Sharma, Yifan Peng, Alexander Braun, Derek
+Nowrouzezahrai, Jean-Francois Lalonde, and Felix Heide.
+Differentiable compound optics and processing pipeline optimization for end-to-end camera design. ACM Transactions
+on Graphics (TOG), 40(2):1–19, 2021. 2, 8
+[45] Erroll Wood, Tadas Baltruaitis, Xucong Zhang, Yusuke Sugano, Peter Robinson, and Andreas Bulling. Rendering of
+eyes for eye-shape registration and gaze estimation. In
+Proceedings of the 2015 IEEE International Conference
+on Computer Vision (ICCV), page 3756–3764, USA, 2015.
+IEEE Computer Society. 2, 8
+[46] Erroll Wood, Tadas Baltrušaitis, Louis-Philippe Morency,
+Peter Robinson, and Andreas Bulling. A 3d morphable eye
+region model for gaze estimation. In Proc. European Conference on Computer Vision (ECCV), pages 297–313, 2016.
+2
+[47] Erroll Wood, Tadas Baltrušaitis, Louis-Philippe Morency,
+Peter Robinson, and Andreas Bulling.
+Learning an
+appearance-based gaze estimator from one million synthesised images. In Proceedings of the Ninth Biennial ACM
+Symposium on Eye Tracking Research & Applications, pages
+131–138, 2016. 1
+[48] Erroll Wood, Tadas Baltrušaitis, Louis-Philippe Morency,
+Peter Robinson, and Andreas Bulling.
+Learning an
+appearance-based gaze estimator from one million synthesised images. In Proceedings of the Ninth Biennial ACM
+Symposium on Eye Tracking Research & Applications, page
+131–138, New York, NY, USA, 2016. Association for Computing Machinery. 2
+[49] Tong Yang, Guo-Fan Jin, and Jun Zhu. Automated design of
+
+tracking applications. In ACM symposium on applied perception 2020, pages 1–9, 2020. 1
+[26] Nitinraj Nair, Rakshit Kothari, Aayush K. Chaudhary,
+Zhizhuo Yang, Gabriel J. Diaz, Jeff B. Pelz, and Reynold J.
+Bailey. Rit-eyes: Rendering of near-eye images for eyetracking applications. In ACM Symposium on Applied Perception 2020, New York, NY, USA, 2020. Association for
+Computing Machinery. 2, 3, 9
+[27] Debanga R. Neog, João L. Cardoso, Anurag Ranjan, and Dinesh K. Pai. Interactive gaze driven animation of the eye
+region. In Proceedings of the 21st International Conference
+on Web3D Technology, page 51–59, New York, NY, USA,
+2016. Association for Computing Machinery. 3
+[28] Viet Dung Nguyen, Reynold Bailey, Gabriel J. Diaz,
+Chengyi Ma, Alexander Fix, and Alexander Ororbia. Deep
+domain adaptation: A sim2real neural approach for improving eye-tracking systems. Proc. ACM Comput. Graph. Interact. Tech., 7(2), 2024. 3
+[29] Ko Nishino and Shree K. Nayar. Corneal imaging system:
+Environment from eyes. Int. J. Comput. Vision, 70(1):23–40,
+2006. 3
+[30] Xiaqing Pan, Nicholas Charron, Yongqian Yang, Scott Peters, Thomas Whelan, Chen Kong, Omkar Parkhi, Richard
+Newcombe, and Carl Yuheng Ren. Aria digital twin: A
+new benchmark dataset for egocentric 3d machine perception, 2023. 3
+[31] Seonwook Park, Shalini De Mello, Pavlo Molchanov, Umar
+Iqbal, Otmar Hilliges, and Jan Kautz. Few-shot adaptive
+gaze estimation. In International Conference on Computer
+Vision (ICCV), 2019. 3
+[32] Anjul Patney, Marco Salvi, Joohwan Kim, Anton Kaplanyan,
+Chris Wyman, Nir Benty, David Luebke, and Aaron Lefohn.
+Towards foveated rendering for gaze-tracked virtual reality.
+ACM Transactions On Graphics (TOG), 35(6):1–12, 2016.
+1, 6
+[33] Rakesh Phanden, Priavrat Sharma, and Anubhav Dubey. A
+review on simulation in digital twin for aerospace, manufacturing and robotics. Materials Today: Proceedings, 38,
+2020. 3
+[34] Thammathip Piumsomboon, Gun Lee, Robert W Lindeman,
+and Mark Billinghurst. Exploring natural eye-gaze-based interaction for immersive virtual reality. In 2017 IEEE symposium on 3D user interfaces (3DUI), pages 36–39. IEEE,
+2017. 1, 6
+[35] Sonia Porta, Benoit Bossavit, Rafael Cabeza, Andoni
+Larumbe-Bergera, Gonzalo Garde, and Arantxa Villanueva.
+U2eyes: A binocular dataset for eye tracking and gaze estimation. In Proceedings of the IEEE/CVF International Conference on Computer Vision Workshops, pages 0–0, 2019. 1
+[36] Facebook Research. Project aria tools, 202? 4, 6
+[37] Mark A. Sagar, David Bullivant, Gordon D. Mallinson, and
+Peter J. Hunter. A virtual environment and model of the eye
+for surgical simulation. In Proceedings of the 21st Annual
+Conference on Computer Graphics and Interactive Techniques, page 205–212, New York, NY, USA, 1994. Association for Computing Machinery. 3
+
+10
+
+freeform imaging systems. Light: Science & Applications, 6
+(10):e17081–e17081, 2017. 4
+[50] Xinge Yang, Qiang Fu, Mohamed Elhoseiny, and Wolfgang
+Heidrich. Aberration-aware depth-from-focus. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2023.
+2, 8
+[51] Xucong Zhang, Yusuke Sugano, Mario Fritz, and Andreas
+Bulling. Appearance-based gaze estimation in the wild.
+In 2015 IEEE Conference on Computer Vision and Pattern
+Recognition (CVPR), page 4511–4520. IEEE, 2015. 2
+[52] Lech Świrski and Neil Dodgson. Rendering synthetic ground
+truth images for eye tracker evaluation. In Proceedings of
+the Symposium on Eye Tracking Research and Applications,
+page 219–222, New York, NY, USA, 2014. Association for
+Computing Machinery. 2, 3
+
+11
+
+Digitally Prototype Your Eye Tracker: Simulating Hardware Performance using
+3D Synthetic Data
+Supplementary Material
+0.01
+
+6. Visualization of Experimental Inputs
+
+100
+
+In this section, we present example inputs to our experiments in Sec. 4.2 in the Main Paper.
+
+6.1. Blur
+
+Figure 8. Sample synthetic images with different brightness
+level
+
+In this experiment, we blur our training and test set pairs
+with increasing aperture blur, from a range of radius r ∈
+[0, 32] pixels. The case r = 0 indicates no blur, i.e., the
+original sharp image. Fig. 7 presents example inputs with
+varying levels of blurriness. Results for the overall trend
+can be found in Fig. 5 of the Main Paper.
+Sharp (No Blur)
+
+Blurry r = 8
+
+6.3. Noise
+In this experiment, we add increasing amounts of gaussian
+noise to our training and test set images such that PSNR of
+resulting noisy images reaches a low bound of 20 dB. Figure
+9 presents example inputs with varying levels of noise: a
+clean image, a moderately noisy image (28 dB), and the
+noisiest image (20 dB). Results for the overall trend can be
+found in Fig. 5 of the Main Paper.
+
+Blurry r = 32
+
+Clean (No Noise)
+
+PSNR = 28 dB
+
+PSNR = 20 dB
+
+Figure 7. Sample synthetic images with different blurriness.
+The blur kernels are shown on the bottom right beside each image.
+
+6.2. Brightness
+
+Figure 9. Sample synthetic images with different noise level
+
+In this experiment, we consider the effect of modifying illumination brightness on eye tracking. Brightness is modified by scaling input images with scalar factors in the range
+[0.01, 100]. For 8-bit images, this operation causes the image intensities to range from very dark to almost completely
+saturated. We choose 8-bit quantization as that is the bitdepth used for the ET cameras on the Aria glasses. Fig.
+8 presents example inputs with varying levels of brightness,
+with special emphasis on the experiments nearopposite ends
+of the brightness extremas: very dark and very bright. We
+chose 0.01 to be the lower bound, as it gave an average
+intensity of ¡ 1 over the brightness adjusted datasets. We
+chose 100 to be the upper bound, as it gave an average intensity of ¿ 254 over the brightness adjusted datasets. Figure
+8 shows that as brightness increases, the periocular region
+of the eye saturates first, while the iris and pupil saturate
+later, retaining details. This phenomenon may explain the
+central plateau region in gaze estimation performance as a
+function of brightness, as brightness changes are not yet big
+enough to discard key features like the pupil and iris. Results for the overall trend can be found in Fig. 5 of the Main
+Paper.
+
+6.4. Focal Length
+In this experiment, we vary the focal length f of the camera
+from 200 pixels to 600 pixels, (original Aria focal length is
+270 pixels). By increasing the focal length, we reduce the
+field of view (FoV) from one that is wider than the original
+Aria configuration to a significantly more zoomed-in view.
+Fig. 9 presents example inputs with varying focal lengths.
+We observe that as the focal length increases, the FoV decreases, constraining our view of the eye. This corresponds
+to the increase in gaze error shown in Fig. 6 of the Main
+Paper, where performance begins to degrade due to a loss
+of FoV that causes the eye to be intermittently visible.
+
+7. Additional Experimental Results
+7.1. Cross Testing Results
+We conducted cross-testing experiments to further investigate the correlation between synthetic and real data implications onto gaze estimation. In this experiment, models
+are trained on one dataset (Aria or Synth) and tested on the
+1
+
+Large focal length f (Small FoV)
+
+Small focal length f (Wide FoV)
+
+the higher intensity cases (brightness = 2, 5), the correlation
+decreases.
+
+Experiment
+Brightness = 0.5
+Brightness = 1
+Brightness = 2
+Brightness = 5
+Figure 10. Sample synthetic images with focal length 200 pixels
+(left) and 600 pixels (right).
+
+P50 ↓
+0.9673
+0.8224
+0.8688
+0.9481
+0.9207
+0.0135
+
+P75 ↓
+0.9777
+0.8157
+0.8940
+0.9562
+0.9252
+0.1176
+
+P75
+0.9911
+0.9698
+0.8485
+-0.7632
+
+P95
+0.9683
+0.9957
+0.9989
+-0.2656
+
+Table 4. Correlations (R) for noise experiment.
+
+other. The qualitative results are shown in Fig. 12, and
+the quantitative correlation scores are summarized in Tab.
+3. The results show that our framework is able to predict
+the performance change trend across population subject to
+the blur, brightness and noise change (when brightness is
+1), as evidenced by high correlation score, except for the
+very-high-brightness (brightness factor = 5) scenario.
+
+Experiment
+Blur
+Brightness
+Noise (Brightness = 0.5)
+Noise (Brightness = 1)
+Noise (Brightness = 2)
+Noise (Brightness = 5)
+
+P50
+0.9845
+0.9656
+0.8004
+-0.7864
+
+P95 ↓
+0.9778
+0.8021
+0.8583
+0.9613
+0.8069
+0.0719
+
+Table 3. Correlations (R) for cross testing experiments.
+
+7.2. Noise Experiment as a Function of Brightness
+Our noise experiments presented in Fig. 5 of the Main Paper use a single brightness configuration, although brightness and noise may have coupled effects. This is evidenced
+by the fact that PSNR metrics can be similar for two image
+pairs even when their average intensities differ. We chose to
+hold brightness constant in our noise experiments because
+solely adding Gaussian noise leads to more interpretable
+changes in performance. In particular, we keep brightness
+= 1, which gives the unscaled original images from Project
+Aria, and direct renders from our framework.
+Here, in this section, we present additional results that investigate performance trends for images corrupted by noise
+at different brightness levels. We choose brightness levels
+of 0.5, 1, 2, 5 corresponding to the performance plateau region in Fig. 5 of the Main Paper, since this range is neither
+as extreme as full saturation nor as low as no signal, making
+it a more feasible option for real-world scenarios.
+Qualitative results are shown in Fig. 11 , and quantitative
+correlation scores are summarized in Tab. 4. We see that
+for relatively low-intensity cases (brightness = 0.5, 1), our
+framework is able to capture noise trends. However, for
+2
+
+P75
+
+P95
+
+P50
+
+P75
+
+P95
+
+Brightness = 5
+
+Brightness = 5
+
+Brightness = 2
+
+Noise
+
+Brightness = 2
+
+Brightness = 1
+
+Brightness = 0.5
+
+Brightness = 1
+
+Brightness
+
+Blur
+
+Brightness = 0.5
+
+P50
+
+Real (Project Aria)
+
+Train on Synth. + Test on Real
+
+Synthetic
+
+Train on Real + Test on Synth.
+
+Figure 12. Cross testing experiments of optical trends between
+synthetic and real data. See Tab. 3 for correlation scores.
+
+Figure 11. Noise experiments as a function of brightness. See
+Tab. 4 for correlation scores.
+
+3
+
+
+==== Table 1 rows as laid out in the PDF (pdftotext -layout) ====
+ Aria Glasses (Gen 1)      Synth.             Real (Aria)                        Dataset         Identities   Number of Images (M)
+                                                                                 Big Aria          1550              4.11
+                                                                                 Small Aria         155              0.46
+                                                                                 Aria Test          388              1.11
+          ET camera
+                                                                                 Synth Train        155              0.42
+                                                                                 Synth Test         40               0.11
+Figure 4. Synthetic and Real Images. We compare synthetic
+(Synth.) images simulated using the configurations of the ET cam-        Table 1. Dataset Sizes. Number of identities and images (M =
+era on Aria glasses with real ET images captured by the glasses.         million) per dataset. Each identity in all datasets (both synthetic
+The synthetic images are able to capture details such as eyelashes       and Aria) has an average of 2727 frames.

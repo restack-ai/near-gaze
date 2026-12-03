@@ -1,0 +1,12 @@
+# Sign check of RIT-Eyes S-NVGaze gaze labels, run 2026-12-02.
+# Data: 40 masks (every 55th frame) of s-nvgaze/1/mask-withoutskin/, fetched by HTTP range request from https://cs.rit.edu/~cgaplab/RIT-Eyes/official_release/s-nvgaze.zip, plus s-nvgaze/1/1-snvgaze.p.
+# Method: pupil = pixels with R>128, G<64, B<64 in the mask; least-squares fit of the pupil centroid (image x right, image y down, pixels) on gaze_angle_az, gaze_angle_el (deg) and camera_3d_center x, z (scene units).
+# List index i in the pickle is taken to be frame file %04d.tif; the good fit supports this.
+
+frames used: 40 (every 55th frame of s-nvgaze folder 1, mask-withoutskin, pupil = red class)
+pupil_x_px = 2.92*az +0.17*el -167.1*cam_x +22.9*cam_z +291.5   (fit r=0.987)
+pupil_y_px = 0.08*az -2.63*el -5.6*cam_x +171.7*cam_z +209.4   (fit r=0.984)
+
+Reading: positive gaze_angle_az moves the pupil to the image right (about 2.9 px per degree).
+Reading: positive gaze_angle_el moves the pupil up in the image (y falls about 2.6 px per degree).
+Visual check on single frames: 0038 (az +29.5, el +1.6) pupil at image right; 0822 (az -29.5, el +1.7) pupil at image left; 0478 (az +1.0, el +29.4) iris under the upper lid.

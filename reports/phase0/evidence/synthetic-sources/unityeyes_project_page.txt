@@ -1,0 +1,71 @@
+# https://www.cl.cam.ac.uk/research/rainbow/projects/unityeyes/ fetched 2026-12-02 (HTML comments are dropped by the converter; the page also holds an HTML comment with older ~eww23 links)
+
+UnityEyes
+[https://www.cl.cam.ac.uk/research/rainbow/]
+[http://www.cl.cam.ac.uk/] Computer Laboratory
+›
+[https://www.cl.cam.ac.uk/research/rainbow/] Rainbow Group
+Learning an Appearance-Based Gaze Estimator from
+One Million Synthesised Images
+[http://www.cl.cam.ac.uk/~eww23/] Erroll Wood 1
+[https://www.cl.cam.ac.uk/~tb346/] Tadas Baltrušaitis 2
+[http://perceptual.mpi-inf.mpg.de/people/xucong-zhang/] Louis-Philippe Morency 2
+[http://www.cl.cam.ac.uk/~pr10/] Peter Robinson 1
+[http://www.mpi-inf.mpg.de/~bulling/] Andreas Bulling 3
+1 University of Cambridge, United Kingdom
+2 Carnegie Mellon University, United States
+3 Max Planck Institute for Informatics, Germany
+Eye Tracking Research and Applications, ETRA 2016
+We rendered one million eye images using our generative 3D eye region model.
+These synthetic images (bottom right) are matched to real input images (top right) using a simple k-Nearest-Neighbor approach for gaze estimation.
+As our training set captures a large degree of appearance variation, we can estimate gaze for challenging eye images.
+Abstract
+Learning-based methods for appearance-based gaze estimation achieve state-of-the-art performance in challenging real-world settings but require large amounts of labelled training data. Learning-by-synthesis was proposed as a promising solution to this problem but current methods are limited with respect to speed, appearance variability, and the head pose and gaze angle distribution they can synthesize.
+We present UnityEyes – a novel method to rapidly synthesize large amounts of variable eye region images as training data. Our method combines a novel generative 3D model of the human eye region with a real-time rendering framework. The model is based on high-resolution 3D face scans and uses real-time approximations for complex eyeball materials and structures as well as anatomically inspired procedural geometry methods for eyelid animation. We show that these synthesized images can be used to estimate gaze in difficult in-the-wild scenarios, even for extreme gaze angles or in cases in which the pupil is fully occluded. We also demonstrate competitive gaze estimation results on a benchmark in-the-wild dataset, despite only using a light-weight nearest-neighbor algorithm. We are making our UnityEyes synthesis framework available online for the benefit of the research community.
+Downloads
+[http://www.cl.cam.ac.uk/~eww23/pub/papers/eww23_etra16.pdf] Paper (.pdf, 10.4 MB)
+[http://www.cl.cam.ac.uk/~eww23/data/UnityEyes_Windows.zip] UnityEyes (Windows) (.zip, 226 MB)
+[http://www.cl.cam.ac.uk/~eww23/data/UnityEyes_Linux.zip] UnityEyes (Linux) (.zip, 229 MB, untested)
+-->
+[data/UnityEyes_Windows.zip] UnityEyes (Windows) (.zip, 226 MB)
+[data/UnityEyes_Linux.zip] UnityEyes (Linux) (.zip, 229 MB, untested)
+For more information on how to use the UnityEyes application, please see the [tutorial.html] tutorial page.
+Bibtex
+@inproceedings{wood2016_etra,
+title = {Learning an Appearance-Based Gaze Estimator from One Million Synthesised Images},
+author = {Wood, Erroll and Baltru{\v{s}}aitis, Tadas and Morency, Louis-Philippe and Robinson, Peter and Bulling, Andreas},
+pages = {131--138},
+year = {2016},
+booktitle = {Proceedings of the Ninth Biennial ACM Symposium on Eye Tracking Research & Applications}
+}
+Downloads
+[http://www.cl.cam.ac.uk/~eww23/pub/papers/eww23_iccv15.pdf] Paper (.pdf, 9.85 MB)
+[http://www.cl.cam.ac.uk/~eww23/data/syntheseyes_data.zip] SynthesEyes Dataset (.zip, see description below, 291 MB)
+-->
+Dataset
+The dataset contains 11,382 synthesized close-up images of eyes. There are ten directories, one for each dynamic eye region model in our collection. Each eye image has associated data stored in a [https://docs.python.org/2/library/pickle.html] pickle file. The directory structure for the dataset is as follows:
+SynthesEyes_dataset
+├── f01 # data for f01 eye region model
+│ ├── f01_36_0.1963_-0.7854.png # 120x80px image
+│ ├── f01_36_0.1963_-0.7854.pkl # associated data for that image
+│ └── …
+├── f02
+… # data for f03, f04 … m03, m04
+└── m05
+The associated data for each image is a [https://docs.python.org/2/tutorial/datastructures.html#dictionaries] dict with keys:
+look_vec – the 3D gaze direction in camera space.
+head_pose – a 3x3 matrix rotation from world space to camera space.
+ldmks – a dict containing the following 2D and 3D landmarks:
+ldmks_lids_2d, ldmks_iris_2d, ldmks_pupil_2d in screen space.
+ldmks_lids_3d, ldmks_iris_3d, ldmks_pupil_3d in camera space
+Bibtex
+@inproceedings{wood2015_iccv,
+title = {Rendering of Eyes for Eye-Shape Registration and Gaze Estimation},
+author = {Erroll Wood and Tadas Baltrusaitis and Xucong Zhang and Yusuke Sugano and Peter Robinson and Andreas Bulling},
+year = {2015},
+date = {2015-12-12},
+booktitle = {Proc. of the IEEE International Conference on Computer Vision (ICCV 2015)}
+}
+-->
+© 2015 Computer Laboratory, University of Cambridge.
+Information provided by [http://www.errollw.com] Erroll Wood

@@ -1,0 +1,24 @@
+# Access checks run on 2026-12-02 with curl and a generic User-Agent. No login, no form, no email.
+
+## OpenSFEDS: Dropbox links that earlier README versions carried (see opensfeds_README_history.txt)
+https://www.dropbox.com/sh/nmmrfllu54era5b/AAD49Ktl2P53clBtinsK5NDNa?dl=0 -> HTTP 200, page title: <title>Dropbox - Error - Simplify your life</title>
+https://www.dropbox.com/scl/fo/296vq1p80gazokbooqye0/h?rlkey=je0q2imcuxzs2qju78qerwo4o&dl=0 -> HTTP 200, page title: <title>Log in to Dropbox</title>
+(Only the HTTP status and page title were read. No folder listing was opened.)
+
+## OpenSFEDS paper PDF
+https://dl.acm.org/doi/pdf/10.1145/3588015.3588407 -> HTTP 403 (ACM blocks scripts)
+
+## RIT-Eyes official release (HEAD requests, no body downloaded)
+https://cs.rit.edu/~cgaplab/RIT-Eyes/ -> HTTP 200
+s-general.zip: HTTP/1.1 200 OK Last-Modified: Mon, 08 Feb 2021 09:19:47 GMT Accept-Ranges: bytes Content-Length: 14574919053
+s-natural.zip: HTTP/1.1 200 OK Last-Modified: Tue, 09 Feb 2021 02:37:57 GMT Accept-Ranges: bytes Content-Length: 32832002263
+s-natural.rar: HTTP/1.1 403 Forbidden
+s-nvgaze.zip: HTTP/1.1 200 OK Last-Modified: Sat, 30 Jan 2021 04:45:22 GMT Accept-Ranges: bytes Content-Length: 17027605095
+s-openeds.zip: HTTP/1.1 200 OK Last-Modified: Sat, 30 Jan 2021 07:38:51 GMT Accept-Ranges: bytes Content-Length: 13124391579
+https://cs.rit.edu/~cgaplab/Temporal-RIT-Eyes/ -> HTTP 404
+https://cs.rit.edu/~cgaplab/RIT-Eyes/code/ -> HTTP 404
+
+## UnityEyes downloads (HEAD)
+https://www.cl.cam.ac.uk/research/rainbow/projects/unityeyes/data/UnityEyes_Linux.zip: HTTP/1.1 200 OK Last-Modified: Thu, 24 Mar 2016 17:47:34 GMT Content-Length: 240167728
+https://www.cl.cam.ac.uk/research/rainbow/projects/unityeyes/data/UnityEyes_Windows.zip: HTTP/1.1 200 OK Last-Modified: Thu, 24 Mar 2016 15:40:43 GMT Content-Length: 237457136
+# 404 check: the 24x bundle URL named in RIT-Eyes.py returns HTTP 404 on 2026-12-02

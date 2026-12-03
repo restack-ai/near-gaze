@@ -1,0 +1,784 @@
+                                              HOT3D: Hand and Object Tracking in 3D from Egocentric Multi-View Videos
+
+                                                       Prithviraj Banerjee, Sindi Shkodrani, Pierre Moulon, Shreyas Hampali, Shangchen Han,
+                                                               Fan Zhang, Linguang Zhang, Jade Fountain, Edward Miller, Selen Basol,
+                                                                 Richard Newcombe, Robert Wang, Jakob Julian Engel, Tomas Hodan
+                                                                                   Meta Reality Labs         facebookresearch.github.io/hot3d
+arXiv:2411.19167v2 [cs.CV] 30 Apr 2025
+
+
+
+
+                                         Figure 1. HOT3D overview. The dataset includes multi-view egocentric image streams from Aria [13] and Quest 3 [41] annotated with high-quality
+                                         ground-truth 3D poses and models of hands and objects. Three multi-view frames from Aria are shown on the left, with contours of 3D models of hands
+                                         and objects in the ground-truth poses in white and green, respectively. Aria also provides 3D point clouds from SLAM and eye gaze information (right).
+
+
+                                                                      Abstract                                         1. Introduction
+                                         We introduce HOT3D, a publicly available dataset for egocentric                  We use our hands to communicate, interact with objects, or
+                                         hand and object tracking in 3D. The dataset offers over 833                   utilize objects as tools to act upon our environment. The dexterity
+                                         minutes (3.7M+ images) of recordings that feature 19 subjects                 with which we can manipulate objects is unmatched by other
+                                         interacting with 33 diverse rigid objects. In addition to simple pick-        species and has been a key factor in our evolution [2]. Hand-object
+                                         up, observe, and put-down actions, the subjects perform actions               interaction has therefore naturally received considerable attention
+                                         typical for a kitchen, office, and living room environment. The               from various research fields, including computer vision [48].
+                                         recordings include multiple synchronized data streams containing                 A vision-based system for automatic understanding of hand-
+                                         egocentric multi-view RGB/monochrome images, eye gaze signal,                 object interaction, which would be able to capture information
+                                         scene point clouds, and 3D poses of cameras, hands, and objects.              about 3D motion, shape and contact of hands and objects, would
+                                         The dataset is recorded with two headsets from Meta: Project Aria,            be useful for a wide range of applications. For instance, such a sys-
+                                         which is a research prototype of AI glasses, and Quest 3, a virtual-          tem could enable transferring manual skills between users by first
+                                         reality headset that has shipped millions of units. Ground-truth              capturing expert users performing a sequence of hand-object inter-
+                                         poses were obtained by a motion-capture system using small                    actions (while assembling a piece of furniture, doing a tennis serve,
+                                         optical markers attached to hands and objects. Hand annotations               etc.), and later using the captured information to guide less expe-
+                                         are provided in the UmeTrack and MANO formats, and objects                    rienced users, e.g., via AR glasses. The skills could be similarly
+                                         are represented by 3D meshes with PBR materials obtained by                   transferred from humans to robots. Such a system could also help
+                                         an in-house scanner. In our experiments, we demonstrate the                   AI assistants better understand the context of a user’s actions, or en-
+                                         effectiveness of multi-view egocentric data for three popular tasks:          able new input capabilities for AR/VR users. For example, it could
+                                         3D hand tracking, model-based 6DoF object pose estimation, and                turn any physical surface into a virtual keyboard or transform any
+                                         3D lifting of unknown in-hand objects. The evaluated multi-view               pencil into a multi-functional magic wand. However, the accuracy
+                                         methods, whose benchmarking is uniquely enabled by HOT3D,                     and speed of existing methods for understanding hand-object in-
+                                         significantly outperform their single-view counterparts.                      teraction are not sufficient to reliably support such applications.
+Figure 2. Sample images from Aria (top) and Quest 3 (bottom). Aria recordings include one RGB and two monochrome image streams, while Quest 3
+recordings include two monochrome streams (only images from one of the multi-view streams are shown). Contours of 3D models of hands and objects in
+the ground-truth poses are shown in white and green respectively. In addition to simple pick-up/observe/put-down actions, the subjects perform actions that
+are common in a kitchen, office, and living room. To increase diversity, the lighting, furniture, and decorations in the capture lab were regularly randomized.
+
+
+    To accelerate computer vision research on hand-object inter-                   allocation of the computational budget via foveated sensing.
+action, we are publicly releasing HOT3D, an egocentric dataset                        In our experiments, we primarily focus on demonstrating the
+recorded using two recent head-mounted devices from Meta:                          effectiveness of multi-view egocentric data for several popular
+Project Aria [13], which is a research prototype of light-weight AI                tasks. This type of data has been largely unexplored despite being
+glasses, and Quest 3 [41], a virtual-reality headset that has shipped              commonly available on current AR/VR devices. Our results
+millions of units. The dataset offers over 833 minutes of egocen-                  show that multi-view methods for 3D hand tracking, model-based
+tric video streams, including over 1.5M multi-view frames (3.7M+                   6DoF object pose estimation, and 3D lifting of unknown in-hand
+images) and showing 19 subjects interacting with 33 diverse rigid                  objects significantly outperform their single-view variants.
+objects. Besides a simple inspection scenario, where subjects pick
+up, observe, and put down the objects, the recordings show scenar-                 In summary, we make the following contributions:
+ios resembling typical actions in kitchen, office, and living room                 1. Publicly available HOT3D dataset: We collected and release
+spaces. Hands and objects are annotated with accurate 3D poses                        the first large-scale dataset that offers (1) multi-view egocentric
+collected using a passive marker-based motion-capture system.                         video streams recorded with real headsets, (2) high-quality
+The dataset also includes 3D object models which were obtained                        pose annotations of the headset and multiple objects in each
+by an in-house scanning-based 3D object reconstruction pipeline                       scene, as well as pose and shape annotations of both hands,
+and include high-resolution geometry and PBR materials [40].                          (3) non-trivial hand-object interaction scenarios with dynamic
+Recordings from Aria additionally include 3D scene point clouds                       grasps, and (4) 3D object models with materials for physically
+from SLAM and eye gaze signal. Sample images are in Fig. 2.                           based rendering. HOT3D enables benchmarking methods for
+    The HOT3D dataset is primarily intended for the training and                      various 2D/3D tasks on understanding hand-object interaction.
+evaluation of hand and object tracking methods in 3D space from                    2. Strong baselines for tasks enabled by HOT3D: We devel-
+localized, egocentric, multi-view video streams, as opposed to                        oped simple yet powerful multi-view baseline methods for
+monocular views or individual images. Since images from all                           two tasks that are relevant for AR/VR and contextual AI appli-
+streams are synchronized with a hardware trigger (i.e., captured at                   cations: model-based 6DoF object pose estimation (extending
+the same timestamp), the dataset enables development of methods                       FoundPose [50]), and 3D lifting of unknown in-hand objects
+that leverage multi-view and/or temporal information. While                           (based on stereo matching of DINOv2 [49] features).
+providing a testbed for CAD-based object tracking, the dataset                     3. Demonstrated effectiveness of multi-view egocentric data:
+also enables a CAD-free tracking setup by providing reference se-                     Our experiments show that multi-view methods for 3D hand
+quences showing different views at each object, which can be used                     tracking, 6DoF object pose estimation, and 3D lifting of hand-
+to onboard the objects in a few-shot manner. Furthermore, the                         held objects clearly outperform their single-view counterparts.
+dataset can be used for tasks such as 3D object reconstruction and                    This is an important result for research on power-efficient ego-
+2D detection or segmentation of hand-object interactions. We also                     centric vision systems, which can typically afford a multi-view
+encourage research that leverages the eye gaze information from                       camera setup [13] but not, e.g., active depth sensors [68].
+Aria, which can enable predicting the user’s intent or efficient
+        Dataset           Images    Channels     Ego / exo HW trigger        Headsets      Subjects Hands Objects ..per scene Gaze            Annotation
+     HOT3D (ours)         3.7M      RGB/gray       2–3 / 0        ✓        Aria, Quest 3     19       Both     33         ∼6         ✓         Mocap
+      ARTIC [15]          2.1M        RGB           1/8           ✓           Helmet         10       Both     11          1         ✗         Mocap
+      HOI4D [39]          2.4M       RGB-D          2/0           ✗           Helmet          4       Both     800        1–12       ✗      RGB-D + man.
+     HO-Cap [69]          699K       RGB-D          1/9           ✗         HoloLens          9       Both     64          4         ✗     RGB-D + optim.
+      DexYCB [8]          582K       RGB-D          0/8           ✓              –           10      Single    20         2–4        ✗         Manual
+    HOGraspNet [9]        1.5M       RGB-D          0/4           ✓              –           99      Single    30          1         ✗     RGB-D + optim.
+     H2O-3D [24]           75K       RGB-D          0/5           ✗              –            6       Both     10          1         ✗     RGB-D + optim.
+      HO-3D [23]           78K        RGB           0/1           –              –           10      Single    10          1         ✗     RGB-D + optim.
+       H2O [38]           572K       RGB-D          1/4           ✓           Helmet          4       Both      8          1         ✗     RGB-D + optim.
+    ContactPose [5]       2.9M       RGB-D          0/3           ✗              –           50       Both     25          1         ✗     RGB-D + mocap
+      ObMan [27]          147K     Synth. RGB       0/1           –              –           20      Single   2772         1         ✗        Synthetic
+
+Table 1. Datasets with 3D hands and object annotations. HOT3D is the first dataset to provide multi-view, hardware time-synced, egocentric videos
+captured with real headsets. It is the largest dataset in terms of total image count and provides high quality ground-truth annotations (comparable to [15]).
+
+
+2. Related work                                                                  provide annotations in the form of 2D bounding boxes, segmen-
+                                                                                 tation masks, or action labels. Some datasets for 3D hand pose
+   The progress of research in computer vision has been strongly                 estimation (e.g., [44, 47, 76]) include images of hands interacting
+influenced by benchmark datasets [14, 19, 32, 57, 58] which                      with objects, but do not provide 6DoF object pose annotations.
+enable comparing methods and understanding their limitations.                       The first dataset with ground-truth poses of both hands and
+In this section, we first review existing datasets with either hand              objects was created by Sridhar et al. [61] and offers 3014
+or object pose annotations, and then focus on datasets that offer                exocentric RGB-D images of a hand manipulating a cube, man-
+annotations of hands and hand-manipulated objects.                               ually annotated with fingertip positions and 6DoF poses of the
+                                                                                 cube. To avoid the manual annotation, which is tedious and not
+Datasets with hands only. Vision-based 3D hand pose estimation
+                                                                                 scalable, the FHPA dataset [18] used magnetic sensors attached
+and tracking has been studied for many years, with the first meth-
+                                                                                 to one hand and objects, noticeably affecting their appearance.
+ods focusing on custom datasets with monochrome images [29,
+                                                                                 This dataset includes 105K egocentric RGB-D images with
+54]. Significant improvements were later achieved on RGB-D
+                                                                                 ground-truth poses of a single hand and 4 objects. The ObMan
+images from datasets such as NYU [66], ICVL [65], MSRA [63],
+                                                                                 dataset [27] resorted to synthesizing images of hands grasping
+Tzionas et al. [67], EgoDexter [44], or HANDS17 [73]. Recently,
+                                                                                 objects, with the grasps generated by an algorithm from robotics.
+partly motivated by AR/VR use cases where depth sensors are
+often unavailable due to high power consumption, the research                       HO-3D [23] was the first dataset with real images annotated
+community has largely switched to RGB or monochrome images,                      by an optimization procedure that leverages multi-view RGB-D
+working on datasets such as Stereo [74], InterHand2.6M [43], Frei-               image streams and is almost fully automatic. The dataset offers
+HAND [76], UmeTrack [26], AssemblyHands [47], and datasets                       78K images from several exocentric cameras, showing 10 subjects
+with pose annotations of both hands and objects reviewed below.                  and 10 objects. A similar annotation procedure was used for
+                                                                                 several subsequent datasets [3, 8, 24, 38, 39]. H2O [38] includes
+Datasets with objects only. Research on 6DoF object pose estima-                 572K egocentric multi-view RGB-D images of 4 subjects
+tion and tracking has followed a similar path, starting off with cus-            manipulating 8 objects. H2O-3D [24] provides 75K exocentric
+tom monochrome datasets [45, 55] and later largely switching to                  RGB images of 6 subjects manipulating 10 YCB objects [7].
+RGB-D datasets such as LM [30], YCB-V [71], and T-LESS [31],                     DexYCB [8] consists of 1000 clips of 3 seconds with the total
+which are included in the BOP benchmark [32–34, 64]. The                         of 582K RGB-D images, recorded from 8 exocentric views and
+benchmark currently includes twelve datasets in a unified format,                showing 10 subjects picking up 20 YCB objects with near-static
+offering 3D object models and training and test RGB-D images                     grasps. HOI4D [39] includes 2.4M egocentric RGB-D images
+annotated with 6DoF object poses. The 3D object models are                       from over 4000 video sequences showing 9 subjects interacting
+created manually or using KinectFusion-like systems [46] for 3D                  with 800 different objects from 16 categories in 610 different
+surface reconstruction. The training images are real or synthetic                indoor environments. Besides rigid objects, this dataset contains
+(photo-realistically rendered with BlenderProc [11,12]) and all test             articulated objects, but focuses on simpler scenarios with a single
+images are real. Besides these instance-level datasets, the commu-               hand and a single object, and only includes single-view video
+nity also uses category-level RGB-D datasets such as Wild6D [17],                sequences. An RGB-D optimization procedure was also used in
+HouseCat6D [36], and PhoCal [70]. Recent methods started to                      ContactPose [5] along with the information from thermal cameras
+focus again on estimating object pose from RGB-only images,                      for accurately annotating hand poses, while the object poses were
+using datasets such as OnePose [62] and HANDAL [21].                             annotated using optical markers. ContactPose includes 2.9M
+                                                                                 RGB-D images of 50 subjects grasping 25 household objects,
+Datasets with hands and objects. Many existing datasets include                  however, the grasps are static, background green and all objects
+images of hands and objects (e.g., [1,6,10,16,52,60,75]), but only               are blue (3D printed), which makes the images less realistic.
+   Similar to HOT3D, a marker-based motion-capture system
+was used to collect ground-truth poses of hands and objects in
+the recent ARCTIC dataset [15]. This dataset includes 2.1M
+RGB images showing 10 subjects interacting with 11 articulated
+objects. The images were captured at 233K timestamps from 9
+views, only one of which is egocentric – recorded with a mock-up
+of an egocentric device (a camera mounted on a helmet).
+   Besides HOT3D, HO-Cap [69] is the only other dataset that is
+recorded with a real headset (Microsoft HoloLens) and provides
+3D annotations of both hands and multiple objects, although the
+annotations were obtained using RGB-D cameras (instead of a
+precise motion-capture lab) and are therefore of a lower accuracy.
+                                                                      Figure 3. High-quality 3D mesh models. This image shows a rendering
+3. HOT3D dataset                                                      of the 33 object models, demonstrating their quality. The models were
+                                                                      obtained by an in-house scanning-based 3D object reconstruction pipeline
+833 minutes of recordings. HOT3D includes egocentric, multi-          and include PBR materials, which enable rendering of photo-realistic
+view, synchronized data streams recorded with Aria [13] and           training images for methods that require it. The collection includes
+Quest 3 [41]. Image streams are recorded at 30 fps and contain        household and office objects of diverse appearance, size, and affordances.
+1.5M+ multi-view frames consisting of 3.7M+ images. Each
+Aria frame consists of one RGB 1408×1408 image and two                               mug white
+                                                                               mug patterned
+                                                                           whiteboard eraser
+monochrome 640×480 images. Each Quest 3 frame consists                               coffee pot
+                                                                                potato masher
+                                                                                spoon wooden
+                                                                                  dumbbell 5lb
+of two monochrome 1280×1024 images. Intrinsic parameters                             aria object
+                                                                                           vase
+                                                                                           flask
+and camera-to-world transformations are available for all images.                    puzzle toy
+                                                                                      cellphone
+                                                                                    spatula red
+                                                                                 plate bamboo
+Aria recordings also include 3D scene point clouds (from SLAM)             whiteboard marker
+                                                                                   bottle ranch
+                                                                                       carton oj
+                                                                                        dino toy
+and eye gaze signal. See appendix for details.                                      carton milk
+                                                                            can tomato sauce
+                                                                                can parmesan
+                                                                                           bowl
+                                                                                       can soup
+                                                                                    holder gray
+3D mesh models of 33 objects. The models were obtained using                       holder black
+                                                                                         mouse
+                                                                                    dvd remote
+                                                                                     bottle bbq
+an in-house scanning-based 3D object reconstruction pipeline,                  bottle mustard
+                                                                                 birdhouse toy
+                                                                              food vegetables
+                                                                                   food waffles
+which provides high-resolution geometry and PBR [40] materials.                       keyboard
+
+These materials include metallic, roughness, and normal maps                                       0   100   200   300        400       500   600   700
+                                                                                                                    Traveled distance [m]
+and enable rendering of photo-realistic training images [33, 35].
+                                                                      Figure 4. Distances traveled by HOT3D objects. In total, subjects
+The object collection includes household and office objects of
+                                                                      moved the 33 objects over 13 km. While objects like the keyboard and
+diverse appearance, size, and affordances (Fig. 3).
+                                                                      waffles were mostly resting, the white mug is a true explorer.
+19 diverse subjects. To ensure diversity, we recruited 19 par-
+ticipants with different hand appearances and shapes. Hands of
+each participant were scanned by a custom 3D hand scanner and         dard). Annotations in some frames may be missing or be of a
+are provided in the UmeTrack [26] and MANO [56] formats.              lower quality. Out of 1.5M frames included in the dataset, 1.16M
+                                                                      frames are fully annotated (i.e., ground-truth poses of all hands and
+4 everyday scenarios. In addition to a simple inspection scenario,    objects are available) and passed our visual inspection (manually
+where subjects pick up, observe, and put down objects, subjects       flagging frames were rendering of hand and object models in the
+were asked to perform typical actions in a kitchen, office, and       ground-truth poses is not closely aligned with the observed image).
+living room. All scenarios were captured in the same lab equipped     We release all 1.5M frames, which may be useful for unsupervised
+with scenario-specific furniture. In each recording, subjects were    training, and provide a mask of the valid 1.16M frames. See Fig. 4
+asked to interact with up to 6 objects. To enhance diversity within   and the appendix for statistics of the ground-truth object poses.
+the dataset, we regularly randomized various aspects such as light-
+ing, furniture placement, and decorative elements. The resulting      Training and test splits. The training split of HOT3D includes
+dataset consists of 425 recordings, with 198 captured with Aria       recordings of 13 subjects (1M multi-view frames), and the test
+and 226 with Quest 3. Each recording is around 2 minutes long.        split includes recordings of the remaining 6 subjects (0.5M
+                                                                      multi-view frames). Ground-truth pose annotations are publicly
+Ground-truth annotations. Recordings are annotated with per-          released only for the training split. Ground-truth annotations for
+frame ground-truth poses of hands and objects obtained in a           the test split are accessible only by dedicated evaluation servers.
+motion-capture lab shown in Fig. 5 and described in the sup-
+plement. Object and wrist poses are represented as 3D rigid           Curated clips (HOT3D-Clips). To facilitate benchmarking of
+transformations from the 3D model space to the scene space, and       various tracking and pose estimation methods, we also release
+hand poses are represented in the UmeTrack [26] and MANO [56]         3832 curated clips extracted from the full recordings (2804
+formats (UmeTrack is more accurate while MANO is more stan-           clips come from the training and 1028 from the test split; 1983
+                                                                            the original version. Third, we develop a method for 3D lifting
+                                                                            of unknown in-hand objects by stereo matching of DINOv2 [49]
+                                                                            features, which we compare against a single-view method similar
+                                                                            to OSNOM [51]. Note that all 3D predictions in our experiments
+                                                                            were expressed in the headset space but could be transformed
+                                                                            to the world space as the camera-to-world transformation is
+                                                                            available (from on-headset SLAM).
+
+                                                                            4.1. 3D hand pose tracking
+                                                                            Experimental setup. Given the hand shape (3D hand skeleton in
+                                                                            the canonical pose) and ground-truth 2D bounding boxes of visible
+                                                                            hands, the task is to estimate the hand poses (3D locations of skele-
+                                                                            ton joints) in every frame of an input sequence. We train the Ume-
+                                                                            Track [26] hand tracker on three variants of training data: (1) train-
+                                                                            ing sequences from the UmeTrack dataset, (2) HOT3D training se-
+                                                                            quences recorded with Quest 3, and (3) the combination of the two.
+Figure 5. Motion-capture lab. The HOT3D dataset was collected using
+                                                                            The UmeTrack dataset was recorded with the Quest 2 headset,
+a motion-capture rig equipped with a few dozens of infrared exocentric      which has the same but differently arranged cameras compared
+OptiTrack cameras and light diffuser panels for illumination variability.   to Quest 3, and includes 1397 real and 1397 synthetic sequences,
+                                                                            each recorded at 30 fps for 15 seconds. The sequences depict
+                                                                            single-hand motions and hand-hand interactions performed by 53
+from Aria and 1849 from Quest 3). Each clip has 150 frames                  participants, but do not include any hand-object interactions. All
+(5 seconds) which all passed several quality-assurance tests                three UmeTrack models were trained on two-view image streams
+(verifying that all hand and object annotations are present, at             with one of the views randomly masked out (as in [26]). The mask-
+least one hand and one object are visible, discarding overexposed           ing increases the tracking robustness and encourages the models
+frames) and our visual inspection mentioned earlier.                        not to rely on both views, which enables a fair comparison of
+                                                                            their single- and two-view modes. We evaluate the models on all
+Object onboarding sequences. To enable benchmarking model-                  frames of test UmeTrack sequences and all frames of test HOT3D
+free object tracking methods [62], which learn new objects from             clips from Quest 3. The accuracy of the predicted 3D locations
+reference images, and 3D object reconstruction methods [42],                is measured by the Mean Keypoint Position Error (MPKE) [26].
+HOT3D includes two types of onboarding sequences which
+show all possible views of each object: (1) sequences showing               Results (Tab. 2). When trained on the UmeTrack dataset, the
+a static object on a desk, when the object is standing upright and          hand tracker in the single-view mode performs poorly on HOT3D
+upside-down, and (2) sequences showing an object manipulated                (24.2 MKPE on HOT3D vs. 13.6 on UmeTrack). Similarly, when
+by hands. The static onboarding setup is suitable for NeRF-like             trained on HOT3D, the single-view tracker performs poorly on
+reconstruction methods [42], while the latter is more practical for         UmeTrack (23.7 MKPE on UmeTrack vs. 18.0 on HOT3D). The
+AR/VR applications yet more challenging [22]. The ground-truth              main reason of these accuracy gaps is that hand-object interactions
+object poses are provided for all frames of the static sequences,           are present only in HOT3D while hand-hand interactions only in
+but only for the first frame of the dynamic sequences. This is              the UmeTrack dataset. The accuracy drop is even larger when the
+to simulate real-world settings, where the poses can be easily ob-          tracker, still trained only on one of the datasets, is evaluated in the
+tained by SfM [59] in the static setup, but are challenging to obtain       two-view mode. This is because the datasets are recorded with dif-
+in the dynamic setup. The ground-truth pose for the first frame             ferent headsets (Quest 2 vs. Quest 3) and the tracker overfits to the
+of dynamic sequences is provided to define the canonical object             camera configuration seen at training. The domain gap between
+space, which is necessary for evaluating 6DoF object tracking.              the two datasets is effectively closed when the tracker is trained on
+                                                                            both, achieving 13.4 MKPE on UmeTrack and 15.4 on HOT3D
+                                                                            in the single-view mode, and a significant 41% improvement (9.5
+4. Experiments                                                              MKPE on UmeTrack and 10.9 on HOT3D) in the two-view mode.
+   Wearable headsets often feature multiple cameras, which
+                                                                            4.2. 6DoF object pose estimation
+makes them naturally suited for developing multi-view 3D vision
+methods. In this section, we demonstrate that multi-view methods            Experimental setup. In this experiment we focus on training-free
+outperform single-view methods for several popular egocentric               6DoF object pose estimation, where objects are onboarded during
+tasks. First, we compare the single-view and multi-view versions            a short stage using only their CAD models [34]. We evaluate
+of the UmeTrack [26] method for 3D hand tracking. Second,                   FoundPose [50], a recent open-source method that achieves state-
+we extend the FoundPose [50] method for model-based 6DoF                    of-the-art results in refinement-free pose estimation from a single
+object pose estimation to multiple views and evaluate against               RGB image, and its extension to multi-view input that we propose
+                                       MKPE on           MKPE on                                                     Recall [%] ↑
+       Training dataset         Views UmeTrack ↓         HOT3D ↓
+                                                                            Test dataset     Views      5 cm, 5°      10 cm, 10°      20 cm, 20°
+        UmeTrack [26]              1         13.6          24.2
+                                                                           HOT3D-Aria           1         25.2            41.7           54.5
+        UmeTrack [26]              2          9.7          25.6
+                                                                           HOT3D-Aria           3         33.8            52.9           66.2
+       HOT3D-Quest3                1         23.7          18.0
+                                                                          HOT3D-Quest3          1         28.9            46.6           58.9
+       HOT3D-Quest3                2         30.3          13.1
+                                                                          HOT3D-Quest3          2         36.9            55.9           66.4
+ UmeTrack + HOT3D-Quest3           1         13.4          15.4
+ UmeTrack + HOT3D-Quest3           2          9.5          10.9          Table 3. 6DoF object pose estimation by FoundPose [50]. The
+                                                                         proposed multi-view extension of FoundPose is compared with the
+Table 2. 3D hand pose tracking by UmeTrack [26]. Reported is             original single-view version in recall rates on test images from both
+the Mean Keypoint Position Error (MKPE, in mm) achieved on the           headsets. The recall rate is defined as the fraction of pose estimates
+UmeTrack and HOT3D-Quest3 datasets by single-view and two-view           whose translational and rotational errors are below a specified threshold.
+variants of the UmeTrack hand tracker, which was trained on training
+splits of either of the datasets or on their combination.                         RGB                 Monochrome 1               Monochrome 2
+
+    Input      GT skeleton    GT mesh     Pred. skeleton Pred. mesh
+
+
+
+
+                                                                         Figure 7. Example 6DoF pose estimation results by FoundPose [50].
+                                                                         Each row shows synchronized views of the same object from three Aria
+                                                                         cameras. Our multi-view extension of FoundPose estimates the object
+                                                                         pose from 2D-3D correspondences established between all available
+                                                                         views and retrieved RGB-D templates. Thanks to the multi-view input,
+                                                                         the method is able to estimate poses of heavily occluded objects (bottom
+Figure 6. Example 3D hand pose tracking results by UmeTrack [26].
+                                                                         row). Contours of 3D object models in the ground-truth and the estimated
+Shown are hand skeletons and meshes of the UmeTrack hand model
+                                                                         poses are shown in green and red respectively (top right corners). Found-
+in the ground-truth and estimated poses. The UmeTrack hand tracker
+                                                                         Pose was provided the ground-truth object mask as input (top left corners).
+was provided the ground-truth hand skeleton and was tasked to estimate
+3D locations of the skeleton joints.
+                                                                         features from the RGB channels, and registers the features in 3D
+below. We evaluate refinement-free versions of these methods             using the depth channel. At inference time, FoundPose crops
+on every 30th frame of the test HOT3D clips from both Aria               the RGB query image around the object mask and retrieves a
+and Quest 3. The input of the methods is a single/multi-view             small set of most similar templates using a DINOv2-based bag-of-
+frame with ground-truth 2D segmentation masks of visible objects.        words approach. For each retrieved template, a pose hypothesis
+The accuracy of the estimated poses is measured by a recall rate         is generated by PnP-RANSAC from 2D-3D correspondences
+defined as the fraction of samples for which a correct pose was          established by matching DINOv2 patch features of the image crop
+estimated. A pose estimate is considered correct if its symmetry-        and the template. Finally, the pose hypothesis with the highest
+aware translational and rotational errors are below a threshold.         number of inlier correspondences is selected as the pose estimate.
+                                                                            To study the effect of multi- vs. single-view input for this task,
+FoundPose [50] and its multi-view extension. During a short              we propose a straightforward multi-view extension of the original
+onboarding stage, FoundPose renders RGB-D templates showing              FoundPose method. The extended version relies on the same
+the object model in different orientations, extracts DINOv2 patch        onboarding stage, but at inference time crops the object in all
+available views, retrieves a handful of templates with the highest                                             Object in hand (mIoU ↑):
+sum of per-view template scores, establishes multi-view 2D-3D
+                                                                           Method         Test dataset     Either    Left    Right     Both
+correspondences between each of the templates and all views, and
+solves for the pose by solving the generalized PnP problem [37].        EgoHOS [75]         EgoHOS           –       62.2     44.4     52.8
+                                                                        EgoHOS [75]      HOT3D-Aria         42.6     21.0     26.3     32.5
+Results (Tab. 3). Our straightforward multi-view extension of             MRCNN          HOT3D-Aria         47.1      –        –        –
+FoundPose significantly outperforms the original single-view            MRCNN-DA         HOT3D-Aria         55.2      –        –        –
+version, achieving 8–12% higher recall rates (13–34% relative
+improvement) on data from both headsets. Besides introducing            EgoHOS [75] HOT3D-Quest3            33.1     13.5     14.4     24.8
+additional constraints for 3D reasoning, the multi-view input             MRCNN     HOT3D-Quest3            37.8      –        –        –
+                                                                        MRCNN-DA HOT3D-Quest3               54.7      –        –        –
+offers more opportunities to observe objects that may be heavily
+or fully occluded in a single view. It is noteworthy that FoundPose
+                                                                       Table 4. 2D segmentation of in-hand objects. EgoHOS [75] trained
+performs well on the two-view monochrome setup from Quest3
+                                                                       on the EgoHOS dataset is compared with our baselines based on Mask
+and also the three-view setup from Aria, where one view is             R-CNN [28] and trained on our in-house dataset of images from Aria.
+captured by a high-resolution RGB camera and the other two             We observe a large accuracy drop of the EgoHOS model on HOT3D.
+by lower-resolution monochrome cameras. We attribute this
+ability to generalize across different sensors primarily to DINOv2,
+which serves as a backbone for FoundPose.
+
+4.3. 2D segmentation of in-hand objects
+Experimental setup. Given an input image, the task is to predict a
+binary 2D mask of objects manipulated by hands. Besides serving
+as a prerequisite for 3D lifting of in-hand objects (Sec. 4.4), this
+task is useful for downstream applications such as hand state
+classification or video activity recognition [75]. We evaluate
+three methods, including the off-the-shelf EgoHOS [75] and two
+variants of Mask R-CNN [28], trained on a proprietary dataset of
+400K RGB Aria images annotated with 52K masks of in-hand ob-
+jects. We trained one model directly on the RGB image channels
+(denoted as MRCNN in Tab. 4), and one on the depth channel
+predicted by Depth Anything V2 [72] (denoted as MRCNN-DA).
+We evaluate these methods on every 30th frame of the training
+and test HOT3D clips from both Aria and Quest3 (∼19K frames).
+Objects are considered to be in-hand if the minimum distance
+between object and hand mesh vertices in their ground-truth
+poses is below a threshold of 1 cm and the object is moving with
+a velocity larger than 1 cm/s. Masks of such objects are used
+as the ground truth for this task. The accuracy of predicted masks
+                                                                       Figure 8. Example results of 2D segmentation of in-hand objects.
+is measured by mean Intersection over Union (mIoU), as in [75].
+                                                                       Masks predicted by EgoHOS [75] (1st and 3rd row) are compared with
+Results (Tab. 4). The EgoHOS [75] model exhibits a noticeable          masks predicted by our MRCNN-DA (2nd and 4th row). Predicted
+decline in accuracy on HOT3D compared to its performance               masks are shown in blue, and the contour of ground-truth masks in green.
+on the EgoHOS dataset, which we attribute to the domain gap
+between the datasets. This is particularly evident in the ∼ 50%
+lower accuracy on Quest 3 monochrome images. MRCNN-DA is               masks of an in-hand object, the goal is to estimate the 3D object
+the top performing method, outperforming EgoHOS on Aria and            location. We developed and compare the performance of three
+Quest 3 frames by 30% and 65% respectively. The incorporation          methods described below. The accuracy of the estimated locations
+of predicted depth maps enables more accurate disambiguation           is measured by a recall rate defined as the fraction of samples for
+of foreground in-hand objects from the background, resulting           which a correct location was estimated. A location is considered
+in improved segmentation masks (Fig. 8).                               correct if its offset from the ground-truth location, defined by
+                                                                       the center of the 3D object bounding box, is below a threshold.
+4.4. 3D lifting of in-hand objects
+                                                                       Using hand as the object proxy (HandProxy). As a simple
+Experimental setup. Finally, we focus on the task of 3D lifting        baseline, we use the ground-truth 3D palm center as the 3D
+of unknown in-hand objects, which is useful for object indexing        object location. We define the palm center as the middle point
+and long-term tracking [51]. Given per-view 2D segmentation            between the wrist joint and the first joint of the middle finger.
+                                                    Recall [%] ↑            Lifting by monocular depth estimation (MonoDepth). Our
+                                                                            second approach is inspired by [51] and relies on monocular depth
+   Method         Test dataset     Views 5 cm 10 cm 20 cm 30 cm
+                                                                            prediction and sparse SLAM observations. Specifically, we pre-
+ HandProxy        HOT3D-Aria          –      0.5    13.5   90.6    98.4     dict a monocular depth map by applying Depth Anything V2 [72]
+ Using ground-truth 2D segmentation masks:                                  to a rectilinear input image (warped from the fisheye camera to a
+ MonoDepth HOT3D-Aria                 1      14.3   30.2   53.6    69.9     pinhole camera), align it to the 3D point cloud from SLAM by a
+ StereoMatch HOT3D-Aria               3      64.4   86.2   95.5    96.9     scale-shift transformation [51], and finally calculate the 3D object
+ StereoMatch HOT3D-Quest3             2      76.4   96.8   99.1    99.2     location as the median of 3D points given by the aligned depth
+                                                                            values collected from the object mask. Since MonoDepth requires
+ Using 2D segmentation masks predicted by MRCNN-DA:
+                                                                            SLAM observations that are not available for Quest 3, we evaluate
+ MonoDepth HOT3D-Aria                 1      11.1   23.3   43.7    58.2
+                                                                            this method only on recordings from Aria (using RGB images).
+ StereoMatch HOT3D-Aria               3      42.6   56.4   63.6    66.0
+ StereoMatch HOT3D-Quest3             2      59.1   75.3   80.4    81.3     Lifting by stereo matching (StereoMatch). Our third approach
+                                                                            for 3D lifting of in-hand objects is based on matching DINOv2
+Table 5. 3D lifting of in-hand objects. Shown are recall rates of our       features in stereo images. Given 2D object segmentation masks
+three baseline methods for several thresholds of correctness (a predicted   in two views, we first construct a stereo crop pair such as the
+3D location is considered correct if its distance from the ground-truth     crops closely surround the given masks, both have a resolution
+location is below a threshold). The multi-view method (StereoMatch)         of 420×420 pixels, and a pixel in one crop is guaranteed to
+clearly outperforms the other two methods at stricter threshold levels.
+                                                                            have its corresponding pixel in the same pixel row of the other
+                                                                            crop [4]. Next, we extract patch features from each of the crops
+                                                                            using DINOv2 ViT-S [49], and establish 2D-2D correspondences
+                                                                            between the crops by linking each patch from one crop with the
+                                                                            nearest patch (in terms of L2 distance between DINOv2 feature
+                                                                            vectors) from the same row in the other view. We retain up to
+                                                                            500 correspondences with the smallest cyclic distance [20], and
+                                                                            triangulate them to obtain a set of 3D points. The 3D object
+                                                                            location is estimated using the robust mean of the 3D point set.
+                                                                            Results (Tab. 5). The StereoMatch method outperforms Mon-
+                                                                            oDepth regardless of whether the ground-truth segmentation
+                                                                            masks or masks predicted by MRCNN-DA are used as input. The
+                                                                            3D localization error of MonoDepth is primarily along the optical
+                                                                            axis and therefore caused by inaccurate depth predictions. This is
+                                                                            evident in Fig. 9 where the localization error is most pronounced
+                                                                            in camera viewpoints with a larger baseline w.r.t. the input RGB
+                                                                            camera. Finally, the HandProxy baseline demonstrates that while
+                                                                            hand tracking alone is sufficient for localizing objects within a
+                                                                            30 cm uncertainty radius (similar to evaluations in [51]), a dedi-
+                                                                            cated method for multi-view 3D lifting of in-hand objects provides
+                                                                            additional value for finer-grained localization within 10 cm.
+
+                                                                            5. Conclusion
+                                                                               We have introduced HOT3D, a large-scale dataset designed to
+Figure 9. Example results of 3D lifting of in-hand objects. Ground-         facilitate the training and evaluation of methods for various 2D
+truth 3D object locations are shown in green, predictions from Stere-
+                                                                            and 3D egocentric tasks related to hand-object interaction. Our ex-
+oMatch in red, MonoDepth in blue, and HandProxy in orange. The
+                                                                            periments show that multi-view methods, whose benchmarking is
+locations are projected to the three Aria views. In each example, the RGB
+image is on the left, monochrome images on the right, and DINOv2 stereo
+                                                                            uniquely enabled by HOT3D, significantly outperform their single-
+matching between the RGB and a monochrome image in the top left.            view counterparts across several popular tasks. Besides multi-view
+                                                                            3D object tracking, we addressed the tasks of multi-view 6DoF
+                                                                            object pose estimation and 3D lifting of in-hand objects, for which
+If both hands are visible, we use the 3D palm location whose                we developed strong baselines. By publicly releasing the dataset
+2D projection is closer to the 2D object mask centroid. The goal            and co-organizing public challenges12 on the dataset, we hope
+of this baseline is to evaluate whether a specialized solution is           to accelerate research on egocentric vision and contextual AI.
+necessary for this task or whether an accurate 3D hand tracker                 1 https://bop.felk.cvut.cz/challenges/bop-challenge-2024/
+
+could provide a sufficient estimate.                                           2 https://github.com/facebookresearch/hand tracking toolkit
+Acknowledgements                                                              A benchmark for capturing hand grasping of objects. In CVPR,
+                                                                              2021. 3
+   Big thanks to Lingni Ma for the initial discussions, insightful        [9] Woojin Cho, Jihyun Lee, Minjae Yi, Minje Kim, Taeyun Woo,
+ideas, and sharing her expertise with motion capture, which all               Donghwan Kim, Taewook Ha, Hyokeun Lee, Je-Hwan Ryu, Woon-
+served as the foundation for the HOT3D project. Thanks to Kevin               tack Woo, and Tae-Kyun Kim. Dense hand-object(HO) GraspNet
+Harris and Steve Olsen for their invaluable expertise and help                with full grasping taxonomy and dynamics. In ECCV, 2024. 3
+with setting up the motion-capture lab. Thanks to Ben Schneiders,        [10] Dima Damen, Hazel Doughty, Giovanni Maria Farinella, Antonino
+Mateja Kodila, Elizabeth Béres, Pablo Gomez Ponce, and Nicolas               Furnari, Jian Ma, Evangelos Kazakos, Davide Moltisanti, Jonathan
+Greiner for organizing data collections and helping with data                 Munro, Toby Perrett, Will Price, and Michael Wray. Rescaling
+processing. Thanks to Fadime Sener, Bugra Tekin, Yann Labbé,                 egocentric vision: Collection, pipeline and challenges for
+                                                                              EPIC-KITCHENS-100. IJCV, 2022. 3
+Christian Forster, Mariano Jaimez, Rainer Stal, Timo Stoffregen,
+                                                                         [11] Maximilian Denninger, Martin Sundermeyer, Dominik Winkel-
+Pierluigi Taddei, Eric Sauser, Shitai Li, Lukas Bode, and Ben                 bauer, Dmitry Olefir, Tomáš Hodaň, Youssef Zidan, Mohamad
+Schneiders for participating in the data collections. Thanks to Ev-           Elbadrawy, Markus Knauer, Harinandan Katam, and Ahsan
+geniy Oleinik and Maien Hamed for help with hosting the dataset               Lodhi. BlenderProc: Reducing the reality gap with photorealistic
+on Meta infrastructure. Thanks to Xiaqing Pan for his guidance on             rendering. RSS Workshops, 2020. 3
+open sourcing the HOT3D toolkit. Thanks to Mark Schwesinger,             [12] Maximilian Denninger, Martin Sundermeyer, Dominik Winkel-
+Christopher Pistritto, Elizabeth Argall, and Josiah Zacharias for             bauer, Youssef Zidan, Dmitry Olefir, Mohamad Elbadrawy, Ahsan
+providing legal and writing support to release HOT3D on time.                 Lodhi, and Harinandan Katam. Blenderproc. arXiv preprint
+Thanks to Nick Charron, Alexander Gamino, and David Caruso                    arXiv:1911.01911, 2019. 3
+for their help with calibration and SLAM-OptiTrack alignment.            [13] Jakob Engel, Kiran Somasundaram, Michael Goesele, Albert
+Thanks to Ka Chen, Allison Tilp, and Thibaud Gayraud for sup-                 Sun, Alexander Gamino, Andrew Turner, Arjang Talattof,
+                                                                              Arnie Yuan, Bilal Souti, Brighid Meredith, Cheng Peng, Chris
+porting the creation of high-fidelity CAD models of the HOT3D
+                                                                              Sweeney, Cole Wilson, Dan Barnes, Daniel DeTone, David
+objects. Thanks to Abha Arora, Luis Pesqueira, and Yuyang Zou                 Caruso, Derek Valleroy, Dinesh Ginjupalli, Duncan Frost,
+for helping with organizing the Aria data campaign and setting                Edward Miller, Elias Mueggler, Evgeniy Oleinik, Fan Zhang,
+up the Aria data collection infrastructure. Thanks to Tomasz Mal-             Guruprasad Somasundaram, Gustavo Solaira, Harry Lanaras,
+isiewicz for his help with training models for 2D in-hand object              Henry Howard-Jenkins, Huixuan Tang, Hyo Jin Kim, Jaime Rivera,
+segmentation. Thanks to Weiguang Si for his help with preparing               Ji Luo, Jing Dong, Julian Straub, Kevin Bailey, Kevin Eckenhoff,
+HOT3D for the Hand Tracking Challenge at ECCV 2024.                           Lingni Ma, Luis Pesqueira, Mark Schwesinger, Maurizio Monge,
+                                                                              Nan Yang, Nick Charron, Nikhil Raina, Omkar Parkhi, Peter
+References                                                                    Borschowa, Pierre Moulon, Prince Gupta, Raul Mur-Artal, Robbie
+                                                                              Pennington, Sachin Kulkarni, Sagar Miglani, Santosh Gondi,
+ [1] Sven Bambach, Stefan Lee, David J. Crandall, and Chen Yu.                Saransh Solanki, Sean Diener, Shangyi Cheng, Simon Green,
+     Lending a hand: Detecting hands and recognizing activities in            Steve Saarinen, Suvam Patra, Tassos Mourikis, Thomas Whelan,
+     complex egocentric interactions. In ICCV, 2015. 3                        Tripti Singh, Vasileios Balntas, Vijay Baiyya, Wilson Dreewes,
+ [2] Ameline Bardo, Katie Town, Tracy L Kivell, Georgina Donati,              Xiaqing Pan, Yang Lou, Yipu Zhao, Yusuf Mansour, Yuyang Zou,
+     Haiko Ballieux, Cosmin Stamate, Trudi Edginton, and Gillian S            Zhaoyang Lv, Zijian Wang, Mingfei Yan, Carl Ren, Renzo De
+     Forrester. The precision of the human hand: variability in pinch         Nardi, and Richard Newcombe. Project Aria: A new tool for
+     strength and manual dexterity. Symmetry, 2022. 1                         egocentric multi-modal AI research, 2023. 1, 2, 4, 11, 12
+ [3] Bharat Lal Bhatnagar, Xianghui Xie, Ilya Petrov, Cristian Smin-     [14] Mark Everingham, Luc Van Gool, Christopher KI Williams, John
+     chisescu, Christian Theobalt, and Gerard Pons-Moll. BEHAVE:              Winn, and Andrew Zisserman. The PASCAL visual object classes
+     Dataset and method for tracking human object interactions. In            (VOC) challenge. IJCV, 2010. 3
+     CVPR, 2022. 3                                                       [15] Zicong Fan, Omid Taheri, Dimitrios Tzionas, Muhammed
+                                                                              Kocabas, Manuel Kaufmann, Michael J Black, and Otmar
+ [4] Gary Bradski. Learning OpenCV: Computer vision with the
+                                                                              Hilliges. ARCTIC: A dataset for dexterous bimanual hand-object
+     OpenCV library. O’REILLY, 2008. 8
+                                                                              manipulation. In CVPR, 2023. 3, 4
+ [5] Samarth Brahmbhatt, Catherine Ham, Charles C Kemp, and James        [16] Alireza Fathi, Xiaofeng Ren, and James M. Rehg. Learning to
+     Hays. ContactPose: A dataset of grasps with object contact and           recognize objects in egocentric activities. In CVPR, 2011. 3
+     hand pose. In ECCV, 2020. 3                                         [17] Yang Fu and Xiaolong Wang. Category-level 6D object pose
+ [6] Ian M. Bullock, Thomas Feix, and Aaron M. Dollar. The Yale               estimation in the wild: A semi-supervised learning approach and
+     human grasping dataset: Grasp, object, and task data in household        a new dataset. NeurIPS, 2022. 3
+     and machine shop environments. IJRR, 2015. 3                        [18] Guillermo Garcia-Hernando, Shanxin Yuan, Seungryul Baek, and
+ [7] Berk Calli, Arjun Singh, Aaron Walsman, Siddhartha Srinivasa,            Tae-Kyun Kim. First-person hand action benchmark with RGB-D
+     Pieter Abbeel, and Aaron M Dollar. The YCV object and model              videos and 3D hand pose annotations. In CVPR, 2018. 3
+     set: Towards common benchmarks for manipulation research. In        [19] Andreas Geiger, Philip Lenz, and Raquel Urtasun. Are we ready
+     ICAR, 2015. 3                                                            for autonomous driving? The KITTI vision benchmark suite. In
+ [8] Yu-Wei Chao, Wei Yang, Yu Xiang, Pavlo Molchanov, Ankur                  CVPR, 2012. 3
+     Handa, Jonathan Tremblay, Yashraj S. Narang, Karl Van Wyk,          [20] Walter Goodwin, Sagar Vaze, Ioannis Havoutis, and Ingmar Posner.
+     Umar Iqbal, Stan Birchfield, Jan Kautz, and Dieter Fox. DexYCB:          Zero-shot category-level object pose estimation. In ECCV, 2022. 8
+[21] Andrew Guo, Bowen Wen, Jianhe Yuan, Jonathan Tremblay,                          perception dataset with household objects in realistic scenarios.
+     Stephen Tyree, Jeffrey Smith, and Stan Birchfield. HANDAL:                      arXiv preprint arXiv:2212.10428, 2022. 3
+     A dataset of real-world manipulable object categories with pose            [37] Zuzana Kukelova, Jan Heller, and Andrew Fitzgibbon. Efficient
+     annotations, affordances, and reconstructions. In IROS, 2023. 3                 intersection of three quadrics and applications in computer vision.
+[22] Shreyas Hampali, Tomas Hodan, Luan Tran, Lingni Ma, Cem                         In CVPR, 2016. 7
+     Keskin, and Vincent Lepetit. In-hand 3D object scanning from               [38] Taein Kwon, Bugra Tekin, Jan Stuhmer, Federica Bogo, and
+     an RGB sequence. In CVPR, 2023. 5                                               Marc Pollefeys. H2O: A benchmark for egocentric hand-object
+[23] Shreyas Hampali, Mahdi Rad, Markus Oberweger, and Vincent                       interaction recognition. IEEE Transactions on Multimedia, 2020. 3
+     Lepetit. HOnnotate: A method for 3D annotation of hand and                 [39] Yunze Liu, Yun Liu, Che Jiang, Kangbo Lyu, Weikang Wan, Hao
+     object poses. In CVPR, pages 3196–3206, 2020. 3                                 Shen, Boqiang Liang, Zhoujie Fu, He Wang, and Li Yi. HOI4D: A
+[24] Shreyas Hampali, Sayan Deb Sarkar, Mahdi Rad, and Vincent                       4D egocentric dataset for category-level human-object interaction.
+     Lepetit. Keypoint transformer: Solving joint identification in                  In CVPR, 2022. 3
+     challenging hands and object interactions for accurate 3D pose             [40] Wes McDermott. The PBR guide. Allegorithmic, 2018. 2, 4
+     estimation. In CVPR, 2022. 3                                               [41] Meta. Quest 3. https://www.meta.com/quest/quest-
+[25] Shangchen Han, Beibei Liu, Robert Wang, Yuting Ye, Christo-                     3/, 2023. 1, 2, 4, 13
+     pher D. Twigg, and Kenrick Kin. Online optical marker-based
+                                                                                [42] Ben Mildenhall, Pratul P Srinivasan, Matthew Tancik, Jonathan T
+     hand tracking with deep labels. ACM Trans. Graph., 37(4):166:1–
+                                                                                     Barron, Ravi Ramamoorthi, and Ren Ng. NeRF: Representing
+     166:10, July 2018. 13
+                                                                                     scenes as neural radiance fields for view synthesis. ECCV, 2020. 5
+[26] Shangchen Han, Po-chen Wu, Yubo Zhang, Beibei Liu, Linguang
+                                                                                [43] Gyeongsik Moon, Shoou-I Yu, He Wen, Takaaki Shiratori, and
+     Zhang, Zheng Wang, Weiguang Si, Peizhao Zhang, Yujun Cai,
+                                                                                     Kyoung Mu Lee. Interhand2.6M: A dataset and baseline for 3D
+     Tomas Hodan, et al. UmeTrack: Unified multi-view end-to-end
+                                                                                     interacting hand pose estimation from a single RGB image. In
+     hand tracking for VR. In SIGGRAPH Asia 2022, 2022. 3, 4, 5, 6, 13
+                                                                                     ECCV, 2020. 3
+[27] Yana Hasson, Gül Varol, Dimitrios Tzionas, Igor Kalevatykh,
+                                                                                [44] Franziska Mueller, Dushyant Mehta, Oleksandr Sotnychenko,
+     Michael J Black, Ivan Laptev, and Cordelia Schmid. Learning joint
+                                                                                     Srinath Sridhar, Dan Casas, and Christian Theobalt. Real-time
+     reconstruction of hands and manipulated objects. In CVPR, 2019. 3
+                                                                                     hand tracking under occlusion from an egocentric RGB-D sensor.
+[28] Kaiming He, Georgia Gkioxari, Piotr Dollár, and Ross Girshick.
+                                                                                     In ICCV, 2017. 3
+     Mask R-CNN. ICCV, 2017. 7
+                                                                                [45] Hiroshi Murase and Shree K Nayar. Visual learning and
+[29] Tony Heap and David Hogg. Towards 3D hand tracking using
+                                                                                     recognition of 3-D objects from appearance. IJCV, 1995. 3
+     a deformable model. In Proceedings of the Second International
+     Conference on Automatic Face and Gesture Recognition, 1996. 3              [46] Richard A Newcombe, Shahram Izadi, Otmar Hilliges, David
+                                                                                     Molyneaux, David Kim, Andrew J Davison, Pushmeet Kohi, Jamie
+[30] Stefan Hinterstoisser, Vincent Lepetit, Slobodan Ilic, Stefan Holzer,
+                                                                                     Shotton, Steve Hodges, and Andrew Fitzgibbon. KinectFusion:
+     Gary Bradski, Kurt Konolige, and Nassir Navab. Model based
+                                                                                     Real-time dense surface mapping and tracking. ISMAR, 2011. 3
+     training, detection and pose estimation of texture-less 3D objects
+     in heavily cluttered scenes. In ACCV, 2013. 3                              [47] Takehiko Ohkawa, Kun He, Fadime Sener, Tomas Hodan, Luan
+[31] Tomáš Hodaň, Pavel Haluza, Štěpán Obdržálek, Jiřı́ Matas, Mano-        Tran, and Cem Keskin. AssemblyHands: Towards egocentric activ-
+     lis Lourakis, and Xenophon Zabulis. T-LESS: An RGB-D dataset                    ity understanding via 3D hand pose estimation. In CVPR, 2023. 3
+     for 6D pose estimation of texture-less objects. WACV, 2017. 3              [48] Iason Oikonomidis, Guillermo Garcia-Hernando, Angela Yao,
+[32] Tomáš Hodaň, Frank Michel, Eric Brachmann, Wadim Kehl,                       Antonis Argyros, Vincent Lepetit, and Tae-Kyun Kim. HANDS18:
+     Anders Glent Buch, Dirk Kraft, Bertram Drost, Joel Vidal, Stephan               Methods, techniques and applications for hand observation. In
+     Ihrke, Xenophon Zabulis, Caner Sahin, Fabian Manhardt, Federico                 ECCVW, 2018. 1
+     Tombari, Tae-Kyun Kim, Jiřı́ Matas, and Carsten Rother. BOP:              [49] Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy Vo,
+     Benchmark for 6D object pose estimation. ECCV, 2018. 3                          Marc Szafraniec, Vasil Khalidov, Pierre Fernandez, Daniel Haziza,
+[33] Tomáš Hodaň, Martin Sundermeyer, Bertram Drost, Yann Labbé,                 Francisco Massa, Alaaeldin El-Nouby, et al. DINOv2: Learning
+     Eric Brachmann, Frank Michel, Carsten Rother, and Jiřı́ Matas.                 robust visual features without supervision. TMLR, 2024. 2, 5, 8
+     BOP Challenge 2020 on 6D object localization. In ECCV, 2020.               [50] Evin Pınar Örnek, Yann Labbé, Bugra Tekin, Lingni Ma, Cem Ke-
+     3, 4                                                                            skin, Christian Forster, and Tomas Hodan. FoundPose: Unseen ob-
+[34] Tomáš Hodaň, Martin Sundermeyer, Yann Labbé, Van Nguyen                     ject pose estimation with foundation features. ECCV, 2024. 2, 5, 6
+     Nguyen, Gu Wang, Eric Brachmann, Bertram Drost, Vincent                    [51] Chiara Plizzari, Shubham Goel, Toby Perrett, Jacob Chalk,
+     Lepetit, Carsten Rother, and Jiřı́ Matas. BOP challenge 2023 on                Angjoo Kanazawa, and Dima Damen. Spatial cognition from
+     detection, segmentation and pose estimation of seen and unseen                  egocentric video: Out of sight, not out of mind. arXiv preprint
+     rigid objects. CVPRW, 2024. 3, 5                                                arXiv:2404.05072, 2024. 5, 7, 8
+[35] Tomáš Hodaň, Vibhav Vineet, Ran Gal, Emanuel Shalev, Jon                [52] Francesco Ragusa, Rosario Leonardi, Michele Mazzamuto, Claudia
+     Hanzelka, Treb Connell, Pedro Urbina, Sudipta Sinha, and                        Bonanno, Rosario Scavo, Antonino Furnari, and Giovanni Maria
+     Brian Guenter. Photorealistic image synthesis for object instance               Farinella. Enigma-51: Towards a fine-grained understanding of
+     detection. ICIP, 2019. 4                                                        human-object interactions in industrial scenarios. IEEE Winter
+[36] HyunJun Jung, Guangyao Zhai, Shun-Cheng Wu, Patrick                             Conference on Application of Computer Vision (WACV), 2024. 3
+     Ruhkamp, Hannah Schieber, Giulia Rizzoli, Pengyuan Wang,                   [53] Nikhil Raina, Guruprasad Somasundaram, Kang Zheng, Sagar
+     Hongcheng Zhao, Lorenzo Garattoni, Sven Meier, et al. House-                    Miglani, Steve Saarinen, Jeff Meissner, Mark Schwesinger, Luis
+     Cat6D – a large-scale multi-modal category level 6D object                      Pesqueira, Ishita Prasad, Edward Miller, Prince Gupta, Mingfei
+     Yan, Richard Newcombe, Carl Ren, and Omkar M Parkhi.                  [72] Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang
+     EgoBlur: Responsible innovation in Aria, 2023. 12                          Xu, Jiashi Feng, and Hengshuang Zhao. Depth anything v2.
+[54] James M Rehg and Takeo Kanade. Visual tracking of high DoF                 arXiv:2406.09414, 2024. 7, 8
+     articulated structures: an application to human hand tracking. In     [73] Shanxin Yuan, Qi Ye, Guillermo Garcia-Hernando, and Tae-Kyun
+     ECCV, 1994. 3                                                              Kim. The 2017 HANDS in the million challenge on 3D hand pose
+[55] Lawrence G Roberts. Machine perception of three-dimensional                estimation. arXiv preprint arXiv:1707.02237, 2017. 3
+     solids. PhD thesis, Massachusetts Institute of Technology, 1963. 3    [74] Jiawei Zhang, Jianbo Jiao, Mingliang Chen, Liangqiong Qu,
+[56] Javier Romero, Dimitrios Tzionas, and Michael J Black. Embodied            Xiaobin Xu, and Qingxiong Yang. 3D hand pose tracking and es-
+     hands: Modeling and capturing hands and bodies together. TOG,              timation using stereo matching. arXiv preprint arXiv:1610.07214,
+     2017. 4                                                                    2016. 3
+[57] Olga Russakovsky, Jia Deng, Hao Su, Jonathan Krause, Sanjeev          [75] Lingzhi Zhang, Shenghao Zhou, Simon Stent, and Jianbo Shi.
+     Satheesh, Sean Ma, Zhiheng Huang, Andrej Karpathy, Aditya                  Fine-grained egocentric hand-object segmentation: Dataset, model,
+     Khosla, Michael Bernstein, et al. Imagenet large scale visual              and applications. In ECCV, 2022. 3, 7, 14
+     recognition challenge. IJCV, 2015. 3                                  [76] Christian Zimmermann, Duygu Ceylan, Jimei Yang, Bryan
+[58] Daniel Scharstein and Richard Szeliski. A taxonomy and                     Russell, Max Argus, and Thomas Brox. FreiHAND: A dataset
+     evaluation of dense two-frame stereo correspondence algorithms.            for markerless capture of hand pose and shape from single RGB
+     IJCV, 2002. 3                                                              images. In ICCV, 2019. 3
+[59] Johannes L Schonberger and Jan-Michael Frahm. Structure-from-
+     motion revisited. In CVPR, 2016. 5                                    Appendix
+[60] Dandan Shan, Jiaqi Geng, Michelle Shu, and David F Fouhey.
+     Understanding human hands in contact at internet scale. In CVPR,         In this appendix, we provide details about the Aria glasses
+     2020. 3                                                               (Sec. A) and the Quest 3 headset (Sec. B) which were used to
+[61] Srinath Sridhar, Franziska Mueller, Michael Zollhöfer, Dan Casas,    record the HOT3D dataset. We also describe our procedure for
+     Antti Oulasvirta, and Christian Theobalt. Real-time joint tracking    ground-truth annotation (Sec. C), provide additional data statistics
+     of a hand manipulating an object from RGB-D input. In ECCV,           (Sec. D) and quantitative results (Sec. E).
+     2016. 3
+[62] Jiaming Sun, Zihao Wang, Siyu Zhang, Xingyi He, Hongcheng
+     Zhao, Guofeng Zhang, and Xiaowei Zhou. OnePose: One-shot
+                                                                           A. Aria glasses
+     object pose estimation without cad models. In CVPR, 2022. 3, 5           Project Aria [13] is an egocentric recording device in glasses
+[63] Xiao Sun, Yichen Wei, Shuang Liang, Xiaoou Tang, and Jian Sun.        form-factor by Meta, designed as a research tool for egocentric
+     Cascaded hand pose regression. In CVPR, 2015. 3                       machine perception and contextualized AI research, and available
+[64] Martin Sundermeyer, Tomas Hodan, Yann Labbé, Gu Wang, Eric
+                                                                           to researchers across the world via projectaria.com (Fig. 10).
+     Brachmann, Bertram Drost, Carsten Rother, and Jiri Matas. BOP
+     challenge 2022 on detection, segmentation and pose estimation         A.1. Device and sensors
+     of specific rigid objects. CVPRW, 2023. 3
+[65] Danhang Tang, Hyung Jin Chang, Alykhan Tejani, and Tae-Kyun              Project Aria is built to emulate future AR/smart glasses catering
+     Kim. Latent regression forest: Structured estimation of 3D            to machine perception and egocentric AI rather than human
+     articulated hand posture. In CVPR, 2014. 3                            consumption. Aria is designed to be wearable for long periods
+[66] Jonathan Tompson, Murphy Stein, Yann Lecun, and Ken Perlin.           of time without obstructing or impeding the wearer, allowing for
+     Real-time continuous pose recovery of human hands using               natural motion even when performing highly dynamic activities,
+     convolutional networks. ToG, 2014. 3                                  such as playing soccer or dancing. Its total weight is 75g (a single
+[67] Dimitrios Tzionas, Luca Ballan, Abhilash Srikantha, Pablo Aponte,     GoPro camera has over 150g) and fits just like a pair of glasses.
+     Marc Pollefeys, and Juergen Gall. Capturing hands in action using
+                                                                              Further, the device integrates a rich sensor suite that is tightly
+     discriminative salient points and physics simulation. IJCV, 2016. 3
+                                                                           calibrated and time-synchronized, capturing a broad range of
+[68] Dorin Ungureanu, Federica Bogo, Silvano Galliani, Pooja Sama,
+     Xin Duan, Casey Meekhof, Jan Stühmer, Thomas J Cashman,              modalities. For HOT3D, recording profile 15 is used, which uses
+     Bugra Tekin, Johannes L Schönberger, et al. Hololens 2 research      the following sensor configuration (all streams come with meta-
+     mode as a tool for computer vision research. arXiv, 2020. 2           data such as precise timestamps and per-frame exposure times):
+[69] Jikai Wang, Qifan Zhang, Yu-Wei Chao, Bowen Wen, Xiaohu Guo,          • One rolling-shutter RGB camera recording at 30 fps and
+     and Yu Xiang. Ho-cap: A capture system and dataset for 3d recon-        1408×1408 px. The camera is fitted with an F-Theta fisheye
+     struction and pose tracking of hand-object interaction, 2024. 3, 4
+                                                                             lens with a field of view (FOV) of 110◦.
+[70] Pengyuan Wang, HyunJun Jung, Yitong Li, Siyuan Shen,
+                                                                           • Two global-shutter monochrome cameras recording at 30 fps
+     Rahul Parthasarathy Srikanth, Lorenzo Garattoni, Sven Meier, Nas-
+     sir Navab, and Benjamin Busam. Phocal: A multi-modal dataset            and 640×480 px. These cameras provide additional peripheral
+     for category-level object pose estimation with photometrically          vision and are fitted with F-Theta fisheye lenses with 150◦ FOV.
+     challenging objects. In CVPR, 2022. 3                                 • Two monochrome eye-tracking cameras recording at 10 fps
+[71] Yu Xiang, Tanner Schmidt, Venkatraman Narayanan, and Dieter             and 320×240 px resolution.
+     Fox. PoseCNN: A convolutional neural network for 6D object            • Two IMUs (800 Hz and 1000 Hz respectively), a barometer
+     pose estimation in cluttered scenes. RSS, 2018. 3                       (50 fps) and a magnetometer (10 fps).
+               Figure 10. Project Aria research glasses.
+
+
+
+
+                                                                        Figure 12. Aria MPS output. Shown is output for three recordings
+                                                                        in a living room, office and kitchen scenario respectively (left to right).
+Figure 11. Sensor streams recorded by the Project Aria device. Top:     Top: RGB view and gaze (green dot). Middle: Point cloud and estimated
+RGB camera, left and right monochrome and eye cameras. Bottom:          egocentric camera trajectory for the full recording. Bottom: 3D view
+10-second extracts from microphones, accelerometer, gyroscope,          of a specific point in time, showing the RGB camera frustum (blue),
+magnetometer and barometer respectively.                                gaze vector (green) and trajectory from the previous second (red).
+
+
+
+• GNSS and WiFi scanning was disabled for HOT3D.                        user is looking in, but also the depth their eyes are focused on.
+• Audio recording was disabled for HOT3D for privacy reasons.           We use an optional eye gaze calibration procedure, where the
+                                                                        mobile companion app directs the wearer to gaze at a pattern
+A.2. Machine Perception Services (MPS)                                  on the phone screen while performing specific head movements.
+   Project Aria’s machine perception service (MPS) provides             This information was then used to generate a more accurate eye
+software building blocks that simplify leveraging the different         gaze direction, personalized to the particular wearer.
+modalities recorded. These functionalities are likely to be available   Point clouds. A 3D point cloud of static scene elements is triangu-
+as real-time, on-device capabilities in future AR- or smart-glasses.    lated from the moving Aria device, using photometric stereo over
+We use the following core functionalities currently offered by          consecutive frames or left/right SLAM camera. Points are added
+Project Aria, and include their raw output as part of the dataset.      causally over time, and will include points on any object that
+See [13] and the technical documentation3 for more details.             is observed while static for several seconds. The output contains
+Calibration. All sensors are intrinsically and extrinsically cal-       both the 3D point clouds as well as the raw 2D observations of
+ibrated, and tiny deformations due to temperature changes or            every point in the camera images it was triangulated from.
+stress applied to the glasses frame are further corrected by
+time-varying online calibration from MPS.                               A.3. Processing summary
+
+Aria 6 DoF localization. Every recording is localized precisely            All Aria recordings are anonymized in a very first step, using
+and robustly in a common, metric, gravity-aligned coordinate            the public EgoBlur [53] model and following Project Aria’s
+frame, using a state-of-the-art VIO and SLAM algorithm. This            responsible innovation principles.
+provides millimeter-accurate 6 DoF poses for every captured                Then, the MPS pipeline is invoked for each full Aria recording,
+frame and high-frequency (1 kHz) motion in-between frames.              which are typically about 2 minutes long and include many
+                                                                        instances of hand-object interactions with different objects. Next,
+Eye gaze. The gaze direction of the user is estimated as two            we 7DoF-align the MPS output with the OptiTrack coordinate
+outward-facing rays anchored approximately at the wearer’s eyes,        frame (Sec. C). In total, we have processed 199 Aria recordings
+allowing to approximately estimate not only the direction the           with a total length of 391 minutes.
+   3 https://facebookresearch.github.io/projectaria tools/docs/intro
+A.4. Tools and ecosystem
+  Documentation and open-source tooling for Aria recordings
+and MPS output is available on GitHub4 and includes Python and
+C++ tools to convert, load, and visualize data, as well as sample
+code for common computer vision tasks.
+
+B. Quest 3 headset
+   Quest 3 [41], shown in Fig. 13, is the latest production headset
+from Meta for virtual- and mixed-reality experiences. For the
+HOT3D data collection we used a developer version of the Quest           Figure 13. Meta Quest 3 headset for virtual and mixed reality.
+3 headset. This version has four global-shutter monochrome cam-
+eras with fisheye lenses, 1280x1024 px image resolution, 18 PPD
+(Pixels Per Degree), and records at 30 fps. Two of the cameras are
+on the front side of the headset, roughly aligned with eyes, and
+two on the sides. HOT3D only includes images from the two front
+cameras as those capture the relevant scene part (the two side cam-
+eras are useful for applications like SLAM). Example images are
+in Fig. 14. Data from other sensors present in the consumer ver-
+sion of Quest 3, including a gyroscope and an accelerometer, were      Figure 14. Sample images from Quest 3. Shown are synchronized im-
+not recorded. The intrinsic and extrinsic parameters of the headset    ages from the two front Quest 3 cameras used for the HOT3D collection.
+cameras were calibrated with a ChArUco board. Both the headset
+and the board were attached a set of optical markers and tracked
+by the motion-capture system described in Sec. C, which allowed
+to estimate camera-to-headset transformations. At recording time,
+the headset pose was still tracked by the motion-capture system
+and used to calculate per-frame camera-to-world transformations.
+
+C. Marker-based motion capture
+   The poses of hands and objects were tracked using optical
+markers attached on their surface. For both hands and objects we
+used 3 mm markers with an adhesive layer at their bottom. Such
+markers are small enough not to influence hand-object interactions.    Figure 15. Object orientation statistics. Top: 3D object models in their
+Each hand was attached 19 markers and each object around 10.           canonical poses. Bottom: Distribution of azimuth and elevation angles
+The marker locations were then semi-automatically registered to        under which the objects are observed across the dataset. The vertical
+3D models of hands and objects obtained by custom 3D scanners.         axis is the azimuth angle [0◦ , 360◦ ] (angle along the green axis), and
+   At recording time, the optical markers were tracked by multiple     the horizontal axis is the elevation angle [−90◦ , 90◦ ] (angle w.r.t. the
+infrared OptiTrack cameras attached on a rig shown in Fig. 5           plane defined by the red and blue axes).
+of the main paper. The intrinsic and extrinsic parameters of the
+infrared cameras were calibrated before every capturing session.
+Hand poses were calculated by fitting the participant’s UmeTrack       which may be useful as prior information at inference (we see
+hand model [26] to the tracked optical markers, as in [25]. Object     that the bowl tends to be seen upright, the birdhouse from the
+poses were estimated by aligning the tracked markers to their          front and upright, etc.).
+registered 3D locations in the model coordinate frame. To achieve
+reliable tracking, it was important to ensure that the marker          E. Additional quantitative results
+constellation on each object is sufficiently distinct. Data frames        The results of 2D segmentation and 3D lifting of in-hand
+from different sources were synchronized with SMPTE timecode.          objects presented in Tab. 4 and 5 were obtained by evaluating
+                                                                       methods on clips from both training and test splits. To allow
+D. Object orientation statistics                                       the community to compare their results against our results
+  When recording, we asked subjects to naturally interact              on these two tasks, in Tab. 6 and 7 we additionally provide
+with the objects. Consequently, orientation distributions of the       results obtained on clips from the training split for which the
+observed objects (Fig. 15) reveal clear object-specific pose biases,   ground-truth annotations are publicly available. Evaluating on
+                                                                       the training split is possible as both of these tasks are training-free
+   4 https://github.com/facebookresearch/projectaria tools             and therefore do not require any training split.
+                                                               Object in hand (mIoU ↑) for training + test / training / test split
+    Method         Test dataset                Either                          Left                          Right                         Both
+ EgoHOS [75]         EgoHOS                       –                            62.2                           44.4                         52.8
+ EgoHOS [75]      HOT3D-Aria              42.6 / 43.5 / 40.1            21.0 / 21.0 / 21.3             26.3 / 25.8 / 28.2            32.5 / 33.0 / 30.5
+   MRCNN          HOT3D-Aria              47.1 / 48.1 / 43.7                    –                              –                             –
+ MRCNN-DA         HOT3D-Aria              55.2 / 56.3 / 51.6                    –                              –                             –
+ EgoHOS [75] HOT3D-Quest3                 33.1 / 33.8 / 31.4            13.5 / 12.9 / 15.0             14.4 / 13.9 / 15.6            24.8 / 25.6 / 22.9
+   MRCNN     HOT3D-Quest3                 37.8 / 38.2 / 36.9                    –                              –                             –
+ MRCNN-DA HOT3D-Quest3                    54.7 / 54.7 / 54.8                    –                              –                             –
+
+Table 6. 2D segmentation of in-hand objects. Each cell shows the mIoU score achieved on the training + test, training, and test split, respectively.
+
+
+
+                                                                         Recall [%] ↑ for training + test / training / test split
+   Method         Test dataset     Views                5 cm                       10 cm                        20 cm                      30 cm
+ HandProxy       HOT3D-Aria           –           0.5 / 0.5 / 0.6            13.5 / 11.6 / 20.2           90.6 / 89.9 / 93.3         98.4 / 98.0 / 99.3
+ Using ground-truth 2D segmentation masks:
+ MonoDepth HOT3D-Aria                 1         14.3 / 13.4 / 17.5           30.2 / 28.8 / 34.8           53.6 / 51.7 / 60.4         69.9 / 68.2 / 76.0
+ StereoMatch HOT3D-Aria               3         64.4 / 65.0 / 62.6           86.2 / 86.3 / 86.0           95.5 / 95.1 / 96.8         96.9 / 96.6 / 98.3
+ StereoMatch HOT3D-Quest3             2         76.4 / 78.0 / 72.8           96.8 / 96.9 / 96.5           99.1 / 99.2 / 99.1         99.2 / 99.2 / 99.1
+ Using 2D segmentation masks predicted by MRCNN-DA:
+ MonoDepth HOT3D-Aria                 1         11.1 / 10.6 / 12.7           23.3 / 22.4 / 26.5           43.7 / 42.6 / 47.5         58.2 / 57.5 / 60.8
+ StereoMatch HOT3D-Aria               3         42.6 / 43.9 / 38.4           56.4/ 57.6 / 52.2            63.6 / 64.9 / 59.1         66.0 / 67.4 / 61.2
+ StereoMatch HOT3D-Quest3             2         59.1 / 60.1 / 56.9           75.3 / 75.6 / 74.6           80.4 / 80.6 / 79.9         81.3 / 81.6 / 80.7
+
+    Table 7. 3D lifting of in-hand objects. Each cell shows the recall rate achieved on the training + test, training, and test split, respectively.
+

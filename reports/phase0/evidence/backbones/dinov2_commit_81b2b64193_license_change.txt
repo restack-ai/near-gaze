@@ -1,0 +1,758 @@
+Update license everywhere (#182)
+
+Update code and models license from CC-BY-NC to Apache 2.0 in headers and other files.
+LICENSE
+@@ -1,400 +1,203 @@
+ 
+-Attribution-NonCommercial 4.0 International
+-
+-=======================================================================
+-
+-Creative Commons Corporation ("Creative Commons") is not a law firm and
+-does not provide legal services or legal advice. Distribution of
+-Creative Commons public licenses does not create a lawyer-client or
+-other relationship. Creative Commons makes its licenses and related
+-information available on an "as-is" basis. Creative Commons gives no
+-warranties regarding its licenses, any material licensed under their
+-terms and conditions, or any related information. Creative Commons
+-disclaims all liability for damages resulting from their use to the
+-fullest extent possible.
+-
+-Using Creative Commons Public Licenses
+-
+-Creative Commons public licenses provide a standard set of terms and
+-conditions that creators and other rights holders may use to share
+-original works of authorship and other material subject to copyright
+-and certain other rights specified in the public license below. The
+-following considerations are for informational purposes only, are not
+-exhaustive, and do not form part of our licenses.
+-
+-     Considerations for licensors: Our public licenses are
+-     intended for use by those authorized to give the public
+-     permission to use material in ways otherwise restricted by
+-     copyright and certain other rights. Our licenses are
+-     irrevocable. Licensors should read and understand the terms
+-     and condition
+MODEL_CARD.md
+@@ -25,7 +25,7 @@ If this condition is not verified, the model will crop to the closest smaller mu
+ 
+ - **Developed by:** Meta AI
+ - **Model type:** Vision Transformer
+-- **License:** CC-BY-NC
++- **License:** Apache License 2.0
+ 
+ - **Repository:** https://github.com/facebookresearch/dinov2
+ - **Paper:** https://arxiv.org/abs/2304.07193
+README.md
+@@ -257,7 +257,7 @@ python dinov2/run/eval/linear.py \
+ 
+ ## License
+ 
+-DINOv2 code and model weights are released under the CC-BY-NC 4.0 license. See [LICENSE](LICENSE) for additional details.
++DINOv2 code and model weights are released under the Apache License 2.0. See [LICENSE](LICENSE) for additional details.
+ 
+ ## Contributing
+ 
+dinov2/__init__.py
+@@ -1,7 +1,6 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ __version__ = "0.0.1"
+dinov2/configs/__init__.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import pathlib
+ 
+dinov2/data/__init__.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from .adapters import DatasetWithEnumeratedTargets
+ from .loaders import make_data_loader, make_dataset, SamplerType
+dinov2/data/adapters.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from typing import Any, Tuple
+ 
+dinov2/data/augmentations.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import logging
+ 
+dinov2/data/collate.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import torch
+ import random
+dinov2/data/datasets/__init__.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from .image_net import ImageNet
+ from .image_net_22k import ImageNet22k
+dinov2/data/datasets/decoders.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from io import BytesIO
+ from typing import Any
+dinov2/data/datasets/extended.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from typing import Any, Tuple
+ 
+dinov2/data/datasets/image_net.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import csv
+ from enum import Enum
+dinov2/data/datasets/image_net_22k.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from dataclasses import dataclass
+ from enum import Enum
+dinov2/data/loaders.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import logging
+ from enum import Enum
+dinov2/data/masking.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import random
+ import math
+dinov2/data/samplers.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import itertools
+ from typing import Any, Optional
+dinov2/data/transforms.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from typing import Sequence
+ 
+dinov2/distributed/__init__.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import os
+ import random
+dinov2/eval/__init__.py
+@@ -1,5 +1,4 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+dinov2/eval/knn.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import argparse
+ from functools import partial
+dinov2/eval/linear.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import argparse
+ from functools import partial
+dinov2/eval/log_regression.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import argparse
+ import gc
+dinov2/eval/metrics.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from enum import Enum
+ import logging
+dinov2/eval/setup.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import argparse
+ from typing import Any, List, Optional, Tuple
+dinov2/eval/utils.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import logging
+ from typing import Dict, Optional
+dinov2/fsdp/__init__.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import os
+ from typing import Any
+dinov2/layers/__init__.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from .dino_head import DINOHead
+ from .mlp import Mlp
+dinov2/layers/attention.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ # References:
+ #   https://github.com/facebookresearch/dino/blob/master/vision_transformer.py
+dinov2/layers/block.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ # References:
+ #   https://github.com/facebookresearch/dino/blob/master/vision_transformer.py
+dinov2/layers/dino_head.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import torch
+ import torch.nn as nn
+dinov2/layers/drop_path.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ # References:
+ #   https://github.com/facebookresearch/dino/blob/master/vision_transformer.py
+dinov2/layers/layer_scale.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ # Modified from: https://github.com/huggingface/pytorch-image-models/blob/main/timm/models/vision_transformer.py#L103-L110
+ 
+dinov2/layers/mlp.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ # References:
+ #   https://github.com/facebookresearch/dino/blob/master/vision_transformer.py
+dinov2/layers/patch_embed.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ # References:
+ #   https://github.com/facebookresearch/dino/blob/master/vision_transformer.py
+dinov2/layers/swiglu_ffn.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import os
+ from typing import Callable, Optional
+dinov2/logging/__init__.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import functools
+ import logging
+dinov2/logging/helpers.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from collections import defaultdict, deque
+ import datetime
+dinov2/loss/__init__.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from .dino_clstoken_loss import DINOLoss
+ from .ibot_patch_loss import iBOTPatchLoss
+dinov2/loss/dino_clstoken_loss.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import torch
+ import torch.distributed as dist
+dinov2/loss/ibot_patch_loss.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import torch
+ import torch.distributed as dist
+dinov2/loss/koleo_loss.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import logging
+ 
+dinov2/models/__init__.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import logging
+ 
+dinov2/models/vision_transformer.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ # References:
+ #   https://github.com/facebookresearch/dino/blob/main/vision_transformer.py
+dinov2/run/__init__.py
+@@ -1,5 +1,4 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+dinov2/run/eval/knn.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import logging
+ import os
+dinov2/run/eval/linear.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import logging
+ import os
+dinov2/run/eval/log_regression.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import logging
+ import os
+dinov2/run/submit.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import argparse
+ import logging
+dinov2/run/train/train.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import logging
+ import os
+dinov2/train/__init__.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from .train import get_args_parser, main
+ from .ssl_meta_arch import SSLMetaArch
+dinov2/train/ssl_meta_arch.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from functools import partial
+ import logging
+dinov2/train/train.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import argparse
+ import logging
+dinov2/utils/__init__.py
+@@ -1,5 +1,4 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+dinov2/utils/cluster.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from enum import Enum
+ import os
+dinov2/utils/config.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import math
+ import logging
+dinov2/utils/dtype.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ 
+ from typing import Dict, Union
+dinov2/utils/param_groups.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from collections import defaultdict
+ import logging
+dinov2/utils/utils.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import logging
+ import os
+hubconf.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ import torch
+ import torch.nn as nn
+setup.py
+@@ -1,8 +1,7 @@
+ # Copyright (c) Meta Platforms, Inc. and affiliates.
+-# All rights reserved.
+ #
+-# This source code is licensed under the license found in the
+-# LICENSE file in the root directory of this source tree.
++# This source code is licensed under the Apache License, Version 2.0
++# found in the LICENSE file in the root directory of this source tree.
+ 
+ from pathlib import Path
+ import re
+@@ -72,14 +71,14 @@ def get_package_version() -> str:
+         "dev": dev_requirements,
+     },
+     install_package_data=True,
+-    license="CC-BY-NC",
++    license="Apache",
+     license_files=("LICENSE",),
+     classifiers=[
+         # Trove classifiers: https://github.com/pypa/trove-classifiers/blob/main/src/trove_classifiers/__init__.py
+         "Development Status :: 3 - Alpha",
+         "Intended Audience :: Developers",
+         "Intended Audience :: Science/Research",
+-        "License :: Other/Proprietary License",
++        "License :: OSI Approved :: Apache Software License",
+         "Programming Language :: Python :: 3.9",
+         "Topic :: Scientific/Engineering :: Artificial Intelligence",
+         "Topic :: Software Development :: Libraries :: Python Modules",

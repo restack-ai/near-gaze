@@ -1,0 +1,59 @@
+# Metadata pickles from the RIT-Eyes release, folder 1 of each set. Loaded 2026-12-02 with a restricted unpickler that only allows numpy array reconstruction (no code runs).
+# Each value is a per-frame list. Printed: shape, per-column min, per-column max.
+
+## s-nvgaze/s-nvgaze/1/1-snvgaze.p
+camera_3d_center: shape=(2200, 3) min=[-0.49990571 -5.72243272 -0.49981721] max=[ 0.49956375 -4.72422586  0.49958222]
+camera_distance: shape=(2200,) min=3.5126172173672914 max=4.547177773075511
+iris_loc: shape=(2200, 3) min=[-0.49465606 -1.00292361 -0.49998313] max=[ 0.49823508 -0.86891675  0.49831298]
+eye_loc: shape=(2200, 3) min=[0. 0. 0.] max=[0. 0. 0.]
+gaze_angle_az: shape=(2200,) min=-29.600001051368015 max=29.79999923554974
+gaze_angle_el: shape=(2200,) min=-29.899995709476897 max=29.789997334126674
+ortho_scale: shape=(2200,) min=3.500635862350464 max=4.498842716217041
+cam_az: shape=(2200,) min=0.0 max=0.0
+cam_el: shape=(2200,) min=90.0 max=90.0
+glasses: shape=(2200,) min=0.0 max=1.0
+pupil: shape=(2200,) min=0.10707106085708692 max=0.8990174733756139
+eye_lid: shape=(2200,) min=0.0 max=1.0
+iris_rot: shape=(2200, 3) min=[-1.57079637  0.          0.0033952 ] max=[-1.57079637  0.          6.28142118]
+left_corner: shape=(2000, 3) min=[ 1.13747978 -0.36298901 -0.11673786] max=[ 1.13747978 -0.36298901 -0.11673786]
+right_corner: shape=(2000, 3) min=[-0.78089184 -0.9031707  -0.17035934] max=[-0.78089184 -0.9031707  -0.17035934]
+sclera: shape=(2200, 3) min=[0.         0.         0.00700521] max=[0.         0.         6.28306961]
+
+## s-openeds/s-openeds/1/1-sopeneds.p
+camera_3d_center: shape=(2200, 3) min=[-0.49992478 -5.6551568  -1.61369377] max=[ 0.49966496 -4.67057609 -0.45674086]
+camera_distance: shape=(2200,) min=3.4972883404940474 max=4.731396354576484
+iris_loc: shape=(2200, 3) min=[-0.49465606 -1.00292361 -0.49998313] max=[ 0.49823508 -0.84395605  0.49831298]
+eye_loc: shape=(2200, 3) min=[0. 0. 0.] max=[0. 0. 0.]
+gaze_angle_az: shape=(2200,) min=-29.699998435911585 max=29.79999923554974
+gaze_angle_el: shape=(2200,) min=-29.899995709476897 max=29.789997334126674
+ortho_scale: shape=(2200,) min=3.5001614093780518 max=4.4999308586120605
+cam_az: shape=(2200,) min=0.0 max=0.0
+cam_el: shape=(2200,) min=100.0 max=100.0
+glasses: shape=(2200,) min=0.0 max=1.0
+pupil: shape=(2200,) min=0.10707106085708692 max=0.8986091589634996
+eye_lid: shape=(2200,) min=0.0 max=1.0
+iris_rot: shape=(2200, 3) min=[-1.57079637  0.          0.0033952 ] max=[1.57079637 0.         6.28142118]
+left_corner: shape=(2200, 3) min=[ 1.13747978 -0.36298901 -0.11673786] max=[ 1.13747978 -0.36298901 -0.11673786]
+right_corner: shape=(2200, 3) min=[-0.78089184 -0.9031707  -0.17035934] max=[-0.78089184 -0.9031707  -0.17035934]
+sclera: shape=(2200, 3) min=[0.         0.         0.00187397] max=[0.         0.         6.28306961]
+
+## s-general/s-general/1/1-general.p
+camera_3d_center: shape=(2000, 3) min=[-1.42365491 -5.66441679 -2.79887009] max=[ 3.76937604 -2.22673869  1.49802268]
+camera_distance: shape=(2000,) min=2.50089870765412 max=4.499802528294694
+iris_loc: shape=(2000, 3) min=[-0.49465606 -1.00292361 -0.49998313] max=[ 0.49823508 -0.86891675  0.49831298]
+eye_loc: shape=(2000, 3) min=[0. 0. 0.] max=[0. 0. 0.]
+gaze_angle_az: shape=(2000,) min=-29.600001051368015 max=29.79999923554974
+gaze_angle_el: shape=(2000,) min=-29.899995709476897 max=29.789997334126674
+ortho_scale: shape=(2000,) min=2.500898838043213 max=4.499802589416504
+cam_az: shape=(2000,) min=158.61049884170205 max=240.8892375521496
+cam_el: shape=(2000,) min=-21.15916184461145 max=41.16844864371932
+glasses: shape=(2000,) min=0.0 max=1.0
+pupil: shape=(2000,) min=0.10069066286087036 max=0.8997818231582642
+eye_lid: shape=(2000,) min=0.0 max=0.2926497459411621
+iris_rot: shape=(2000, 3) min=[-1.57079637  0.          0.0033952 ] max=[-1.57079637  0.          6.28142118]
+left_corner: shape=(2000, 3) min=[ 1.13747978 -0.36298901 -0.11673786] max=[ 1.13747978 -0.36298901 -0.11673786]
+right_corner: shape=(2000, 3) min=[-0.78089184 -0.9031707  -0.17035934] max=[-0.78089184 -0.9031707  -0.17035934]
+sclera: shape=(2000, 3) min=[0.         0.         0.01358032] max=[0.         0.         6.28306961]
+
+## s-natural/1/1-natural.p
+byte-identical to s-general/1/1-general.p

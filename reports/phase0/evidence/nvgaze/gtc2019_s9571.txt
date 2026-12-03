@@ -1,0 +1,1087 @@
+NVGAZE: ANATOMY-AWARE AUGMENTATION FOR
+LOW-LATENCY, NEAR-EYE GAZE ESTIMATION
+Michael Stengel, Alexander Majercik
+
+Part I (Michael) 25 min
+•
+
+Eye tracking for near-eye displays
+
+•
+
+Synthetic dataset generation
+
+•
+
+Network training and results
+
+AGENDA
+Part II (Alexander) 15 min
+• Fast Network Inference using cuDNN
+• Deep Learning Best Practice
+
+2
+
+NVGAZE TEAM
+
+Michael Stengel
+
+Joohwan Kim
+
+Alexander Majercik
+
+Shalini De Mello
+
+New Experiences Group
+
+New Experiences Group
+
+New Experiences Group
+
+Perception & Learning
+
+Morgan McGuire
+
+Samuli Laine
+
+David Luebke
+
+New Experiences Group
+
+New Experiences Group
+
+VP of Graphics Research
+3
+
+EYE TRACKING FOR
+NEAR-EYE DISPLAYS
+Michael Stengel
+4
+
+EYE TRACKING IN VR/AR
+[Sun et al.]
+
+[Padmanaban et al.]
+
+Computational Displays
+[eyegaze.com]
+
+Gaze Interaction
+
+Periphery [Patney et al.]
+
+[Eisko.com]
+
+Avatars
+[arpost.co]
+
+User State Evaluation
+
+Perception
+[Sitzmann et al.]
+
+Attention Studies
+
+Foveated Rendering
+Dynamic Streaming
+[Vedamurthy et al.]
+
+Health Care
+5
+
+SUBTLE GAZE GUIDANCE
+Enlarging virtual spaces through redirected walking
+
+[Sun et al., Siggraph‘18]
+
+6
+
+FOVEATED RENDERING
+Accelerating Real-time Computer Graphics
+
+7
+
+Enhancing Depth Perception
+ACCOMMODATION SIMULATION
+
+8
+
+GAZE-AS-INPUT
+
+9
+
+LABELED
+REALITY
+
+10
+
+EYE TRACKING IN VR/AR
+WORKING PRINCIPLE
+•
+
+How do video-based eye tracking systems work?
+
+Lens
+
+(x,y)
+Eye
+
+Display
+
+Camera
+Face
+Eye capture
+
+Pupil localization
+
+Domain mapping
+using calibration
+parameters
+
+3d gaze vector or
+2d point of regard
+11
+
+ON-AXIS VS OFF-AXIS GAZE TRACKING
+
+Camera view off-axis
+
+Camera view on-axis
+12
+
+ON-AXIS GAZE TRACKING
+Eye tracking prototype for Virtual Reality headsets
+
+Components for on-axis eye tracking integration
+Eye tracking cameras, dichroic mirrors,
+infrared illumination, VR glasses frame
+Modded GearVR with integrated gaze tracking
+13
+
+ON-AXIS GAZE TRACKING
+Eye tracking prototype for VR headsets
+
+14
+
+ON-AXIS EYE TRACKING CAMERA VIEW
+
+15
+
+OFF-AXIS GAZE TRACKING
+Eye tracking prototype for VR headsets
+Camera
+Eye
+Lens
+
+Display
+
+16
+
+OFF-AXIS GAZE TRACKING
+Eye tracking prototype for VR headsets
+
+17
+
+EYE TRACKING IN VR/AR
+CHALLENGES FOR MOBILE VIDEO-BASED EYE TRACKERS
+•
+
+Changing illumination conditions (over-exposure and hard shadows)
+
+•
+
+Occlusions from eyes lashes, skin, blink, glasses frame
+
+•
+
+Varying eye appearance : flesh, mascara and other make-up
+
+•
+
+Reflections
+
+•
+
+Camera view and noise (blur, defocus, motion)
+
+•
+
+drifting calibration (single-camera case) due to HMD or glasses motion
+
+•
+
+End-to-end latency → Reaching low latency AND high robustness is hard !
+
+•
+
+Capturing training data is expensive
+18
+
+PROJECT GOALS
+•
+
+Deep learning based gaze estimation
+
+•
+
+Higher robustness than previous methods
+
+•
+
+Target accuracy is < 2 degrees of angular error (over full field of view!)
+
+•
+
+Fast inference ranging in a few milliseconds even on mobile GPU
+
+•
+
+Compatibility to any captured input (on-axis, off-axis, near-eye, remote, etc.,
+dark pupil tracking only, glint-free tracking)
+
+•
+
+Explore usage of synthetic data
+
+•
+
+Can we learn increase calibration robustness ?
+
+19
+
+RELATED RESEARCH
+•
+
+•
+
+PupilNet [Fuhl et al., 2017]
+•
+
+2-pass CNN-based method running in 8 ms (CPU) performing pupil
+localization task
+
+•
+
+1st pass on low res image (96x72 pixels)
+
+•
+
+2nd pass on full-res image (VGA resolution)
+
+•
+
+trained on 135k manually labeled real images
+
+•
+
+Higher robustness than previous ‘hand-crafted’ pupil detectors
+
+Domain Randomization [Tremblay et al., Nvidia, 2018]
+•
+
+Image and label generator for automotive setting
+
+•
+
+Randomized objects force network to learn essential structure of
+cars independent of view and lighting condition
+20
+
+NVGAZE
+SYNTHETIC EYES DATASET
+21
+
+GENERATING TRAINING DATA
+1: Eye Model
+We adopted the eye model from Wood et al. 2015 * and modified it to more
+accurately represent human eyes.
+
+5 deg
+Optical
+Axis
+
+* Wood, E., Baltrušaitis, T., Zhang, X., Sugano, Y., Robinson, P., & Bulling, A.
+“Rendering of eyes for eye-shape registration and gaze estimation”, ICCV 2015.
+22
+
+GENERATING TRAINING DATA
+2: Pupil Center Shift
+
+Pupil center is off from iris center,
+and it moves as pupil changes in size.
+Average displacements:
+8mm pupil: 0.1 mm nasal and 0.07 mm up
+6mm pupil: 0.15 mm nasal and 0.08 mm up
+4mm pupil: 0.2 mm nasal and 0.09 mm up
+This is known to cause gaze tracking error of
+up to 5 deg in pupil-glint tracking methods.
+
+23
+
+GENERATING TRAINING DATA
+2: Scanned faces
+
+24
+
+GENERATING TRAINING DATA
+2: Combining Eye and Head Models
+
+•
+•
+
+10 scanned faces with photorealistic eye, adopted the eye model from Wood et al. 2015
+physical material properties for cornea, sclera and skin under infrared lighting conditions
+25
+
+GENERATING TRAINING DATA
+2: Synthetic Model
+
+26
+
+GENERATING TRAINING DATA
+3: Dataset
+
+•
+•
+
+4M Synthetic HD eye images for animated eye (400K images per subject) are generated using
+Blender on Multi-GPU cluster.
+Render engine used is Cycles as physically accurate path tracer.
+
+27
+
+GENERATING TRAINING DATA
+3: Dataset
+
+28
+
+ANATOMY-AWARE AUGMENTATION
+
+29
+
+GENERATING TRAINING DATA
+4: Region Labels
+Skin
+Glint
+
+Pupil
+
+Iris
+Sclera
+
+Sclera occluded
+by skin
+
+•
+•
+•
+
+Region maps are generated out of images with self-illuminating material.
+Refractive effect of air-cornea layer is accounted for.
+Synthetic ground truth is available even if regions are occluded by skin (during blink).
+30
+
+ANATOMY-AWARE AUGMENTATION
+Original Synthetic Image
+
+Augmented Synthetic Image
+Region-wise
+• Contrast scaling
+• Blur
+• Intensity offset
+Global
+• Contrast scaling
+• Gaussian noise
+
+Samples of real images for comparison
+
+31
+
+NVGAZE NETWORK
+32
+
+NVGAZE INFERENCE OVERVIEW
+Input Image
+
+Convolutional Net work
+
+Gaze Vector
+
+IR Camera
+
+33
+
+NETWORK ARCHITECTURE
+Camera image
+640x480
+
+Fully
+Connected
+Layer
+54
+36
+
+81
+
+122
+
+(x, y)
+
+FC
+
+Conv6
+
+Conv5
+
+Conv4
+
+Conv3
+
+24
+16
+
+Conv2
+
+Conv1
+
+Fully convolutional network
+In reference design, each layer has …
+Stride of 2
+No padding
+3x3 Conv. kernel
+
+Layer
+
+Resolution
+
+Num. Channels
+
+Input
+
+255 x 191
+
+1
+
+Conv1
+
+127 x 95
+
+16
+
+Conv2
+
+63 x 47
+
+24
+
+Conv3
+
+31 x 23
+
+36
+
+Conv4
+
+15 x 11
+
+54
+
+Conv5
+
+7x5
+
+81
+
+Conv6
+
+3x2
+
+122
+
+34
+
+NETWORK COMPLEXITY ANALYSIS
+
+35
+
+TRAINING AND VALIDATION
+Loss function
+
+• Trained on a 10 synthetic subjects + 3 real subjects. No fine-tuning.
+• Ramp-up and ramp-down for 50 epochs at the beginning and end.
+• Adam optimizer with MSE loss
+36
+
+NEURAL NETWORK PERFORMANCE
+Gaze Estimation
+
+Accuracy / Near Eye Display
+2.1 degrees of error in average across real subjects
+Error is almost evenly distributed across the entire tested visual field
+1.7 degrees best-case accuracy when trained for single subject
+Accuracy / Remote Gaze Tracking
+8.4 degrees average accuracy for remote gaze tracking (same accuracy as state of the
+art by Park et al., 2018) but 100x faster
+Latency for gaze estimation
+<1 milliseconds for inference and data transfer between CPU and GPU space
+cuDNN implementation running on TitanV or Jetson TX2
+bottleneck is camera transfer @ 120 Hz
+37
+
+PUPIL LOCALIZATION
+
+38
+
+NEURAL NETWORK PERFORMANCE
+Pupil Location Estimation
+
+39
+
+40
+
+NEURAL NETWORK PERFORMANCE
+Pupil Location Estimation
+
+Our network is more accurate, more robust
+and requires less memory than others.
+41
+
+OPTIMIZING FOR
+FAST INFERENCE
+Alexander Majercik
+42
+
+PROJECT GOALS
+•
+
+Deep learning based gaze estimation
+
+•
+
+Higher robustness than previous methods
+
+•
+
+Target accuracy is <2 degrees of angular error
+
+•
+
+Fast inference ranging in a few milliseconds even on mobile GPU
+
+•
+
+Compatibility to any captured input (on-axis, off-axis, near-eye, remote, etc.,
+dark pupil tracking only, glint-free tracking)
+
+•
+
+Explore usage of synthetic data (large dataset >1,000.000 images)
+
+•
+
+Can we learn increase calibration robustness ?
+
+43
+
+PROJECT GOALS
+•
+
+Deep learning based gaze estimation
+
+•
+
+Higher robustness than previous methods
+
+•
+
+Target accuracy is <2 degrees of angular error
+
+•
+
+Fast inference ranging in a few milliseconds even on mobile GPU
+
+•
+
+Compatibility to any captured input (on-axis, off-axis, near-eye, remote, etc.,
+dark pupil tracking only, glint-free tracking)
+
+•
+
+Explore usage of synthetic data (large dataset >1,000.000 images)
+
+•
+
+Can we learn increase calibration robustness ?
+
+44
+
+NETWORK LATENCY REQUIREMENTS
+[Sun et al.]
+
+Periphery [Patney et al.]
+
+[Eisko.com]
+
+Computational Displays
+[eyegaze.com]
+
+Gaze Interaction
+
+Avatars
+[arpost.co]
+
+User State Evaluation
+
+Perception
+[Sitzmann et al.]
+
+Attention Studies
+
+Foveated Rendering
+Dynamic Streaming
+[Vedamurthy et al.]
+
+Health Care
+45
+
+NETWORK LATENCY REQUIREMENTS
+Human Perception
+
+Esports
+
+60 ms To Get it Right
+
+Esports Research at NVIDIA
+
+Gaze-Contingent Rendering
+and Human perception
+
+46
+
+NETWORK LATENCY REQUIREMENTS
+Human Perception
+
+Esports
+
+60 ms To Get it Right
+
+Esports Research at NVIDIA
+
+Gaze-Contingent Rendering
+and Human perception
+
+BOTTOM LINE: Network should run in ~1ms!
+47
+
+Fast inference is also training problem
+
+48
+
+NETWORK DESIGN FOR FAST INFERENCE
+- 7 layer stacked convolutional network
+- Input: 293x293 eye image, Output: pupil position in image space
+
+80
+24
+
+36
+
+124
+
+256
+
+512
+
+52
+
+49
+
+NETWORK DESIGN FOR FAST INFERENCE
+Key Design Decisions
+
+50
+
+NETWORK DESIGN FOR FAST INFERENCE
+Key Design Decisions
+
+- Convolutions and FC layers only
+
+51
+
+NETWORK DESIGN FOR FAST INFERENCE
+Key Design Decisions
+
+- Convolutions and FC layers only
+
+- No max pooling
+
+52
+
+NETWORK DESIGN FOR FAST INFERENCE
+Key Design Decisions
+
+- Convolutions and FC layers only
+
+- No max pooling
+- ReLU activation
+
+53
+
+NETWORK DESIGN FOR FAST INFERENCE
+Key Design Decisions
+
+- Convolutions and FC layers only
+
+- No max pooling
+- ReLU activation
+
+- Data-directed approach
+54
+
+NETWORK DESIGN FOR FAST INFERENCE
+Data-directed approach
+
+55
+
+Better Training -> Simpler Network -> Run Faster
+
+56
+
+57
+
+CPU
+
+CUDNN
+GPU
+
+CPU
+
+OpenGL
+GPU
+
+58
+
+CPU
+
+CUDNN
+GPU
+
+CPU
+
+OpenGL
+GPU
+
+CPU
+
+CUDNN
+GPU
+
+CPU
+
+OpenGL
+GPU
+59
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Optimizing the pipeline
+
+- GPU Programming Best Practices
+
+60
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Optimizing the pipeline
+
+- GPU Programming Best Practices:
+- Minimize CPU-GPU copy
+
+61
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Optimizing the pipeline
+
+- GPU Programming Best Practices:
+- Minimize CPU-GPU copy
+- Minimize kernel launches (pack work into your
+kernels efficiently)
+
+62
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Optimizing the pipeline
+
+- GPU Programming Best Practices:
+- Minimize CPU-GPU copy
+- Minimize kernel launches (pack work into your
+kernels efficiently)
+
+- To do both…combine the eye images into a single
+pass!
+63
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Merging the input images
+Convolution kernel
+
+65
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Merging the input images
+
+66
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Merging the input images
+
+67
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Merging the input images
+
+68
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Merging the input images
+
+69
+
+CPU
+
+CUDNN
+GPU
+
+CPU
+
+OpenGL
+GPU
+
+70
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Results
+Method
+
+Time (ms)
+
+Single Image (Python based DL
+framework)
+
+Single Image (cuDNN)
+
+Concatenated input (cuDNN)
+
+72
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Results
+Method
+
+Time (ms)
+
+Single Image (Python based DL
+framework)
+
+~6
+
+Single Image (cuDNN)
+
+Concatenated input (cuDNN)
+
+73
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Results
+Method
+
+Time (ms)
+
+Single Image (Python based DL
+framework)
+
+~6
+
+Single Image (cuDNN)
+
+0.748
+
+Concatenated input (cuDNN)
+
+74
+
+FAST INFERENCE WITH NVIDIA CUDNN
+Results
+Method
+
+Time (ms)
+
+Single Image (Python based DL
+framework)
+
+~6
+
+Single Image (cuDNN)
+
+0.748
+
+Concatenated input (cuDNN)
+
+1.022
+
+75
+
+SUMMARY
+- Network Latency Requirements
+-
+
+Foveated rendering, human perception esports
+
+-
+
+Network has to execute in ~1ms!
+
+- Network Design for Fast Inference (During Training!)
+-
+
+Simple network (stacked convolution, no max pooling, relu)
+
+-
+
+Complexity is in the data!
+
+- Fast Inference Using NVIDIA cuDNN
+-
+
+Follow GPU best practices to optimize your pipeline around your well-designed network
+76
+
+Try the NvGaze Demo:
+VR Theater
+SJCC Expo Hall 3, Concourse Level
+
+Tuesday: 12:00pm - 7:00pm
+Wednesday: 12:00pm - 7:00pm
+Thursday: 11:00am - 2:00pm
+
+77
+
+REFERENCES
+NVGaze: An Anatomically-Informed Dataset for Low-Latency, Near-Eye Gaze Estimation [Kim’19]
+Adaptive Image‐Space Sampling for Gaze‐Contingent Real‐time Rendering [Stengel’16]
+Perception‐driven Accelerated Rendering [Weier’17]
+Visualization and Analysis of Head Movement and Gaze Data for Immersive Video in Head-mounted Displays [Loewe’15]
+
+Subtle gaze guidance for immersive environments [Grogorick ‘17]
+Towards virtual reality infinite walking: dynamic saccadic redirection [ Sun ’18]
+
+78
+
+Q&A
+
+Michael Stengel
+
+Alexander Majercik
+
+New Experiences Group
+
+New Experiences Group
+
+mstengel@nvidia.com
+
+amajercik@nvidia.com
+
+Try out our demo in the Exhibitor Hall !
+
+Dataset and model available at sites.google.com/nvidia.com/nvgaze
+79
+
+EYE TRACKING IN VR/AR
+[Sun et al.]
+
+[Padmanaban et al.]
+
+Computational Displays
+[eyegaze.com]
+
+Gaze Interaction
+
+Periphery [Patney et al.]
+
+[Eisko.com]
+
+Avatars
+[arpost.co]
+
+User State Evaluation
+
+Perception
+[Sitzmann et al.]
+
+Attention Studies
+
+Foveated Rendering
+Dynamic Streaming
+[Vedamurthy et al.]
+
+Health Care
+80
+
+ON-AXIS GAZE TRACKING GLASSES
+Eye tracking prototype for Augmented Reality glasses
+
+Vertical beam splitter
+
+Horizontal beam splitter
+
+Infared illumination units
+
+Gaze tracking glasses with vertical/horizontal waveguides
+
+81
+
+OFF-AXIS GAZE TRACKING
+3D Reconstruction Result
+
+82
+
+GAZE CALIBRATION
+• Sparse Pattern sampling (e.g. ring pattern), average over time
+Calibration Method A – Using calibration network layer
+• calibration sets layer weights
+• 3d gaze direction directly estimated by network inference
+
+Ring target pattern
+
+Calibration Method B - Mapping 2d pupil center to 2d screen position
+• calibration estimates polynomial mapping functions FL and FR
+• localized pupil centers (network inference) are mapped using FL and FR
+• derive 3d gaze vector from binocular 2d screen positions
+
+83
+
+FOVEATED RENDERING
+Accelerating Real-time Computer Graphics
+
+Retinal Cone Distribution
+[Goldstein,2007]
+
+84
+
+FOVEAL REGION
+
+85
+
+APPLICATION EXAMPLE
+FOVEATED RENDERING
+
+86
+
+87
+
+ATTENTION ANALYSIS
+Generating 3D Saliency Information
+
+[Loewe and Stengel et al. ETVIS‘15]
+
+88
+
+

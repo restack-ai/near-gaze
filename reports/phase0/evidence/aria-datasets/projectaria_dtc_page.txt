@@ -1,0 +1,184 @@
+Digital Twin Catalog | Project Aria
+
+ [/] 
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+ [/releases/] Releases
+ [/news/] News
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+ [/releases/] Releases
+ [/news/] News
+
+ [https://www.meta.com/blog/aria-gen-2-updates/] Aria Gen 2 applications are open. Our next generation hardware unlocks new possibilities.  [https://www.meta.com/blog/aria-gen-2-updates/] 
+
+INTRODUCING
+
+Digital Twin Catalog
+
+The world’s highest quality dataset for object reconstruction research.
+
+WHAT IS IT?
+A new dataset for 3D object reconstruction research
+
+As more of our experience of the world moves into the digital realm, we increasingly rely on 3D digital twins of physical objects for e-commerce, entertainment, and advertisement. The majority of 3D objects today are manually created by technical artists at a high cost, creating a barrier to entry for many potential applications.
+The Digital Twin Catalog (DTC) dataset is a large and highly detailed set of 3D object models that are sub-millimeter-level accurate with respect to their physical counterparts and highly photo-realistic. It also contains source capture data corresponding to different reconstruction techniques.
+DTC will enable researchers to accelerate the development of new reconstruction techniques with the aim of making reconstruction ready for real-world applications.
+ [#download-dataset] DOWNLOAD THE DATASET BELOW [https://explorer.projectaria.com/dtc] EXPLORE IN DATASET EXPLORER (Aria sequences only)
+
+Dataset Content
+
+2,400+ individually scanned 3D objects
+400+ of the objects fully compatible with Aria Digital Twin Dataset
+Aria recordings of 100 of the objects
+DSLR camera captures of 50 of the objects
+Tools for downloading, loading, and visualization
+Dataset Metrics
+
+2,400+ 3D objects
+200 Aria recordings
+100 DSLR captures
+
+WHAT IS IN THE DATASET?
+2,400+ 3D Digital Twin Objects
+
+2,400+ 3D objects captured using a state-of-the-art scanning rig and corresponding raw capture sequences.
+
+Unlock new reconstruction research possibilities with the world’s most accurate 3D object models
+We used a state of the art scanning rig to create 2,400+ geometrically detailed 3D object models with realistic PBR materials. The objects are diverse in category, geometry, and material and intended for researchers to improve their reconstruction algorithms.
+
+Evaluate different types of reconstruction algorithms using Aria recordings and DSLR captures
+For 100 of the objects that were scanned, we used Aria to create highly active recordings comprehensively capturing all angles of the objects, we also created passive walk-by recordings of those objects, and we used DSLR cameras to take surrounding images of 50 of the objects under two different lighting conditions. These each serve as evaluation data for egocentric and exocentric reconstruction techniques.
+
+Object models fully compatible with Aria Digital Twin dataset
+400+ of the scanned objects in the DTC dataset also correspond to scene objects from the Aria Digital Twin dataset and can be used along with Aria Digital Twin for object detection research.
+
+Browse the largest repository of high-quality 3D object models, Digital Twin Catalog
+Digital Twin Catalog is the perfect companion to Aria Dataset Explorer, making it easy to discover, visualize, filter, and download open source 3D models for use in research, all in one place.
+ [https://dtc.projectaria.com/] EXPLORE DIGITAL TWIN CATALOG
+
+3D Reconstruction Baseline Methods
+Access our baseline methods - Large Reconstruction Modeling (LRM), Neural Inverse Rendering (Neural-PBIR), and egocentric reconstruction using gaussian splatting (Egocentric splats) on GitHub. 
+ [https://github.com/facebookresearch/DigitalTwinCatalog] ACCESS BASELINE METHODS
+
+DTC DATASET TOOLS
+Comprehensive tools to load and visualize data easily
+Accompanying tools to the DTC Dataset allow researchers to easily download the datasets, load the data, and visualize the data.
+ [https://github.com/facebookresearch/DigitalTwinCatalogue] VIEW DTC DATASET TOOLS ON GITHUB
+
+OBJECT RECONSTRUCTION ACADEMIC CHALLENGE
+Academic Challenge Coming Soon!
+Coming soon, we will be launching an academic competition for object reconstruction tasks using our dataset. In addition to the data components described above, we will be releasing 7,000+ highly detailed 3D objects with our partner, Shopify.
+
+Read the DTC Research Paper
+To learn more about our motivations, methods, and the technical details of the dataset, check out our paper on arXiv. [https://arxiv.org/abs/2504.08541] Read the paper
+
+BibTex Citation
+
+ If you use the Aria Digital Twin Catalog in your research, please cite the following: 
+
+@InProceedings{Dong_2025_CVPR,
+ author = {Dong, Zhao and Chen, Ka and Lv, Zhaoyang and Yu, Hong-Xing and Zhang, Yunzhi and Zhang, Cheng and Zhu, Yufeng and Tian, Stephen and Li, Zhengqin and Moffatt, Geordie and Christofferson, Sean and Fort, James and Pan, Xiaqing and Yan, Mingfei and Wu, Jiajun and Ren, Carl Yuheng and Newcombe, Richard},
+ title = {Digital Twin Catalog: A Large-Scale Photorealistic 3D Object Digital Twin Dataset},
+ booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+ month = {June},
+ year = {2025}
+ }
+
+If you use the dataset or tools on GitHub, please consider starring the repo.
+
+Access DTC Dataset and Accompanying Tools
+If you are a researcher in AI or ML research, access the DTC Dataset and accompanying tools here.
+
+ACCESS THE DATASETS
+
+By submitting your email and accessing the DTC Dataset, you agree to abide by the [/datasets/dtc/license/] dataset license agreement and to receive emails in relation to the dataset.
+
+Subscribe to Project Aria Updates
+
+Stay in the loop with the latest news from Project Aria.
+
+Sign up for Email Updates
+By providing your email, you agree to receive marketing related electronic communications from Meta, including news, events, updates, and promotional emails related to Project Aria. You may withdraw your consent and unsubscribe from these at any time, for example, by clicking the unsubscribe link included on our emails. For more information about how Meta handles your data please read our [https://www.facebook.com/privacy/policy/] Data Policy.
+
+ [/] 
+
+Follow Us
+
+ [https://www.facebook.com/AIatMeta/] 
+ [https://www.youtube.com/@FacebookOpenSource/featured] 
+ [https://x.com/meta_aria] 
+ [https://www.linkedin.com/showcase/aiatmeta/posts/?feedView=all] 
+
+Project Aria
+
+ [/] Home [/glasses/] Glasses [/our-work/] Our Work [/partners/] Partners [/research-kit/] Research Kit [/resources/#resources-datasets] Datasets [/resources/#resources-tools] Tools and Models [/releases/] Releases [/news/] News [/contact/] Contact
+
+Resources
+
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Docs (Gen 1) [https://facebookresearch.github.io/projectaria_tools/gen2/] Docs (Gen 2) [https://github.com/facebookresearch/projectaria_tools] GitHub [https://arxiv.org/abs/2308.13561] Paper [/notices/] Health and Safety [/notices/#regulatory] Regulatory Disclosures
+
+© 2026 Meta [https://www.facebook.com/privacy/policy/] Privacy Policy [https://www.facebook.com/terms.php/] Terms
+
+ [#] Language English (US) [/datasets/dtc/]

@@ -1,0 +1,259 @@
+# Thesis excerpt. Source: Cristina Palmero Cantariño, 'Gaze Estimation with Spatiotemporal and Multimodal Deep Learning', PhD thesis, Universitat de Barcelona.
+# Fetched 2026-12-02 from https://diposit.ub.edu/bitstreams/9c927346-69fa-4611-b007-fc3c9964136a/download (record https://diposit.ub.edu/dspace/handle/2445/217179). pdftotext -layout.
+# Only the use-conditions notice (lines 1-30) and section 5.3 (lines 3479-3700) are kept, for citation.
+
+                   Gaze Estimation with Spatiotemporal
+                     and Multimodal Deep Learning
+                                             Cristina Palmero Cantariño
+
+
+
+
+ADVERTIMENT. La consulta d’aquesta tesi queda condicionada a l’acceptació de les següents condicions d'ús: La difusió
+d’aquesta tesi per mitjà del servei TDX (www.tdx.cat) i a través del Dipòsit Digital de la UB (diposit.ub.edu) ha estat
+autoritzada pels titulars dels drets de propietat intelꞏlectual únicament per a usos privats emmarcats en activitats
+d’investigació i docència. No s’autoritza la seva reproducció amb finalitats de lucre ni la seva difusió i posada a disposició
+des d’un lloc aliè al servei TDX ni al Dipòsit Digital de la UB. No s’autoritza la presentació del seu contingut en una finestra
+o marc aliè a TDX o al Dipòsit Digital de la UB (framing). Aquesta reserva de drets afecta tant al resum de presentació de
+la tesi com als seus continguts. En la utilització o cita de parts de la tesi és obligat indicar el nom de la persona autora.
+
+
+ADVERTENCIA. La consulta de esta tesis queda condicionada a la aceptación de las siguientes condiciones de uso: La
+difusión de esta tesis por medio del servicio TDR (www.tdx.cat) y a través del Repositorio Digital de la UB (diposit.ub.edu)
+ha sido autorizada por los titulares de los derechos de propiedad intelectual únicamente para usos privados enmarcados en
+actividades de investigación y docencia. No se autoriza su reproducción con finalidades de lucro ni su difusión y puesta a
+disposición desde un sitio ajeno al servicio TDR o al Repositorio Digital de la UB. No se autoriza la presentación de su
+contenido en una ventana o marco ajeno a TDR o al Repositorio Digital de la UB (framing). Esta reserva de derechos afecta
+tanto al resumen de presentación de la tesis como a sus contenidos. En la utilización o cita de partes de la tesis es obligado
+indicar el nombre de la persona autora.
+
+
+WARNING. On having consulted this thesis you’re accepting the following use conditions: Spreading this thesis by the TDX
+(www.tdx.cat) service and by the UB Digital Repository (diposit.ub.edu) has been authorized by the titular of the intellectual
+property rights only for private uses placed in investigation and teaching activities. Reproduction with lucrative aims is not
+authorized nor its spreading and availability from a site foreign to the TDX service or to the UB Digital Repository. Introducing
+
+[...]
+
+5.3      The OpenSFEDS dataset
+In this section, we introduce OpenSFEDS9 , a new dataset consisting of synthetic
+pairs of near-eye images and photosensor intensity values from 60 identities with
+high variability in terms of sensors placement, periocular appearance and geometry,
+and illumination. The dataset has been created to facilitate research on multirate,
+multisensor gaze estimation and prediction. Nonetheless, this dataset is the first to
+include high-frequency eye-image sequences and photosensor information associ-
+ated with ground-truth gaze vectors, following a diverse variability distribution for
+head-mounted eye-tracking devices. Therefore, we anticipate it will also be benefi-
+cial for research in unconstrained, spatiotemporal gaze estimation.
+
+5.3.1     Design
+The dataset has been created using UnityEyes (Wood et al., 2016b; Wood et al., 2015;
+Wood et al., 2016a), an open-source rendering-based simulation framework that syn-
+thesizes images of the left periocular region. This tool has previously been used
+to create other synthetic gaze estimation datasets (Porta et al., 2019), and has been
+proven successful for training appearance-based DL approaches (Gou et al., 2017;
+Park et al., 2018). For this work, we have modified the Unity scene of UnityEyes10 ,
+provided by the authors, to control the following parameters: eye rotation, periocu-
+lar morphology, pupil size, camera location and orientation, illumination, as well as
+iris and skin texture.
+
+Sensors configuration
+The sensors are located on a sensor grid, simulated to be placed on-axis (i.e., orthog-
+onal to the optical axis when the eye is looking at infinity) on a glasses-like form
+factor and co-located with the glasses lens. The sensor grid coordinate system is z-
+axis parallel to the optical axis of the eye when it is looking straight ahead, and y-axis
+perpendicular to it. Its origin is vertically aligned with the optical axis and aligned
+in Z with the corneal plane at 11mm physical eye relief (i.e., the distance between
+the cornea apex and the grid when looking straight ahead) as default distance. The
+sensor grid coordinate system is left-handed, i.e., positive x-axis toward the nose,
+positive y-axis upward, and positive z-axis toward the forward direction.
+    Inspired by recent studies on optimal photosensor positions to maximize eye-
+tracking signal quality (Zemblys and Komogortsev, 2018), the grid consists of a 2D
+planar array of 4x4 photodiode cameras equally spaced at 0.5 cm, and an HD camera
+in the center of the grid. The HD camera captures an RGB image of the eye of 480
+px x 640 px. The photodiode cameras also capture an RGB image of small portions
+of the eye region, with a resolution of 512 px x 512 px. Photodiode images are con-
+verted to grayscale and transformed into intensity values using a transfer function
+with a Gaussian-like kernel as in Rigas, Raffle, and Komogortsev (2017), which cap-
+tures the radiance as a function of the angle and multiplies it with the image. More
+     9 More information about the dataset can be found at https://github.com/crisie/opensfeds.
+ 10 UnityEyes: https://www.cl.cam.ac.uk/research/rainbow/projects/unityeyes/.
+5.3. The OpenSFEDS dataset                                                            59
+
+
+
+
+  F IGURE 5.2: Example of identity from OpenSFEDS, with different illumination, gaze
+  angle, and sensor shift. Left: image from main camera. Middle: images captured from
+     photosensor cameras. Right: intensity values computed from photosensor cameras.
+
+
+specifically, the transfer function was provided by a photodiode vendor11 . The field
+of view of the HD camera is 70◦ , while the field of view of the photodiode cameras
+is 40.475◦ . Both camera and photosensor array cover the same field of view, so the
+information gathered from each is equivalent. Figure 5.2 shows an example of the
+captured images and transformed photosensor intensities. As can be seen, the pho-
+tosensor intensities form a 2D image that is visually similar to a single low-resolution
+camera image, like the ones used by Tonsen et al. (2017). However, as commented,
+photosensors are significantly faster than digital cameras, as well as more sensitive
+to small changes in light intensity caused by small pupil movements. Representing
+the photosensor intensities as 2D images allows us to leverage the existing spatial
+structure with CNNs.
+
+Definition of subject identities
+We defined the 60 identities such that their appearance variability was maximized
+while keeping the number of unique identities as small as possible to reduce the
+dataset size. UnityEyes includes 20 skin textures and five iris textures, and controls
+the periocular region morphology by means of a set of 20 principal component anal-
+ysis (PCA) coefficients. Consequently, we chose to have three identities per skin
+texture and 12 identities per iris texture, which sums up to 60 subject identities.
+     To select the morphology features of our identities, we first generated a set of
+1,000 random identities using UnityEyes’ random generator, each containing unique
+PCA coefficients and other identity features. We applied k-means (Kanungo et al.,
+2002)12 to the 1,000 sets of PCA coefficients to select 60 representative samples of
+periocular morphology. To these selected samples, we then applied an approxima-
+tion of the farthest neighbors algorithm (Agarwal, Matoušek, and Suri, 1992) with
+Euclidean distance as metric, to find the most differing morphologies in the shape-
+coefficients space and assigned the same skin texture to them, resulting in three peri-
+ocular morphologies per skin texture. Prior to repeating the same procedure for the
+iris texture, we decreased the distance of the periocular morphologies with the same
+  11 Technical specifications of simulated photodiode: https://www.vishay.com/docs/81962/
+vemd2000.pdf.
+  12 K-means implementation: https://scikit-learn.org/stable/modules/generated/sklearn.
+
+cluster.KMeans.html.
+60      Chapter 5. Single- and Multirate Sensor Fusion for Near-Eye Gaze Estimation
+
+
+
+
+  F IGURE 5.3: Histograms of the combined (fixed + variable) variability featured in the
+  OpenSFEDS-Static subset (OpenSFEDS-Temporal follows the same distribution but with
+  higher frequency). Shifts and rotations are given with respect to the default sensor grid
+  position. Types of variability not included in this figure follow a uniform distribution.
+
+
+assigned skin texture by a factor of two, to minimize the number of morphologies
+with the same iris and skin texture. This process gave us the 60 identities with their
+associated periocular morphology, skin, and iris texture.
+    The iris size was taken from the original, randomly generated identity features
+associated with the 60 selected samples. Bottom and top eyelashes length, and the
+eye rotation around its optical axis, were sampled from a uniform distribution. The
+latter was performed to increase variability with respect to the scleral veins appear-
+ance, as these are part of the iris texture and have the same location for all textures.
+
+Generating further variability
+We define two types of variability: 1) fixed per subject identity, related to per-person
+head anatomy differences (e.g., appearance, eye relief, nose bridge); and 2) variable,
+simulating sensor slippage and other variable scene and subject factors (e.g., illu-
+mination, pupil size). For the former, starting from the previously defined subject
+identities, we apply a per-identity translation and rotation transformation (6DOF) to
+the sensor grid to simulate differences in head geometry. For the latter, the sensor
+location variable variability is applied to the sensor grid after the fixed one, simu-
+lating sensor shifts by applying a second transformation to the grid with 6DOF. The
+distributions from which the different transformations were sampled (see Figure 5.3)
+were obtained empirically. Scene illumination is modeled as a directional light and
+follows a uniform distribution. Pupil size follows a Gaussian distribution.
+
+5.3.2    Data subsets
+The dataset contains two data subsets: OpenSFEDS-Static, consisting of static
+camera-photosensor image pairs, and OpenSFEDS-Temporal, consisting of image-
+pair sequences of eye movements. The subsets are divided into subject-independent
+train and test splits with ratio 4:1, stratified with respect to skin and iris textures,
+resulting in 48 subjects for training and 12 for test. The subject identities are the
+same for both subsets. Each image pair is associated with a ground-truth 2D gaze
+angle (i.e., horizontal and vertical eye rotation) given in the eye-in-head spherical
+coordinate system (i.e., HCS), with the eyeball center as the origin of gaze direction.
+5.3. The OpenSFEDS dataset                                                           61
+
+
+OpenSFEDS-Static
+The Static subset can be used to investigate sensor shift-invariant approaches under
+different types of variability for static VOG, PSOG, or hybrid solutions. It consists of
+450K non-contiguous image pairs with subjects looking at a 2D grid of range ±25◦ ,
+with gaze targets uniformly distributed at 0.5◦ on horizontal and vertical axes. We
+create this subset by generating samples for three full gaze grids per identity, and
+then randomly subsampling the data to 25% of the data size. The variable vari-
+ability is assigned to each sample independently. Figure 5.3 depicts the per-sample
+combined (i.e., fixed + variable) variability of the subset. Figure 5.4 shows examples
+of the extremes and mean of the variability range for each variability source with a
+continuous distribution, featuring varied subject identity appearance (i.e., skin and
+iris textures, iris size, and eyelashes length) and gaze directions.
+
+OpenSFEDS-Temporal
+The Temporal subset facilitates research in single- and multirate sensor fusion lever-
+aging spatiotemporal information. It consists of 30, 2-s image-pair sequences per
+identity sampled at 500 Hz, which sums up to 1800 sequences and 1.8M images.
+Although the image pairs are time-synchronized, assuming no system latency, they
+could also be leveraged to develop approaches for non-synchronized sensor fusion
+use cases. Gaze trajectories used in this subset are extracted from the GazeBase
+dataset (Griffith et al., 2021)13 , which contains real-world, monocular eye movement
+recordings at 1000 Hz, captured by 322 participants performing a battery of gaze-
+elicited tasks using a commercial eye tracker (EyeLink 1000). In particular, we se-
+lected the Balura game task (Komogortsev, Ryu, and Koh, 2012), for which stimuli
+varied across participants and recording sessions, and which included instances of
+fixations, smooth pursuit, and saccades. During this game, blue and red balls mov-
+ing at a slow fixed speed were presented on a screen, and participants were asked
+to remove all red balls from the display area as quickly as possible by fixating on
+them. If after fixating on a specific ball such ball was not removed, participants were
+instructed to move their gaze away from it and fixate on it again.
+    To build the dataset sequences, we first gathered the 100 best participants
+throughout the whole dataset in terms of the average tracking accuracy provided
+by the eye tracker, which was kindly provided by the dataset authors. Then, we
+shortlisted up to 60 2-s non-overlapping valid subsequences (i.e., valid in terms of
+not including blinks or missing data) among the best Balura-based recordings per
+participant, selecting the subsequences randomly. Finally, we selected the best 60
+participants that had at least 30 2-s valid subsequences. This way, each participant
+corresponds to one subject identity of our dataset. The final selected subsequences
+were downsampled from 1000 Hz to 500 Hz, dropping 1 every 2 samples in order to
+decrease the size of the final dataset while allowing for accurate tracking of saccadic
+eye movements (Mack, Belfanti, and Schwarz, 2017; Raynowska et al., 2018). Gaze
+trajectories are densely distributed within ±25◦ of visual angle (see Figure 5.5). The
+generated images for each specific sequence have fixed variable variability, that
+is, no sensor slippage or changes in illumination or pupil size take place during a
+sequence.
+  13 GazeBase dataset:   https://figshare.com/articles/dataset/GazeBase_Data_Repository/
+12912257.
+62      Chapter 5. Single- and Multirate Sensor Fusion for Near-Eye Gaze Estimation
+
+
+
+
+  F IGURE 5.4: Example of variability featured in the OpenSFEDS dataset through sam-
+  ples included in the Static data subset. Each row depicts the dataset samples with most
+  extreme values (left and right) and with average value (center) for each source of vari-
+  ability with continuous distribution, i.e., sensor shifts and rotations, illumination inten-
+  sity, and pupil size. Each sample is also characterized by other variability factors, such
+  as those fixed per identity, i.e., iris size, eyelashes length, and skin and iris textures, and
+                               variable ones, i.e., gaze direction.
+
+
+5.3.3    Further considerations
+The dataset is not tied to any particular existing device configuration, thus based on
+a generic setup. Nonetheless, the dataset has been rigorously generated following
+the requirements and conditions of existing real systems. In addition, to increase
+generalization to different environments, our dataset mimics an eye tracker oper-
+ating under visible light (i.e., passive illumination), that is, not requiring IR illumi-
+nation. Using visible light also makes OpenSFEDS comparable to remote-camera
+5.4. Sensor fusion for gaze estimation                                                            63
+
+
+
+
+  F IGURE 5.5: Gaze distribution of train (left) and test (right) splits of OpenSFEDS-
+         Temporal. Yaw: horizontal eye movement. Pitch: vertical eye movement.
+
+
+datasets, which are usually captured with RGB cameras.
+     The eye model included in UnityEyes is a simplified version of a real eye that ap-
+proximates most of the characteristics required by VOG theory (Guestrin and Eizen-
+man, 2006); however, it assumes that the visual and optical axes are equivalent, that
+is, the angle kappa is zero, among other simplifications. Other works based on Uni-
+tyEyes have modified such eye model to increase anatomical accuracy (Kim et al.,
+2019; Porta et al., 2019). The GazeBase dataset does not provide the geometric eye
+parameters of the participants. Therefore, for simplicity, we opted to use the original
+UnityEyes eye model, as it does not impact the applicability of our proposed dataset
+for the objectives considered.
+
+
+5.4     Sensor fusion for gaze estimation

@@ -1,0 +1,167 @@
+Aria Synthetic Environments Dataset | Project Aria
+
+ [/] 
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+ [/releases/] Releases
+ [/news/] News
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+ [/releases/] Releases
+ [/news/] News
+
+ [https://www.meta.com/blog/aria-gen-2-updates/] Aria Gen 2 applications are open. Our next generation hardware unlocks new possibilities.  [https://www.meta.com/blog/aria-gen-2-updates/] 
+
+INTRODUCING
+Aria Synthetic Environments Dataset
+
+WHAT IS IT?
+A large-scale, fully simulated dataset of procedurally-generated interior scenes
+
+Aria Synthetic Environments is a synthetic dataset, created from procedurally-generated interior layouts filled with 3D objects, simulated with the sensor characteristics of Aria glasses.
+Unlike prior datasets for 3D scene understanding, which are typically not large enough for ML training, the Aria Synthetic Environments Dataset sets a new precedent for the scale of indoor environment datasets. This surfaces exciting new research opportunities for tasks related to 3D scene reconstruction, and object detection and tracking.
+ [#download-dataset] DOWNLOAD THE DATASET BELOW
+
+Dataset Content
+
+100,000 unique multi-room interior scenes
+Simulated with realistic device trajectories
+Across ~2-minute trajectories
+Populated with ~8000 3D objects
+With semi-dense map representations
+Simulated sensor data per sequence
+
+1 x outward-facing RGB camera stream
+Simulated Aria camera & lens characteristics
+Ground Truth Annotations
+
+6DoF camera trajectory
+3D floor plan
+2D instance segmentation
+2D depth map
+
+HOW WAS IT CREATED?
+100,000 unique scenes, procedurally generated
+
+By creating a fully-simulated dataset, researchers can explore new methods for scene understanding tasks.
+
+100,000 unique multi-room interior scenes
+The Aria Synthetic Environments Dataset has been procedurally generated to produce a diverse set of interior scenes. Each scene has a unique room graph connecting multiple rooms, and unique placement of architectural features, such as windows, doors, and pillars.
+
+Populated with high-quality 3D objects
+Each of the 100,000 unique scenes, is filled with objects from a digital library, each with high-quality materials and geometry. Objects are diverse and placed according to a simple set of rules that result in a physically-valid location for each object.
+
+Rendered with precisely simulated sensor characteristics
+Each simulated sequence is rendered to reflect the sensor characteristics of Project Aria glasses, including simulated lens and sensor characteristics. Inertial data is also simulated using a noise model that reflects Project Aria’s IMU sensors.
+
+Each described with a CAD-like language for architectual entities
+Architectural features, such as doors, windows, and pillars, are described with a CAD-like language, including the feature type, location, and dimensions. This unlocks new exciting ways to tackle research challenges related to reconstruction and detection tasks.
+
+Realistic simulated trajectory within each environment
+Before rendering each sequence, device trajectories are simulated within each environment according to a set of rules that mirror how users walk while wearing Project Aria glasses. Trajectories are created automatically and ensure a full traversal of each virtual scene.
+
+Semi-dense map representation for each scene
+In addition to per-frame depth and instance maps for each sequence, semi-dense point cloud representations are also made available for each environment. These additional representations open up new ways for researchers to tackle reconstruction and detection tasks.
+
+ARIA SYNTHETIC ENVIRONMENT DATASET TOOLS
+Comprehensive tools to load and visualize data easily
+
+Accompanying tools to the Aria Synthetic Environments Dataset allow researchers to interpret the dataset’s CAD-like language, and interactively visualize the data using an interactive 3D floorplan viewer.
+Additionally, since Fall 2024, Aria Synthetic Environments now also supports ATEK, an e2e framework for training and evaluating deep learning models on Aria data, for both 3D egocentric-specific and general machine perception tasks.
+ [https://facebookresearch.github.io/projectaria_tools/docs/open_datasets/aria_synthetic_environments_dataset/ase_getting_started] VIEW ARIA SYNTHETIC ENVIRONMENTS TOOLS ON GITHUB [https://www.projectaria.com/news/aria-training-and-evaluation-toolkit-atek/] LEARN MORE ABOUT ATEK
+
+Access Aria Synthetic Environments Dataset and accompanying Tools
+If you are a researcher in AI or ML research, access the Aria Synthetic Environments Dataset and accompanying tools here.
+
+ACCESS THE DATASETS
+
+By submitting your email and accessing the Aria Synthetic Environments Dataset, you agree to abide by the [/datasets/ase/license/] dataset license agreement and to receive emails in relation to the dataset.
+
+Subscribe to Project Aria Updates
+
+Stay in the loop with the latest news from Project Aria.
+
+Sign up for Email Updates
+By providing your email, you agree to receive marketing related electronic communications from Meta, including news, events, updates, and promotional emails related to Project Aria. You may withdraw your consent and unsubscribe from these at any time, for example, by clicking the unsubscribe link included on our emails. For more information about how Meta handles your data please read our [https://www.facebook.com/privacy/policy/] Data Policy.
+
+ [/] 
+
+Follow Us
+
+ [https://www.facebook.com/AIatMeta/] 
+ [https://www.youtube.com/@FacebookOpenSource/featured] 
+ [https://x.com/meta_aria] 
+ [https://www.linkedin.com/showcase/aiatmeta/posts/?feedView=all] 
+
+Project Aria
+
+ [/] Home [/glasses/] Glasses [/our-work/] Our Work [/partners/] Partners [/research-kit/] Research Kit [/resources/#resources-datasets] Datasets [/resources/#resources-tools] Tools and Models [/releases/] Releases [/news/] News [/contact/] Contact
+
+Resources
+
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Docs (Gen 1) [https://facebookresearch.github.io/projectaria_tools/gen2/] Docs (Gen 2) [https://github.com/facebookresearch/projectaria_tools] GitHub [https://arxiv.org/abs/2308.13561] Paper [/notices/] Health and Safety [/notices/#regulatory] Regulatory Disclosures
+
+© 2026 Meta [https://www.facebook.com/privacy/policy/] Privacy Policy [https://www.facebook.com/terms.php/] Terms
+
+ [#] Language English (US) [/datasets/ase/]

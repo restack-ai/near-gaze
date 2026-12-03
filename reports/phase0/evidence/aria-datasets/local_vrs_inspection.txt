@@ -1,0 +1,67 @@
+Local inspection of public Aria sample VRS files, run 2026-12-02 with projectaria-tools 2.4.0 in an isolated venv (not the project env).
+Script: create_vrs_data_provider(); for each stream print id, label, record count, image WxH, nominal fps; then print device-calibration camera labels and ET camera image sizes.
+
+=== AEA test sequence (loc1_script1_seq1_rec1, truncated)
+source: https://github.com/facebookresearch/projectaria_tools/blob/gen1_legacy/data/aria_everyday_activities_test_data/recording.vrs
+size_bytes: 3669509
+211-1 camera-et n=4 640x240 fmt=0 fps=10.0
+214-1 camera-rgb n=8 1408x1408 fmt=0 fps=20.0
+231-1 mic n=4 
+247-1 baro0 n=20 
+1201-1 camera-slam-left n=4 640x480 fmt=0 fps=10.0
+1201-2 camera-slam-right n=4 640x480 fmt=0 fps=10.0
+1202-1 imu-right n=400 
+1202-2 imu-left n=319 
+1203-1 mag0 n=4 
+camera labels: ['camera-et-left', 'camera-et-right', 'camera-rgb', 'camera-slam-left', 'camera-slam-right']
+camera-et-left [320 240] CameraModelType.KANNALA_BRANDT_K3
+camera-et-right [320 240] CameraModelType.KANNALA_BRANDT_K3
+
+=== ADT test sequence (truncated)
+source: https://github.com/facebookresearch/projectaria_tools/blob/gen1_legacy/data/aria_digital_twin_test_data/video.vrs
+size_bytes: 1593340
+211-1 camera-et n=3 640x240 fmt=1 fps=30.0
+214-1 camera-rgb n=3 1408x1408 fmt=0 fps=30.0
+247-1 baro0 n=5 
+1201-1 camera-slam-left n=3 640x480 fmt=1 fps=30.0
+1201-2 camera-slam-right n=3 640x480 fmt=1 fps=30.0
+1202-1 imu-right n=99 
+1202-2 imu-left n=79 
+1203-1 mag0 n=1 
+camera labels: ['camera-et-left', 'camera-et-right', 'camera-rgb', 'camera-slam-left', 'camera-slam-right']
+camera-et-left [320 240] CameraModelType.KANNALA_BRANDT_K3
+camera-et-right [320 240] CameraModelType.KANNALA_BRANDT_K3
+
+=== HOT3D Aria sample P0003_c701bd11 (truncated)
+source: https://github.com/facebookresearch/hot3d/blob/main/hot3d/data_loaders/tests/data_sample/Aria/P0003_c701bd11/recording.vrs
+size_bytes: 15213924
+214-1 camera-rgb n=35 1408x1408 fmt=0 fps=30.0
+1201-1 camera-slam-left n=35 640x480 fmt=0 fps=30.0
+1201-2 camera-slam-right n=35 640x480 fmt=0 fps=30.0
+1202-1 imu-right n=1156 
+1202-2 imu-left n=914 
+camera labels: ['camera-et-left', 'camera-et-right', 'camera-rgb', 'camera-slam-left', 'camera-slam-right']
+camera-et-left [640 480] CameraModelType.KANNALA_BRANDT_K3
+camera-et-right [640 480] CameraModelType.KANNALA_BRANDT_K3
+
+=== projectaria_tools MPS sample recording
+source: https://github.com/facebookresearch/projectaria_tools/blob/gen1_legacy/data/mps_sample/sample.vrs
+size_bytes: 78808807
+211-1 camera-et n=123 640x240 fmt=0 fps=10.0
+214-1 camera-rgb n=123 1408x1408 fmt=0 fps=10.0
+231-1 mic n=286 
+247-1 baro0 n=616 
+281-1 gps n=13 
+282-1 wps n=50 
+283-1 bluetooth n=24 
+1201-1 camera-slam-left n=123 640x480 fmt=0 fps=10.0
+1201-2 camera-slam-right n=123 640x480 fmt=0 fps=10.0
+1202-1 imu-right n=12319 
+1202-2 imu-left n=9763 
+1203-1 mag0 n=121 
+camera labels: ['camera-et-left', 'camera-et-right', 'camera-rgb', 'camera-slam-left', 'camera-slam-right']
+camera-et-left [320 240] CameraModelType.KANNALA_BRANDT_K3
+camera-et-right [320 240] CameraModelType.KANNALA_BRANDT_K3
+
+=== Visual check
+One ET frame (index 2) from the AEA test VRS stream 211-1 was saved as PNG (data/_phase0/aria-datasets/samples/aea_test/camera-et_2.png). It is a single 640x240 image holding both eyes side by side. Each eye is seen from below at a steep angle, under IR light, with two corneal glints visible per eye.

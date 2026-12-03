@@ -1,0 +1,194 @@
+Project Aria
+
+ [/] 
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+ [/releases/] Releases
+ [/news/] News
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+ [/releases/] Releases
+ [/news/] News
+
+ [https://www.meta.com/blog/aria-gen-2-updates/] Aria Gen 2 applications are open. Our next generation hardware unlocks new possibilities.  [https://www.meta.com/blog/aria-gen-2-updates/] 
+
+Meta Reality Labs Research
+
+Aria Gen 2 Pilot Dataset
+A dataset for understanding the fundamental capabilities of the Aria Gen 2 device for your research applications.
+
+WHAT IS IT?
+An egocentric dataset created using Aria Gen 2 
+
+The Aria Gen 2 Pilot Dataset (A2PD) is an egocentric multimodal dataset captured using Aria Gen 2 glasses and is available for download today. Additional data will be released in upcoming batches, stay tuned for more details.
+The initial release features everyday scenarios between a primary user and her 3 friends, including cleaning, cooking, eating, playing, and walking outside. Each user in the sequences are equipped with Aria Gen 2 glasses. The dataset includes comprehensive raw sensor data alongside outputs from various machine perception algorithms.
+A2PD illustrates Aria Gen 2’s ability to perceive the wearer, the surrounding environment, and the interactions between wearer and environment, while maintaining robust performance across diverse users and conditions.
+ [https://arxiv.org/abs/2510.16134] PAPER [https://explorer.projectaria.com/gen2pilot] EXPLORE THE DATA IN ARIA DATASET EXPLORER
+
+Dataset Contents
+
+Raw sensor streams directly from Aria Gen 2 
+Real-time machine perception outputs generated on-device 
+Offline machine perception results produced by Machine Perception Services (MPS).
+Outputs from additional algorithms, including Egocentric Voxel Lifting, NVIDIA's FoundationStereo, a Speaker Diarization algorithm, and a Hand-object Interaction algorithm
+Sensor Data
+
+RGB Camera (10fps, 2560 x 1920 res.)
+4 CV Cameras (30fps, 512x512 res.)
+Binocular Eye Tracking Cameras (5fps, 200x200 res.)
+Dual IMU sensors (sampled at 800 Hz)
+Magnetometer (100 Hz)
+Barometric pressure measurements (50 Hz)
+GPS coordinates at 1 Hz
+Temperature reading at 1 Hz
+Ambient light sensor (ALS) 9.4 Hz
+Eight-channel spatial audio with contact microphone recordings
+Ptoplethysmography (PPG) signals sampled at 128 Hz
+Bluetooth and Wi-Fi signal traces
+
+HOW WAS THE DATASET PROCESSED?
+Rich Machine Perception Output
+
+On-device Machine Perception
+All sequences are captured with on-device machine perception, including Eye Tracking, Hand Tracking and SLAM. The diverse and accurate perception data in A2PD enables researchers to build real-time prototypes, eliminating the need for offline processing. 
+
+Machine Perception Services (MPS)
+All recordings are processed offline by our popular Machine Perception Services (MPS) for SLAM and Hand Tracking. MPS offers higher precision hand tracking results, additional closed loop trajectory, and semi-dense point clouds.
+
+Directional Automatic Speech Recognition
+The contact microphones on Aria Gen 2 device distinctly capture the wearer vs other voices. To demonstrate this capability, we apply directional ASR to all sequences. The directional ASR algorithm distinguishes between self and others, and provides accurate start and end timestamps for each utterance.
+
+Heart Rate Estimation
+The Aria Gen 2 device uses photoplethysmography (PPG) sensors to continuously measure the wearer’s heart rate. The heart rate estimation algorithm is run on all sequences in the dataset. While we don’t have ground truth heart rate data in this release, the estimated heart rate closely matches physical activity—showing higher values after running or jumping and lower values during rest. We plan to compare these estimates to chest strap sensor measurements in a future study.
+
+Hand Object Interaction
+The Aria Gen 2 device can estimate hand poses and identify when hands interact with objects. To show how this works, we use our hand-object interaction model, on every sequence in the dataset. This model creates segmentation masks for the left hand, right hand, and any objects being touched.
+
+3D Object Detection
+The Aria Gen 2 device uses a wide field-of-view camera system with one RGB camera and four computer vision cameras. It applies the Egocentric Voxel Lifting (EVL) algorithm to all indoor recordings, allowing it to detect objects in the environment using both 2D and 3D bounding boxes. With EVL, Aria Gen 2 can accurately reconstruct scenes and objects in detail.
+
+Depth Estimation
+With four overlapping CV cameras, Aria Gen 2 is now capable of producing reliable depth maps, effectively functioning as a precise depth capture device. To achieve this, we rectify the front left and front right CV camera images and process them using the Foundation Stereo model to generate corresponding depth images. 
+
+Aria Gen 2 Pilot dataset tools
+Comprehensive tools to load and visualize data easily
+
+Tools for working with Aria Gen 2 Pilot Dataset allow researchers to access, interact with, and visualize all raw data and machine perception algorithms results available in the dataset.
+ [https://facebookresearch.github.io/projectaria_tools/gen2/research-tools/dataset/pilot/content] TOOLS
+
+Visualizers of representative raw sensor signals.
+
+Visualizer of machine perception algorithms output.
+
+Learn more about Aria Gen 2 Pilot Dataset
+For more information about our reconstruction method, check out our paper on arXiv. [https://arxiv.org/abs/2510.16134] READ THE PAPER
+
+BibTex Citation
+
+ If you use the Aria Gen 2 Pilot Dataset in your research, please cite the following: 
+
+@misc{kong2025ariagen2pilot,
+ title ={Aria Gen 2 Pilot Dataset},
+ author ={Chen Kong and James Fort and Aria Kang and Jonathan Wittmer and Simon Green and Tianwei Shen and Yipu Zhao and Cheng Peng and Gustavo Solaira and Andrew Berkovich and Nikhil Raina and Vijay Baiyya and Evgeniy Oleinik and Eric Huang and Fan Zhang and Julian Straub and Mark Schwesinger and Luis Pesqueira and Xiaqing Pan and Jakob Julian Engel and Carl Ren and Mingfei Yan and Richard Newcombe},
+ year ={2025},
+ eprint ={2510.16134},
+ archivePrefix={arXiv},
+ primaryClass={cs.CV},
+ url ={https://arxiv.org/abs/2510.16134}, 
+}
+
+Access Aria Gen 2 Pilot Dataset
+If you are a researcher in AI or ML research, access the Aria Gen 2 Pilot Dataset here.
+
+ACCESS THE DATASETS
+
+Aria Gen 2 Pilot dataset and tools are released by Meta under the [https://creativecommons.org/licenses/by-nc/4.0/legalcode] Creative Commons Attribution-NonCommercial 4.0 International License (CC BY_NC 4.0). By submitting your email and accessing the Aria Gen 2 Pilot dataset, you agree to abide by the license and to receive emails in relation to the dataset.
+
+Subscribe to Project Aria Updates
+
+Stay in the loop with the latest news from Project Aria.
+
+Sign up for Email Updates
+By providing your email, you agree to receive marketing related electronic communications from Meta, including news, events, updates, and promotional emails related to Project Aria. You may withdraw your consent and unsubscribe from these at any time, for example, by clicking the unsubscribe link included on our emails. For more information about how Meta handles your data please read our [https://www.facebook.com/privacy/policy/] Data Policy.
+
+ [/] 
+
+Follow Us
+
+ [https://www.facebook.com/AIatMeta/] 
+ [https://www.youtube.com/@FacebookOpenSource/featured] 
+ [https://x.com/meta_aria] 
+ [https://www.linkedin.com/showcase/aiatmeta/posts/?feedView=all] 
+
+Project Aria
+
+ [/] Home [/glasses/] Glasses [/our-work/] Our Work [/partners/] Partners [/research-kit/] Research Kit [/resources/#resources-datasets] Datasets [/resources/#resources-tools] Tools and Models [/releases/] Releases [/news/] News [/contact/] Contact
+
+Resources
+
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Docs (Gen 1) [https://facebookresearch.github.io/projectaria_tools/gen2/] Docs (Gen 2) [https://github.com/facebookresearch/projectaria_tools] GitHub [https://arxiv.org/abs/2308.13561] Paper [/notices/] Health and Safety [/notices/#regulatory] Regulatory Disclosures
+
+© 2026 Meta [https://www.facebook.com/privacy/policy/] Privacy Policy [https://www.facebook.com/terms.php/] Terms
+
+ [#] Language English (US) [/datasets/gen2pilot/]

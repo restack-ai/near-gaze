@@ -1,0 +1,69 @@
+Source: https://github.com/Morris88826/awesome-eye-data (commit 4c6a58e), preprocess/preprocess.py lines 1-60
+import os
+import cv2
+import tqdm
+import argparse
+import numpy as np
+import pandas as pd
+import torchvision
+import matplotlib.pyplot as plt
+import warnings
+warnings.filterwarnings(
+    "ignore",
+    message=".*video decoding and encoding capabilities of torchvision are deprecated.*",
+    category=UserWarning,
+)
+
+def load_annotations(annotation_paths):
+    validity_path = annotation_paths['validity']
+    validity_df = pd.read_csv(validity_path, sep=";", usecols=["FRAME", "VALIDITY"])
+
+    gaze_path = annotation_paths['gaze_vector']
+    gaze_df = pd.read_csv(gaze_path, sep=";", usecols=["FRAME", "X", "Y", "Z"])
+
+    pupilCenter_path = annotation_paths['pupil_center']
+    pupilCenter_df = pd.read_csv(pupilCenter_path, sep=";", usecols=["FRAME", "CENTER X", "CENTER Y"])
+
+    df_all = (
+        validity_df
+        .merge(gaze_df, on="FRAME", how="left")
+        .merge(pupilCenter_df, on="FRAME", how="left")
+    )
+
+    # rename columns
+    df_all.rename(columns={
+        "VALIDITY": "validity",
+        "X": "gaze_x",
+        "Y": "gaze_y",
+        "Z": "gaze_z",
+        "CENTER X": "pupil_center_x",
+        "CENTER Y": "pupil_center_y",
+    }, inplace=True)
+    return df_all
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Preprocess video data for gaze estimation.")
+    parser.add_argument("--video_path", type=str, required=True, help="Path to the input video file.")
+    parser.add_argument("--data_dir", type=str, default="../raw_data", help="Directory to save the preprocessed data.")
+    parser.add_argument("--out_dir", type=str, default="../data", help="Directory to save the preprocessed data.")
+    parser.add_argument("--chunksize", type=int, default=30, help="Number of frames per chunk (default: 30s).")
+    parser.add_argument("--target_H", type=int, default=120, help="Target height for resized frames.")
+    parser.add_argument("--target_W", type=int, default=160, help="Target width for resized frames.")
+    args = parser.parse_args()
+
+    dataset_names = ["GazeinTheWild", "Dikablis", "LPW"]
+    video_path = args.video_path
+    annotation_name = os.path.basename(video_path)
+    dataset_name = video_path.split("/")[-3]  # Extract dataset name from the path
+    target_H, target_W = args.target_H, args.target_W
+    
+    assert dataset_name in dataset_names, f"Dataset name {dataset_name} not recognized. Must be one of {dataset_names}."
+
+
+ffprobe of first chunk in each sample_data recording (third party resized frames to 160x120; frame rate kept):
+Dikablis/dikablisR_1_1/VIDEOS/dikablisR_1_1_chunk_0.mp4: 160,120,60/1
+Dikablis/DikablisSA_1_1/VIDEOS/DikablisSA_1_1_chunk_0.mp4: 160,120,25/1
+GazeinTheWild/GW_1_1/VIDEOS/GW_1_1_chunk_0.mp4: 160,120,120/1
+GazeinTheWild/GW_2_1/VIDEOS/GW_2_1_chunk_0.mp4: 160,120,120/1
+LPW/LPW_1_1/VIDEOS/LPW_1_1_chunk_0.mp4: 160,120,95/1
+LPW/LPW_2_1/VIDEOS/LPW_2_1_chunk_0.mp4: 160,120,95/1

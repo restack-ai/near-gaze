@@ -1,0 +1,84 @@
+# Source: https://research.facebook.com/blog/2019/5/facebook-reality-labs-launches-the-open-eye-dataset-challenge/
+# HTML converted to text
+
+Facebook Reality Labs launches the Open Eye Dataset Challenge - Meta Research | Meta Research 
+
+ [link: https://research.facebook.com/] 
+
+ [link: https://research.facebook.com/] Research
+ Toggle menu 
+
+ [link: /publications/] Publications 
+ [link: #] Programs Show sub-menu [link: /research-awards/] Requests for Proposals 
+ [link: /research-award-recipients/] RFP Funding Recipients 
+ [link: /fellows/] Fellows 
+
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Ftransparency.meta.com%2Fresearchtools%2Fmeta-content-library&h=AUAxyYhyPFqZ0bJm3chym-v3u2lqSUJqe-CfETja30Pq3CDpP6aQwE2sgQ7Xz0Rr8ik-5FzD5Yp5eXg7aBXchzWjCK7lCLuswhpLDU5UUzCmVAcfFdzxbcyIGGYeMRg0Kg0pglrT2i6sID3I] Datasets 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.metacareers.com%2Fareas-of-work%2Fresearch%2F%3Fp%5Bteams%5D%5B0%5D%3DResearch%26teams%5B0%5D%3DResearch&h=AUBUYedobRJ37g1Ouyxa68tAurp5dUdStdBRAz7mPld4jdHI1ucTvIDO9qXU5JRaLkPd5KYXjz22Gf32_BC-7JI9yhef5sjDTrUvh9qSm3HEbu8aSokUmB6-lLhwz7I65pdiMhhg7ipTDtsQ] Careers 
+
+ Toggle search 
+
+ May 17, 2019 Facebook Reality Labs launches the Open Eye Dataset Challenge
+ By: Carina Thiemann, Sachin Talathi 
+
+ Immersive AR/VR can demand unprecedented eye-tracking performance. Eye tracking should be precise, be accurate, and work all the time, for every person, in any environment. Developing robust eye-tracking solutions that meet this criteria requires large volumes of accurate eye-gaze data. Capturing such data can require a highly sophisticated setup, and even with this setup, accuracy is limited by user fixation ability and cooperation. These issues place practical limitations on the amount and quality of training data that can be collected.
+ We developed this challenge because augmented and virtual reality platforms are constrained in the power requirements needed to capture accurate gaze labels. By developing defined problems for ML and CV communities to solve, we can engage these communities in helping develop eye tracking solutions that work for everyone, everywhere, all the time.
+ In the absence of accurate gaze labels, Facebook Reality Labs would like to help advance the state of the art for eye tracking that works for everyone all the time and under all illumination conditions by carefully designing two challenges that combine human annotation of eye features with unlabeled data. The first challenge targets the design of a low-complexity solution to detect key eye regions: the sclera, the iris, the pupil, and everything else (background). The second challenge focuses on generating realistic eye images.
+ Participants are encouraged to join either or both of these challenges. The submissions will be evaluated according to criteria outlined on the [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fevalai.cloudcv.org%2Fweb%2Fchallenges%2Fchallenge-page%2F353%2Foverview&h=AUAC9MedQ8cWNToavOh80ztQdEcoYmeqV2_26tA3nTtJq8cUdGnk3m3fomKUTurrdRW6r9KW8xaoNY091XPU7Ogud0LlkzSag8MgLMGA1NWIZbL8BtXwgpBIftyyf81FDaz0wiTq4qoFvaIB1nu48jRKaqO2Eg] Semantic Segmentation Challenge page and the [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fevalai.cloudcv.org%2Fweb%2Fchallenges%2Fchallenge-page%2F354%2Foverview&h=AUDzcHT9gMIormdCACd3H_zGTazC_f_EvsI9TEpKQAxYPbZyd_mFyjSVJGNAxcG3m7yQbTvi5utxXPdZ5PgvR8c4lrHlrJ-4MvAAdnWMXZX1TPuTR2wMglJSGnJlsdhtWLMS-eLZuv64zQON] Synthetic Eye Generation Challenge page .
+ The challenge will run from May 1 through September 15, 2019. The top three winners in each track will receive a cash prize as follows:
+ 1st place winner, $5,000
+ 2nd place winner, $3,000
+ 3rd place winner, $2,000
+ In addition, the 1st place winner of each challenge will be invited (with all travel expenses covered) to present their work at the [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fresearch.fb.com%2Fprograms%2Fthe-2019-openeds-workshop-eye-tracking-for-vr-and-ar%2F&h=AUB3L2Fg9VYjnD8-c97yMstG467vbz32VQ_L6bQvh-uEafj90qYHPHKQhZlhEytgGxawQBjIeTs_zaKR3lYvFndJXYzmOLtc6l9oZufaPtFcZsNNXgTsCh3X3a4ihJWZ21LTjQyRQh95XT0ABJB2A9ew8EbyMQ] OpenEDS Workshop on Eye Tracking for VR and AR at ICCV 2019.
+ Participation in these challenges is subject to the full Official Rules ( [link: https://research.facebook.com/file/928320981361444/FB-Eye-Tracking-Competition-Rules-1-FINAL.pdf] Semantic Segmentation , [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fresearch.fb.com%2Fwp-content%2Fuploads%2F2019%2F04%2FFB-Eye-Tracking-Competition-Rules-2-FINAL.pdf&h=AUDHaD1AXGaVMSE4XJWKYELPiQpk-tjND_yTRoaV0lmSNbjZujtJ6jtKt-KLxjOSgNfdvGlwFxwj_Ur0mAxHK81ZR4DLV-w8Iamn6PH2deQ0wRG-OMlqxdd1CdwXeVhASPcsaYgQc4REFc0T] Synthetic Eye Challenge ).
+ For information regarding rules, how to participate, and more, visit the [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fresearch.fb.com%2Fprograms%2Fopeneds-challenge&h=AUA5s8vtLnXBPJOy2CK-UtIoJ50qN65aIabi_W1SqlGCsoB6SzJ4wx7L4U0Eat03fF_7vvaKEQf08ZvWkHIQ-RyTl72UWhODGQNTu0S8QmtH-K8Yko3batkkEs8a_b5CfLA-zMf6L55WmzFP] OpenEDS Challenge page .
+
+ Areas [link: /research-area/augmented-reality-virtual-reality/] AR/VR 
+
+ Share [link: #] Copy URL 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Ftwitter.com%2F&h=AUDEIksDrH0srNLA4GrY_z4X4rxeBp6v-83QdWnS76cuwgvFE6E4mlD3nG7WSy1k7m4lekLxb4YDKDGQuDsJm7Cttf60dK9rUXKuqof7XBwcGQLBqUYD58w0mMEFfJtLWmoU386slUKuLdue] Share on Twitter 
+ [link: https://facebook.com/] Share on Facebook 
+
+ Featured News
+
+ [link: /blog/] All News 
+
+ April 14, 2023 
+
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.metacareers.com%2Flife%2Fhow-a-non-traditional-background-led-to-cutting-edge-xr-tech&h=AUDO7Fbyx7BRz5_VTXJI5lykv6NLnoVFVJUAxwl7P4SbbJBwCP_i1Dz2QhSh_4t91-g9KKjLwmYrCdrGF1TU3ymvqe4ZNd_rOZV1cnqBaIAGco0lrItN1FmEdDNJPlRf5GfQYAS2HWqVvfMa] How a non-traditional background led to cutting-edge XR tech 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.metacareers.com%2Flife%2Fhow-a-non-traditional-background-led-to-cutting-edge-xr-tech&h=AUCxZH3zkivkp1qm7O00_bp4J7ak3zMIr-1xk5eIgSOvnhRxoxTiGtRuSr-f7qguXeIhX1uW83_TxQWx-8hmlnf9r8uM0QnN2Bv49ztNoAB7ktiboAs3E8zJ-RVm8IWKaIL88F21GaviqHQK] Meta Careers 
+
+ April 12, 2023 
+
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2Fnews%2F2023%2F04%2Fhow-the-metaverse-can-transform-education%2F&h=AUD1GDpWW8s4gKwj4BmwqouvYWXpQkSlcLHyFhMTovUV5PHM9BPlHrEkvqGKHNNTb4jYtZKLhwpuNPyM0cyOVrNiIpcdq-987Uh3Un4GC5C9hY6AyjR01tpt6-n6KrmHXQijLHDnbzoz9zLl] How the metaverse can transform education 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fabout.fb.com%2Fnews%2F2023%2F04%2Fhow-the-metaverse-can-transform-education%2F&h=AUAKxCbCOMIRfg7lIwqdhaBL5X-At1tt1Y5sqkOYwBqjttbkHmX_RUW1OTULFW7z9RFFigq15z7MaX9HYclVye48X-1oZHZOcf9zCaa8EIALVEkCTcvOuwy2FzA_Km-zBX-Daf1sEN8-NrfT] Newsroom 
+
+ March 3, 2023 
+
+ [link: https://research.facebook.com/blog/2023/3/egoobjects-large-scale-egocentric-dataset-for-category-and-instance-level-object-understanding/] EgoObjects: A large-scale egocentric dataset for object understanding 
+
+ [link: https://research.facebook.com/] 
+ Search Submit 
+ Meta Research
+ [link: /publications] Publications 
+ [link: /research-awards] Requests for Proposals 
+ [link: /research-award-recipients] RFP Funding Recipients 
+ [link: /fellows] Fellows 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Ffort.fb.com%2Fresearcher-datasets&h=AUDLHNtSo52wnR8rTkB0QeLhfiMmOBCeBWEfVrKIjnFZE7A9fiqnQeRnonin0kx4I8M2seOFu2l1B207ihGDBC9UCsQ6xJRXE8rIpo0ovlN1g1nJ3PqKtyQRkah7bm9lQMbULaBKRUQWx4m5] Datasets 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.metacareers.com%2Fareas-of-work%2Fresearch%2F%3Fp%5Bteams%5D%5B0%5D%3DResearch%26teams%5B0%5D%3DResearch&h=AUB49YlvC_hQjUidtrRmU2SobfS3X87cRx7-CuOD-P9XtAGyp9EGKLNFy8t6C7vucFTuUDQDueJk43iB-hkQ1CmXsvMj9uIJXriNXUKpiHdcvwGyHBKKpBU8Jqwl6uXgWpgfy_NtkQIVtnWM7xCEJ4QNenOCDQ] Careers 
+
+ Visit Our Other Blogs
+ [link: /blog] Blog 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fengineering.fb.com%2F&h=AUDpuhBjrO9zO2QSZ1mH--MFy-zglOAUjkZF29I7P5eYc2EyP-cnAzPRJ5zcSxS4nwZcYyMVUy3fRM3Bqmd4ejGjCO5WoRpYtX36iXP5aKCVkHxMhNx2JTZKm7lzZljtS0__ZYuJJf49sOpf] Engineering 
+ [link: http://ai.facebook.com/] Meta AI 
+ [link: https://oculus.com/blog/] Meta Quest 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Ftech.fb.com%2F&h=AUA-AjRJsjcTrAzTCWQ8Lqj8LdfO_ptfyahtleTBH1SwhvILNrw64Et2l7mNTesJ9gbl_3kLmJuMLReySMibhFwPrDbeF9ULzca8JwTqc1QxuByk6i3g1dmMlQe7md5RSgtQFtAGmB1e1b_d] Tech at Meta 
+
+ [link: https://research.facebook.com/feed/] RSS Feed 
+ [link: https://about.facebook.com/] About 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.metacareers.com%2F&h=AUD4e6JdNfEQG2--aK9TB_K9_DS5gDyqzmPhPg71fENaWEQM82GCMjsKZfJPpnvDlPg1L0PFFCdkRJeYvFON9gmr2QL1UCf2T1jaNw95obrZ0ps98xXbNh1w59AuffG_uY_nfvlwF73awblD] Careers 
+ [link: https://www.facebook.com/about/privacy/] Privacy 
+ [link: https://www.facebook.com/policy/cookies/] Cookies 
+ [link: https://www.facebook.com/policies_center] Terms 
+ [link: https://www.facebook.com/help] Help 
+ Meta © 2026

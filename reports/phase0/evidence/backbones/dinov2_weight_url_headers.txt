@@ -1,0 +1,20 @@
+== dinov2_vits14/dinov2_vits14_pretrain.pth
+HTTP/2 200 
+content-type: binary/octet-stream
+content-length: 88283115
+last-modified: Thu, 13 Apr 2023 22:01:20 GMT
+== dinov2_vits14/dinov2_vits14_reg4_pretrain.pth
+HTTP/2 200 
+content-type: binary/octet-stream
+content-length: 88291785
+last-modified: Fri, 27 Oct 2023 10:37:16 GMT
+== dinov2_vitb14/dinov2_vitb14_pretrain.pth
+HTTP/2 200 
+content-type: binary/octet-stream
+content-length: 346378731
+last-modified: Thu, 13 Apr 2023 22:01:34 GMT
+== dinov2_vitb14/dinov2_vitb14_reg4_pretrain.pth
+HTTP/2 200 
+content-type: binary/octet-stream
+content-length: 346393545
+last-modified: Fri, 27 Oct 2023 10:37:00 GMT

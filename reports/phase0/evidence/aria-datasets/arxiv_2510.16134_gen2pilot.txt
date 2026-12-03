@@ -1,0 +1,347 @@
+                                                                                    Aria Gen 2 Pilot Dataset
+
+                                                    Chen Kong, James Fort, Aria Kang, Jonathan Wittmer, Simon Green, Tianwei Shen,
+                                                       Yipu Zhao, Cheng Peng, Gustavo Solaira, Andrew Berkovich, Nikhil Raina,
+                                                          Vijay Baiyya, Evgeniy Oleinik, Eric Huang, Fan Zhang, Julian Straub,
+                                                      Mark Schwesinger, Luis Pesqueira, Xiaqing Pan, Jakob Julian Engel, Carl Ren,
+                                                                           Mingfei Yan, Richard Newcombe
+arXiv:2510.16134v1 [cs.CV] 17 Oct 2025
+
+
+
+
+                                                                 Abstract                                   Additionally, Aria partners have developed groundbreak-
+                                                                                                            ing benchmarking datasets that have shaped how AI sys-
+                                         The Aria Gen 2 Pilot Dataset (A2PD) is an egocentric               tems are evaluated. There are now over 600 citations of the
+                                         multimodal open dataset captured using the state-of-the-art        Aria device and its associated datasets across research ar-
+                                         Aria Gen 2 glasses [11]. To facilitate timely access, A2PD         eas spanning computer vision, contextual AI, robotics, aug-
+                                         is released incrementally with ongoing dataset enhance-            mented reality, human–computer interaction, and assistive
+                                         ments. The initial release features Dia’ane, our primary           technologies.
+                                         subject, who records her daily activities alongside friends,           Now we will review a subset of Aria-based datasets from
+                                         each equipped with Aria Gen 2 glasses. It encompasses              Meta and Aria partners that illustrates the typical research
+                                         five primary scenarios: cleaning, cooking, eating, playing,        focus areas with the device to date.
+                                         and outdoor walking. In each of the scenarios, we provide              Aria Everyday Activities (AEA) [6]: AEA democra-
+                                         comprehensive raw sensor data and output data from var-            tizes access to naturalistic human behavior data, offering
+                                         ious machine perception algorithms. These data illustrate          143 sequences spanning over seven hours of daily activi-
+                                         the device’s ability to perceive the wearer, the surrounding       ties. These recordings capture authentic human interactions
+                                         environment, and interactions between the wearer and the           in shared spatial contexts, providing time-synchronized data
+                                         environment, while maintaining robust performance across           essential for developing contextual AI systems.
+                                         diverse users and conditions. The A2PD is publicly avail-              Nymeria [7]: Nymeria is the world’s largest dataset of
+                                         able at projectaria.com, with open-source tools and usage          human motion in the wild, capturing diverse people engag-
+                                         examples provided in Project Aria Tools.                           ing in diverse activities across diverse locations. It is first
+                                                                                                            of its kind to record body motion using multiple egocentric
+                                                                                                            multimodal devices, all accurately synchronized and local-
+                                         1. Introduction                                                    ized in one single metric 3D world.
+                                         The goal of Project Aria is to enable researchers across the           HOT3D [1]: HOT3D is a dataset for egocentric 3D hand
+                                         world to advance the state of the art in machine perception,       and object tracking with eye gaze, featuring 3.7M+ im-
+                                         contextual AI, and robotics through access to cutting-edge         ages from 19 subjects interacting with 33 objects in varied
+                                         research hardware and open source datasets, models, and            environments. It includes multi-view RGB/monochrome
+                                         tooling. The foundation for this ecosystem was established         images, eye gaze, point clouds, and 3D poses, recorded
+                                         with the release of Aria Gen 1 in 2020, which has had a sig-       with Aria glasses and Quest 3 headsets, enabling advanced
+                                         nificant impact on the research community. Since its debut,        benchmarking for hand-object interactions.
+                                         Aria Gen 1 has become the world’s most widely adopted                  Aria Digital Twin (ADT) [8]: This dataset provides
+                                         device for egocentric research, with over 290 academic and         200 sequences captured in two instrumented indoor envi-
+                                         industrial partners operating more than 1,000 devices across       ronments, featuring 398 object instances. ADT offers com-
+                                         27 countries, recording over 8,000 hours of data. Meta             prehensive ground-truth annotations, including continuous
+                                         has released a suite of open-sourced datasets created using        6-degree-of-freedom poses for devices and objects, 3D eye
+                                         Project Aria that address the fundamental problems of un-          gaze vectors, human pose annotations, instance segmenta-
+                                         derstanding people within their environments, modeling the         tions, and depth maps, setting new benchmarks for egocen-
+                                         environments themselves, and capturing how humans inter-           tric machine perception.
+                                         act with and alter them. These datasets have reached thou-             Ego-Exo4D [3]: Developed by the Ego4D consortium,
+                                         sands of external users, with over 5,000 unique downloads.         Ego-Exo4D presents three meticulously synchronized natu-
+
+
+                                                                                                        1
+ral language datasets paired with videos covering the topics          ness, and types of algorithms that can be run on the data.
+of expert commentary, revealing nuanced skills, participant-             A2PD will be released in incremental fashion as more
+provided narrate-and-act descriptions in a tutorial style, and        data is produced and additional algorithms are run on the
+one-sentence atomic action descriptions to support brows-             dataset. This paper focuses on the initial release. We
+ing, mining the dataset, and addressing benchmarks in                 document the collection methodology, technical specifica-
+video-language learning.                                              tions, and exemplar perception algorithm results, establish-
+    HD-EPIC [9]: Developed by researchers at Univer-                  ing A2PD as a valuable resource for advancing multimodal
+sity of Bristol, HD-EPIC is a large-scale, unscripted ego-            egocentric perception research.
+centric video dataset recorded in nine home kitchens over
+41 hours. It features exceptionally rich, interconnected              2. Dataset Description
+3D annotations—capturing recipe steps, nuanced hand
+                                                                      The A2PD captures a weekend of daily activities involv-
+actions, ingredient details, object movements, and au-
+                                                                      ing four participants (a primary wearer, Dia’ane, and three
+dio events—providing authentic, contextually grounded in-
+                                                                      co-participants), each equipped with Aria Gen 2 glasses.
+sights into everyday kitchen activity at an unprecedented
+                                                                      The recordings document a sequence of everyday scenar-
+level of detail.
+                                                                      ios: Dia’ane begins by cleaning her room and preparing a
+    Egolife [13]: Developed by researchers at Nanyang                 meal, followed by the group sharing lunch and playing “Si-
+Technological University, the Egolife dataset captures long-          mon Says”. Later, Dia’ane and a friend take a walk out-
+term, real-world egocentric experiences, providing rich               doors. In total, the dataset comprises five distinct scenarios
+multi-modal data for studying daily life activities, social in-       and twelve sequences, each approximately five minutes in
+teractions, and environmental context. It supports research           duration. These sequences encompass a diverse range of
+in activity recognition, social understanding, and context-           behaviors, longitudinal context, complex hand-object inter-
+aware AI.                                                             actions, frequent social interactions, varied conversational
+    EgoMimic [4]: Developed by researchers at Georgia                 content, eye movement patterns such as reading, diverse hu-
+Tech, EgoMimic demonstrates the transformative poten-                 man movement dynamics, and exposure to different lighting
+tial of egocentric data for robotics. By leveraging just              conditions across both indoor and outdoor environments.
+90 minutes of Aria recordings paired with 3D hand track-
+ing, EgoMimic achieved a 400% improvement in robot task               3. Dataset Content
+performance, illustrating how human embodiment data can
+dramatically accelerate robotic learning and reduce depen-            The Aria Gen 2 pilot dataset comprises four primary data
+dence on costly teleoperation demonstrations.                         modalities:
+    Building on the incredible momentum of the Aria Gen               1. raw sensor streams acquired directly from Aria Gen 2
+1 program, Meta announced Aria Gen 2 [11] in February                    devices.
+2025, representing a substantial technological leap forward           2. real-time machine perception outputs generated on-
+from the Aria Gen 1 device. This next-generation platform                device via embedded algorithms during data collection.
+features a comprehensively upgraded sensor suite, includ-             3. offline machine perception results produced by Machine
+ing four computer vision cameras (vs two on Aria Gen 1)                  Perception Services (MPS, see Section 3.3 for details)
+with an expanded field-of-view, enhanced RGB camera res-                 during post-processing.
+olution, integrated contact and spatial microphones, a pho-           4. outputs from additional offline perception algorithms.
+toplethysmography (PPG) sensor for physiological moni-                Modalities (1) and (2) are obtained natively from the de-
+toring (such as heart rate), and improved battery life. Ad-           vice, whereas (3) and (4) are derived through offline pro-
+ditional advancements include ultra-low-power on-device               cessing. For comprehensive details regarding folder struc-
+machine perception, integrated speakers for real-time inter-          ture and file formats, please refer to the project website.
+action, and Sub-GHz radio technology for sub-millisecond
+                                                                      3.1. Raw Sensor Data
+device time alignment.
+    To demonstrate these advanced capabilities, we now in-            All recordings are acquired using a pre-defined profile, re-
+troduce the Aria Gen 2 Pilot Dataset (A2PD). This dataset             sulting in a comprehensive collection of high-fidelity, time-
+takes inspiration from the format of previous successful              synchronized data suitable for a broad spectrum of research
+Aria Gen 1 datasets and showcases the full potential of               tasks, including multimodal learning, sensor fusion, and
+Aria Gen 2’s enhanced sensor suite and on-device machine              context-aware modeling. Each sequence includes the fol-
+perception. It provides researchers with a concrete artifact          lowing raw sensor streams:
+that they can interact with to deeply understand the device’s         • Visual Data:
+additional hardware capabilities and the resulting improve-             – RGB video captured at 10 fps, with a spatial resolution
+ments in data quality, temporal precision, contextual rich-                of 2560 × 1920 pixels and auto-exposure.
+
+                                                                  2
+  – Four computer vision (CV) video streams at 30 fps,              eye, at up to 90Hz: the origin and direction of the individ-
+    each with 512 × 512 resolution and auto-exposure.               ual gaze ray, the 3-DOF position of the entrance pupil, the
+  – Binocular eye-tracking imagery at 5 fps, with 200×200           diameter of the pupil, and whether the eye is blinking. Ad-
+    pixel resolution per eye.                                       ditionally, the system also produces for the combined gaze
+• Motion and Environmental Data:                                    estimated from both eyes: the origin and direction of the
+  – Dual inertial measurement unit (IMU) signals sampled            combined gaze ray, vergence depth of the combined gaze,
+    at 800 Hz.                                                      and distance between the left/right eye pupils (interpupillary
+  – Magnetometer readings at 100 Hz.                                distance, IPD).
+  – Barometric pressure measurements at 50 Hz.                          Hand Tracking Aria Gen 2 also features a hand detec-
+  – Global Positioning System (GPS) coordinates at 1 Hz.            tion and tracking solution that tracks the wearer’s hands in
+  – Ambient temperature readings at 1 Hz.                           3D space. The hand tracking pipeline generates at 30Hz for
+  – Ambient light sensor (ALS) measurements at                      each hand (left and right): 3-DOF position of the wrist, 3-
+    9.434 Hz, with a 3200 µs exposure time.                         DOF rotation of the wrist, and 3-DOF positions of the 21
+• Audio and Physiological Data:                                     finger joint landmarks. Across the entire dataset, 73,616
+  – Eight-channel spatial audio, including contact micro-           left hands and 67,893 right hands are detected, covering a
+    phone recordings.                                               diverse range of hand poses.
+  – Photoplethysmography (PPG) signals sampled at
+    128 Hz.                                                         3.3. Machine Perception Services Results
+• Connectivity Data:                                                All recordings are processed offline by our popular Machine
+  – Bluetooth and Wi-Fi signal traces.                              Perception Services (MPS). Recall that MPS is a cloud ser-
+    In scenes where multiple participants are present, we           vice where research partners with access to the Aria Re-
+also leverage the a sub-GHz radio on the Aria Gen 2 device          search Kit can upload their VRS and request to process
+to achieve sub-millisecond device time alignment across all         them by a set of proprietary machine perception algorithms,
+devices in the recording session. This ensures that multi-          designed for Project Aria glasses. The MPS results of each
+modal data streams from different wearers are accurately            sequence can be downloaded as part of the dataset.
+time-aligned, providing a robust foundation for research re-           MPS SLAM is applied to all collected sequences. Single
+quiring fine-grained temporal correspondence between par-           Sequence Trajectory (SST) is used for cleaning and cook-
+ticipants. The time alignment signals are released as part of       ing sequences, while Multi-Sequence Trajectory (MST) is
+this dataset.                                                       used for eating, playing and outdoor walking sequences, en-
+                                                                    suring all participants share a common SLAM coordinate
+3.2. On-Device Machine Perception Results                           frame. Both SST and MST provide accurate 6DOF poses,
+Machine perception algorithms are run concurrently on-              semi-dense point clouds, and online calibration of SLAM
+device during all recordings. These algorithms are natively         cameras and IMUs. Note that RGB camera calibration is
+integrated into the Aria Gen 2 glasses and run on Meta’s            inherited from factory settings without further optimization.
+energy-efficient custom coprocessor. The availability of               MPS Hand Tracking is applied to all sequences, both
+such diverse and accurate perception data creates new op-           indoor and outdoor. The hand tracking results include 3-
+portunities for research, allowing for the development of           DOF positions of 21 landmarks per hand, consistent with
+real-time prototypes and more efficient recording without           Gen 1. In total, 80,295 left hand and 79,161 right hand
+the need for offline processing. One can download our pilot         poses are provided, covering a diverse range of hand poses,
+dataset to assess the quality and robustness.                       particularly in cooking scenarios. Note that the MPS hand
+    Visual Inertial Odometry (VIO) Aria Gen 2 delivers              tracking is an offline algorithm that requires more compute
+robust six degrees of freedom (6DOF) tracking within a spa-         than the on-device hand tracking, and produces hand results
+tial frame of reference using VIO. The VIO output is gen-           with higher precision and recall.
+erated at 10Hz with 3-DOF position, 3-DOF linear veloc-
+ity, 3-DOF orientation in quaternion form, 3-DOF angular            3.4. Additional Perception Algorithms Results
+velocity and estimated direction of gravity for the odom-           Beyond SLAM, hand tracking and eye tracking, we apply
+etry frame. Additionally, Aria Gen2 also produces high-             a suite of additional perception algorithms to further pro-
+frequency VIO output at the IMU rate (800Hz), by perform-           cess the collected data. Specifically, we run directional Au-
+ing IMU pre-integration in addition to the regular 10Hz VIO         tomatic Speech Recognition (ASR) [5], heart rate estima-
+output.                                                             tion, hand-object interaction recognition and depth estima-
+    Eye Tracking Aria Gen 2 features an advanced camera-            tion using Foundation Stereo [12] on all recordings, and 3D
+based eye tracking system that tracks users’ gaze. This sys-        object detection via Egocentric Voxel Lifting (EVL) [10] on
+tem generates the following eye tracking outputs for each           all indoor recordings. The results of all these algorithms are
+
+
+                                                                3
+released as part of the dataset.
+3.4.1. Diarization
+The Aria Gen 2 device is capable of capturing both the
+wearer’s voice and the voices of others interacting with the
+wearer. To demonstrate this capability, we apply directional
+ASR [5] to all sequences. The directional ASR algorithm
+distinguishes between self and others, and provides accu-
+rate start and end timestamps for each utterance. Across
+the entire dataset, 1644 utterances are recognized including
+752 from SELF and 892 from OTHERS where the longest
+utterance contains 22 words. Representative examples are
+shown below:
+
+     OTHER: What have you been up today?
+     SELF: You know, before you guys came over, the
+     house was a mess.
+     OTHER: Yeah.
+     SELF: So, i had to do some quick cleaning.
+     SELF: I went to the grocery store, that’s where i
+     got all these ingredients.
+     SELF: But i forgot the mayo, so it might be a bit
+     dry.
+     OTHER: Uh, it’s okay.
+
+Note that these transcripts are generated automatically by
+the algorithm and have not been manually validated; there-
+fore, they should not be considered as ground truth.
+3.4.2. Heart rate estimation
+The Aria Gen 2 device is equipped with photoplethysmog-
+raphy (PPG) sensors, enabling continuous measurement of                    Figure 2. Example of detecting hand object interaction by seg-
+the wearer’s heart rate. We apply our heart rate estimation                menting hands (left hand in green, right hand in magenta) and the
+                                                                           interacted objects (yellow).
+
+
+                                                                           algorithm to all recorded sequences and include the result-
+                                                                           ing data in the released dataset. The algorithm provides
+                                                                           coverage for over 95% of the recording duration, excluding
+                                                                           only the initialization phase at the start and the termination
+                                                                           phase at the end of each sequence. Although ground truth
+                                                                           heart rate measurements are not available for this release,
+                                                                           the estimated heart rate reliably reflects the wearer’s physi-
+                                                                           cal activity, with observable peaks following periods of run-
+                                                                           ning or jumping and lower values during rest. Validation of
+                                                                           heart rate accuracy against chest strap sensors will be re-
+                                                                           ported in a separate study. Figure 1 presents an example of
+                                                                           estimated heart rate alongside IMU signals, illustrating the
+                                                                           correspondence between physiological and activity data.
+                                                                           3.4.3. Hand Object Interaction
+Figure 1. Plot of estimated heart rate together with IMU signals           The Aria Gen 2 device is capable not only of estimat-
+from the walking sequence. One can observe that the heart rate             ing hand poses, but also of recognizing interactions be-
+stays elevated during the walk, and then returns to the normal rest-       tween hands and objects. To demonstrate this capability, we
+ing level afterward.                                                       trained a Mask2Former [2] using an annotated Aria dataset
+
+
+                                                                       4
+to detect hand-object interaction. We apply the model to
+the RGB stream of all sequences in the dataset, generating
+segmentation masks for the left hand, right hand, and inter-
+acted objects. From the RGB stream of the entire dataset,
+we segment a total of 15,925 left hands, 17,020 right hands,
+and 5,804 objects. Figure 2 presents representative results,
+illustrating accurate segmentation of hands and objects, as
+well as effective detection of their interactions.
+3.4.4. 3D Object Detection
+The Aria Gen 2 device features a wide field-of-view multi-
+camera system, comprising one RGB camera and four com-
+puter vision (CV) cameras. This configuration enables com-
+prehensive perception of the surrounding environment. To
+                                                                      Figure 4. An example of generated depth images generated by
+demonstrate this capability, we apply the Egocentric Voxel
+                                                                      Foundation Stereo [12] with corresponding rectified CV images
+Lifting (EVL) [10] detection and tracking algorithm to all            and 3D point cloud overlaid on detected 3D bounding boxes.
+indoor sequences, detecting environmental 3D bounding
+boxes. Across the dataset, we identify 293 unique 3D ob-
+ject bounding boxes of objects that are observed a total of           erally estimates accurate depths which closely match that of
+1,351,248 times. We provide both the 3D bounding boxes                the MPS semi-dense points, it does have errors (which in-
+as well as the per frame corresponding 2D bounding boxes              crease with distance), and can be inconsistent from frame
+which indicate visibility. Figure 3 presents representative           to frame. We anticipate that future models tuned using
+RGB images with re-projected 3D bounding boxes and de-                Aria data will improve quality even further. Across the en-
+tected 3D bounding boxes overlaid on semi-dense point                 tire dataset, a total of 100,415 depth images are produced.
+cloud generated by MPS. The figure illustrates effective de-          Figure 4 presents examples of the generated depth images,
+tection of large objects such as tables and chairs as well as         along with the associated rectified CV images and 3D point
+medium sized objects like lamps, and plants.                          clouds.
+3.4.5. Depth Estimation
+Accurate depth estimation has been a highly requested fea-            4. Dataset Tools
+ture since the introduction of Aria Gen 1. With four over-            Together with the dataset, we are also releasing a toolkit to
+lapping CV cameras, Aria Gen 2 is now capable of produc-              easily download, load and visualize the dataset. A JSON
+ing reliable depth maps, effectively functioning as a precise         file containing download links can be retrieved from the
+depth capture device. To achieve this, we scan-line rectify           Aria Dataset Explorer. With that file, one can run a single
+the front left and front right CV camera images and process           command to download the dataset and save it into a single
+them using the Foundation Stereo [12] model to generate               location following a pre-defined folder structure. A python-
+corresponding 512 by 512 pixel depth images. The conver-              based data loader has been provided to load each sequence
+sion from disparity to depth and world-space points makes             folder. Raw sensor and MPS data are loaded into our Project
+use of Aria Gen 2’s accurate online calibration. Note that            Aria open source data format. We have reused the ADT [8]
+while Foundation Stereo is a state-of-the-art model and gen-          data format for 3D object detection, and created and open-
+                                                                      sourced a new data format for all of the other algorithms.
+                                                                      Jupyter notebooks are provided to demonstrate how the data
+                                                                      loader could be used. We also provide two visualizers: one
+                                                                      shows each raw sensor signal and on-device machine per-
+                                                                      ception data; the other one shows MPS results and offline
+                                                                      perception algorithms results. Figure 5 shows a screen shot
+                                                                      of the provided visualizers.
+
+                                                                      5. Release Plan
+                                                                      The Aria Gen 2 Pilot Dataset will be released incremen-
+Figure 3. Example of 3D bounding boxes estimated by EVL [10]          tally and the current paper describes the first release of the
+projected back on RGB images and visualized together with semi-       dataset. Future releases will append additional data and per-
+dense point clouds from MPS.                                          ception algorithms to this repository. Potential algorithms
+
+
+                                                                  5
+                                                                          et al. Ego-exo4d: Understanding skilled human activity
+                                                                          from first-and third-person perspectives. In Proceedings of
+                                                                          the IEEE/CVF Conference on Computer Vision and Pattern
+                                                                          Recognition, pages 19383–19400, 2024. 1
+                                                                      [4] Simar Kareer, Dhruv Patel, Ryan Punamiya, Pranay Mathur,
+                                                                          Shuo Cheng, Chen Wang, Judy Hoffman, and Danfei Xu.
+                                                                          Egomimic: Scaling imitation learning via egocentric video.
+                                                                          In 2025 IEEE International Conference on Robotics and Au-
+                                                                          tomation (ICRA), pages 13226–13233. IEEE, 2025. 2
+                                                                      [5] Ju Lin, Niko Moritz, Ruiming Xie, Kaustubh Kalgaonkar,
+                                                                          Christian Fuegen, and Frank Seide. Directional speech
+                                                                          recognition for speaker disambiguation and cross-talk sup-
+                                                                          pression. In Proc. Interspeech, pages 3522–3526, 2023. 3,
+                                                                          4
+                                                                      [6] Zhaoyang Lv, Nicholas Charron, Pierre Moulon, Alexander
+                                                                          Gamino, Cheng Peng, Chris Sweeney, Edward Miller, Huix-
+                                                                          uan Tang, Jeff Meissner, Jing Dong, et al. Aria everyday
+                                                                          activities dataset. arXiv preprint arXiv:2402.13349, 2024. 1
+                                                                      [7] Lingni Ma, Yuting Ye, Fangzhou Hong, Vladimir Guzov,
+                                                                          Yifeng Jiang, Rowan Postyeni, Luis Pesqueira, Alexander
+                                                                          Gamino, Vijay Baiyya, Hyo Jin Kim, et al. Nymeria: A mas-
+Figure 5. Screenshots of the raw sensor visualizer and machine            sive collection of multimodal egocentric daily motion in the
+perception visualizer.                                                    wild. In European Conference on Computer Vision, pages
+                                                                          445–465. Springer, 2024. 1
+                                                                      [8] Xiaqing Pan, Nicholas Charron, Yongqian Yang, Scott Pe-
+are full body human motion generation, activity recogni-                  ters, Thomas Whelan, Chen Kong, Omkar Parkhi, Richard
+tion and more. Potential future datasets may contain re-                  Newcombe, and Yuheng Carl Ren. Aria digital twin: A new
+peated human manipulation recordings for Robotics imi-                    benchmark dataset for egocentric 3d machine perception. In
+                                                                          Proceedings of the IEEE/CVF International Conference on
+tation learning, repeated robot manipulation recordings for
+                                                                          Computer Vision, pages 20133–20143, 2023. 1, 5
+Robotics perception, all-day long recordings for contextual
+                                                                      [9] Toby Perrett, Ahmad Darkhalil, Saptarshi Sinha, Omar
+AI and a complete set of detailed ground truth annotations.
+                                                                          Emara, Sam Pollard, Kranti Kumar Parida, Kaiting Liu, Pra-
+A2PD is hosted at projectaria.com, where the current and                  jwal Gatti, Siddhant Bansal, Kevin Flanagan, et al. Hd-epic:
+future releases will be made available. Users are encour-                 A highly-detailed egocentric video dataset. In Proceedings
+aged to cite this paper for any release of this dataset.                  of the Computer Vision and Pattern Recognition Conference,
+                                                                          pages 23901–23913, 2025. 2
+Acknowledgements                                                     [10] Julian Straub, Daniel DeTone, Tianwei Shen, Nan Yang,
+                                                                          Chris Sweeney, and Richard Newcombe. Efm3d: A bench-
+The authors thank Dia’ane Daniel-Richards, Lorena Es-                     mark for measuring progress towards 3d egocentric founda-
+quivel, Austin Kukay, and Taylor Tran for their help with                 tion models. arXiv preprint arXiv:2406.10224, 2024. 3, 5
+the data collection operations.
+                                                                     [11] Project Aria Team.          Aria gen 2: An advanced re-
+                                                                          search device for egocentric ai research, 2025.
+References                                                                www.projectaria.com/ariagen2devicepaper. 1, 2
+ [1] Prithviraj Banerjee, Sindi Shkodrani, Pierre Moulon,            [12] Bowen Wen, Matthew Trepte, Joseph Aribido, Jan Kautz,
+     Shreyas Hampali, Shangchen Han, Fan Zhang, Linguang                  Orazio Gallo, and Stan Birchfield. Foundationstereo: Zero-
+     Zhang, Jade Fountain, Edward Miller, Selen Basol, et al.             shot stereo matching. In Proceedings of the Computer Vi-
+     Hot3d: Hand and object tracking in 3d from egocentric                sion and Pattern Recognition Conference, pages 5249–5260,
+     multi-view videos. In Proceedings of the Computer Vi-                2025. 3, 5
+     sion and Pattern Recognition Conference, pages 7061–7071,       [13] Jingkang Yang, Shuai Liu, Hongming Guo, Yuhao Dong, Xi-
+     2025. 1                                                              amengwei Zhang, Sicheng Zhang, Pengyun Wang, Zitang
+ [2] Bowen Cheng, Ishan Misra, Alexander G. Schwing, Alexan-              Zhou, Binzhu Xie, Ziyue Wang, et al. Egolife: Towards ego-
+     der Kirillov, and Rohit Girdhar. Masked-attention mask               centric life assistant. In Proceedings of the Computer Vision
+     transformer for universal image segmentation. In CVPR,               and Pattern Recognition Conference, pages 28885–28900,
+     2022. 4                                                              2025. 2
+ [3] Kristen Grauman, Andrew Westbury, Lorenzo Torresani,
+     Kris Kitani, Jitendra Malik, Triantafyllos Afouras, Kumar
+     Ashutosh, Vijay Baiyya, Siddhant Bansal, Bikram Boote,
+
+
+                                                                 6
+

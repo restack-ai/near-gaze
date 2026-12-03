@@ -1,0 +1,184 @@
+Source: https://www.projectaria.com/resources/ (https://www.projectaria.com/datasets/ redirects here)
+Fetched: 2026-12-02. HTML converted to text; dataset links found in the HTML are listed first.
+----
+Dataset links in the HTML:
+href="/datasets/adt/"
+href="/datasets/aea/"
+href="/datasets/aeo/"
+href="/datasets/ase/"
+href="/datasets/dtc/"
+href="/datasets/gen2pilot/"
+href="/datasets/hot3D/"
+href="/datasets/nymeria/"
+href="/datasets/reading-in-the-wild/"
+href="https://facebookresearch.github.io/projectaria_tools/docs/open_datasets/dataset_explorer"
+
+Resources | Project Aria | Project Aria
+Home
+Glasses
+Our work
+Partners
+Research Kit
+Resources
+Releases
+News
+Gen 2 Datasets
+Aria Gen 2 Pilot
+Gen 1 Datasets
+HOT3D
+Nymeria
+Aria Digital Twin
+Aria Synthetic Environments
+Aria Everyday Activities
+Aria Everyday Objects
+Digital Twin Catalog
+Reading Recognition in the Wild
+Tools and Models
+EgoBlur
+SceneScript
+EFM3D
+Photoreal Reconstruction
+Dataset Explorer
+Object Explorer
+Project Aria Docs (Gen 1)
+Project Aria Docs (Gen 2)
+GitHub
+HuggingFace
+ARIA GEN 1 DEVICE PAPER
+ARIA GEN 2 DEVICE PAPER
+Health and Safety
+Home
+Glasses
+Our work
+Partners
+Research Kit
+Resources
+Gen 2 Datasets
+Aria Gen 2 Pilot
+Gen 1 Datasets
+HOT3D
+Nymeria
+Aria Digital Twin
+Aria Synthetic Environments
+Aria Everyday Activities
+Aria Everyday Objects
+Digital Twin Catalog
+Reading Recognition in the Wild
+Tools and Models
+EgoBlur
+SceneScript
+EFM3D
+Photoreal Reconstruction
+Dataset Explorer
+Object Explorer
+Project Aria Docs (Gen 1)
+Project Aria Docs (Gen 2)
+GitHub
+HuggingFace
+ARIA GEN 1 DEVICE PAPER
+ARIA GEN 2 DEVICE PAPER
+Health and Safety
+Releases
+News
+Aria Gen 2 applications are open. Our next generation hardware unlocks new possibilities.
+RESOURCES
+Accelerating research with open science
+Project Aria resources offer a gateway to explore technical challenges associated with future technology.
+OPEN DATASETS FROM PROJECT ARIA
+Explore the possibilities with datasets created using Aria glasses
+Aria Gen 2 Pilot Dataset
+Explore the next generation of egocentric perception with multimodal sensor data
+Aria Synthetic Environments
+A procedurally-generated synthetic dataset for large-scale ML training
+Aria Everyday Activities
+(Formerly the Aria Pilot Dataset)
+The first multi-purpose egocentric dataset created using Project Aria
+Hot3D
+New benchmark dataset for researching vision-based hand-object interaction
+Aria Digital Twin
+A real-world dataset, with dynamic and photorealistic digital counterpart
+Digital Twin Catalog (DTC)
+The world’s highest quality dataset for object reconstruction research
+Nymeria
+A large-scale multimodal dataset for full-body motion understanding
+Reading Recognition in the Wild 
+Over 100 hours of real-world data with high-frequency eye tracking (60Hz)
+Aria Everyday Objects
+A small-scale, real-world dataset with high quality static 3D oriented bounding box annotations
+Discover the datasets you need, with Aria Dataset Explorer
+Aria Dataset Explorer makes it easy to discover, visualize, filter, and download Project Aria public datasets from the Project Aria team, all in one place. 
+PROJECT ARIA DATASET EXPLORER
+LEARN MORE
+Browse through thousands of high-quality 3D object models with Object Explorer
+Use Object Explorer to discover, visualize, filter, and download 3D models from the Digital twin Catalog, all in one place.
+EXPLORE DIGITAL TWIN CATALOG
+OPEN SOURCE TOOLS AND MODELS
+A rich ecosystem of open-source tools and models to support your research
+Our growing catalog of tools and models is designed to support research with Project Aria datasets.
+TOOLS
+Open utilities for working with Aria data
+Open tools for working with Aria data support partner research with the Aria Research Kit, and external researchers who use Aria Datasets and models. 
+MODELS
+Achieve more, with AI models trained on Aria data
+Models and algorithms developed by our team and trained on Aria data, offer benchmarks and baselines for conducting your own research. 
+Subscribe to Project Aria Updates
+Stay in the loop with the latest news from Project Aria.
+Sign up for Email Updates
+By providing your email, you agree to receive marketing related electronic communications from Meta, including news, events, updates, and promotional emails related to Project Aria. You may withdraw your consent and unsubscribe from these at any time, for example, by clicking the unsubscribe link included on our emails. For more information about how Meta handles your data please read our 
+ Data Policy.
+Follow Us
+Project Aria
+Home
+Glasses
+Our Work
+Partners
+Research Kit
+Datasets
+Tools and Models
+Releases
+News
+Contact
+Resources
+Docs (Gen 1)
+Docs (Gen 2)
+GitHub
+Paper
+Health and Safety
+Regulatory Disclosures
+© 2026 Meta
+Privacy Policy
+Terms
+Language English (US)
+العربية
+English (US)
+Čeština
+Dansk
+Deutsch
+Ελληνικά
+English (UK)
+Español (España)
+Español
+Suomi
+Français (Canada)
+Français (France)
+עברית
+हिन्दी
+Bahasa Indonesia
+Italiano
+日本語
+한국어
+Bahasa Melayu
+Norsk (bokmål)
+Nederlands
+Polski
+Português (Portugal)
+Português (Brasil)
+Русский
+Svenska
+Filipino
+ภาษาไทย
+Türkçe
+Tiếng Việt
+中文(简体)
+中文(香港)
+中文(台灣)

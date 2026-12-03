@@ -1,0 +1,26 @@
+Source: https://api.github.com/repos/Morris88826/TEyeD/issues/1 (+ /comments). Fetched 2026-12-02 with gh api.
+2022-08-27T16:59:39Z coisino: download dataset
+Hello, the data set download link provided in the paper prompts that the page cannot be found. Is there any other way to obtain the data set?
+
+-- 2022-09-01T02:51:07Z June1124: > Hello, the data set download link provided in the paper prompts that the page cannot be found. Is there any other way to obtain the data set?
+
+Hi, Did you find this dataset, please?
+
+-- 2022-12-14T03:06:50Z Morris88826: Sorry for the late reply as I was previously finishing my mandatory military service. I think currently the only way is to obtain it through their page on [v7labs](https://www.v7labs.com/open-datasets/teyed). I have downloaded parts of the dataset(~185Gb) on my local device but I don't know if I have the right to share it. I think they no longer make this dataset a free open-source dataset to the public but only to those that are on educational purposes. I think you can try to request the Education plan on the v7labs website and see if you can download it afterward. 
+
+-- 2024-09-14T17:51:39Z mxochicale: Thanks Morris for sharing your work. Indeed I am cannot even find datasets in the v7labs link. There are some instructions https://arxiv.org/abs/2102.02115 but for username doesn't work for me.
+"Download: Just connect via FTP as user TEyeDUser and without password to this http: http://nephrit.cs.uni-tuebingen.de/ (this is the ftp: ftp://nephrit.cs.uni-tuebingen.de/ ). So just contacted authors the dataset, will let you know what they say!
+
+
+
+
+-- 2025-01-10T06:17:49Z IshitaB28: Hey, I am facing similar issues.
+I also logged in to the FTP server but I am unable to find any data there. 
+Did any of you finally get access? Or did the authors reply?
+
+-- 2025-09-26T05:57:34Z Arios42: > Hey, I am facing similar issues. I also logged in to the FTP server but I am unable to find any data there. Did any of you finally get access? Or did the authors reply?
+
+You can email Dr. Wolfgang Fuhl to request the new download link.
+
+-- 2026-04-21T22:45:02Z Morris88826: I think they released their dataset. Here is the link to it: https://es-cloud.cs.uni-tuebingen.de/d/8e2ab8c3fdd444e1a135/?p=%2FTEyeDS&mode=list
+

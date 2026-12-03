@@ -1,0 +1,85 @@
+# Source: https://github.com/gazeshift3/gazeshift/blob/main/Datasets/VRGazeDataModuleUnsupervised.py lines 28-32
+def yaw_pitch_to_xyz(yaw, pitch):
+    x = np.cos(pitch) * np.sin(yaw)
+    y = np.sin(pitch)
+    z = np.cos(pitch) * np.cos(yaw)
+    return x, y, z
+
+# same file lines 255-261
+
+        supervised_valset_path = '/stage/algo-datasets/DB/GazeEstimation/ThundersoftVRSet/VRGaze/metadata_val_static_points.csv'
+        df = pd.read_csv(supervised_valset_path)
+        df[['vec_3d_x', 'vec_3d_y', 'vec_3d_z']] = df.apply(
+            lambda row: pd.Series(yaw_pitch_to_xyz(row['gaze_yaw_degrees'] * math.pi / 180.0, row['gaze_pitch_degrees'] * math.pi / 180.0)),
+            axis=1
+        )
+
+# Source: https://github.com/gazeshift3/gazeshift/blob/main/models/GazeShift.py lines 770-822
+    def from_3D_to_yaw_pitch_np(self, gaze_labels):
+        x = gaze_labels[:,0]
+        y = gaze_labels[:,1]
+        z = gaze_labels[:,2]
+
+        x = np.expand_dims(x, axis=-1)
+        y = np.expand_dims(y, axis=-1)
+        z = np.expand_dims(z, axis=-1)
+
+
+        pitch = np.arcsin(y)
+        yaw = np.arctan2(x, z)
+
+        concat = np.concatenate([yaw, pitch], axis=1)
+        return concat
+
+    def apply_ensemble_calib(self, poly_models, fit_models, por_test_2d ):
+        aggregate_por_test = []
+        for poly_model, fit_model in zip(poly_models, fit_models):
+            por_test_poly = poly_model.fit_transform(por_test_2d)
+            t_por_test = fit_model.predict(por_test_poly)
+            aggregate_por_test.append(t_por_test)
+
+        aggregate_por_test = np.array(aggregate_por_test)
+        avg = np.mean(aggregate_por_test, axis=0)
+        return avg
+
+    def from_yaw_pitch_to_3D_np(self, xy_angles):
+        pitch = xy_angles[:,1]
+        yaw = xy_angles[:,0]
+
+        y = np.sin(pitch)
+        z = np.cos(pitch) * np.cos(yaw)
+        x = z * np.tan(yaw)
+
+        x = np.expand_dims(x, axis=-1)
+        y = np.expand_dims(y, axis=-1)
+        z = np.expand_dims(z, axis=-1)
+
+        result = np.concatenate([x,y,z],axis=1)
+        return result
+
+    def calc_metrics_np(self, estimated_gaze, gaze_lables):
+        batch_inner_product = np.einsum('ij, ij -> i ', estimated_gaze, gaze_lables)
+        cosine_dist = 1 - batch_inner_product
+        avg_dist_per_sample = np.mean(cosine_dist)
+        eps = 1e-10
+        batch_inner_product = np.clip(batch_inner_product, -1+eps, 1-eps )
+
+        error_deg = np.arccos(batch_inner_product) / np.pi * 180.0
+        average_error_deg_per_sample = np.mean(error_deg)
+        median_error = np.median(error_deg)
+
+
+# Source: Train.sh
+export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
+
+python gaze_shift.py --train_batch_size 30 --val_batch_size 30 --experiment <path to output dir> --run <expreiment name> --lr 0.0001 --weight_decay 0.05 --max_epochs 100 --clip-grad 2.0 --device 1 --accelerator gpu --dataset_type ts  --dataset_path <path to VRGaze> --log_every_n_steps 1 --num_workers 8 --limit_val_batches 1.0 --limit_train_batches 1.0 --input_width 400 --input_height 400 --backbone_model_name mobilenetv2_0x0 --backbone_feature_index 4  --strategy auto --precision 32 --channels 1 --backbone_feature_size 128 --gaze_format yaw_pitch --check_val_every_n_epoch 1 --poly_calib_degree_train 1 --poly_calib_degree_val 4 --validation_fit_size 50 --binocular_mode --train_eval_mode --width_multiplier 2.0 --unsupervised --val_check_interval 2000 --batch_per_person
+
+
+
+# Source: val.sh
+export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
+
+python gaze_shift.py --train_batch_size 30 --val_batch_size 30 --experiment <path to output directory> --run <run name> --lr 0.0001 --weight_decay 0.05 --max_epochs 100 --clip-grad 2.0 --device 1 --accelerator gpu --dataset_path <path to VRGaze dataset> --log_every_n_steps 1 --num_workers 8 --limit_val_batches 1.0 --limit_train_batches 0.75 --input_width 400 --input_height 400 --strategy auto --precision 32 --channels 1 --backbone_feature_size 128 --check_val_every_n_epoch 1 --poly_calib_degree_train 1 --width_multiplier 2.0 --unsupervised --val_check_interval 4000 --ckpt_path <path to ckpt> --validate --gaze_dim 30
+
+
+

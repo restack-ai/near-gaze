@@ -1,0 +1,178 @@
+Resources | Project Aria | Project Aria
+
+ [/] 
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+ [/releases/] Releases
+ [/news/] News
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+
+ [/] Home
+ [/glasses/] Glasses
+ [/our-work/] Our work
+ [/partners/] Partners
+ [/research-kit/] Research Kit
+ [/resources/] Resources
+
+ [/resources/#resources-datasets] Gen 2 Datasets
+ [/datasets/gen2pilot/] Aria Gen 2 Pilot
+ [/resources/#resources-datasets] Gen 1 Datasets
+ [/datasets/hot3D/] HOT3D
+ [/datasets/nymeria/] Nymeria
+ [/datasets/adt/] Aria Digital Twin
+ [/datasets/ase/] Aria Synthetic Environments
+ [/datasets/aea/] Aria Everyday Activities
+ [/datasets/aeo/] Aria Everyday Objects
+ [/datasets/dtc/] Digital Twin Catalog
+ [/datasets/reading-in-the-wild/] Reading Recognition in the Wild
+ [/resources/#resources-tools] Tools and Models
+ [/tools/egoblur/] EgoBlur
+ [/scenescript/] SceneScript
+ [/research/efm3d/] EFM3D
+ [/photoreal-reconstruction/] Photoreal Reconstruction
+ [https://explorer.projectaria.com/] Dataset Explorer
+ [https://dtc.projectaria.com/] Object Explorer
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Project Aria Docs (Gen 1)
+ [https://facebookresearch.github.io/projectaria_tools/gen2/] Project Aria Docs (Gen 2)
+ [https://github.com/facebookresearch/projectaria_tools] GitHub
+ [https://huggingface.co/projectaria] HuggingFace
+ [https://arxiv.org/abs/2308.13561] ARIA GEN 1 DEVICE PAPER
+ [/ariagen2devicepaper/] ARIA GEN 2 DEVICE PAPER
+ [/notices/] Health and Safety
+ [/releases/] Releases
+ [/news/] News
+
+ [https://www.meta.com/blog/aria-gen-2-updates/] Aria Gen 2 applications are open. Our next generation hardware unlocks new possibilities.  [https://www.meta.com/blog/aria-gen-2-updates/] 
+
+RESOURCES
+
+Accelerating research with open science
+
+Project Aria resources offer a gateway to explore technical challenges associated with future technology.
+
+OPEN DATASETS FROM PROJECT ARIA
+
+Explore the possibilities with datasets created using Aria glasses
+
+Aria Gen 2 Pilot Dataset
+Explore the next generation of egocentric perception with multimodal sensor data [/datasets/gen2pilot/] 
+
+Aria Synthetic Environments
+A procedurally-generated synthetic dataset for large-scale ML training [/datasets/ase/] 
+
+Aria Everyday Activities
+(Formerly the Aria Pilot Dataset)
+The first multi-purpose egocentric dataset created using Project Aria [/datasets/aea/] 
+
+Hot3D
+New benchmark dataset for researching vision-based hand-object interaction [/datasets/hot3D/] 
+
+Aria Digital Twin
+A real-world dataset, with dynamic and photorealistic digital counterpart [/datasets/adt/] 
+
+Digital Twin Catalog (DTC)
+The world’s highest quality dataset for object reconstruction research [/datasets/dtc/] 
+
+Nymeria
+A large-scale multimodal dataset for full-body motion understanding [/datasets/nymeria/] 
+
+Reading Recognition in the Wild 
+Over 100 hours of real-world data with high-frequency eye tracking (60Hz) [/datasets/reading-in-the-wild/] 
+
+Aria Everyday Objects
+A small-scale, real-world dataset with high quality static 3D oriented bounding box annotations [/datasets/aeo/] 
+
+Discover the datasets you need, with Aria Dataset Explorer
+Aria Dataset Explorer makes it easy to discover, visualize, filter, and download Project Aria public datasets from the Project Aria team, all in one place. 
+ [https://explorer.projectaria.com/] PROJECT ARIA DATASET EXPLORER [https://facebookresearch.github.io/projectaria_tools/docs/open_datasets/dataset_explorer] LEARN MORE
+
+Browse through thousands of high-quality 3D object models with Object Explorer
+Use Object Explorer to discover, visualize, filter, and download 3D models from the Digital twin Catalog, all in one place.
+ [https://dtc.projectaria.com/] EXPLORE DIGITAL TWIN CATALOG
+
+OPEN SOURCE TOOLS AND MODELS
+
+A rich ecosystem of open-source tools and models to support your research
+
+Our growing catalog of tools and models is designed to support research with Project Aria datasets.
+
+TOOLS
+Open utilities for working with Aria data
+Open tools for working with Aria data support partner research with the Aria Research Kit, and external researchers who use Aria Datasets and models. 
+
+ [https://facebookresearch.github.io/projectaria_tools/docs/data_utilities] 
+
+ [https://facebookresearch.github.io/projectaria_tools/docs/ARK/mps#eye-gaze-services] 
+
+ [https://facebookresearch.github.io/projectaria_tools/docs/ATEK/about_ATEK] 
+
+ [https://facebookresearch.github.io/projectaria_tools/docs/data_formats/aria_vrs] 
+
+MODELS
+Achieve more, with AI models trained on Aria data
+Models and algorithms developed by our team and trained on Aria data, offer benchmarks and baselines for conducting your own research. 
+
+ [https://www.projectaria.com/news/introducing-boxer/] 
+
+ [/tools/egoblur/] 
+
+ [/photoreal-reconstruction/] 
+
+ [https://www.projectaria.com/scenescript/] 
+
+Subscribe to Project Aria Updates
+
+Stay in the loop with the latest news from Project Aria.
+
+Sign up for Email Updates
+By providing your email, you agree to receive marketing related electronic communications from Meta, including news, events, updates, and promotional emails related to Project Aria. You may withdraw your consent and unsubscribe from these at any time, for example, by clicking the unsubscribe link included on our emails. For more information about how Meta handles your data please read our [https://www.facebook.com/privacy/policy/] Data Policy.
+
+ [/] 
+
+Follow Us
+
+ [https://www.facebook.com/AIatMeta/] 
+ [https://www.youtube.com/@FacebookOpenSource/featured] 
+ [https://x.com/meta_aria] 
+ [https://www.linkedin.com/showcase/aiatmeta/posts/?feedView=all] 
+
+Project Aria
+
+ [/] Home [/glasses/] Glasses [/our-work/] Our Work [/partners/] Partners [/research-kit/] Research Kit [/resources/#resources-datasets] Datasets [/resources/#resources-tools] Tools and Models [/releases/] Releases [/news/] News [/contact/] Contact
+
+Resources
+
+ [https://facebookresearch.github.io/projectaria_tools/docs/intro] Docs (Gen 1) [https://facebookresearch.github.io/projectaria_tools/gen2/] Docs (Gen 2) [https://github.com/facebookresearch/projectaria_tools] GitHub [https://arxiv.org/abs/2308.13561] Paper [/notices/] Health and Safety [/notices/#regulatory] Regulatory Disclosures
+
+© 2026 Meta [https://www.facebook.com/privacy/policy/] Privacy Policy [https://www.facebook.com/terms.php/] Terms
+
+ [#] Language English (US) [/resources/]

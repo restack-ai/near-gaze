@@ -1,0 +1,77 @@
+# Source: https://research.facebook.com/publications/openeds2020-challenge-on-gaze-tracking-for-vr-dataset-and-results/
+# HTML converted to text
+
+OpenEDS2020 Challenge on Gaze Tracking for VR: Dataset and Results - Meta Research 
+
+ [link: https://research.facebook.com/] 
+
+ [link: https://research.facebook.com/] Research
+ Toggle menu 
+
+ [link: /publications/] Publications 
+ [link: #] Programs Show sub-menu [link: /research-awards/] Requests for Proposals 
+ [link: /research-award-recipients/] RFP Funding Recipients 
+ [link: /fellows/] Fellows 
+
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Ftransparency.meta.com%2Fresearchtools%2Fmeta-content-library&h=AUA81sk3pH-25RbNFbtw3sIVDuhb5p-gxg0ePTn_lB3cBzWzde4MF1SLyWM5ifIAgV7QBeTASpP9kErSxbTeJZAaef_oOMg--Vn1L_bb8yV3JVYfqo1WXa0tk421a__a5gjDhlqF19Zm0vXx] Datasets 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.metacareers.com%2Fareas-of-work%2Fresearch%2F%3Fp%5Bteams%5D%5B0%5D%3DResearch%26teams%5B0%5D%3DResearch&h=AUDtigoQUFu4yT7rTBKQmCabvUeBCdbur5F1U-vm20Lq64fBbAk01yW01jxhjFRvW7HzvQjP54WDg7Mx6p_6X5giyG7FeWIHWG3roMYXL9ga6qbtRPTMydJDl6QCUAtTxWDQgNfprkkJPVqV] Careers 
+
+ Toggle search 
+
+ OpenEDS2020 Challenge on Gaze Tracking for VR: Dataset and Results
+ IEEE Sensors Journal
+
+ Abstract
+ This paper summarizes the OpenEDS 2020 Challenge dataset, the proposed baselines, and results obtained by the top three winners of each competition: (1) Gaze prediction Challenge, with the goal of predicting the gaze vector 1 to 5 frames into the future based on a sequence of previous eye images, and (2) Sparse Temporal Semantic Segmentation Challenge, with the goal of using temporal information to propagate semantic eye labels to contiguous eye image frames. Both competitions were based on the OpenEDS2020 dataset, a novel dataset of eye-image sequences captured at a frame rate of 100 Hz under controlled illumination, using a virtual-reality head-mounted display with two synchronized eye-facing cameras. The dataset, which we make publicly available for the research community, consists of 87 subjects performing several gaze-elicited tasks, and is divided into 2 subsets, one for each competition task. The proposed baselines, based on deep learning approaches, obtained an average angular error of 5.37 degrees for gaze prediction, and a mean intersection over union score (mIoU) of 84.1% for semantic segmentation. The winning solutions were able to outperform the baselines, obtaining up to 3.17 degrees for the former task and 95.2% mIoU for the latter.
+
+ [link: https://research.facebook.com/file/3064191233855064/OpenEDS2020-Challenge-on-Gaze-Tracking-for-VR-Dataset-and-Results.pdf] Download Paper 
+ [link: https://research.facebook.com/file/3064191233855064/OpenEDS2020-Challenge-on-Gaze-Tracking-for-VR-Dataset-and-Results.pdf] Copy PDF URL 
+
+ By: Cristina Palmero, Abhishek Sharma, Karsten Behrendt, Kapil Krishnakumar, Oleg V. Komogortsev, Sachin S. Talathi 
+ July 19, 2021 
+ Areas [link: /research-area/facebook-ai-research/] Artificial Intelligence , [link: /research-area/augmented-reality-virtual-reality/] AR/VR , [link: /research-area/data-science/] Data Science 
+
+ Share [link: #] Copy URL 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Ftwitter.com%2F&h=AUDN0BZiIGPtkFtaCKahzKTKDs-92pbVnaOSEdwSG4WhyLZTztYndtAb68Xf246tRLD0pwwsQ3EtbJ1wBlh2l0BPbXYFoIiYePPfeEJ42sdB9S4J_jEYexO82j3Szm4i2SYvoVO1tkYZDTiu] Share on Twitter 
+ [link: https://facebook.com/] Share on Facebook 
+
+ Featured Publications
+
+ [link: /publications/] All Publications 
+
+ [link: https://research.facebook.com/publications/a-method-for-animating-childrens-drawings-of-the-human-figure/] A Method for Animating Children’s Drawings of the Human Figure 
+ Harrison Jesse Smith, Qingyuan Zheng, Yifei Li, Somya Jain, Jessica K. Hodgins
+
+ [link: https://research.facebook.com/publications/simulation_and_retargeting_of_complex_multi_character_interactions/] Simulation and Retargeting of Complex Multi-Character Interactions 
+ Yunbo Zhang, Deepak Gopinath, Yuting Ye, Jessica Hodgins, Greg Turk, Jungdam Won
+
+ [link: https://research.facebook.com/publications/reasoning-over-public-and-private-data-in-retrieval-based-system/] Reasoning over Public and Private Data in Retrieval-Based Systems 
+ Simran Arora, Patrick Lewis, Angela Fan, Jacob Kahn, Christopher Ré
+
+ [link: /publications/] All Publications 
+
+ [link: https://research.facebook.com/] 
+ Search Submit 
+ Meta Research
+ [link: /publications] Publications 
+ [link: /research-awards] Requests for Proposals 
+ [link: /research-award-recipients] RFP Funding Recipients 
+ [link: /fellows] Fellows 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Ffort.fb.com%2Fresearcher-datasets&h=AUD5BOKCHb_vLdKes7x3ZK4LyopxKAKQRdOigb2JVqU5R7KYu_yPmWQRIJHm6GWeItmZY6bAS8fgh_aByMNG-gIeaBKDb0eno4lEeKkeGFjd3KtneI8uwhKco_ftGUMDeCPrtFzWA5orURmG] Datasets 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.metacareers.com%2Fareas-of-work%2Fresearch%2F%3Fp%5Bteams%5D%5B0%5D%3DResearch%26teams%5B0%5D%3DResearch&h=AUAQnnagIGdd4SK2OIUjpBo_ck3cnRK5THZDUuwotX_niPOhIGsKsfMaS_HrrDSivvjaJJmHbmh5Wl1VkePtasgHwtlEWmD4LHDpy-c_Uc1srIkybuZMUeI4k3MHECLGrytoteiPeJqlGnRUOYecsUR7bQC7MQ] Careers 
+
+ Visit Our Other Blogs
+ [link: /blog] Blog 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fengineering.fb.com%2F&h=AUBrgiVQZMoqII30pTklcUlrshTTAfDbCQlFy4kwc9PRtzpNrty3EhHD7aOGE2g9T_ZtK-VZWMGeoafRYIU2q9xF7hkDlrVv0xHZn4tDKkIq-CenvQ9LG3pVepm2zRBo1iuQUIPGyW04swSH] Engineering 
+ [link: http://ai.facebook.com/] Meta AI 
+ [link: https://oculus.com/blog/] Meta Quest 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Ftech.fb.com%2F&h=AUA6BV4bz72W56NjNYbmsFsFXX9WqKEM3glRMHOvdlqOy6GjPTiyukPRZmASVfyu_UTXBwkhOzzlJL1IU3fWIB6PLvp-Rt2gTrySwC2PGHNeKOcGpXE7mULcNooHK8fCEzrqzHiNA-o3oMvA] Tech at Meta 
+
+ [link: https://research.facebook.com/feed/] RSS Feed 
+ [link: https://about.facebook.com/] About 
+ [link: https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.metacareers.com%2F&h=AUBume3h3oY0v-6Y1kMR5daX03fXWh2YK58K0U-pFU-y9wQT-NMTrshNU2rt8f0ZXve14F9VtOybPBgdJQbvSxFa0W48eH08QTP8qL0i9SmZOFpPSMNc_l5U3GLnTIzQGZawCfoDEbJKC23a] Careers 
+ [link: https://www.facebook.com/about/privacy/] Privacy 
+ [link: https://www.facebook.com/policy/cookies/] Cookies 
+ [link: https://www.facebook.com/policies_center] Terms 
+ [link: https://www.facebook.com/help] Help 
+ Meta © 2026

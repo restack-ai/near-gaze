@@ -1,0 +1,32 @@
+Source: https://github.com/dcnieho/sam3/blob/main/sam_on_teyed_points.py lines 155-185
+            point_coord = tuple((int(x) for x in p[1:3]))
+            prompts[pim]['frame'] = prompt_img
+            prompts[pim][obj_id]['coords'].append(point_coord)
+            prompts[pim][obj_id]['labels'].append(label)
+    return prompts
+
+
+if __name__ == '__main__':
+    vid_dir = 'VIDEOS'
+    gt_dir = 'ANNOTATIONS'
+    input_dir    = pathlib.Path(r"\\et-nas.humlab.lu.se\FLEX\datasets real\TEyeD")
+    prompts_base = pathlib.Path(r"\\et-nas.humlab.lu.se\FLEX\datasets real\TEyeD\prompts3")
+    output_base  = pathlib.Path(r"\\et-nas.humlab.lu.se\FLEX\2025 SAM2_3\TEyeD\output\SAM3_point_prompts3")
+    run_reversed = False
+
+    # Path containing the videos (zip files or subdirectory of videos)
+    datasets = [fp for f in os.scandir(input_dir) if (fp:=pathlib.Path(f.path)).is_dir() and all((fp/s).is_dir() for s in [vid_dir,gt_dir])]
+    datasets = natsort.natsorted(datasets, reverse=run_reversed)
+
+    sam3_model = build_sam3_video_model(checkpoint_path=pathlib.Path(r'C:\Users\Dee\Desktop\sam3\checkpoints\sam3.pt'))
+    tracker = sam3_model.tracker
+    tracker.backbone = sam3_model.detector.backbone
+    chunk_size = 10000  # store to file once this many frames are processed
+    for dataset in datasets:
+        print(f"############## {dataset.name} ##############")
+        video_files = list((dataset/vid_dir).glob("*.mp4"))
+        video_files = natsort.natsorted(video_files, reverse=run_reversed)
+        if not video_files:
+            print(f"No video files found for subject {dataset.name}, skipping.")
+            continue
+

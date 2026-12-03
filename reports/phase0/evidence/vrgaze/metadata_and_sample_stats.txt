@@ -1,0 +1,51 @@
+# Generated 2026-12-02 by: python3 -I data/_phase0/vrgaze/vrgaze_stats.py data/_phase0/vrgaze/hf_sample data/_phase0/vrgaze/tar_sample/id219.tar.gz data/_phase0/vrgaze/ckpt/gazeshift_epoch10_step400650.ckpt
+# Inputs fetched without any agreement step from https://huggingface.co/datasets/gazeshift/VRGaze (metadata CSVs, train/id219.tar.gz) and from the Google Drive link in the GitHub README (checkpoint).
+
+## 1. metadata_train.csv / metadata_val.csv (one row = one synchronized L/R image pair)
+header: ['image_l', 'image_r', 'gaze_yaw_degrees', 'gaze_pitch_degrees']
+example row: {'image_l': 'id103/1/1/0_L.jpg', 'image_r': 'id103/1/1/0_R_flipped.jpg', 'gaze_yaw_degrees': '0.0000', 'gaze_pitch_degrees': '0.0000'}
+metadata_train.csv: pairs=1111950 images=2223900 subjects=61 sessions_total=367 sessions_per_subject min/mean/max=3/6.02/10 zero_label_pairs=32569
+  subject ids: id001 id002 id003 id004 id005 id007 id008 id009 id013 id015 id016 id017 id019 id020 id021 id022 id023 id024 id025 id026 id027 id028 id029 id030 id031 id032 id033 id035 id036 id037 id038 id101 id102 id104 id105 id201 id202 id203 id204 id205 id206 id207 id208 id209 id210 id211 id212 id214 id215 id216 id217 id218 id219 id220 id221 id222 id223 id224 id228 id501 id513
+  yaw range [-24.7949, 24.7949] deg, pitch range [-24.7949, 24.7949] deg
+  right-image suffixes: {'flipped.jpg': 1111950}
+metadata_val.csv: pairs=132150 images=264300 subjects=7 sessions_total=46 sessions_per_subject min/mean/max=5/6.57/10 zero_label_pairs=3895
+  subject ids: id006 id012 id018 id103 id225 id226 id229
+  yaw range [-23.4986, 24.7949] deg, pitch range [-23.4986, 24.7949] deg
+  right-image suffixes: {'flipped.jpg': 132150}
+TOTAL pairs=1244100 images=2488200
+sessions=413; sessions whose first frames carry label (0,0)=413; leading (0,0) pairs=33107; all (0,0) pairs=36464
+pairs per session: [(1800, 162), (2100, 9), (2550, 5), (2700, 9), (3600, 10), (3900, 185), (4050, 5), (4200, 27), (5400, 1)]
+last frame-name number per session / 1000: min=59.386 median=128.667 max=140.196
+
+## 2. static-point files (fixation frames)
+metadata_train_static_points.csv: pairs=7986 subjects=60 right-image suffixes={'fliped.jpg': 7986}
+  ids not in metadata_train.csv: ['id010', 'id011', 'id034']; ids of metadata_train.csv missing here: ['id104', 'id228', 'id501', 'id513']
+  distinct (yaw, pitch) targets: 1102
+metadata_val_static_points.csv: pairs=1006 subjects=7 right-image suffixes={'fliped.jpg': 1006}
+  ids not in metadata_val.csv: []; ids of metadata_val.csv missing here: []
+  distinct (yaw, pitch) targets: 562
+
+## 3. sample tarball train/id219.tar.gz (one subject)
+files=10800 uncompressed_bytes=318971265 ext={'jpg': 10800}
+first names: ['id219/1/1/0_L.jpg', 'id219/1/1/0_R_flipped.jpg', 'id219/1/1/10007_L.jpg', 'id219/1/1/10007_R_flipped.jpg']
+files per session dir: [('id219/1/1', 3600), ('id219/2/1', 3600), ('id219/3/1', 3600)]
+metadata_train.csv rows for id219=5400; L found=5400; R found=5400
+static rows for id219=87; R path found as written=0; R found after '_fliped'->'_flipped'=87
+session 1: frames=1800 first=0 last=59387 mean step=33.01 -> 30.29 frames per 1000 units
+session 2: frames=1800 first=0 last=59388 mean step=33.01 -> 30.29 frames per 1000 units
+session 3: frames=1800 first=0 last=59388 mean step=33.01 -> 30.29 frames per 1000 units
+
+## 4. pupil position (manual annotations, metadata_features_gt_val.csv) regressed on labels
+features header: ['image', 'pupils', 'glints', 'glints_visibility'] rows: 4104
+_L.jpg: n=2038  pupil_x = 193.7 -1.23*yaw +1.00*pitch ; pupil_y = 238.8 -1.01*yaw -0.78*pitch  (pixels, image y grows downward)
+_R_flipped.jpg: n=2038  pupil_x = 194.4 +1.26*yaw +1.03*pitch ; pupil_y = 251.8 +1.03*yaw -0.78*pitch  (pixels, image y grows downward)
+
+## 5. checkpoint epoch=10-step=400650.ckpt (pickle opcodes only, not unpickled)
+zip entries: 452 | top-level keys: ['epoch', 'global_step', 'pytorch-lightning_version', 'state_dict', 'optimizer_states', 'hyper_parameters']
+lightning version: 1.9.5
+state_dict module prefixes: ['att', 'decoder', 'decoder_2d', 'epoch_loop', 'eyeid_encoder', 'fc_log_var', 'fc_mean', 'gaze_encoder', 'pos_enc_2d', 'projection', 'vae']
+pickle GLOBALs: ['argparse Namespace', 'collections Counter', 'collections OrderedDict', 'torch FloatStorage', 'torch LongStorage', 'torch._utils _rebuild_tensor_v2']
+hyper_parameters.gaze_dim = 5
+hyper_parameters.input_width = 400
+hyper_parameters.width_multiplier = 2.0
+hyper_parameters.backbone_model_name = 'mobilenetv2_0x0'

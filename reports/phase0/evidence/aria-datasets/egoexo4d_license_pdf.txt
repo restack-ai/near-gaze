@@ -1,0 +1,3652 @@
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+This is a license agreement (referred to herein as the "Agreement")
+between_______________________________________________________________________________(referred
+to herein as the "Licensee") and Carnegie Mellon University (referred to herein as the "Licensor"). All rights not
+speci
+fi
+cally granted to Licensee in this Agreement are respec
+ti
+vely reserved to Licensor.
+GRANT OF LICENSE: Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the
+Database for the Purpose, without the right to sublicense, pursuant to the terms and condi
+ti
+ons of this Agreement.
+As used in this Agreement, the term "Database" means all or any por
+ti
+on of the data or other intellectual property
+owned by Licensor and contained in the Ego-Exo4D (referred to herein as “Ego-Exo4D”) database(s) made
+accessible to Licensee by Licensor pursuant to this Agreement, inclusive of backups, permi
+tt
+ed hereunder or
+subsequently supplied by Licensor. As used in this Agreement, the “Purpose” is limited to: (1) distribu
+ti
+ng or
+reproducing any images or videos contained in the Database in a research publica
+ti
+on(s), an academic
+publica
+ti
+on(s), or any website through which such publica
+ti
+on(s) is made available; (2) using the Database to
+research, develop, train, evaluate, or improve any so
+ft
+ware, algorithm, machine learning model, technique, or
+technology designed to: (a) detect, classify, recognize, retrieve, or understand at least one object, event, place, or
+ac
+ti
+vity; (b) model or reconstruct at least one three-dimensional object or environment; and (c) improve any virtual
+reality applica
+ti
+on or augmented reality applica
+ti
+on; wherein all permi
+tt
+ed uses in subsec
+ti
+ons 2(a)-2(c) of this
+sec
+ti
+on may be used for academic research, commercial or noncommercial product development, or commercial or
+noncommercial design; and (3) crea
+ti
+ng and distribu
+ti
+ng annota
+ti
+ons to any images or videos contained in the
+Database pursuant to the terms and condi
+ti
+ons of this Agreement.
+INTELLECTUAL PROPERTY: Subject to Licensee’s compliance with the terms and condi
+ti
+ons of this Agreement,
+Licensee retains its intellectual property rights in and to all so
+ft
+ware, algorithms, machine learning models,
+annota
+ti
+ons, techniques, and technologies developed or otherwise derived from the use of the Database. Such
+so
+ft
+ware, algorithms, machine learning models, annota
+ti
+ons, techniques, and technologies may be used for
+academic, commercial, or noncommercial purposes. As between Licensor and Licensee, Licensor retains all
+intellectual property rights in and to the Database. No other rights or licenses are granted except as expressly
+provided in this Agreement. All rights not expressly granted under this Agreement are reserved.
+PROPRIETARY; COPYRIGHT: Licensee acknowledges that the Database is proprietary to Licensor. Licensee agrees to
+use the Database only in accordance with the terms of this Agreement. The Database is owned by Licensor and is
+protected by applicable copyright laws, interna
+ti
+onal trea
+ti
+es, or conven
+ti
+ons.
+ATTRIBUTION: Any publica
+ti
+on or research submi
+tt
+ed for publica
+ti
+on, academic or otherwise, that is based on, in
+whole or in part, the Database or use of the Database must include a reference to the following cita
+ti
+on in
+accordance with reasonable academic standards: "Ego-Exo4D: Understanding Skilled Human Ac
+ti
+vity from First-
+and Third-Person Perspec
+ti
+ves. h
+tt
+ps://arxiv.org/abs/2311.18259”.
+FEEDBACK: Licensor is not obligated to implement any sugges
+ti
+ons or feedback Licensee might provide regarding
+the Database, but to the extent Licensor does so, Licensee is not en
+ti
+tled to any compensa
+ti
+on related thereto.
+BACKUPS: If Licensee is an organiza
+ti
+on, it may make that number of copies of the Database necessary for internal
+use within its organiza
+ti
+on provided that all informa
+ti
+on appearing in or on the original labels, including the
+copyright and trademark no
+ti
+ces, is copied onto the labels of the copies.
+USES NOT PERMITTED: Except as permi
+tt
+ed under the “BACKUPS” sec
+ti
+on of this Agreement and to make use of
+the rights provided in the “GRANT OF LICENSE” sec
+ti
+on of this Agreement, Licensee may not modify or copy the
+Database. Further, except as permi
+tt
+ed herein, all or any por
+ti
+on of the data contained within the Database may
+not appear in or be visible in any program, dataset, or product, whatsoever, commercial or otherwise. Licensee has
+not been granted any trademark license as part of this Agreement and may not use any of the following names or
+marks: “Ego-Exo4D”, “Egocentric Live 4D Percep
+ti
+on”, "Egocentric Live 4D Percep
+ti
+on Database”, "Egocentric Live 4D
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+Percep
+ti
+on Database(s)”, “Ego4D”, "Carnegie Mellon", any name or mark associated with Licensor, and/or any
+rendi
+ti
+ons of any name or mark referenced herein without the prior wri
+tt
+en permission of Licensor, except to the
+extent necessary to make the reference required by the “ATTRIBUTION” sec
+ti
+on of this Agreement. Licensee may
+not sell, rent, lease, sublicense, lend,
+ti
+me-share, transfer, provide, or provide access to the Database, in whole or
+in part, to any third party.
+ASSIGNMENT: Licensee may not assign this Agreement or any rights herein without the prior wri
+tt
+en consent of
+Licensor. Any a
+tt
+empted assignment without such consent shall be null and void.
+TERM: The term of the license granted by this Agreement is from Licensee's acceptance of this Agreement by
+signing this Agreement below un
+ti
+l terminated as provided below.
+This Agreement automa
+ti
+cally terminates without no
+ti
+ce if Licensee fails to comply with any provision of this
+Agreement. Licensee may terminate this Agreement by ceasing use of the Database. Upon any termina
+ti
+on of this
+Agreement, Licensee must destroy any and all copies of the Database. Licensee agrees that all provisions which
+operate to protect the proprietary rights of Licensor shall remain in force and, as such, survive the term of the
+Agreement.
+DISCLAIMER OF WARRANTIES: THE DATABASE IS PROVIDED "AS-IS" WITHOUT WARRANTY OF ANY KIND INCLUDING
+ANY WARRANTIES OF PERFORMANCE OR MERCHANTABILITY OR FITNESS FOR A PARTICULAR USE OR PURPOSE OR
+OF NON-INFRINGEMENT. LICENSEE BEARS ALL RISK RELATING TO QUALITY AND PERFORMANCE OF THE DATABASE.
+SUPPORT AND MAINTENANCE: No support, installa
+ti
+on, or training by the Licensor is provided as part of this
+Agreement.
+EXCLUSIVE REMEDY AND LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE
+LAW, LICENSOR SHALL NOT BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+OR LOST PROFITS RELATED TO LICENSEE’S USE OF OR INABILITY TO USE THE DATABASE, EVEN IF LICENSOR IS
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. LICENSOR SHALL HAVE NO FINANCIAL LIABILITY FOR ANY
+REASON WHATSOEVER ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING IN MATTERS RELATED TO
+THE DATABASE.
+EXPORT REGULATION: Licensee agrees to comply with any and all applicable export control laws, regula
+ti
+ons, and/
+or other laws related to embargoes and sanc
+ti
+on programs administered by the O
+ffi
+ce of Foreign Assets Control.
+SEVERABILITY: If any provision(s) of this Agreement shall be held to be invalid, illegal, or unenforceable by a court
+or other tribunal of competent jurisdic
+ti
+on, the validity, legality, and enforceability of the remaining provisions shall
+not in any way be a
+ff
+ected or impaired thereby.
+NO IMPLIED WAIVERS: No failure or delay by Licensor in enforcing any right or remedy under this Agreement shall
+be construed as a waiver of any future or other exercise of such right or remedy by Licensor.
+GOVERNING LAW: This Agreement shall be construed and enforced in accordance with the laws of the
+Commonwealth of Pennsylvania without reference to con
+fl
+ict of laws principles. Licensee hereby consents to the
+personal jurisdic
+ti
+on of the courts located in Allegheny County, Pennsylvania, and waives their right(s) to venue
+outside of this county.
+ENTIRE AGREEMENT: This Agreement cons
+ti
+tutes the sole and en
+ti
+re agreement between Licensee and Licensor as
+to the ma
+tt
+ers set forth herein and supersedes any previous agreement(s), understanding(s), or arrangement(s)
+between the par
+ti
+es rela
+ti
+ng hereto.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+BY SIGNING, LICENSEE AGREES TO THE TERMS OF THIS LICENSE AGREEMENT, INTENDING TO BE LEGALLY BOUND
+HEREBY. IF LICENSEE IS AN ENTITY/ORGANIZATION, THE INDIVIDUAL SIGNING THIS AGREEMENT ON BEHALF OF THE
+ENTITY/ORGANIZATION REPRESENTS THAT HE/SHE IS AUTHORIZED TO SIGN THIS LICENSE AGREEMENT ON BEHALF
+OF THE ENTITY/ORGANIZATION. IF LICENSEE DOES NOT AGREE WITH THESE TERMS, LICENSEE MAY NOT USE THE
+DATABASE.
+If Licensee is an Individual:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Licensee
+___________________________________________________________________________
+Date
+If Licensee is an Entity/Organization:
+__ _________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Authorized Representative of Licensee
+____________________________________________________________________________
+Name/Title of Authorized Representative of Licensee
+__________________________________________________________________________
+Date
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+This is a license agreement (referred to herein as the "Agreement") between _______________________, an
+individual with a principal residence at ___________________________________________________, OR
+____________________________________, a (jurisdic
+ti
+on of incorpora
+ti
+on/organiza
+ti
+on): ________ (type of
+en
+ti
+ty/organiza
+ti
+on): _____________________________________ having a principal place of business located at
+_______________________________________, (referred to herein as the "Licensee") and Meta Pla
+tf
+orms, Inc.
+and a
+ffi
+liates referred to herein as the "Licensor"). All rights not speci
+fi
+cally granted to Licensee in this Agreement
+are respec
+ti
+vely reserved to Licensor.
+GRANT OF LICENSE: Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the
+Database for the Purpose, without the right to sublicense, pursuant to the terms and condi
+ti
+ons of this Agreement.
+As used in this Agreement, the term "Database" means all or any por
+ti
+on of the data or other intellectual property
+owned by Licensor and contained in the Ego-Exo4D (referred to herein as “Ego-Exo4D”) database(s) made
+accessible to Licensee by Licensor pursuant to this Agreement, inclusive of backups, permi
+tt
+ed hereunder or
+subsequently supplied by Licensor. As used in this Agreement, the “Purpose” is limited to: (1) distribu
+ti
+ng or
+reproducing any images or videos contained in the Database in a research publica
+ti
+on(s), an academic
+publica
+ti
+on(s), or any website through which such publica
+ti
+on(s) is made available; (2) using the Database to
+research, develop, train, evaluate, or improve any so
+ft
+ware, algorithm, machine learning model, technique, or
+technology designed to: (a) detect, classify, recognize, retrieve, or understand at least one object, event, place, or
+ac
+ti
+vity; (b) model or reconstruct at least one three-dimensional object or environment; and (c) improve any virtual
+reality applica
+ti
+on or augmented reality applica
+ti
+on; wherein all permi
+tt
+ed uses in subsec
+ti
+ons 2(a)-2(c) of this
+sec
+ti
+on may be used for academic research, commercial or noncommercial product development, or commercial or
+noncommercial design; and (3) crea
+ti
+ng and distribu
+ti
+ng annota
+ti
+ons to any images or videos contained in the
+Database pursuant to the terms and condi
+ti
+ons of this Agreement.
+INTELLECTUAL PROPERTY: Subject to Licensee’s compliance with the terms and condi
+ti
+ons of this Agreement,
+Licensee retains its intellectual property rights in and to all so
+ft
+ware, algorithms, machine learning models,
+annota
+ti
+ons, techniques, and technologies developed or otherwise derived from the use of the Database. Such
+so
+ft
+ware, algorithms, machine learning models, annota
+ti
+ons, techniques, and technologies may be used for
+academic, commercial, or noncommercial purposes. As between Licensor and Licensee, Licensor retains all
+intellectual property rights in and to the Database. No other rights or licenses are granted except as expressly
+provided in this Agreement. All rights not expressly granted under this Agreement are reserved.
+PROPRIETARY; COPYRIGHT: Licensee acknowledges that the Database is proprietary to Licensor. Licensee agrees to
+use the Database only in accordance with the terms of this Agreement. The Database is owned by Licensor and is
+protected by applicable copyright laws, interna
+ti
+onal trea
+ti
+es, or conven
+ti
+ons.
+ATTRIBUTION: Any publica
+ti
+on or research submi
+tt
+ed for publica
+ti
+on, academic or otherwise, that is based on, in
+whole or in part, the Database or use of the Database must include a reference to the following cita
+ti
+on in
+accordance with reasonable academic standards: "Ego-Exo4D: Understanding Skilled Human Ac
+ti
+vity from First-
+and Third-Person Perspec
+ti
+ves. h
+tt
+ps://arxiv.org/abs/2311.18259”.
+FEEDBACK: Licensor is not obligated to implement any sugges
+ti
+ons or feedback Licensee might provide regarding
+the Database, but to the extent Licensor does so, Licensee is not en
+ti
+tled to any compensa
+ti
+on related thereto.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+BACKUPS: If Licensee is an organiza
+ti
+on, it may make that number of copies of the Database necessary for internal
+use within its organiza
+ti
+on provided that all informa
+ti
+on appearing in or on the original labels, including the
+copyright and trademark no
+ti
+ces, is copied onto the labels of the copies.
+USES NOT PERMITTED: Except as permi
+tt
+ed under the “BACKUPS” sec
+ti
+on of this Agreement and to make use of
+the rights provided in the “GRANT OF LICENSE” sec
+ti
+on of this Agreement, Licensee may not modify or copy the
+Database. Further, except as permi
+tt
+ed herein, all or any por
+ti
+on of the data contained within the Database may
+not appear in or be visible in any program, dataset, or product, whatsoever, commercial or otherwise. Licensee has
+not been granted any trademark license as part of this Agreement and may not use any of the following names or
+marks: “Ego-Exo4D”, “Egocentric Live 4D Percep
+ti
+on”, "Egocentric Live 4D Percep
+ti
+on Database”, "Egocentric Live
+4D Percep
+ti
+on Database(s)”, “Ego4D”, "Meta", any name or mark associated with Licensor, and/or any rendi
+ti
+ons of
+any name or mark referenced herein without the prior wri
+tt
+en permission of Licensor, except to the extent
+necessary to make the reference required by the “ATTRIBUTION” sec
+ti
+on of this Agreement. Licensee may not sell,
+rent, lease, sublicense, lend,
+ti
+me-share, transfer, provide, or provide access to the Database, in whole or in part, to
+any third party.
+ASSIGNMENT: Licensee may not assign this Agreement or any rights herein without the prior wri
+tt
+en consent of
+Licensor. Any a
+tt
+empted assignment without such consent shall be null and void.
+TERM: The term of the license granted by this Agreement is from Licensee's acceptance of this Agreement by
+signing this Agreement below un
+ti
+l terminated as provided below.
+This Agreement automa
+ti
+cally terminates without no
+ti
+ce if Licensee fails to comply with any provision of this
+Agreement. Licensee may terminate this Agreement by ceasing use of the Database. Upon any termina
+ti
+on of this
+Agreement, Licensee must destroy any and all copies of the Database. Licensee agrees that all provisions which
+operate to protect the proprietary rights of Licensor shall remain in force and, as such, survive the term of the
+Agreement.
+DISCLAIMER OF WARRANTIES: THE DATABASE IS PROVIDED "AS-IS" WITHOUT WARRANTY OF ANY KIND INCLUDING
+ANY WARRANTIES OF PERFORMANCE OR MERCHANTABILITY OR FITNESS FOR A PARTICULAR USE OR PURPOSE OR
+OF NON-INFRINGEMENT. LICENSEE BEARS ALL RISK RELATING TO QUALITY AND PERFORMANCE OF THE DATABASE.
+SUPPORT AND MAINTENANCE: No support, installa
+ti
+on, or training by the Licensor is provided as part of this
+Agreement.
+EXCLUSIVE REMEDY AND LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE
+LAW, LICENSOR SHALL NOT BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+OR LOST PROFITS RELATED TO LICENSEE’S USE OF OR INABILITY TO USE THE DATABASE, EVEN IF LICENSOR IS
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. LICENSOR SHALL HAVE NO FINANCIAL LIABILITY FOR ANY
+REASON WHATSOEVER ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING IN MATTERS RELATED TO
+THE DATABASE.
+EXPORT REGULATION: Licensee agrees to comply with any and all applicable export control laws, regula
+ti
+ons, and/
+or other laws related to embargoes and sanc
+ti
+on programs administered by the O
+ffi
+ce of Foreign Assets Control.
+SEVERABILITY: If any provision(s) of this Agreement shall be held to be invalid, illegal, or unenforceable by a court
+or other tribunal of competent jurisdic
+ti
+on, the validity, legality, and enforceability of the remaining provisions shall
+not in any way be a
+ff
+ected or impaired thereby.
+NO IMPLIED WAIVERS: No failure or delay by Licensor in enforcing any right or remedy under this Agreement shall
+be construed as a waiver of any future or other exercise of such right or remedy by Licensor.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+GOVERNING LAW: This Agreement shall be construed and enforced in accordance with the laws of the State of
+California without reference to con
+fl
+ict of laws principles. Licensee hereby consents to the personal jurisdic
+ti
+on of
+the courts located in San Mateo County, California and waives their right(s) to venue outside of this county.
+ENTIRE AGREEMENT: This Agreement cons
+ti
+tutes the sole and en
+ti
+re agreement between Licensee and Licensor as
+to the ma
+tt
+ers set forth herein and supersedes any previous agreement(s), understanding(s), or arrangement(s)
+between the par
+ti
+es rela
+ti
+ng hereto.
+BY SIGNING, LICENSEE AGREES TO THE TERMS OF THIS LICENSE AGREEMENT, INTENDING TO BE LEGALLY BOUND
+HEREBY. IF LICENSEE IS AN ENTITY/ORGANIZATION, THE INDIVIDUAL SIGNING THIS AGREEMENT ON BEHALF OF THE
+ENTITY/ORGANIZATION REPRESENTS THAT HE/SHE IS AUTHORIZED TO SIGN THIS LICENSE AGREEMENT ON BEHALF
+OF THE ENTITY/ORGANIZATION. IF LICENSEE DOES NOT AGREE WITH THESE TERMS, LICENSEE MAY NOT USE THE
+DATABASE.
+If Licensee is an Individual:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Licensee
+___________________________________________________________________________
+Date
+If Licensee is an Entity/Organization:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Authorized Representative of Licensee
+___________________________________________________________________________
+Name/Title of Authorized Representative of Licensee
+___________________________________________________________________________
+Date
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+This is a license agreement (referred to herein as the "Agreement")
+between____________________________________________________, an individual with a principal residence
+at________________________________________________________________________________________, OR
+___________________________________, a (jurisdic
+ti
+on of incorpora
+ti
+on/organiza
+ti
+on): _______________ (type
+of en
+ti
+ty/organiza
+ti
+on): _________________________________ having a principal place of business located at
+________________, (referred to herein as the "Licensee") and Georgia Tech Research Corpora
+ti
+on (referred to
+herein as the "Licensor"). All rights not speci
+fi
+cally granted to Licensee in this Agreement are respec
+ti
+vely reserved
+to Licensor.
+GRANT OF LICENSE: Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the
+Database for the Purpose, without the right to sublicense, pursuant to the terms and condi
+ti
+ons of this Agreement.
+As used in this Agreement, the term "Database" means all or any por
+ti
+on of the data or other intellectual property
+owned by Licensor and contained in the Ego-Exo4D (referred to herein as “Ego-Exo4D”) database(s) made
+accessible to Licensee by Licensor pursuant to this Agreement, inclusive of backups, permi
+tt
+ed hereunder or
+subsequently supplied by Licensor. As used in this Agreement, the “Purpose” is limited to: (1) distribu
+ti
+ng or
+reproducing any images or videos contained in the Database in a research publica
+ti
+on(s), an academic
+publica
+ti
+on(s), or any website through which such publica
+ti
+on(s) is made available; (2) using the Database to
+research, develop, train, evaluate, or improve any so
+ft
+ware, algorithm, machine learning model, technique, or
+technology designed to: (a) detect, classify, recognize, retrieve, or understand at least one object, event, place, or
+ac
+ti
+vity; (b) model or reconstruct at least one three-dimensional object or environment; and (c) improve any virtual
+reality applica
+ti
+on or augmented reality applica
+ti
+on; wherein all permi
+tt
+ed uses in subsec
+ti
+ons 2(a)-2(c) of this
+sec
+ti
+on may be used for academic research, commercial or noncommercial product development, or commercial or
+noncommercial design; and (3) crea
+ti
+ng and distribu
+ti
+ng annota
+ti
+ons to any images or videos contained in the
+Database pursuant to the terms and condi
+ti
+ons of this Agreement.
+INTELLECTUAL PROPERTY: Subject to Licensee’s compliance with the terms and condi
+ti
+ons of this Agreement,
+Licensee retains its intellectual property rights in and to all so
+ft
+ware, algorithms, machine learning models,
+annota
+ti
+ons, techniques, and technologies developed or otherwise derived by Licensee from the use of the
+Database. Such so
+ft
+ware, algorithms, machine learning models, annota
+ti
+ons, techniques, and technologies may be
+used for academic, commercial, or noncommercial purposes. As between Licensor and Licensee, Licensor retains all
+intellectual property rights in and to the Database. No other rights or licenses are granted except as expressly
+provided in this Agreement. All rights not expressly granted under this Agreement are reserved.
+PROPRIETARY; COPYRIGHT: Licensee acknowledges that the Database is proprietary to Licensor. Licensee agrees to
+use the Database only in accordance with the terms of this Agreement. The Database is owned by Licensor and is
+protected by applicable copyright laws, interna
+ti
+onal trea
+ti
+es, or conven
+ti
+ons.
+ATTRIBUTION: Any publica
+ti
+on or research submi
+tt
+ed for publica
+ti
+on, academic or otherwise, that is based on, in
+whole or in part, the Database or use of the Database must include a reference to the following cita
+ti
+on in
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+accordance with reasonable academic standards: "Ego-Exo4D: Understanding Skilled Human Ac
+ti
+vity from First-
+and Third-Person Perspec
+ti
+ves. h
+tt
+ps://arxiv.org/abs/2311.18259”.
+FEEDBACK: Licensor is not obligated to implement any sugges
+ti
+ons or feedback Licensee might provide regarding
+the Database, but to the extent Licensor does so, Licensee is not en
+ti
+tled to any compensa
+ti
+on related thereto.
+BACKUPS: If Licensee is an organiza
+ti
+on, it may make that number of copies of the Database necessary for internal
+use within its organiza
+ti
+on provided that all informa
+ti
+on appearing in or on the original labels, including the
+copyright and trademark no
+ti
+ces, is copied onto the labels of the copies.
+USES NOT PERMITTED: Except as permi
+tt
+ed under the “BACKUPS” sec
+ti
+on of this Agreement and to make use of
+the rights provided in the “GRANT OF LICENSE” sec
+ti
+on of this Agreement, Licensee may not modify or copy the
+Database. Further, except as permi
+tt
+ed herein, all or any por
+ti
+on of the data contained within the Database may
+not appear in or be visible in any program, dataset, or product, whatsoever, commercial or otherwise. Licensee has
+not been granted any trademark license as part of this Agreement and may not use any of the following names or
+marks: “Ego-Exo4D”, “Egocentric Live 4D Percep
+ti
+on”, "Egocentric Live 4D Percep
+ti
+on Database”, "Egocentric Live 4D
+Percep
+ti
+on Database(s)”, “Ego4D”, "Georgia Tech Research Corpora
+ti
+on", any name or mark associated with
+Licensor or Georgia Ins
+ti
+tute of Technology (“GIT”), and/or any rendi
+ti
+ons of any name or mark referenced herein
+without the prior wri
+tt
+en permission of Licensor, except to the extent necessary to make the reference required by
+the “ATTRIBUTION” sec
+ti
+on of this Agreement. Licensee may not sell, rent, lease, sublicense, lend,
+ti
+me-share,
+transfer, provide, or provide access to the Database, in whole or in part, to any third party.
+ASSIGNMENT: Licensee may not assign this Agreement or any rights herein without the prior wri
+tt
+en consent of
+Licensor. Any a
+tt
+empted assignment without such consent shall be null and void.
+TERM: The term of the license granted by this Agreement is from Licensee's acceptance of this Agreement by
+signing this Agreement below un
+ti
+l terminated as provided below.
+This Agreement automa
+ti
+cally terminates without no
+ti
+ce if Licensee fails to comply with any provision of this
+Agreement. Licensee may terminate this Agreement by ceasing use of the Database. Upon any termina
+ti
+on of this
+Agreement, Licensee must destroy any and all copies of the Database. Licensee agrees that all provisions which
+operate to protect the proprietary rights of Licensor shall remain in force and, as such, survive the term of the
+Agreement.
+DISCLAIMER OF WARRANTIES: THE DATABASE IS PROVIDED "AS-IS" WITHOUT WARRANTY OF ANY KIND INCLUDING
+ANY WARRANTIES OF PERFORMANCE OR MERCHANTABILITY OR FITNESS FOR A PARTICULAR USE OR PURPOSE OR
+OF NON-INFRINGEMENT. LICENSEE BEARS ALL RISK RELATING TO QUALITY AND PERFORMANCE OF THE DATABASE.
+SUPPORT AND MAINTENANCE: No support, installa
+ti
+on, training or maintenance of the Database by the Licensor is
+provided as part of this Agreement.
+EXCLUSIVE REMEDY AND LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE
+LAW, LICENSOR SHALL NOT BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+OR LOST PROFITS RELATED TO LICENSEE’S USE OF OR INABILITY TO USE THE DATABASE, EVEN IF LICENSOR IS
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. LICENSOR SHALL HAVE NO FINANCIAL LIABILITY FOR ANY
+REASON WHATSOEVER ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING IN MATTERS RELATED TO
+THE DATABASE.
+EXPORT REGULATION: Licensee agrees to comply with any and all applicable export control laws, regula
+ti
+ons, and/
+or other laws related to embargoes and sanc
+ti
+on programs administered by the O
+ffi
+ce of Foreign Assets Control.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+SEVERABILITY: If any provision(s) of this Agreement shall be held to be invalid, illegal, or unenforceable by a court
+or other tribunal of competent jurisdic
+ti
+on, the validity, legality, and enforceability of the remaining provisions shall
+not in any way be a
+ff
+ected or impaired thereby.
+NO IMPLIED WAIVERS: No failure or delay by Licensor in enforcing any right or remedy under this Agreement shall
+be construed as a waiver of any future or other exercise of such right or remedy by Licensor.
+GOVERNING LAW: This Agreement shall be construed and enforced in accordance with the laws of the State of
+Georgia without reference to con
+fl
+ict of laws principles. Licensee hereby consents to the personal jurisdic
+ti
+on of
+the courts located in Fulton County, Georgia, and waives their right(s) to venue outside of this county.
+ENTIRE AGREEMENT: This Agreement cons
+ti
+tutes the sole and en
+ti
+re agreement between Licensee and Licensor as
+to the ma
+tt
+ers set forth herein and supersedes any previous agreement(s), understanding(s), or arrangement(s)
+between the par
+ti
+es rela
+ti
+ng hereto.
+BY SIGNING, LICENSEE AGREES TO THE TERMS OF THIS LICENSE AGREEMENT, INTENDING TO BE LEGALLY BOUND
+HEREBY. IF LICENSEE IS AN ENTITY/ORGANIZATION, THE INDIVIDUAL SIGNING THIS AGREEMENT ON BEHALF OF THE
+ENTITY/ORGANIZATION REPRESENTS THAT HE/SHE IS AUTHORIZED TO SIGN THIS LICENSE AGREEMENT ON BEHALF
+OF THE ENTITY/ORGANIZATION. IF LICENSEE DOES NOT AGREE WITH THESE TERMS, LICENSEE MAY NOT USE THE
+DATABASE.
+If Licensee is an Individual: If Licensee is an En
+ti
+ty/Organiza
+ti
+on:
+_________________________________ _________________________________
+Printed Name of Licensee Printed Name of Licensee
+_________________________________ _________________________________
+Signature of Licensee Signature of Licensee
+_________________________________ _________________________________
+Date Date
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+This is a license agreement (referred to herein as the "Agreement")
+between__________________________________________________________________________ (referred to
+herein as the "Licensee") and Interna
+ti
+onal Ins
+ti
+tute of Informa
+ti
+on Technology, Hyderabad (IIIT-H) (referred to
+herein as the "Licensor"). All rights not speci
+fi
+cally granted to Licensee in this Agreement are respec
+ti
+vely reserved
+to Licensor.
+GRANT OF LICENSE: Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the
+Database for the Purpose, without the right to sublicense, pursuant to the terms and condi
+ti
+ons of this Agreement.
+As used in this Agreement, the term "Database" means all or any por
+ti
+on of the data or other intellectual property
+owned by Licensor and contained in the Ego-Exo4D (referred to herein as “Ego-Exo4D”) database(s) made
+accessible to Licensee by Licensor pursuant to this Agreement, inclusive of backups, permi
+tt
+ed hereunder or
+subsequently supplied by Licensor. As used in this Agreement, the “Purpose” is limited to: (1) distribu
+ti
+ng or
+reproducing any images or videos contained in the Database in a research publica
+ti
+on(s), an academic
+publica
+ti
+on(s), or any website through which such publica
+ti
+on(s)is made available; (2) using the Database to
+research, develop, train, evaluate, or improve any so
+ft
+ware, algorithm, machine learning model, technique, or
+technology designed to: (a) detect, classify, recognize, retrieve, or understand at least one object, event, place, or
+ac
+ti
+vity; (b) model or reconstruct at least one three-dimensional object or environment; and (c) improve any virtual
+reality applica
+ti
+on or augmented reality applica
+ti
+on; wherein all permi
+tt
+ed uses in subsec
+ti
+ons 2(a)-2(c) of this
+sec
+ti
+on may be used for academic research, commercial or noncommercial product development, or commercial or
+noncommercial design; and (3) crea
+ti
+ng and distribu
+ti
+ng annota
+ti
+ons to any images or videos contained in the
+Database pursuant to the terms and condi
+ti
+ons of this Agreement.
+INTELLECTUAL PROPERTY: Subject to Licensee’s compliance with the terms and condi
+ti
+ons of this Agreement,
+Licensee retains its intellectual property rights in and to all so
+ft
+ware, algorithms, machine learning models,
+annota
+ti
+ons, techniques, and technologies developed or otherwise derived from the use of the Database. Such
+so
+ft
+ware, algorithms, machine learning models, annota
+ti
+ons, techniques, and technologies may be used for
+academic, commercial, or noncommercial purposes. As between Licensor and Licensee, Licensor retains all
+intellectual property rights in and to the Database. No other rights or licenses are granted except as expressly
+provided in this Agreement. All rights not expressly granted under this Agreement are reserved.
+PROPRIETARY; COPYRIGHT: Licensee acknowledges that the Database is proprietary to Licensor. Licensee agrees to
+use the Database only in accordance with the terms of this Agreement. The Database is owned by Licensor and is
+protected by applicable copyright laws, interna
+ti
+onal trea
+ti
+es, or conven
+ti
+ons.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+ATTRIBUTION: Any publica
+ti
+on or research submi
+tt
+ed for publica
+ti
+on, academic or otherwise, that is based on, in
+whole or in part, the Database or use of the Database must include a reference to the following cita
+ti
+on in
+accordance with reasonable academic standards: "Ego-Exo4D: Understanding Skilled Human Ac
+ti
+vity from First-
+and Third-Person Perspec
+ti
+ves. h
+tt
+ps://arxiv.org/abs/2311.18259”.
+FEEDBACK: Licensor is not obligated to implement any sugges
+ti
+ons or feedback Licensee might provide regarding
+the Database, but to the extent Licensor does so, Licensee is not en
+ti
+tled to any compensa
+ti
+on related thereto.
+BACKUPS: If Licensee is an organiza
+ti
+on, it may make that number of copies of the Database necessary for internal
+use within its organiza
+ti
+on provided that all informa
+ti
+on appearing in or on the original labels, including the
+copyright and trademark no
+ti
+ces, is copied onto the labels of the copies.
+USES NOT PERMITTED: Except as permi
+tt
+ed under the “BACKUPS” sec
+ti
+on of this Agreement and to make use of
+the rights provided in the “GRANT OF LICENSE” sec
+ti
+on of this Agreement, Licensee may not modify or copy the
+Database. Further, except as permi
+tt
+ed herein, all or any por
+ti
+on of the data contained within the Database may
+not appear in or be visible in any program, dataset, or product, whatsoever, commercial or otherwise. Licensee has
+not been granted any trademark license as part of this Agreement and may not use any of the following names or
+marks: “Ego-Exo4D”, “Egocentric Live 4D Percep
+ti
+on”, "Egocentric Live 4D Percep
+ti
+on Database”, "Egocentric Live 4D
+Percep
+ti
+on Database(s)”, “Ego4D”,"IIIT-H", any name or mark associated with Licensor, and/or any rendi
+ti
+ons of any
+name or mark referenced herein without the prior wri
+tt
+en permission of Licensor, except to the extent necessary to
+make the reference required by the “ATTRIBUTION” sec
+ti
+on of this Agreement. Licensee may not sell, rent, lease,
+sublicense, lend,
+ti
+me-share, transfer, provide, or provide access to the Database, in whole or in part, to any third
+party.
+ASSIGNMENT: Licensee may not assign this Agreement or any rights herein without the prior wri
+tt
+en consent of
+Licensor. Any a
+tt
+empted assignment without such consent shall be null and void.
+TERM: The term of the license granted by this Agreement is from Licensee's acceptance of this Agreement by
+signing this Agreement below un
+ti
+l terminated as provided below.
+This Agreement automa
+ti
+cally terminates without no
+ti
+ce if Licensee fails to comply with any provision of this
+Agreement. Licensee may terminate this Agreement by ceasing use of the Database. Upon any termina
+ti
+on of this
+Agreement, Licensee must destroy any and all copies of the Database. Licensee agrees that all provisions which
+operate to protect the proprietary rights of Licensor shall remain in force and, as such, survive the term of the
+Agreement.
+DISCLAIMER OF WARRANTIES: THE DATABASE IS PROVIDED "AS-IS" WITHOUT WARRANTY OF ANY KIND INCLUDING
+ANY WARRANTIES OF PERFORMANCE OR MERCHANTABILITY OR FITNESS FOR A PARTICULAR USE OR PURPOSE OR
+OF NON-INFRINGEMENT. LICENSEE BEARS ALL RISK RELATING TO QUALITY AND PERFORMANCE OF THE DATABASE.
+SUPPORT AND MAINTENANCE: No support, installa
+ti
+on, or training by the Licensor is provided as part of this
+Agreement.
+EXCLUSIVE REMEDY AND LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE
+LAW, LICENSOR SHALL NOT BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+OR LOST PROFITS RELATED TO LICENSEE’S USE OF OR INABILITY TO USE THE DATABASE, EVEN IF LICENSOR IS
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. LICENSOR SHALL HAVE NO FINANCIAL LIABILITY FOR ANY
+REASON WHATSOEVER ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING IN MATTERS RELATED TO
+THE DATABASE.
+EXPORT REGULATION: Licensee agrees to comply with any and all applicable export control laws, regula
+ti
+ons, and/
+or other laws related to embargoes and sanc
+ti
+on programs administered by the O
+ffi
+ce of Foreign Assets Control.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+SEVERABILITY: If any provision(s) of this Agreement shall be held to be invalid, illegal, or unenforceable by a court
+or other tribunal of competent jurisdic
+ti
+on, the validity, legality, and enforceability of the remaining provisions shall
+not in any way be a
+ff
+ected or impaired thereby.
+NO IMPLIED WAIVERS: No failure or delay by Licensor in enforcing any right or remedy under this Agreement shall
+be construed as a waiver of any future or other exercise of such right or remedy by Licensor.
+GOVERNING LAW: This Agreement shall be construed and enforced in accordance with the laws of the Republic of
+India and the courts of Hyderabad, India without reference to con
+fl
+ict of laws principles. Licensee hereby consents
+to the personal jurisdic
+ti
+on of the courts located in India and waives their right(s) to venue outside of this county.
+ENTIRE AGREEMENT: This Agreement cons
+ti
+tutes the sole and en
+ti
+re agreement between Licensee and Licensor as
+to the ma
+tt
+ers set forth herein and supersedes any previous agreement(s), understanding(s), or arrangement(s)
+between the par
+ti
+es rela
+ti
+ng hereto.
+BY SIGNING, LICENSEE AGREES TO THE TERMS OF THIS LICENSE AGREEMENT, INTENDING TO BE LEGALLY BOUND
+HEREBY. IF LICENSEE IS AN ENTITY/ORGANIZATION, THE INDIVIDUAL SIGNING THIS AGREEMENT ON BEHALF OF THE
+ENTITY/ORGANIZATION REPRESENTS THAT HE/SHE IS AUTHORIZED TO SIGN THIS LICENSE AGREEMENT ON BEHALF
+OF THE ENTITY/ORGANIZATION. IF LICENSEE DOES NOT AGREE WITH THESE TERMS, LICENSEE MAY NOT USE THE
+DATABASE.
+If Licensee is an Individual:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Licensee
+___________________________________________________________________________
+Date
+If Licensee is an Entity/Organization:
+__ _________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Authorized Representative of Licensee
+___________________________________________________________________________
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+Name/Title of Authorized Representative of Licensee
+__________________________________________________________________________
+Date
+This is a license agreement (referred to herein as the "Agreement") between
+_________________________________________________________________________________ (referred to
+herein as the "Licensee") and The Trustees of Indiana University (referred to herein as the "Licensor"). All rights not
+speci
+fi
+cally granted to Licensee in this Agreement are respec
+ti
+vely reserved to Licensor.
+GRANT OF LICENSE: Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the
+Database for the Purpose, without the right to sublicense, pursuant to the terms and condi
+ti
+ons of this Agreement.
+As used in this Agreement, the term "Database" means all or any por
+ti
+on of the data or other intellectual property
+owned by Licensor and contained in the Ego-Exo4D (referred to herein as “Ego-Exo4D”) database(s) made
+accessible to Licensee by Licensor pursuant to this Agreement, inclusive of backups, permi
+tt
+ed hereunder or
+subsequently supplied by Licensor. As used in this Agreement, the “Purpose” is limited to: (1) distribu
+ti
+ng or
+reproducing any images or videos contained in the Database in a research publica
+ti
+on(s), an academic
+publica
+ti
+on(s), or any website through which such publica
+ti
+on(s) is made available; (2) using the Database to
+research, develop, train, evaluate, or improve any so
+ft
+ware, algorithm, machine learning model, technique, or
+technology designed to: (a) detect, classify, recognize, retrieve, or understand at least one object, event, place, or
+ac
+ti
+vity; (b) model or reconstruct at least one three-dimensional object or environment; and (c) improve any virtual
+reality applica
+ti
+on or augmented reality applica
+ti
+on; wherein all permi
+tt
+ed uses in subsec
+ti
+ons 2(a)-2(c) of this
+sec
+ti
+on may be used for academic research, commercial or noncommercial product development, or commercial or
+noncommercial design; and (3) crea
+ti
+ng and distribu
+ti
+ng annota
+ti
+ons to any images or videos contained in the
+Database pursuant to the terms and condi
+ti
+ons of this Agreement.
+INTELLECTUAL PROPERTY: Subject to Licensee’s compliance with the terms and condi
+ti
+ons of this Agreement,
+Licensee retains its intellectual property rights in and to all so
+ft
+ware, algorithms, machine learning models,
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+annota
+ti
+ons, techniques, and technologies developed or otherwise derived from the use of the Database. Such
+so
+ft
+ware, algorithms, machine learning models, annota
+ti
+ons, techniques, and technologies may be used for
+academic, commercial, or noncommercial purposes. As between Licensor and Licensee, Licensor retains all
+intellectual property rights in and to the Database. No other rights or licenses are granted except as expressly
+provided in this Agreement. All rights not expressly granted under this Agreement are reserved.
+PROPRIETARY; COPYRIGHT: Licensee acknowledges that the Database is proprietary to Licensor. Licensee agrees to
+use the Database only in accordance with the terms of this Agreement. The Database is owned by Licensor and is
+protected by applicable copyright laws, interna
+ti
+onal trea
+ti
+es, or conven
+ti
+ons.
+ATTRIBUTION: Any publica
+ti
+on or research submi
+tt
+ed for publica
+ti
+on, academic or otherwise, that is based on, in
+whole or in part, the Database or use of the Database must include a reference to the following cita
+ti
+on in
+accordance with reasonable academic standards: "Ego-Exo4D: Understanding Skilled Human Ac
+ti
+vity from First-
+and Third-Person Perspec
+ti
+ves. h
+tt
+ps://arxiv.org/abs/2311.18259”.
+FEEDBACK: Licensor is not obligated to implement any sugges
+ti
+ons or feedback Licensee might provide regarding
+the Database, but to the extent Licensor does so, Licensee is not en
+ti
+tled to any compensa
+ti
+on related thereto.
+BACKUPS: If Licensee is an organiza
+ti
+on, it may make that number of copies of the Database necessary for internal
+use within its organiza
+ti
+on provided that all informa
+ti
+on appearing in or on the original labels, including the
+copyright and trademark no
+ti
+ces, is copied onto the labels of the copies.
+USES NOT PERMITTED: Except as permi
+tt
+ed under the “BACKUPS” sec
+ti
+on of this Agreement and to make use of
+the rights provided in the “GRANT OF LICENSE” sec
+ti
+on of this Agreement, Licensee may not modify or copy the
+Database. Further, except as permi
+tt
+ed herein, all or any por
+ti
+on of the data contained within the Database may
+not appear in or be visible in any program, dataset, or product, whatsoever, commercial or otherwise. Licensee has
+not been granted any trademark license as part of this Agreement and may not use any of the following names or
+marks: “Ego-Exo4D”, “Egocentric Live 4D Percep
+ti
+on”, "Egocentric Live 4D Percep
+ti
+on Database”, "Egocentric Live
+4D Percep
+ti
+on Database(s)”, “Ego4D”, "Indiana University", any name or mark associated with Licensor, and/or any
+rendi
+ti
+ons of any name or mark referenced herein without the prior wri
+tt
+en permission of Licensor, except to the
+extent necessary to make the reference required by the “ATTRIBUTION” sec
+ti
+on of this Agreement. Licensee may
+not sell, rent, lease, sublicense, lend,
+ti
+me-share, transfer, provide, or provide access to the Database, in whole or
+in part, to any third party.
+ASSIGNMENT: Licensee may not assign this Agreement or any rights herein without the prior wri
+tt
+en consent of
+Licensor. Any a
+tt
+empted assignment without such consent shall be null and void.
+TERM: The term of the license granted by this Agreement is from Licensee's acceptance of this Agreement by
+signing this Agreement below un
+ti
+l terminated as provided below.
+This Agreement automa
+ti
+cally terminates without no
+ti
+ce if Licensee fails to comply with any provision of this
+Agreement. Licensee may terminate this Agreement by ceasing use of the Database. Upon any termina
+ti
+on of this
+Agreement, Licensee must destroy any and all copies of the Database. Licensee agrees that all provisions which
+operate to protect the proprietary rights of Licensor shall remain in force and, as such, survive the term of the
+Agreement.
+DISCLAIMER OF WARRANTIES: THE DATABASE IS PROVIDED "AS-IS" WITHOUT WARRANTY OF ANY KIND INCLUDING
+ANY WARRANTIES OF PERFORMANCE OR MERCHANTABILITY OR FITNESS FOR A PARTICULAR USE OR PURPOSE OR
+OF NON-INFRINGEMENT. LICENSEE BEARS ALL RISK RELATING TO QUALITY AND PERFORMANCE OF THE DATABASE.
+SUPPORT AND MAINTENANCE: No support, installa
+ti
+on, or training by the Licensor is provided as part of this
+Agreement.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+EXCLUSIVE REMEDY AND LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE
+LAW, LICENSOR SHALL NOT BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+OR LOST PROFITS RELATED TO LICENSEE’S USE OF OR INABILITY TO USE THE DATABASE, EVEN IF LICENSOR IS
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. LICENSOR SHALL HAVE NO FINANCIAL LIABILITY FOR ANY
+REASON WHATSOEVER ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING IN MATTERS RELATED TO
+THE DATABASE.
+EXPORT REGULATION: Licensee agrees to comply with any and all applicable export control laws, regula
+ti
+ons, and/
+or other laws related to embargoes and sanc
+ti
+on programs administered by the O
+ffi
+ce of Foreign Assets Control.
+SEVERABILITY: If any provision(s) of this Agreement shall be held to be invalid, illegal, or unenforceable by a court
+or other tribunal of competent jurisdic
+ti
+on, the validity, legality, and enforceability of the remaining provisions shall
+not in any way be a
+ff
+ected or impaired thereby.
+NO IMPLIED WAIVERS: No failure or delay by Licensor in enforcing any right or remedy under this Agreement shall
+be construed as a waiver of any future or other exercise of such right or remedy by Licensor.
+GOVERNING LAW: This Agreement shall be construed and enforced in accordance with the laws of the State of
+Indiana without reference to con
+fl
+ict of laws principles. Licensee hereby consents to the personal jurisdic
+ti
+on of the
+courts located in Monroe County, Indiana, and waives their right(s) to venue outside of this county.
+ENTIRE AGREEMENT: This Agreement cons
+ti
+tutes the sole and en
+ti
+re agreement between Licensee and Licensor as
+to the ma
+tt
+ers set forth herein and supersedes any previous agreement(s), understanding(s), or arrangement(s)
+between the par
+ti
+es rela
+ti
+ng hereto.
+BY SIGNING, LICENSEE AGREES TO THE TERMS OF THIS LICENSE AGREEMENT, INTENDING TO BE LEGALLY BOUND
+HEREBY. IF LICENSEE IS AN ENTITY/ORGANIZATION, THE INDIVIDUAL SIGNING THIS AGREEMENT ON BEHALF OF THE
+ENTITY/ORGANIZATION REPRESENTS THAT HE/SHE IS AUTHORIZED TO SIGN THIS LICENSE AGREEMENT ON BEHALF
+OF THE ENTITY/ORGANIZATION. IF LICENSEE DOES NOT AGREE WITH THESE TERMS, LICENSEE MAY NOT USE THE
+DATABASE.
+If Licensee is an Individual:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Licensee
+___________________________________________________________________________
+Date
+If Licensee is an Entity/Organization:
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Authorized Representative of Licensee
+___________________________________________________________________________
+Name/Title of Authorized Representative of Licensee
+__________________________________________________________________________
+Date
+This is a license agreement (referred to herein as the "Agreement") between _______________________, an
+individual with a principal residence at ___________________________________________________, OR
+____________________________________, a (jurisdic
+ti
+on of incorpora
+ti
+on/organiza
+ti
+on): ________ (type of
+en
+ti
+ty/organiza
+ti
+on): _____________________________________ having a principal place of business located at
+_______________________________________, (referred to herein as the "Licensee") and Universidad de los
+Andes (referred to herein as the "Licensor"). All rights not speci
+fi
+cally granted to Licensee in this Agreement are
+respec
+ti
+vely reserved to Licensor.
+GRANT OF LICENSE: Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the
+Database for the Purpose, without the right to sublicense, pursuant to the terms and condi
+ti
+ons of this Agreement.
+As used in this Agreement, the term "Database" means all or any por
+ti
+on of the data or other intellectual property
+owned by Licensor and contained in the Ego-Exo4D (referred to herein as “Ego-Exo4D”) database(s) made
+accessible to Licensee by Licensor pursuant to this Agreement, inclusive of backups, permi
+tt
+ed hereunder or
+subsequently supplied by Licensor. As used in this Agreement, the “Purpose” is limited to: (1) distribu
+ti
+ng or
+reproducing any images or videos contained in the Database in a research publica
+ti
+on(s), an academic
+publica
+ti
+on(s), or any website through which such publica
+ti
+on(s) is made available; (2) using the Database to
+research, develop, train, evaluate, or improve any so
+ft
+ware, algorithm, machine learning model, technique, or
+technology designed to: (a) detect, classify, recognize, retrieve, or understand at least one object, event, place, or
+ac
+ti
+vity; (b) model or reconstruct at least one three-dimensional object or environment; and (c) improve any virtual
+reality applica
+ti
+on or augmented reality applica
+ti
+on; wherein all permi
+tt
+ed uses in subsec
+ti
+ons 2(a)-2(c) of this
+sec
+ti
+on may be used for academic research, commercial or noncommercial product development, or commercial or
+noncommercial design; and (3) crea
+ti
+ng and distribu
+ti
+ng annota
+ti
+ons to any images or videos contained in the
+Database pursuant to the terms and condi
+ti
+ons of this Agreement.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+INTELLECTUAL PROPERTY: Subject to Licensee’s compliance with the terms and condi
+ti
+ons of this Agreement,
+Licensee retains its intellectual property rights in and to all so
+ft
+ware, algorithms, machine learning models,
+annota
+ti
+ons, techniques, and technologies developed or otherwise derived from the use of the Database. Such
+so
+ft
+ware, algorithms, machine learning models, annota
+ti
+ons, techniques, and technologies may be used for
+academic, commercial, or noncommercial purposes. As between Licensor and Licensee, Licensor retains all
+intellectual property rights in and to the Database. No other rights or licenses are granted except as expressly
+provided in this Agreement. All rights not expressly granted under this Agreement are reserved.
+PROPRIETARY; COPYRIGHT: Licensee acknowledges that the Database is proprietary to Licensor. Licensee agrees to
+use the Database only in accordance with the terms of this Agreement. The Database is owned by Licensor and is
+protected by applicable copyright laws, interna
+ti
+onal trea
+ti
+es, or conven
+ti
+ons.
+ATTRIBUTION: Any publica
+ti
+on or research submi
+tt
+ed for publica
+ti
+on, academic or otherwise, that is based on, in
+whole or in part, the Database or use of the Database must include a reference to the following cita
+ti
+on in
+accordance with reasonable academic standards: "Ego-Exo4D: Understanding Skilled Human Ac
+ti
+vity from First-
+and Third-Person Perspec
+ti
+ves. h
+tt
+ps://arxiv.org/abs/2311.18259”.
+FEEDBACK: Licensor is not obligated to implement any sugges
+ti
+ons or feedback Licensee might provide regarding
+the Database, but to the extent Licensor does so, Licensee is not en
+ti
+tled to any compensa
+ti
+on related thereto.
+BACKUPS: If Licensee is an organiza
+ti
+on, it may make that number of copies of the Database necessary for internal
+use within its organiza
+ti
+on provided that all informa
+ti
+on appearing in or on the original labels, including the
+copyright and trademark no
+ti
+ces, is copied onto the labels of the copies.
+USES NOT PERMITTED: Except as permi
+tt
+ed under the “BACKUPS” sec
+ti
+on of this Agreement and to make use of
+the rights provided in the “GRANT OF LICENSE” sec
+ti
+on of this Agreement, Licensee may not modify or copy the
+Database. Further, except as permi
+tt
+ed herein, all or any por
+ti
+on of the data contained within the Database may
+not appear in or be visible in any program, dataset, or product, whatsoever, commercial or otherwise. Licensee has
+not been granted any trademark license as part of this Agreement and may not use any of the following names or
+marks: “Ego-Exo4D”, “Egocentric Live 4D Percep
+ti
+on”, "Egocentric Live 4D Percep
+ti
+on Database”, "Egocentric Live 4D
+Percep
+ti
+on Database(s)”, “Ego4D”, "Universidad de los Andes", any name or mark associated with Licensor, and/or
+any rendi
+ti
+ons of any name or mark referenced herein without the prior wri
+tt
+en permission of Licensor, except to
+the extent necessary to make the reference required by the “ATTRIBUTION” sec
+ti
+on of this Agreement. Licensee
+may not sell, rent, lease, sublicense, lend,
+ti
+me-share, transfer, provide, or provide access to the Database, in whole
+or in part, to any third party.
+ASSIGNMENT: Licensee may not assign this Agreement or any rights herein without the prior wri
+tt
+en consent of
+Licensor. Any a
+tt
+empted assignment without such consent shall be null and void.
+TERM: The term of the license granted by this Agreement is from Licensee's acceptance of this Agreement by
+signing this Agreement below un
+ti
+l terminated as provided below.
+This Agreement automa
+ti
+cally terminates without no
+ti
+ce if Licensee fails to comply with any provision of this
+Agreement. Licensee may terminate this Agreement by ceasing use of the Database. Upon any termina
+ti
+on of this
+Agreement, Licensee must destroy any and all copies of the Database. Licensee agrees that all provisions which
+operate to protect the proprietary rights of Licensor shall remain in force and, as such, survive the term of the
+Agreement.
+DISCLAIMER OF WARRANTIES: THE DATABASE IS PROVIDED "AS-IS" WITHOUT WARRANTY OF ANY KIND INCLUDING
+ANY WARRANTIES OF PERFORMANCE OR MERCHANTABILITY OR FITNESS FOR A PARTICULAR USE OR PURPOSE OR
+OF NON-INFRINGEMENT. LICENSEE BEARS ALL RISK RELATING TO QUALITY AND PERFORMANCE OF THE DATABASE.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+SUPPORT AND MAINTENANCE: No support, installa
+ti
+on, or training by the Licensor is provided as part of this
+Agreement.
+EXCLUSIVE REMEDY AND LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE
+LAW, LICENSOR SHALL NOT BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+OR LOST PROFITS RELATED TO LICENSEE’S USE OF OR INABILITY TO USE THE DATABASE, EVEN IF LICENSOR IS
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. LICENSOR SHALL HAVE NO FINANCIAL LIABILITY FOR ANY
+REASON WHATSOEVER ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING IN MATTERS RELATED TO
+THE DATABASE.
+EXPORT REGULATION: Licensee agrees to comply with any and all applicable export control laws, regula
+ti
+ons, and/
+or other laws related to embargoes and sanc
+ti
+on programs administered by the O
+ffi
+ce of Foreign Assets Control.
+SEVERABILITY: If any provision(s) of this Agreement shall be held to be invalid, illegal, or unenforceable by a court
+or other tribunal of competent jurisdic
+ti
+on, the validity, legality, and enforceability of the remaining provisions shall
+not in any way be a
+ff
+ected or impaired thereby.
+NO IMPLIED WAIVERS: No failure or delay by Licensor in enforcing any right or remedy under this Agreement shall
+be construed as a waiver of any future or other exercise of such right or remedy by Licensor.
+GOVERNING LAW: This Agreement shall be construed and enforced in accordance with the laws of the Republic of
+Colombia without reference to con
+fl
+ict of laws principles. Licensee hereby consents to the personal jurisdic
+ti
+on of
+the courts located in Bogotá, Colombia, and waives their right(s) to venue outside of this county.
+ENTIRE AGREEMENT: This Agreement cons
+ti
+tutes the sole and en
+ti
+re agreement between Licensee and Licensor as
+to the ma
+tt
+ers set forth herein and supersedes any previous agreement(s), understanding(s), or arrangement(s)
+between the par
+ti
+es rela
+ti
+ng hereto.
+BY SIGNING, LICENSEE AGREES TO THE TERMS OF THIS LICENSE AGREEMENT, INTENDING TO BE LEGALLY BOUND
+HEREBY. IF LICENSEE IS AN ENTITY/ORGANIZATION, THE INDIVIDUAL SIGNING THIS AGREEMENT ON BEHALF OF THE
+ENTITY/ORGANIZATION REPRESENTS THAT HE/SHE IS AUTHORIZED TO SIGN THIS LICENSE AGREEMENT ON BEHALF
+OF THE ENTITY/ORGANIZATION. IF LICENSEE DOES NOT AGREE WITH THESE TERMS, LICENSEE MAY NOT USE THE
+DATABASE.
+If Licensee is an Individual:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Licensee
+___________________________________________________________________________
+Date
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+If Licensee is an Entity/Organization:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Authorized Representative of Licensee
+___________________________________________________________________________
+Name/Title of Authorized Representative of Licensee
+___________________________________________________________________________
+Date
+This is a license agreement (referred to herein as the "Agreement") between _______________________, an
+individual with a principal residence at ___________________________________________________, OR
+____________________________________, a (jurisdic
+ti
+on of incorpora
+ti
+on/organiza
+ti
+on): ________ (type of
+en
+ti
+ty/organiza
+ti
+on): _____________________________________ having a principal place of business located at
+_______________________________________, (referred to herein as the "Licensee") and University of North
+Carolina at Chapel Hill (referred to herein as the "Licensor"). All rights not speci
+fi
+cally granted to Licensee in this
+Agreement are respec
+ti
+vely reserved to Licensor.
+GRANT OF LICENSE: Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the
+Database for the Purpose, without the right to sublicense, pursuant to the terms and condi
+ti
+ons of this Agreement.
+As used in this Agreement, the term "Database" means all or any por
+ti
+on of the data or other intellectual property
+owned by Licensor and contained in the Ego-Exo4D (referred to herein as “Ego-Exo4D”) database(s) made
+accessible to Licensee by Licensor pursuant to this Agreement, inclusive of backups, permi
+tt
+ed hereunder or
+subsequently supplied by Licensor. As used in this Agreement, the “Purpose” is limited to: (1) distribu
+ti
+ng or
+reproducing any images or videos contained in the Database in a research publica
+ti
+on(s), an academic
+publica
+ti
+on(s), or any website through which such publica
+ti
+on(s) is made available; (2) using the Database to
+research, develop, train, evaluate, or improve any so
+ft
+ware, algorithm, machine learning model, technique, or
+technology designed to: (a) detect, classify, recognize, retrieve, or understand at least one object, event, place, or
+ac
+ti
+vity; (b) model or reconstruct at least one three-dimensional object or environment; and (c) improve any virtual
+reality applica
+ti
+on or augmented reality applica
+ti
+on; wherein all permi
+tt
+ed uses in subsec
+ti
+ons 2(a)-2(c) of this
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+sec
+ti
+on may be used for academic research, commercial or noncommercial product development, or commercial or
+noncommercial design; and (3) crea
+ti
+ng and distribu
+ti
+ng annota
+ti
+ons to any images or videos contained in the
+Database pursuant to the terms and condi
+ti
+ons of this Agreement.
+INTELLECTUAL PROPERTY: Subject to Licensee’s compliance with the terms and condi
+ti
+ons of this Agreement,
+Licensee retains its intellectual property rights in and to all so
+ft
+ware, algorithms, machine learning models,
+annota
+ti
+ons, techniques, and technologies developed or otherwise derived from the use of the Database. Such
+so
+ft
+ware, algorithms, machine learning models, annota
+ti
+ons, techniques, and technologies may be used for
+academic, commercial, or noncommercial purposes. As between Licensor and Licensee, Licensor retains all
+intellectual property rights in and to the Database. No other rights or licenses are granted except as expressly
+provided in this Agreement. All rights not expressly granted under this Agreement are reserved.
+PROPRIETARY; COPYRIGHT: Licensee acknowledges that the Database is proprietary to Licensor. Licensee agrees to
+use the Database only in accordance with the terms of this Agreement. The Database is owned by Licensor and is
+protected by applicable copyright laws, interna
+ti
+onal trea
+ti
+es, or conven
+ti
+ons.
+ATTRIBUTION: Any publica
+ti
+on or research submi
+tt
+ed for publica
+ti
+on, academic or otherwise, that is based on, in
+whole or in part, the Database or use of the Database must include a reference to the following cita
+ti
+on in
+accordance with reasonable academic standards: "Ego-Exo4D: Understanding Skilled Human Ac
+ti
+vity from First-
+and Third-Person Perspec
+ti
+ves. h
+tt
+ps://arxiv.org/abs/2311.18259”.
+FEEDBACK: Licensor is not obligated to implement any sugges
+ti
+ons or feedback Licensee might provide regarding
+the Database, but to the extent Licensor does so, Licensee is not en
+ti
+tled to any compensa
+ti
+on related thereto.
+BACKUPS: If Licensee is an organiza
+ti
+on, it may make that number of copies of the Database necessary for internal
+use within its organiza
+ti
+on provided that all informa
+ti
+on appearing in or on the original labels, including the
+copyright and trademark no
+ti
+ces, is copied onto the labels of the copies.
+USES NOT PERMITTED: Except as permi
+tt
+ed under the “BACKUPS” sec
+ti
+on of this Agreement and to make use of
+the rights provided in the “GRANT OF LICENSE” sec
+ti
+on of this Agreement, Licensee may not modify or copy the
+Database. Further, except as permi
+tt
+ed herein, all or any por
+ti
+on of the data contained within the Database may
+not appear in or be visible in any program, dataset, or product, whatsoever, commercial or otherwise. Licensee has
+not been granted any trademark license as part of this Agreement and may not use any of the following names or
+marks: “Ego-Exo4D”, “Egocentric Live 4D Percep
+ti
+on”, "Egocentric Live 4D Percep
+ti
+on Database”, "Egocentric Live 4D
+Percep
+ti
+on Database(s)”, “Ego4D”, " University of North Carolina at Chapel Hill", any name or mark associated with
+Licensor, and/or any rendi
+ti
+ons of any name or mark referenced herein without the prior wri
+tt
+en permission of
+Licensor, except to the extent necessary to make the reference required by the “ATTRIBUTION” sec
+ti
+on of this
+Agreement. Licensee may not sell, rent, lease, sublicense, lend,
+ti
+me-share, transfer, provide, or provide access to
+the Database, in whole or in part, to any third party.
+ASSIGNMENT: Licensee may not assign this Agreement or any rights herein without the prior wri
+tt
+en consent of
+Licensor. Any a
+tt
+empted assignment without such consent shall be null and void.
+TERM: The term of the license granted by this Agreement is from Licensee's acceptance of this Agreement by
+signing this Agreement below un
+ti
+l terminated as provided below.
+This Agreement automa
+ti
+cally terminates without no
+ti
+ce if Licensee fails to comply with any provision of this
+Agreement. Licensee may terminate this Agreement by ceasing use of the Database. Upon any termina
+ti
+on of this
+Agreement, Licensee must destroy any and all copies of the Database. Licensee agrees that all provisions which
+operate to protect the proprietary rights of Licensor shall remain in force and, as such, survive the term of the
+Agreement.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+DISCLAIMER OF WARRANTIES: THE DATABASE IS PROVIDED "AS-IS" WITHOUT WARRANTY OF ANY KIND INCLUDING
+ANY WARRANTIES OF PERFORMANCE OR MERCHANTABILITY OR FITNESS FOR A PARTICULAR USE OR PURPOSE OR
+OF NON-INFRINGEMENT. LICENSEE BEARS ALL RISK RELATING TO QUALITY AND PERFORMANCE OF THE DATABASE.
+SUPPORT AND MAINTENANCE: No support, installa
+ti
+on, or training by the Licensor is provided as part of this
+Agreement.
+EXCLUSIVE REMEDY AND LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE
+LAW, LICENSOR SHALL NOT BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+OR LOST PROFITS RELATED TO LICENSEE’S USE OF OR INABILITY TO USE THE DATABASE, EVEN IF LICENSOR IS
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. LICENSOR SHALL HAVE NO FINANCIAL LIABILITY FOR ANY
+REASON WHATSOEVER ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING IN MATTERS RELATED TO
+THE DATABASE.
+EXPORT REGULATION: Licensee agrees to comply with any and all applicable export control laws, regula
+ti
+ons, and/
+or other laws related to embargoes and sanc
+ti
+on programs administered by the O
+ffi
+ce of Foreign Assets Control.
+SEVERABILITY: If any provision(s) of this Agreement shall be held to be invalid, illegal, or unenforceable by a court
+or other tribunal of competent jurisdic
+ti
+on, the validity, legality, and enforceability of the remaining provisions shall
+not in any way be a
+ff
+ected or impaired thereby.
+NO IMPLIED WAIVERS: No failure or delay by Licensor in enforcing any right or remedy under this Agreement shall
+be construed as a waiver of any future or other exercise of such right or remedy by Licensor.
+GOVERNING LAW: This Agreement shall be construed and enforced in accordance with the laws of the State of
+North Carolina without reference to con
+fl
+ict of laws principles. Licensee hereby consents to the personal
+jurisdic
+ti
+on of the courts located in Orange County, North Carolina, and waives their right(s) to venue outside of
+this county.
+ENTIRE AGREEMENT: This Agreement cons
+ti
+tutes the sole and en
+ti
+re agreement between Licensee and Licensor as
+to the ma
+tt
+ers set forth herein and supersedes any previous agreement(s), understanding(s), or arrangement(s)
+between the par
+ti
+es rela
+ti
+ng hereto.
+BY SIGNING, LICENSEE AGREES TO THE TERMS OF THIS LICENSE AGREEMENT, INTENDING TO BE LEGALLY BOUND
+HEREBY. IF LICENSEE IS AN ENTITY/ORGANIZATION, THE INDIVIDUAL SIGNING THIS AGREEMENT ON BEHALF OF THE
+ENTITY/ORGANIZATION REPRESENTS THAT HE/SHE IS AUTHORIZED TO SIGN THIS LICENSE AGREEMENT ON BEHALF
+OF THE ENTITY/ORGANIZATION. IF LICENSEE DOES NOT AGREE WITH THESE TERMS, LICENSEE MAY NOT USE THE
+DATABASE.
+If Licensee is an Individual:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Licensee
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+___________________________________________________________________________
+Date
+If Licensee is an Entity/Organization:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Authorized Representative of Licensee
+___________________________________________________________________________
+Name/Title of Authorized Representative of Licensee
+___________________________________________________________________________
+Date
+This is a license agreement (referred to herein as the "Agreement") between _______________________, an
+individual with a principal residence at ___________________________________________________, OR
+____________________________________, a (jurisdic
+ti
+on of incorpora
+ti
+on/organiza
+ti
+on): ________ (type of
+en
+ti
+ty/organiza
+ti
+on): _____________________________________ having a principal place of business located at
+_______________________________________, (referred to herein as the "Licensee") and the University of
+Pennsylvania (referred to herein as the "Licensor"). All rights not speci
+fi
+cally granted to Licensee in this Agreement
+are respec
+ti
+vely reserved to Licensor.
+GRANT OF LICENSE: Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the
+Database for the Purpose, without the right to sublicense, pursuant to the terms and condi
+ti
+ons of this Agreement.
+As used in this Agreement, the term "Database" means all or any por
+ti
+on of the data or other intellectual property
+owned by Licensor and contained in the Ego-Exo4D (referred to herein as “Ego-Exo4D”) database(s) made
+accessible to Licensee by Licensor pursuant to this Agreement, inclusive of backups, permi
+tt
+ed hereunder or
+subsequently supplied by Licensor. As used in this Agreement, the “Purpose” is limited to: (1) distribu
+ti
+ng or
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+reproducing any images or videos contained in the Database in a research publica
+ti
+on(s), an academic
+publica
+ti
+on(s), or any website through which such publica
+ti
+on(s) is made available; (2) using the Database to
+research, develop, train, evaluate, or improve any so
+ft
+ware, algorithm, machine learning model, technique, or
+technology designed to: (a) detect, classify, recognize, retrieve, or understand at least one object, event, place, or
+ac
+ti
+vity; (b) model or reconstruct at least one three-dimensional object or environment; and (c) improve any virtual
+reality applica
+ti
+on or augmented reality applica
+ti
+on; wherein all permi
+tt
+ed uses in subsec
+ti
+ons 2(a)-2(c) of this
+sec
+ti
+on may be used for academic research, commercial or noncommercial product development, or commercial or
+noncommercial design; and (3) crea
+ti
+ng and distribu
+ti
+ng annota
+ti
+ons to any images or videos contained in the
+Database pursuant to the terms and condi
+ti
+ons of this Agreement.
+INTELLECTUAL PROPERTY: Subject to Licensee’s compliance with the terms and condi
+ti
+ons of this Agreement,
+Licensee retains its intellectual property rights in and to all so
+ft
+ware, algorithms, machine learning models,
+annota
+ti
+ons, techniques, and technologies developed or otherwise derived from the use of the Database. Such
+so
+ft
+ware, algorithms, machine learning models, annota
+ti
+ons, techniques, and technologies may be used for
+academic, commercial, or noncommercial purposes. As between Licensor and Licensee, Licensor retains all
+intellectual property rights in and to the Database. No other rights or licenses are granted except as expressly
+provided in this Agreement. All rights not expressly granted under this Agreement are reserved.
+PROPRIETARY; COPYRIGHT: Licensee acknowledges that the Database is proprietary to Licensor. Licensee agrees to
+use the Database only in accordance with the terms of this Agreement. The Database is owned by Licensor and is
+protected by applicable copyright laws, interna
+ti
+onal trea
+ti
+es, or conven
+ti
+ons.
+ATTRIBUTION: Any publica
+ti
+on or research submi
+tt
+ed for publica
+ti
+on, academic or otherwise, that is based on, in
+whole or in part, the Database or use of the Database must include a reference to the following cita
+ti
+on in
+accordance with reasonable academic standards: "Ego-Exo4D: Understanding Skilled Human Ac
+ti
+vity from First-
+and Third-Person Perspec
+ti
+ves. h
+tt
+ps://arxiv.org/abs/2311.18259”.
+FEEDBACK: Licensor is not obligated to implement any sugges
+ti
+ons or feedback Licensee might provide regarding
+the Database, but to the extent Licensor does so, Licensee is not en
+ti
+tled to any compensa
+ti
+on related thereto.
+BACKUPS: If Licensee is an organiza
+ti
+on, it may make that number of copies of the Database necessary for internal
+use within its organiza
+ti
+on provided that all informa
+ti
+on appearing in or on the original labels, including the
+copyright and trademark no
+ti
+ces, is copied onto the labels of the copies.
+USES NOT PERMITTED: Except as permi
+tt
+ed under the “BACKUPS” sec
+ti
+on of this Agreement and to make use of
+the rights provided in the “GRANT OF LICENSE” sec
+ti
+on of this Agreement, Licensee may not modify or copy the
+Database. Further, except as permi
+tt
+ed herein, all or any por
+ti
+on of the data contained within the Database may
+not appear in or be visible in any program, dataset, or product, whatsoever, commercial or otherwise. Licensee has
+not been granted any trademark license as part of this Agreement and may not use any of the following names or
+marks: “Ego-Exo4D”, “Egocentric Live 4D Percep
+ti
+on”, "Egocentric Live 4D Percep
+ti
+on Database”, "Egocentric Live 4D
+Percep
+ti
+on Database(s)”, “Ego4D”, "University of Pennsylvania", any name or mark associated with Licensor, and/or
+any rendi
+ti
+ons of any name or mark referenced herein without the prior wri
+tt
+en permission of Licensor, except to
+the extent necessary to make the reference required by the “ATTRIBUTION” sec
+ti
+on of this Agreement. Licensee
+may not sell, rent, lease, sublicense, lend,
+ti
+me-share, transfer, provide, or provide access to the Database, in whole
+or in part, to any third party.
+ASSIGNMENT: Licensee may not assign this Agreement or any rights herein without the prior wri
+tt
+en consent of
+Licensor. Any a
+tt
+empted assignment without such consent shall be null and void.
+TERM: The term of the license granted by this Agreement is from Licensee's acceptance of this Agreement by
+signing this Agreement below un
+ti
+l terminated as provided below.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+This Agreement automa
+ti
+cally terminates without no
+ti
+ce if Licensee fails to comply with any provision of this
+Agreement. Licensee may terminate this Agreement by ceasing use of the Database. Upon any termina
+ti
+on of this
+Agreement, Licensee must destroy any and all copies of the Database. Licensee agrees that all provisions which
+operate to protect the proprietary rights of Licensor shall remain in force and, as such, survive the term of the
+Agreement.
+DISCLAIMER OF WARRANTIES: THE DATABASE IS PROVIDED "AS-IS" WITHOUT WARRANTY OF ANY KIND INCLUDING
+ANY WARRANTIES OF PERFORMANCE OR MERCHANTABILITY OR FITNESS FOR A PARTICULAR USE OR PURPOSE OR
+OF NON-INFRINGEMENT. LICENSEE BEARS ALL RISK RELATING TO QUALITY AND PERFORMANCE OF THE DATABASE.
+SUPPORT AND MAINTENANCE: No support, installa
+ti
+on, or training by the Licensor is provided as part of this
+Agreement.
+EXCLUSIVE REMEDY AND LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE
+LAW, LICENSOR SHALL NOT BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+OR LOST PROFITS RELATED TO LICENSEE’S USE OF OR INABILITY TO USE THE DATABASE, EVEN IF LICENSOR IS
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. LICENSOR SHALL HAVE NO FINANCIAL LIABILITY FOR ANY
+REASON WHATSOEVER ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING IN MATTERS RELATED TO
+THE DATABASE.
+EXPORT REGULATION: Licensee agrees to comply with any and all applicable export control laws, regula
+ti
+ons, and/
+or other laws related to embargoes and sanc
+ti
+on programs administered by the O
+ffi
+ce of Foreign Assets Control.
+SEVERABILITY: If any provision(s) of this Agreement shall be held to be invalid, illegal, or unenforceable by a court
+or other tribunal of competent jurisdic
+ti
+on, the validity, legality, and enforceability of the remaining provisions shall
+not in any way be a
+ff
+ected or impaired thereby.
+NO IMPLIED WAIVERS: No failure or delay by Licensor in enforcing any right or remedy under this Agreement shall
+be construed as a waiver of any future or other exercise of such right or remedy by Licensor.
+GOVERNING LAW: This Agreement shall be construed and enforced in accordance with the laws of the
+Commonwealth of Pennsylvania without reference to con
+fl
+ict of laws principles. Licensee hereby consents to the
+personal jurisdic
+ti
+on of the courts located in Philadelphia County, and waives their right(s) to venue outside of this
+county.
+ENTIRE AGREEMENT: This Agreement cons
+ti
+tutes the sole and en
+ti
+re agreement between Licensee and Licensor as
+to the ma
+tt
+ers set forth herein and supersedes any previous agreement(s), understanding(s), or arrangement(s)
+between the par
+ti
+es rela
+ti
+ng hereto.
+BY SIGNING, LICENSEE AGREES TO THE TERMS OF THIS LICENSE AGREEMENT, INTENDING TO BE LEGALLY BOUND
+HEREBY. IF LICENSEE IS AN ENTITY/ORGANIZATION, THE INDIVIDUAL SIGNING THIS AGREEMENT ON BEHALF OF THE
+ENTITY/ORGANIZATION REPRESENTS THAT HE/SHE IS AUTHORIZED TO SIGN THIS LICENSE AGREEMENT ON BEHALF
+OF THE ENTITY/ORGANIZATION. IF LICENSEE DOES NOT AGREE WITH THESE TERMS, LICENSEE MAY NOT USE THE
+DATABASE.
+If Licensee is an Individual:
+___________________________________________________________________________
+Printed Name of Licensee
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+___________________________________________________________________________
+Signature of Licensee
+___________________________________________________________________________
+Date
+If Licensee is an Entity/Organization:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Authorized Representative of Licensee
+___________________________________________________________________________
+Name/Title of Authorized Representative of Licensee
+___________________________________________________________________________
+Date
+This is a license agreement (referred to herein as the "Agreement") between________________________
+______________________________________________________________________________________
+(referred to herein as the "Licensee") and Na
+ti
+onal University of Singapore (referred to herein as the
+"Licensor"). All rights not speci
+fi
+cally granted to Licensee in this Agreement are respec
+ti
+vely reserved to Licensor.
+GRANT OF LICENSE: Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the
+Database for the Purpose, without the right to sublicense, pursuant to the terms and condi
+ti
+ons of this Agreement.
+As used in this Agreement, the term "Database" means all or any por
+ti
+on of the data or other intellectual property
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+owned by Licensor and contained in the Ego-Exo4D (referred to herein as “Ego-Exo4D”) database(s) made
+accessible to Licensee by Licensor pursuant to this Agreement, inclusive of backups, permi
+tt
+ed hereunder or
+subsequently supplied by Licensor. As used in this Agreement, the “Purpose” is limited to: (1) distribu
+ti
+ng or
+reproducing any images or videos contained in the Database in a research publica
+ti
+on(s), an academic
+publica
+ti
+on(s), or any website through which such publica
+ti
+on(s) is made available; (2) using the Database to
+research, develop, train, evaluate, or improve any so
+ft
+ware, algorithm, machine learning model, technique, or
+technology designed to: (a) detect, classify, recognize, retrieve, or understand at least one object, event, place, or
+ac
+ti
+vity; (b) model or reconstruct at least one three-dimensional object or environment; and (c) improve any virtual
+reality applica
+ti
+on or augmented reality applica
+ti
+on; wherein all permi
+tt
+ed uses in subsec
+ti
+ons 2(a)-2(c) of this
+sec
+ti
+on may be used for academic research, commercial or noncommercial product development, or commercial or
+noncommercial design; and (3) crea
+ti
+ng and distribu
+ti
+ng annota
+ti
+ons to any images or videos contained in the
+Database pursuant to the terms and condi
+ti
+ons of this Agreement.
+INTELLECTUAL PROPERTY: Subject to Licensee’s compliance with the terms and condi
+ti
+ons of this Agreement,
+Licensee retains its intellectual property rights in and to all so
+ft
+ware, algorithms, machine learning models,
+annota
+ti
+ons, techniques, and technologies developed or otherwise derived from the use of the Database. Such
+so
+ft
+ware, algorithms, machine learning models, annota
+ti
+ons, techniques, and technologies may be used for
+academic, commercial, or noncommercial purposes. As between Licensor and Licensee, Licensor retains all
+intellectual property rights in and to the Database. No other rights or licenses are granted except as expressly
+provided in this Agreement. All rights not expressly granted under this Agreement are reserved.
+PROPRIETARY; COPYRIGHT: Licensee acknowledges that the Database is proprietary to Licensor. Licensee agrees to
+use the Database only in accordance with the terms of this Agreement. The Database is owned by Licensor and is
+protected by applicable copyright laws, interna
+ti
+onal trea
+ti
+es, or conven
+ti
+ons. The Licensee shall comply with all its
+obliga
+ti
+ons under any applicable data protec
+ti
+on and privacy laws, (including but not limited to the Singapore
+Personal Data Protec
+ti
+on Act 2012 (PDPA)) at the Licensee’s own cost. For the avoidance of doubt, if the Database
+is transferred outside Singapore, the Licensee shall ensure that the personal data in the Database will be protected
+at a standard that is at least comparable to that under the PDPA, as well as any other applicable data protec
+ti
+on
+and privacy laws.
+ATTRIBUTION: Any publica
+ti
+on or research submi
+tt
+ed for publica
+ti
+on, academic or otherwise, that is based on, in
+whole or in part, the Database or use of the Database must include a reference to the following cita
+ti
+on in
+accordance with reasonable academic standards: "Ego-Exo4D: Understanding Skilled Human Ac
+ti
+vity from First-
+and Third-Person Perspec
+ti
+ves. h
+tt
+ps://arxiv.org/abs/2311.18259”.
+FEEDBACK: Licensor is not obligated to implement any sugges
+ti
+ons or feedback Licensee might provide regarding
+the Database, but to the extent Licensor does so, Licensee is not en
+ti
+tled to any compensa
+ti
+on related thereto.
+BACKUPS: If Licensee is an organiza
+ti
+on, it may make that number of copies of the Database necessary for internal
+use within its organiza
+ti
+on provided that all informa
+ti
+on appearing in or on the original labels, including the
+copyright and trademark no
+ti
+ces, is copied onto the labels of the copies.
+USES NOT PERMITTED: Except as permi
+tt
+ed under the “BACKUPS” sec
+ti
+on of this Agreement and to make use of
+the rights provided in the “GRANT OF LICENSE” sec
+ti
+on of this Agreement, Licensee may not modify or copy the
+Database. Further, except as permi
+tt
+ed herein, all or any por
+ti
+on of the data contained within the Database may
+not appear in or be visible in any program, dataset, or product, whatsoever created by the Licensee, commercial or
+otherwise. Licensee has not been granted any trademark license as part of this Agreement and may not use any of
+the following names or marks: “Egocentric Live 4D Percep
+ti
+on”, "Egocentric Live 4D Percep
+ti
+on Database”,
+"Egocentric Live 4D Percep
+ti
+on Database(s)”, “Ego4D”, ”Na
+ti
+onal University of Singapore” , “NUS” any name or
+mark associated with Licensor or Database, and/or any rendi
+ti
+ons of any name or mark referenced herein without
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+the prior wri
+tt
+en permission of Licensor, except to the extent necessary to make the reference required by the
+“ATTRIBUTION” sec
+ti
+on of this Agreement. Licensee may not sell, rent, lease, sublicense, lend,
+ti
+me-share, transfer,
+provide, or provide access to the Database, in whole or in part, to any third party.
+ASSIGNMENT: Licensee may not assign this Agreement or any rights herein without the prior wri
+tt
+en consent of
+Licensor. Any a
+tt
+empted assignment without such consent shall be null and void.
+TERM: The term of the license granted by this Agreement is from the date of Licensee's acceptance by signing this
+Agreement below un
+ti
+l terminated as provided below.
+This Agreement automa
+ti
+cally terminates without no
+ti
+ce if Licensee fails to comply with any provision of this
+Agreement. Licensee may terminate this Agreement by ceasing use of the Database. Upon any termina
+ti
+on of this
+Agreement, Licensee must destroy any and all copies of the Database. Licensee agrees that all provisions which
+operate to protect the proprietary rights of Licensor shall remain in force and, as such, survive the term of the
+Agreement.
+DISCLAIMER OF WARRANTIES: THE DATABASE IS PROVIDED "AS-IS" WITHOUT WARRANTY OF ANY KIND
+INCLUDING ANY WARRANTIES OF PERFORMANCE OR MERCHANTABILITY OR FITNESS FOR A PARTICULAR USE OR
+PURPOSE OR OF NON-INFRINGEMENT. LICENSEE BEARS ALL RISK RELATING TO QUALITY AND PERFORMANCE OF
+THE DATABASE.
+SUPPORT AND MAINTENANCE: No support, installa
+ti
+on, or training by the Licensor is provided as part of this
+Agreement.
+EXCLUSIVE REMEDY AND LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED UNDER
+APPLICABLE LAW, LICENSOR SHALL NOT BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR
+CONSEQUENTIAL DAMAGES OR LOST PROFITS RELATED TO LICENSEE’S USE OF OR INABILITY TO USE THE
+DATABASE, EVEN IF LICENSOR IS ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. LICENSOR SHALL HAVE NO
+FINANCIAL LIABILITY FOR ANY REASON WHATSOEVER ARISING OUT OF OR RELATING TO THIS AGREEMENT,
+INCLUDING IN MATTERS RELATED TO THE DATABASE.
+EXPORT REGULATION: Licensee agrees to comply with any and all applicable export control laws, regula
+ti
+ons, and/
+or other laws related to embargoes and sanc
+ti
+on programs.
+SEVERABILITY: If any provision(s) of this Agreement shall be held to be invalid, illegal, or unenforceable by a court
+or other tribunal of competent jurisdic
+ti
+on, the validity, legality, and enforceability of the remaining provisions shall
+not in any way be a
+ff
+ected or impaired thereby.
+NO IMPLIED WAIVERS: No failure or delay by Licensor in enforcing any right or remedy under this Agreement shall
+be construed as a waiver of any future or other exercise of such right or remedy by Licensor.
+GOVERNING LAW: This Agreement shall be construed and enforced in accordance with the laws of the Republic of
+Singapore without reference to con
+fl
+ict of laws principles. Licensee hereby consents to the personal jurisdic
+ti
+on of
+the courts located in Singapore and waives their right(s) to venue outside of this county.
+ENTIRE AGREEMENT: This Agreement cons
+ti
+tutes the sole and en
+ti
+re agreement between Licensee and Licensor as
+to the ma
+tt
+ers set forth herein and supersedes any previous agreement(s), understanding(s), or arrangement(s)
+between the par
+ti
+es rela
+ti
+ng hereto.
+BY SIGNING, LICENSEE AGREES TO THE TERMS OF THIS LICENSE AGREEMENT, INTENDING TO BE LEGALLY
+BOUND HEREBY. IF LICENSEE IS AN ENTITY/ORGANIZATION, THE INDIVIDUAL SIGNING THIS AGREEMENT
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+ON BEHALF OF THE ENTITY/ORGANIZATION REPRESENTS THAT HE/SHE IS AUTHORIZED TO SIGN THIS LICENSE
+AGREEMENT ON BEHALF OF THE ENTITY/ORGANIZATION. IF LICENSEE DOES NOT AGREE WITH THESE TERMS,
+LICENSEE MAY NOT USE THE DATABASE.
+If Licensee is an Individual:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Licensee
+___________________________________________________________________________
+Date
+If Licensee is an Entity/Organization:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Authorized Representative of Licensee
+___________________________________________________________________________
+Name/Title of Authorized Representative of Licensee
+___________________________________________________________________________
+Date
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+This is a license agreement (referred to herein as the "Agreement") between _______________________, an
+individual with a principal residence at ___________________________________________________, OR
+____________________________________, a (jurisdic
+ti
+on of incorpora
+ti
+on/organiza
+ti
+on): ________ (type of
+en
+ti
+ty/organiza
+ti
+on): _____________________________________ having a principal place of business located at
+_______________________________________, (referred to herein as the "Licensee") and SIMON FRASER
+UNIVERSITY (referred to herein as the "Licensor"). All rights not speci
+fi
+cally granted to Licensee in this Agreement
+are respec
+ti
+vely reserved to Licensor.
+GRANT OF LICENSE: Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the
+Database for the Purpose, without the right to sublicense, pursuant to the terms and condi
+ti
+ons of this Agreement.
+As used in this Agreement, the term "Database" means all or any por
+ti
+on of the data or other intellectual property
+owned by Licensor and contained in the Ego-Exo4D (referred to herein as “Ego-Exo4D”) database(s) made
+accessible to Licensee by Licensor pursuant to this Agreement, inclusive of backups, permi
+tt
+ed hereunder or
+subsequently supplied by Licensor. As used in this Agreement, the “Purpose” is limited to: (1) distribu
+ti
+ng or
+reproducing any images or videos contained in the Database in a research publica
+ti
+on(s), an academic
+publica
+ti
+on(s), or any website through which such publica
+ti
+on(s) is made available; (2) using the Database to
+research, develop, train, evaluate, or improve any so
+ft
+ware, algorithm, machine learning model, technique, or
+technology designed to: (a) detect, classify, recognize, retrieve, or understand at least one object, event, place, or
+ac
+ti
+vity; (b) model or reconstruct at least one three-dimensional object or environment; and (c) improve any virtual
+reality applica
+ti
+on or augmented reality applica
+ti
+on; wherein all permi
+tt
+ed uses in subsec
+ti
+ons 2(a)-2(c) of this
+sec
+ti
+on may be used for academic research, commercial or noncommercial product development, or commercial or
+noncommercial design; and (3) crea
+ti
+ng and distribu
+ti
+ng annota
+ti
+ons to any images or videos contained in the
+Database pursuant to the terms and condi
+ti
+ons of this Agreement.
+INTELLECTUAL PROPERTY: Subject to Licensee’s compliance with the terms and condi
+ti
+ons of this Agreement,
+Licensee retains its intellectual property rights in and to all so
+ft
+ware, algorithms, machine learning models,
+annota
+ti
+ons, techniques, and technologies developed or otherwise derived from the use of the Database. Such
+so
+ft
+ware, algorithms, machine learning models, annota
+ti
+ons, techniques, and technologies may be used for
+academic, commercial, or noncommercial purposes. As between Licensor and Licensee, Licensor retains all
+intellectual property rights in and to the Database. No other rights or licenses are granted except as expressly
+provided in this Agreement. All rights not expressly granted under this Agreement are reserved.
+PROPRIETARY; COPYRIGHT: Licensee acknowledges that the Database is proprietary to Licensor. Licensee agrees to
+use the Database only in accordance with the terms of this Agreement. The Database is owned by Licensor and is
+protected by applicable copyright laws, interna
+ti
+onal trea
+ti
+es, or conven
+ti
+ons.
+ATTRIBUTION: Any publica
+ti
+on or research submi
+tt
+ed for publica
+ti
+on, academic or otherwise, that is based on, in
+whole or in part, the Database or use of the Database must include a reference to the following cita
+ti
+on in
+accordance with reasonable academic standards: "Ego-Exo4D: Understanding Skilled Human Ac
+ti
+vity from First-
+and Third-Person Perspec
+ti
+ves. h
+tt
+ps://arxiv.org/abs/2311.18259”.
+FEEDBACK: Licensor is not obligated to implement any sugges
+ti
+ons or feedback Licensee might provide regarding
+the Database, but to the extent Licensor does so, Licensee is not en
+ti
+tled to any compensa
+ti
+on related thereto.
+BACKUPS: If Licensee is an organiza
+ti
+on, it may make that number of copies of the Database necessary for internal
+use within its organiza
+ti
+on provided that all informa
+ti
+on appearing in or on the original labels, including the
+copyright and trademark no
+ti
+ces, is copied onto the labels of the copies.
+USES NOT PERMITTED: Except as permi
+tt
+ed under the “BACKUPS” sec
+ti
+on of this Agreement and to make use of
+the rights provided in the “GRANT OF LICENSE” sec
+ti
+on of this Agreement, Licensee may not modify or copy the
+Database. Further, except as permi
+tt
+ed herein, all or any por
+ti
+on of the data contained within the Database may
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+not appear in or be visible in any program, dataset, or product, whatsoever, commercial or otherwise. Licensee has
+not been granted any trademark license as part of this Agreement and may not use any of the following names or
+marks: “Ego-Exo4D”, “Egocentric Live 4D Percep
+ti
+on”, "Egocentric Live 4D Percep
+ti
+on Database”, "Egocentric Live 4D
+Percep
+ti
+on Database(s)”, “Ego4D”, "SIMON FRASER UNIVERSITY", any name or mark associated with Licensor, and/
+or any rendi
+ti
+ons of any name or mark referenced herein without the prior wri
+tt
+en permission of Licensor, except
+to the extent necessary to make the reference required by the “ATTRIBUTION” sec
+ti
+on of this Agreement. Licensee
+may not sell, rent, lease, sublicense, lend,
+ti
+me-share, transfer, provide, or provide access to the Database, in whole
+or in part, to any third party.
+ETHICS: If applicable, the Licensee shall obtain any necessary approvals from its university ins
+ti
+tu
+ti
+onal review
+board or ethics commi
+tt
+ee with respect to the Licensee's use of the Database.
+ASSIGNMENT: Licensee may not assign this Agreement or any rights herein without the prior wri
+tt
+en consent of
+Licensor. Any a
+tt
+empted assignment without such consent shall be null and void.
+TERM: The term of the license granted by this Agreement is from Licensee's acceptance of this Agreement by
+signing this Agreement below un
+ti
+l terminated as provided below.
+This Agreement automa
+ti
+cally terminates without no
+ti
+ce if Licensee fails to comply with any provision of this
+Agreement. Licensee may terminate this Agreement by ceasing use of the Database. Upon any termina
+ti
+on of this
+Agreement, Licensee must destroy any and all copies of the Database. Licensee agrees that all provisions which
+operate to protect the proprietary rights of Licensor shall remain in force and, as such, survive the term of the
+Agreement.
+DISCLAIMER OF WARRANTIES: THE DATABASE IS PROVIDED "AS-IS" WITHOUT WARRANTY OF ANY KIND
+INCLUDING ANY WARRANTIES OF PERFORMANCE OR MERCHANTABILITY OR FITNESS FOR A PARTICULAR USE OR
+PURPOSE OR OF NON-INFRINGEMENT. LICENSEE BEARS ALL RISK RELATING TO QUALITY AND PERFORMANCE OF
+THE DATABASE.
+SUPPORT AND MAINTENANCE: No support, installa
+ti
+on, or training by the Licensor is provided as part of this
+Agreement.
+EXCLUSIVE REMEDY AND LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED UNDER
+APPLICABLE LAW, LICENSOR SHALL NOT BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR
+CONSEQUENTIAL DAMAGES OR LOST PROFITS RELATED TO LICENSEE’S USE OF OR INABILITY TO USE THE
+DATABASE, EVEN IF LICENSOR IS ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. LICENSOR SHALL HAVE NO
+FINANCIAL LIABILITY FOR ANY REASON WHATSOEVER ARISING OUT OF OR RELATING TO THIS AGREEMENT,
+INCLUDING IN MATTERS RELATED TO THE DATABASE.
+EXPORT REGULATION: Licensee agrees to comply with any and all applicable export control laws, regula
+ti
+ons, and/
+or other laws related to embargoes and sanc
+ti
+on programs administered by the O
+ffi
+ce of Foreign Assets Control.
+SEVERABILITY: If any provision(s) of this Agreement shall be held to be invalid, illegal, or unenforceable by a court
+or other tribunal of competent jurisdic
+ti
+on, the validity, legality, and enforceability of the remaining provisions shall
+not in any way be a
+ff
+ected or impaired thereby.
+NO IMPLIED WAIVERS: No failure or delay by Licensor in enforcing any right or remedy under this Agreement shall
+be construed as a waiver of any future or other exercise of such right or remedy by Licensor.
+GOVERNING LAW: This Agreement shall be construed and enforced in accordance with the laws of the
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+Province of Bri
+ti
+sh Columbia, Canada, without reference to con
+fl
+ict of laws principles. Licensee hereby consents to
+the personal jurisdic
+ti
+on of the courts located in Vancouver, Bri
+ti
+sh Columbia, Canada and waives their right(s) to
+venue outside of this county.
+ENTIRE AGREEMENT: This Agreement cons
+ti
+tutes the sole and en
+ti
+re agreement between Licensee and Licensor as
+to the ma
+tt
+ers set forth herein and supersedes any previous agreement(s), understanding(s), or arrangement(s)
+between the par
+ti
+es rela
+ti
+ng hereto.
+BY SIGNING, LICENSEE AGREES TO THE TERMS OF THIS LICENSE AGREEMENT, INTENDING TO BE LEGALLY
+BOUND HEREBY. IF LICENSEE IS AN ENTITY/ORGANIZATION, THE INDIVIDUAL SIGNING THIS AGREEMENT
+ON BEHALF OF THE ENTITY/ORGANIZATION REPRESENTS THAT HE/SHE IS AUTHORIZED TO SIGN THIS LICENSE
+AGREEMENT ON BEHALF OF THE ENTITY/ORGANIZATION. IF LICENSEE DOES NOT AGREE WITH THESE TERMS,
+LICENSEE MAY NOT USE THE DATABASE.
+If Licensee is an Individual:
+___________________________________________________________________________ Printed
+Name of Licensee
+___________________________________________________________________________ Signature of
+Licensee
+___________________________________________________________________________ Date
+If Licensee is an Entity/Organization:
+___________________________________________________________________________ Printed
+Name of Licensee
+___________________________________________________________________________ Signature of
+Authorized Representative of Licensee
+___________________________________________________________________________
+Name/Title of Authorized Representative of Licensee
+___________________________________________________________________________ Date
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+This is a license agreement (referred to herein as the "Agreement") between
+_____________________________________________________________________________________ (referred
+to herein as the "Licensee") and REGENTS OF THE UNIVERSITY OF MINNESOTA, through its Sponsored Projects
+Administra
+ti
+on and O
+ffi
+ce for Technology Commercializa
+ti
+on (referred to herein as the "Licensor"). All rights not
+speci
+fi
+cally granted to Licensee in this Agreement are respec
+ti
+vely reserved to Licensor.
+GRANT OF LICENSE: Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the
+Database for the Purpose, without the right to sublicense, pursuant to the terms and condi
+ti
+ons of this Agreement.
+As used in this Agreement, the term "Database" means all or any por
+ti
+on of the data or other intellectual property
+owned by Licensor and contained in the Ego-Exo4D (referred to herein as “Ego-Exo4D”) database(s) made
+accessible to Licensee by Licensor pursuant to this Agreement, inclusive of backups, permi
+tt
+ed hereunder or
+subsequently supplied by Licensor. As used in this Agreement, the “Purpose” is limited to: (1) distribu
+ti
+ng or
+reproducing any images or videos contained in the Database in a research publica
+ti
+on(s), an academic
+publica
+ti
+on(s), or any website through which such publica
+ti
+on(s) is made available; (2) using the Database to
+research, develop, train, evaluate, or improve any so
+ft
+ware, algorithm, machine learning model, technique, or
+technology designed to: (a) detect, classify, recognize, retrieve, or understand at least one object, event, place, or
+ac
+ti
+vity; (b) model or reconstruct at least one three-dimensional object or environment; and (c) improve any virtual
+reality applica
+ti
+on or augmented reality applica
+ti
+on; wherein all permi
+tt
+ed uses in subsec
+ti
+ons 2(a)-2(c) of this
+sec
+ti
+on may be used for academic research, commercial or noncommercial product development, or commercial or
+noncommercial design; and (3) crea
+ti
+ng and distribu
+ti
+ng annota
+ti
+ons to any images or videos contained in the
+Database pursuant to the terms and condi
+ti
+ons of this Agreement.
+INTELLECTUAL PROPERTY: Subject to Licensee’s compliance with the terms and condi
+ti
+ons of this Agreement,
+Licensee retains its intellectual property rights in and to all so
+ft
+ware, algorithms, machine learning models,
+annota
+ti
+ons, techniques, and technologies developed or otherwise derived from the use of the Database. Such
+so
+ft
+ware, algorithms, machine learning models, annota
+ti
+ons, techniques, and technologies may be used for
+academic, commercial, or noncommercial purposes. As between Licensor and Licensee, Licensor retains all
+intellectual property rights in and to the Database. No other rights or licenses are granted except as expressly
+provided in this Agreement. All rights not expressly granted under this Agreement are reserved.
+PROPRIETARY; COPYRIGHT: Licensee acknowledges that the Database is proprietary to Licensor. Licensee agrees to
+use the Database only in accordance with the terms of this Agreement. The Database is owned by Licensor and is
+protected by applicable copyright laws, interna
+ti
+onal trea
+ti
+es, or conven
+ti
+ons.
+ATTRIBUTION: Any publica
+ti
+on or research submi
+tt
+ed for publica
+ti
+on, academic or otherwise, that is based on, in
+whole or in part, the Database or use of the Database must include a reference to the following cita
+ti
+on in
+accordance with reasonable academic standards: "Ego-Exo4D: Understanding Skilled Human Ac
+ti
+vity from First-
+and Third-Person Perspec
+ti
+ves. h
+tt
+ps://arxiv.org/abs/2311.18259”.
+FEEDBACK: Licensor is not obligated to implement any sugges
+ti
+ons or feedback Licensee might provide regarding
+the Database, but to the extent Licensor does so, Licensee is not en
+ti
+tled to any compensa
+ti
+on related thereto.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+BACKUPS: If Licensee is an organiza
+ti
+on, it may make that number of copies of the Database necessary for internal
+use within its organiza
+ti
+on provided that all informa
+ti
+on appearing in or on the original labels, including the
+copyright and trademark no
+ti
+ces, is copied onto the labels of the copies.
+USES NOT PERMITTED: Except as permi
+tt
+ed under the “BACKUPS” sec
+ti
+on of this Agreement and to make use of
+the rights provided in the “GRANT OF LICENSE” sec
+ti
+on of this Agreement, Licensee may not modify or copy the
+Database. Further, except as permi
+tt
+ed herein, all or any por
+ti
+on of the data contained within the Database may
+not appear in or be visible in any program, dataset, or product, whatsoever, commercial or otherwise. Licensee has
+not been granted any trademark license as part of this Agreement and may not use any of the following names or
+marks: “Egocentric Live 4D Percep
+ti
+on”, "Egocentric Live 4D Percep
+ti
+on Database”, "Egocentric Live 4D Percep
+ti
+on
+Database(s)”, “Ego4D”, "THE UNIVERSITY OF MINNESOTA ", any name or mark associated with Licensor, and/or any
+rendi
+ti
+ons of any name or mark referenced herein without the prior wri
+tt
+en permission of Licensor, except to the
+extent necessary to make the reference required by the “ATTRIBUTION” sec
+ti
+on of this Agreement. Licensee may
+not sell, rent, lease, sublicense, lend,
+ti
+me-share, transfer, provide, or provide access to the Database, in whole or
+in part, to any third party.
+ASSIGNMENT: Licensee may not assign this Agreement or any rights herein without the prior wri
+tt
+en consent of
+Licensor. Any a
+tt
+empted assignment without such consent shall be null and void.
+TERM: The term of the license granted by this Agreement is from Licensee's acceptance of this Agreement by
+signing this Agreement below un
+ti
+l terminated as provided below.
+This Agreement automa
+ti
+cally terminates without no
+ti
+ce if Licensee fails to comply with any provision of this
+Agreement. Licensee may terminate this Agreement by ceasing use of the Database. Upon any termina
+ti
+on of this
+Agreement, Licensee must destroy any and all copies of the Database. Licensee agrees that all provisions which
+operate to protect the proprietary rights of Licensor shall remain in force and, as such, survive the term of the
+Agreement.
+DISCLAIMER OF WARRANTIES: THE DATABASE IS PROVIDED "AS-IS" WITHOUT WARRANTY OF ANY KIND INCLUDING
+ANY WARRANTIES OF PERFORMANCE OR MERCHANTABILITY OR FITNESS FOR A PARTICULAR USE OR PURPOSE OR
+OF NON-INFRINGEMENT. LICENSEE BEARS ALL RISK RELATING TO QUALITY AND PERFORMANCE OF THE DATABASE.
+SUPPORT AND MAINTENANCE: No support, installa
+ti
+on, or training by the Licensor is provided as part of this
+Agreement.
+EXCLUSIVE REMEDY AND LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE
+LAW, LICENSOR SHALL NOT BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+OR LOST PROFITS RELATED TO LICENSEE’S USE OF OR INABILITY TO USE THE DATABASE, EVEN IF LICENSOR IS
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. LICENSOR SHALL HAVE NO FINANCIAL LIABILITY FOR ANY
+REASON WHATSOEVER ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING IN MATTERS RELATED TO
+THE DATABASE.
+EXPORT REGULATION: Licensee agrees to comply with any and all applicable export control laws, regula
+ti
+ons, and/
+or other laws related to embargoes and sanc
+ti
+on programs administered by the O
+ffi
+ce of Foreign Assets Control.
+SEVERABILITY: If any provision(s) of this Agreement shall be held to be invalid, illegal, or unenforceable by a court
+or other tribunal of competent jurisdic
+ti
+on, the validity, legality, and enforceability of the remaining provisions shall
+not in any way be a
+ff
+ected or impaired thereby.
+NO IMPLIED WAIVERS: No failure or delay by Licensor in enforcing any right or remedy under this Agreement shall
+be construed as a waiver of any future or other exercise of such right or remedy by Licensor.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+GOVERNING LAW: This Agreement shall be construed and enforced in accordance with the laws of the State of
+Minnesota without reference to con
+fl
+ict of laws principles. Licensee hereby consents to the personal jurisdic
+ti
+on of
+and venue in the federal and state courts in Hennepin County, Minnesota.
+ENTIRE AGREEMENT: This Agreement cons
+ti
+tutes the sole and en
+ti
+re agreement between Licensee and Licensor as
+to the ma
+tt
+ers set forth herein and supersedes any previous agreement(s), understanding(s), or arrangement(s)
+between the par
+ti
+es rela
+ti
+ng hereto.
+BY SIGNING, LICENSEE AGREES TO THE TERMS OF THIS LICENSE AGREEMENT, INTENDING TO BE LEGALLY BOUND
+HEREBY. IF LICENSEE IS AN ENTITY/ORGANIZATION, THE INDIVIDUAL SIGNING THIS AGREEMENT ON BEHALF OF THE
+ENTITY/ORGANIZATION REPRESENTS THAT HE/SHE IS AUTHORIZED TO SIGN THIS LICENSE AGREEMENT ON BEHALF
+OF THE ENTITY/ORGANIZATION. IF LICENSEE DOES NOT AGREE WITH THESE TERMS, LICENSEE MAY NOT USE THE
+DATABASE.
+If Licensee is an Individual:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Licensee
+___________________________________________________________________________
+Date
+If Licensee is an Entity/Organization:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Authorized Representative of Licensee
+________________________________________________________________ ___________
+Name/Title of Authorized Representative of Licensee
+__________________________________________________________________________
+Date
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+This is a license agreement (referred to herein as the "Agreement") between
+______________________________________________________________________________________ (referred
+to herein as the "Licensee") and The University of Tokyo (referred to herein as the "Licensor"). All rights not
+speci
+fi
+cally granted to Licensee in this Agreement are respec
+ti
+vely reserved to Licensor.
+GRANT OF LICENSE: Licensor hereby grants to Licensee a non-exclusive, non-transferable license to use the
+Database for the Purpose, without the right to sublicense, pursuant to the terms and condi
+ti
+ons of this Agreement.
+As used in this Agreement, the term "Database" means all or any por
+ti
+on of the data or other intellectual property
+owned by Licensor and contained in the Ego-Exo4D (referred to herein as “Ego-Exo4D”) database(s) made
+accessible to Licensee by Licensor pursuant to this Agreement, inclusive of backups, permi
+tt
+ed hereunder or
+subsequently supplied by Licensor. As used in this Agreement, the “Purpose” is limited to: (1) distribu
+ti
+ng or
+reproducing any images or videos contained in the Database in a research publica
+ti
+on(s), an academic
+publica
+ti
+on(s), or any website through which such publica
+ti
+on(s) is made available; (2) using the Database to
+research, develop, train, evaluate, or improve any so
+ft
+ware, algorithm, machine learning model, technique, or
+technology designed to: (a) detect, classify, recognize, retrieve, or understand at least one object, event, place, or
+ac
+ti
+vity; (b) model or reconstruct at least one three-dimensional object or environment; and (c) improve any virtual
+reality applica
+ti
+on or augmented reality applica
+ti
+on; wherein all permi
+tt
+ed uses in subsec
+ti
+ons 2(a)-2(c) of this
+sec
+ti
+on may be used for academic research, commercial or noncommercial product development, or commercial or
+noncommercial design; and (3) crea
+ti
+ng and distribu
+ti
+ng annota
+ti
+ons to any images or videos contained in the
+Database pursuant to the terms and condi
+ti
+ons of this Agreement.
+INTELLECTUAL PROPERTY: Subject to Licensee’s compliance with the terms and condi
+ti
+ons of this Agreement,
+Licensee retains its intellectual property rights in and to all so
+ft
+ware, algorithms, machine learning models,
+annota
+ti
+ons, techniques, and technologies developed or otherwise derived from the use of the Database. Such
+so
+ft
+ware, algorithms, machine learning models, annota
+ti
+ons, techniques, and technologies may be used for
+academic, commercial, or noncommercial purposes. As between Licensor and Licensee, Licensor retains all
+intellectual property rights in and to the Database. No other rights or licenses are granted except as expressly
+provided in this Agreement. All rights not expressly granted under this Agreement are reserved.
+PROPRIETARY; COPYRIGHT: Licensee acknowledges that the Database is proprietary to Licensor. Licensee agrees to
+use the Database only in accordance with the terms of this Agreement. The Database is owned by Licensor and is
+protected by applicable copyright laws, interna
+ti
+onal trea
+ti
+es, or conven
+ti
+ons.
+ATTRIBUTION: Any publica
+ti
+on or research submi
+tt
+ed for publica
+ti
+on, academic or otherwise, that is based on, in
+whole or in part, the Database or use of the Database must include a reference to the following cita
+ti
+on in
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+accordance with reasonable academic standards: "Ego-Exo4D: Understanding Skilled Human Ac
+ti
+vity from First-
+and Third-Person Perspec
+ti
+ves. h
+tt
+ps://arxiv.org/abs/2311.18259”.
+FEEDBACK: Licensor is not obligated to implement any sugges
+ti
+ons or feedback Licensee might provide regarding
+the Database, but to the extent Licensor does so, Licensee is not en
+ti
+tled to any compensa
+ti
+on related thereto.
+BACKUPS: If Licensee is an organiza
+ti
+on, it may make that number of copies of the Database necessary for internal
+use within its organiza
+ti
+on provided that all informa
+ti
+on appearing in or on the original labels, including the
+copyright and trademark no
+ti
+ces, is copied onto the labels of the copies.
+USES NOT PERMITTED: Except as permi
+tt
+ed under the “BACKUPS” sec
+ti
+on of this Agreement and to make use of
+the rights provided in the “GRANT OF LICENSE” sec
+ti
+on of this Agreement, Licensee may not modify or copy the
+Database. Further, except as permi
+tt
+ed herein, all or any por
+ti
+on of the data contained within the Database may
+not appear in or be visible in any program, dataset, or product, whatsoever, commercial or otherwise. Licensee has
+not been granted any trademark license as part of this Agreement and may not use any of the following names or
+marks: “Ego-Exo4D”, “Egocentric Live 4D Percep
+ti
+on”, "Egocentric Live 4D Percep
+ti
+on Database”, "Egocentric Live 4D
+Percep
+ti
+on Database(s)”, “Ego4D”, "The University of Tokyo", any name or mark associated with Licensor, and/or
+any rendi
+ti
+ons of any name or mark referenced herein without the prior wri
+tt
+en permission of Licensor, except to
+the extent necessary to make the reference required by the “ATTRIBUTION” sec
+ti
+on of this Agreement. Licensee
+may not sell, rent, lease, sublicense, lend,
+ti
+me-share, transfer, provide, or provide access to the Database, in whole
+or in part, to any third party.
+ASSIGNMENT: Licensee may not assign this Agreement or any rights herein without the prior wri
+tt
+en consent of
+Licensor. Any a
+tt
+empted assignment without such consent shall be null and void.
+TERM: The term of the license granted by this Agreement is from Licensee's acceptance of this Agreement by
+signing this Agreement below un
+ti
+l terminated as provided below.
+This Agreement automa
+ti
+cally terminates without no
+ti
+ce if Licensee fails to comply with any provision of this
+Agreement. Licensee may terminate this Agreement by ceasing use of the Database. Upon any termina
+ti
+on of this
+Agreement, Licensee must destroy any and all copies of the Database. Licensee agrees that all provisions which
+operate to protect the proprietary rights of Licensor shall remain in force and, as such, survive the term of the
+Agreement.
+DISCLAIMER OF WARRANTIES: THE DATABASE IS PROVIDED "AS-IS" WITHOUT WARRANTY OF ANY KIND INCLUDING
+ANY WARRANTIES OF PERFORMANCE OR MERCHANTABILITY OR FITNESS FOR A PARTICULAR USE OR PURPOSE OR
+OF NON-INFRINGEMENT. LICENSEE BEARS ALL RISK RELATING TO QUALITY AND PERFORMANCE OF THE DATABASE.
+SUPPORT AND MAINTENANCE: No support, installa
+ti
+on, or training by the Licensor is provided as part of this
+Agreement.
+EXCLUSIVE REMEDY AND LIMITATION OF LIABILITY: TO THE MAXIMUM EXTENT PERMITTED UNDER APPLICABLE
+LAW, LICENSOR SHALL NOT BE LIABLE FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+OR LOST PROFITS RELATED TO LICENSEE’S USE OF OR INABILITY TO USE THE DATABASE, EVEN IF LICENSOR IS
+ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. LICENSOR SHALL HAVE NO FINANCIAL LIABILITY FOR ANY
+REASON WHATSOEVER ARISING OUT OF OR RELATING TO THIS AGREEMENT, INCLUDING IN MATTERS RELATED TO
+THE DATABASE.
+EXPORT REGULATION: Licensee agrees to comply with any and all applicable export control laws, regula
+ti
+ons, and/
+or other laws related to embargoes and sanc
+ti
+on programs administered by the O
+ffi
+ce of Foreign Assets Control.
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+SEVERABILITY: If any provision(s) of this Agreement shall be held to be invalid, illegal, or unenforceable by a court
+or other tribunal of competent jurisdic
+ti
+on, the validity, legality, and enforceability of the remaining provisions shall
+not in any way be a
+ff
+ected or impaired thereby.
+NO IMPLIED WAIVERS: No failure or delay by Licensor in enforcing any right or remedy under this Agreement shall
+be construed as a waiver of any future or other exercise of such right or remedy by Licensor.
+GOVERNING LAW: This Agreement shall be construed and enforced in accordance with the laws of Japan without
+reference to con
+fl
+ict of laws principles. Licensee hereby consents to the personal jurisdic
+ti
+on of the Tokyo District
+Court, Japan as the court of the
+fi
+rst instance, and waives their right(s) to venue outside of this county.
+ENTIRE AGREEMENT: This Agreement cons
+ti
+tutes the sole and en
+ti
+re agreement between Licensee and Licensor as
+to the ma
+tt
+ers set forth herein and supersedes any previous agreement(s), understanding(s), or arrangement(s)
+between the par
+ti
+es rela
+ti
+ng hereto.
+BY SIGNING, LICENSEE AGREES TO THE TERMS OF THIS LICENSE AGREEMENT, INTENDING TO BE LEGALLY BOUND
+HEREBY. IF LICENSEE IS AN ENTITY/ORGANIZATION, THE INDIVIDUAL SIGNING THIS AGREEMENT ON BEHALF OF THE
+ENTITY/ORGANIZATION REPRESENTS THAT HE/SHE IS AUTHORIZED TO SIGN THIS LICENSE AGREEMENT ON BEHALF
+OF THE ENTITY/ORGANIZATION. IF LICENSEE DOES NOT AGREE WITH THESE TERMS, LICENSEE MAY NOT USE THE
+DATABASE.
+If Licensee is an Individual:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Licensee
+___________________________________________________________________________
+Date
+If Licensee is an Entity/Organization:
+___________________________________________________________________________
+Printed Name of Licensee
+___________________________________________________________________________
+Signature of Authorized Representative of Licensee
+D
+R
+A
+F
+T
+F
+O
+R
+R
+E
+V
+I
+E
+W
+___________________________________________________________________________
+Name/Title of Authorized Representative of Licensee
+__________________________________________________________________________
+Date
+

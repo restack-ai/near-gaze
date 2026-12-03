@@ -1,0 +1,12 @@
+Source: https://api.github.com/repos/dimitris-christodoulou57/Model-aware_3D_Eye_Gaze/issues/6. Fetched 2026-12-02 with gh api.
+2026-03-12T15:05:11Z hemhemaKK: Requesting to share dataset
+Hello,
+
+I am working on an eye landmark detection project and would like to use the TEyeD dataset. The FTP server appears unreachable from my network.
+
+Could you please provide an alternative download link
+(Google Drive / HTTP mirror)?
+
+Thank you.
+
+

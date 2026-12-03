@@ -1,0 +1,93 @@
+# https://github.com/cxm3593/RITEye_AutoProcessing (checked 2026-12-02 via gh api)
+{
+  "full_name": "cxm3593/RITEye_AutoProcessing",
+  "description": "RITEye Auto Processing Script. It process a raw head model to ones needed in the pipeline",
+  "license": null,
+  "size": 118434,
+  "created_at": "2021-06-17T14:20:24Z",
+  "pushed_at": "2022-11-14T15:48:27Z"
+}
+
+## top-level contents (type size path)
+file 51 .gitignore
+file 17186952 AddWrapModifier_1.blend
+file 11045711 AutoProcessingComplete.blend
+file 8906827 AutoProcessingComplete.blend1
+file 13476 AutoProcessingScript.py
+file 20580 AutoScriptParameters.json
+file 1355 AutoScriptSolution.py
+file 837 AutoScript_ExternalLInk.py
+file 10236131 Auto_PipelineReady.blend
+file 1422 BinocularSetting.py
+file 128117 Empty.blend
+file 15011360 Eye.blend
+file 15039920 Eye.blend1
+file 696206 Eyelash_Lib.blend
+file 709673 Eyelash_Lib.blend1
+file 9506 Eyelid_AutoWeight.py
+file 6976 Eyelid_AutoWeight_NewProgress.py
+file 631 Get_selected_vertices.py
+file 1311333 Head.OBJ
+file 2518840 Import&Apply Modifier.blend
+file 1237832 Import&Apply Modifier.blend1
+file 772992 Import&ApplyMaterials.blend1
+file 13381 LinearEdgeWeightGeneration.py
+file 655036 Material.blend
+file 1568 README.md
+file 17284484 RigByScript.blend
+file 17281888 RigByScript.blend1
+file 644 Select_vertices_From_list.py
+file 538 WeightTest.py
+file 91 eyelidEdge_vertices_lower.txt
+file 92 eyelidEdge_vertices_upper.txt
+file 659 eyelid_vertices - 副本.txt
+file 944 eyelid_vertices.txt
+file 631 eyelid_vertices_lower.txt
+file 1010988 head_components - backup.blend
+file 1033296 head_components.blend
+file 1033296 head_components.blend1
+file 3139 head_processing_master.py
+file 1590 real_synthetic_synchronization.py
+
+## README.md
+# RITEyes - Auto Processing Script
+
+## Intro:
+
+This is a project that automatically process unprocessed head model to get a refined model ready for RITEyes rendering pipeline.
+
+## Content:
+
+In current stage, there are three script files that are important to the auto processing workflow:
+
+1. AutoProcessScript.py
+2. Eyelid_AutoWeight.py
+3. LinearEdgeWeightGeneration.py
+4. BinocularSetting.py
+
+## How to use:
+
+**The simplest way is to modify and run the script: AutoScriptSolution.py. Add a commandline argument with a number [1,24] to process for a particular headmodel. Or process all head models with no CLA.**
+
+To use the program, run these three files in the given order, or run with the AutoScript_ExternalLink.py in Blender.
+
+PS: Put the head model files into the working directory.
+[Example head file](https://drive.google.com/file/d/1MER-A9Ebu0UUv_p7dqHKYtGui0RrzcvB/view?usp=sharing) (unzip into working directory)
+
+## Script Details For Developer:
+
+### AutoProcessScript:
+
+This is the starting script setting up most parts of the rendering scene. Except for anything related to the blinking animation.
+
+This script reads the json file AutoScriptParameters.json for variables and parameters
+
+
+
+### Eyelid_AutoWeight:
+
+This is the script setting up Armatures, modifiers and anything related to armature animation for blinking. But the weight generation on the eyelid is outdated and overwritten by the LinearEdgeWeightGeneration
+
+### Linear EdgeWeight Generation:
+
+This is the script for the weight generation of each vertices on the upper and lower eyelid.

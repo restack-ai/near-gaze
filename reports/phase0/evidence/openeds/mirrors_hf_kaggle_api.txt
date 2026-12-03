@@ -1,0 +1,38 @@
+# Unofficial mirror metadata, fetched 2026-12-02T02:52:14Z. Raw API JSON follows. No data files were downloaded.
+
+## https://huggingface.co/api/datasets/chitradrishti/OpenEds?blobs=true
+{"id": "chitradrishti/OpenEds", "author": "chitradrishti", "gated": false, "private": false, "disabled": false, "createdAt": "2023-12-15T09:49:24.000Z", "lastModified": "2023-12-15T10:27:26.000Z", "cardData": null, "tags": ["region:us"], "downloads": 77}
+files: 2 total_bytes: 46898510249
+
+## https://huggingface.co/api/datasets/Conner/openeds-precomputed?blobs=true
+{"id": "Conner/openeds-precomputed", "author": "Conner", "gated": false, "private": false, "disabled": false, "createdAt": "2025-12-03T14:23:21.000Z", "lastModified": "2025-12-03T18:19:32.000Z", "cardData": null, "tags": ["size_categories:10K<n<100K", "format:parquet", "modality:text", "modality:timeseries", "library:datasets", "library:dask", "library:mlcroissant", "library:polars", "region:us"], "downloads": 92}
+files: 62 total_bytes: 41558510508
+
+## https://huggingface.co/api/datasets/phorosyne/OpenEDS_2020_Shards?blobs=true
+{"id": "phorosyne/OpenEDS_2020_Shards", "author": "phorosyne", "gated": false, "private": false, "disabled": false, "createdAt": "2026-05-04T14:54:12.000Z", "lastModified": "2026-05-04T15:03:14.000Z", "cardData": null, "tags": ["size_categories:n<1K", "format:json", "modality:text", "library:datasets", "library:pandas", "library:polars", "library:mlcroissant", "region:us"], "downloads": 163}
+files: 85 total_bytes: 3870192399
+
+## Kaggle API view: view_nguynphancminh_openeds.json
+{"refNullable": null, "ref": "nguynphancminh/openeds", "titleNullable": "openEDS", "ownerRefNullable": "nguynphancminh", "licenseNameNullable": "Unknown", "totalBytesNullable": 21968832, "subtitleNullable": "", "descriptionNullable": "", "lastUpdatedNullable": null}
+
+## Kaggle API view: view_rahulvimalkanth_openeds-label-mapping.json
+{"refNullable": null, "ref": "rahulvimalkanth/openeds-label-mapping", "titleNullable": "OpenEDS Label Mapping", "ownerRefNullable": "rahulvimalkanth", "licenseNameNullable": "Unknown", "totalBytesNullable": 7381171, "subtitleNullable": "", "descriptionNullable": "", "lastUpdatedNullable": null}
+
+## Kaggle API view: view_redstarfish_psf-openeds-lensless.json
+{"refNullable": null, "ref": "redstarfish/psf-openeds-lensless", "titleNullable": "PSF-OpenEDS-Lensless", "ownerRefNullable": "redstarfish", "licenseNameNullable": "MIT", "totalBytesNullable": 3170474, "subtitleNullable": "", "descriptionNullable": "", "lastUpdatedNullable": null}
+
+## Kaggle API view: view_sabarinathan_vr-eye-region-segmentation.json
+{"refNullable": null, "ref": "sabarinathan/vr-eye-region-segmentation", "titleNullable": "VR Eye Region Segmentation", "ownerRefNullable": "sabarinathan", "licenseNameNullable": "Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)", "totalBytesNullable": 4517263548, "subtitleNullable": "", "descriptionNullable": "", "lastUpdatedNullable": null}
+
+## Kaggle API view: view_yakeworld126_openeds.json
+{"refNullable": null, "ref": "yakeworld126/openeds", "titleNullable": "openEDS iris label", "ownerRefNullable": "yakeworld126", "licenseNameNullable": "Attribution-NonCommercial-ShareAlike 3.0 IGO (CC BY-NC-SA 3.0 IGO)", "totalBytesNullable": 28378179, "subtitleNullable": "make openEDS iris label based on 3D eyeball model", "descriptionNullable": "OpenEDS (Open Eye Dataset) is a large scale data set of eye-images captured using a virtual-reality (VR) head mounted display mounted with two synchronized eyefacing cameras at a frame rate of 200 Hz under controlled illumination. This dataset is compiled from video capture of the eye-region collected from 152 individual participants and is divided into four subsets: (i) 12,759 images with pixel-level annotations for key eye-regions: iris, pupil and sclera (ii) 252,690 unlabelled eye-images, (iii) 91,200 frames from randomly selected video sequence of 1.5 seconds in duration and (iv) 143 pairs of left and right point cloud data compiled from corneal topography of eye regions collected from a subset, 143 out of 152, participants in the study.\n\nThe openEDS dataset provided by Kaggle has greatly facilitated researchers in quickly finding usable iris data. However, some errors exist in the labels themselves. We checked the training data labels, first fitting a 3D eyeball model for each directory in the training set. Then, based on the constraints of the 3D eyeball model, we re-segmented and corrected the iris. We did not revise parts of the original labels that lacked iris annotations.\n", "lastUpdatedNullable": null}
+
+## Kaggle API view: 38f8396d.json
+{"refNullable": null, "ref": "soumicksarker/openeds-dataset", "titleNullable": "openEDS Dataset", "ownerRefNullable": "soumicksarker", "licenseNameNullable": "GNU Affero General Public License 3.0", "totalBytesNullable": 31680166446, "subtitleNullable": "OpenEDS (Open Eye Dataset) is a large scale data set of eye-images", "descriptionNullable": "OpenEDS (Open Eye Dataset) is a large scale data set of eye-images captured using a virtual-reality (VR) head mounted display mounted with two synchronized eyefacing cameras at a frame rate of 200 Hz under controlled illumination. This dataset is compiled from video capture of the eye-region collected from 152 individual participants and is divided into four subsets: (i) 12,759 images with pixel-level annotations for key eye-regions: iris, pupil and sclera (ii) 252,690 unlabelled eye-images, (iii) 91,200 frames from randomly selected video sequence of 1.5 seconds in duration and (iv) 143 pairs of left and right point cloud data compiled from corneal topography of eye regions collected from a subset, 143 out of 152, participants in the study.", "lastUpdatedNullable": null}
+
+## https://www.kaggle.com/api/v1/datasets/list?search=openeds
+{"ref": "soumicksarker/openeds-dataset", "title": "openEDS Dataset", "licenseName": "GNU Affero General Public License 3.0", "totalBytes": 8606347163, "lastUpdated": "2023-07-24T17:53:25.363Z", "downloadCount": 6241, "url": "https://www.kaggle.com/datasets/soumicksarker/openeds-dataset"}
+{"ref": "yakeworld126/openeds", "title": "openEDS iris label", "licenseName": "Attribution-NonCommercial-ShareAlike 3.0 IGO (CC BY-NC-SA 3.0 IGO)", "totalBytes": 8375660, "lastUpdated": "2024-11-24T03:02:50.61Z", "downloadCount": 47, "url": "https://www.kaggle.com/datasets/yakeworld126/openeds"}
+{"ref": "nguynphancminh/openeds", "title": "openEDS", "licenseName": "Unknown", "totalBytes": 21996516, "lastUpdated": "2025-03-26T06:34:05.157Z", "downloadCount": 11, "url": "https://www.kaggle.com/datasets/nguynphancminh/openeds"}
+{"ref": "rahulvimalkanth/openeds-label-mapping", "title": "OpenEDS Label Mapping", "licenseName": "Unknown", "totalBytes": 1720138, "lastUpdated": "2025-10-01T12:53:12.18Z", "downloadCount": 11, "url": "https://www.kaggle.com/datasets/rahulvimalkanth/openeds-label-mapping"}
+{"ref": "redstarfish/psf-openeds-lensless", "title": "PSF-OpenEDS-Lensless", "licenseName": "MIT", "totalBytes": 657616, "lastUpdated": "2026-01-14T22:22:32.157Z", "downloadCount": 8, "url": "https://www.kaggle.com/datasets/redstarfish/psf-openeds-lensless"}

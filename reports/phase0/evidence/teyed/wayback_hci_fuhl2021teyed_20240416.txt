@@ -1,0 +1,205 @@
+Source: https://web.archive.org/web/20240416140333id_/https://www.hci.uni-tuebingen.de/publications/fuhl2021teyed/
+Fetched: 2026-12-02 (HTML converted to text)
+
+
+ TEyeD: Over 20 Million Real-World Eye Images with Pupil, Eyelid, and Iris 2D and 3D Segmentations, 2D and 3D Landmarks, 3D Eyeball, Gaze Vector, and Eye Movement Types | Universität Tübingen 
+ Uni A-Z
+ Contact
+ Search 
+ Search 
+ Search
+ Login 
+ Login 
+ Login 
+ Information for
+ Prospective Students 
+ Current Students 
+ Beschäftigte 
+ Teaching Staff 
+ Alumni 
+ Media 
+ Business 
+ Lifelong learning 
+ Quicklinks 
+ All Degree Programs 
+ Campus-Portal 
+ Excellence Initiative 
+ Staff Search (EPV) 
+ Student Administration 
+ University Library 
+ Online Course Catalogue 
+ Webmail Uni Tübingen Advice for International Students 
+ Faculty of Science
+ TEyeD: Over 20 Million Real-World Eye Images with Pupil, Eyelid, and Iris 2D and 3D Segmentations, 2D and 3D Landmarks, 3D Eyeball, Gaze Vector, and Eye Movement Types
+ Human Computer Interaction 
+ Home
+-->
+ Chair
+ Back 
+ Team
+ Back 
+ Babette Bühler
+ Björn Severitt
+ Daniel Weber
+ Dr. Benedikt Hosp
+ Dr. David Geisler
+ Dr. Efe Bozkir
+ Dr. Hong Gao
+ Dr. Nora Castner
+ Dr. Shahram Eivazi
+ Dr. Thiago Santini
+ Dr. Thomas Kübler
+ Dr. Tobias Appel
+ Dr. Wolfgang Fuhl
+ Dr. Ömer Sümer
+ Margot Reimold
+ Michael Kirchhof
+ Prof. Dr. Enkelejda Kasneci
+ Ruikun Hou
+ Yao Rong
+ More... 
+ About
+ Back 
+ More... 
+ Teaching
+ Back 
+ Current Lectures (WS22)
+ Back 
+ Grundlagen der Multimediatechnik
+ User Experience
+ More... 
+ Past Lectures
+ Back 
+ Summer 2016
+ Summer 2017
+ Summer 2018
+ Summer 2019
+ Summer 2020
+ Summer 2021
+ Summer 2022
+ Winter 2011
+ Winter 2013
+ Winter 2015
+ Winter 2016
+ Winter 2017
+ Winter 2019
+ Winter 2020
+ Winter 2021
+ More... 
+ Thesis Topics
+ Back 
+ Assigned Thesis Topics
+ Open Thesis Topics
+ Finished Thesis Topics
+ More... 
+ Projects
+ Back 
+ Applications
+ Back 
+ Driving
+ Education
+ More... 
+ Cognitive User Models
+ Back 
+ Cognitive Load using Eye Tracking
+ Cognitive Processing Load in Linguistic Task
+ More... 
+ Engagement & Interaction
+ Back 
+ Attentive or Not?
+ Eye labeling
+ EyeRecToo
+ Eyetrace
+ Intelligent Microscope
+ Vishnoo
+ More... 
+ Learning Environments
+ Back 
+ Real Classrooms
+ Virtual Classrooms
+ More... 
+ Methodology
+ Back 
+ 500,000 images closer
+ Blink Detection
+ Eye Movements
+ Pupil detection
+ Scanpath Comparison
+ Labeled pupils in segmented eyes
+ More... 
+ Privacy
+ Back 
+ Automated Anonymisation
+ Differential privacy
+ Gaze Estimation
+ RL for privacy preservation
+ More... 
+ Publications
+ Back 
+ Contact
+ Open Positions
+ You are here: 
+ Home 
+ ...
+ Research Groups 
+ Human-Computer Interaction
+ Publications
+ TEyeD: Over 20 Million Real-World Eye Images with Pupil, Eyelid, and Iris 2D and 3D Segmentations, 2D and 3D Landmarks, 3D Eyeball, Gaze Vector, and Eye Movement Types
+ TEyeD: Over 20 Million Real-World Eye Images with Pupil, Eyelid, and Iris 2D and 3D Segmentations, 2D and 3D Landmarks, 3D Eyeball, Gaze Vector, and Eye Movement Types
+ Author's version 
+ Download 
+ TEyeD: Over 20 Million Real-World Eye Images with Pupil, Eyelid, and Iris 2D and 3D Segmentations, 2D and 3D Landmarks, 3D Eyeball, Gaze Vector, and Eye Movement Types 
+ Wolfgang Fuhl, Gjergji Kasneci, and Enkelejda Kasneci.
+ IEEE International Symposium on Mixed and Augmented Reality (ISMAR), 2021.
+ PDF 
+ BIB 
+ Supplementary Material 
+@inproceedings{fuhl2021teyed,
+ author = {Fuhl, Wolfgang and Kasneci, Gjergji and Kasneci, Enkelejda},
+ title = {TEyeD: Over 20 Million Real-World Eye Images with Pupil, Eyelid, and Iris 2D and 3D Segmentations, 2D and 3D Landmarks, 3D Eyeball, Gaze Vector, and Eye Movement Types},
+ booktitle = {IEEE International Symposium on Mixed and Augmented Reality (ISMAR)},
+ year = {2021},
+ related = {chair/team/wolfgang-fuhl,chair/team/enkelejda-kasneci},
+ datalink = {https://unitc-my.sharepoint.com/personal/iitfu01_cloud_uni-tuebingen_de/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fiitfu01%5Fcloud%5Funi%2Dtuebingen%5Fde%2FDocuments%2F20MioEyeDS&originalPath=aHR0cHM6Ly91bml0Yy1teS5zaGFyZXBvaW50LmNvbS86ZjovZy9wZXJzb25hbC9paXRmdTAxX2Nsb3VkX3VuaS10dWViaW5nZW5fZGUvRXZyTlBkdGlnRlZIdENNZUZLU3lMbFVCZXBPY2JYMG5Fa2Ftd2VlWmEwczlTUT9ydGltZT00NWZWY0pMazJFZw}
+}
+ General Information
+ Wheelchair Access
+ Advice for International Students
+ Maps 
+ Staff search (EPV) 
+ Administrative Matters for Students 
+ Courses available 
+ Welcome Center for Scholars 
+ Further Information 
+ Operating Status Network 
+ Corporate Design 
+ Conference Material 
+ Mensa Menu 
+ University Newsletter 
+ Studium Generale 
+ Unishop 
+ Current events 
+ Online Resources 
+ ALMA 
+ Campus Portal 
+ Praxis Portal 
+ Research Database FIT 
+ E-Learning 
+ Timms Video Portal 
+ Webmail Uni Tübingen 
+ Contactinfo
+ University of Tübingen 
+ Geschwister-Scholl-Platz
+ 72074 Tübingen Germany 
+ Phone: +49 7071 29-0
+ Get in touch 
+ Facebook 
+ Twitter 
+ Youtube 
+ © 2020 Eberhard Karls Universität Tübingen, Tübingen 
+ Impressum 
+ Datenschutzerklärung 
+ RSS-Feed 
+ Shortcut 
+ Print 
+ 

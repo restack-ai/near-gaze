@@ -1,0 +1,21 @@
+# Source: https://openaccess.thecvf.com/content/CVPR2026/supplemental/Shapira_GazeShift_Unsupervised_Gaze_CVPR_2026_supplemental.pdf
+# Page 5, Figure 8. The form is an embedded raster image (855x600 px), so pdftotext cannot read it.
+# The text below is a manual transcription of that image, made on 2026-12-02 from the image extracted with
+# `pdfimages -f 5 -l 5 -png` (saved at data/_phase0/vrgaze/supp_render/fig8-000.png). Line breaks follow the
+# paragraphs, not the image lines. The caption under the image is text in the PDF and is copied verbatim.
+
+Re: Letter of Waiver and Consent
+
+I, the undersigned, hereby grant my consent to the publication of all my VR sessions (eye recording, no surroundings) and related datasets, including any derivative works thereof (the "Materials"), collected by the Company during the course of the VR gaze estimation project and the use of the XR PoC device, such Materials will be made publicly available and accessible by the public, including by way of publications in academic papers, journals, business conventions, etc., without any other identifiable details.
+
+The Company is and will always remain the sole owner all rights in the Materials. I hereby waive any rights that I may have for privacy or any moral rights or rights for publication that I may have in the Materials or in connection with their publication as aforesaid, and confirm that the Company and/or its employees and/or office holders and/or shareholders shall not be responsible in any way as a result of the publication or any use of the Materials by any third party.
+
+I shall not be entitled to any remuneration and/or compensation and/or royalties in connection with the publication of the Materials as aforesaid.
+
+APPROVED AND ACKNOWLEDGED BY:
+
+Name: ____________
+Signature: _________
+Date: _____________
+
+[PDF caption text] Figure 8. Every person participating in the VRGaze dataset signed the consent form

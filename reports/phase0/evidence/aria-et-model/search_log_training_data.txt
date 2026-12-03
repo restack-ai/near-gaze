@@ -1,0 +1,65 @@
+Search log for question 5: is the Aria eye-tracking training data (2,100+ identities / 6.11M frames, or 2,222 participants / 6,299 recordings) downloadable outside Meta?
+Run: 2026-12-02 by the aria-et-model Phase 0 worker. Raw command output below each heading.
+----
+
+## 1. Hugging Face API, datasets by author projectaria: https://huggingface.co/api/datasets?author=projectaria
+dataset: projectaria/aria-digital-twin  gated=false
+dataset: projectaria/aria-everyday-activities  gated=false
+dataset: projectaria/aria-synthetic-environments  gated=false
+dataset: projectaria/hot3d  gated=false
+dataset: projectaria/Nymeria  gated=false
+dataset: projectaria/aria-everyday-objects  gated=false
+
+## 2. Hugging Face API, dataset full-text search (each returned 0 results unless rows are listed)
+search="aria eye": 0 results
+search="aria gaze": 0 results
+search="aria_eyetracking": 0 results
+search="eye tracking aria": 0 results
+search="projectaria eye": 0 results
+
+## 3. Hugging Face API, models by author projectaria
+model: projectaria/EgoBlur
+model: projectaria/egocentric-voxel-lifting
+model: projectaria/4DGT
+
+## 4. GitHub repository search in the facebookresearch org (gh search repos --owner facebookresearch <term>)
+### term: eye
+  facebookresearch/EyefulTower: Official release of the Eyeful Tower dataset, a high-fidelity multi-view capture of 11 real-world scenes, from the paper “VR-NeRF High-Fidelity Virtualized Walkable Spaces” (Xu et al., SIGGRAPH Asia 2023). 
+  facebookresearch/projectaria_eyetracking: Project Aria Social Eye Tracking Model
+  facebookresearch/Motionformer: Code + pre-trained models for the paper Keeping Your Eye on the Ball Trajectory Attention in Video Transformers
+  facebookresearch/rl_whole_eye_oct: A publicly available dataset of obtained using Reality Lab's Spectrally-multiplexed Whole-Eye Optical Coherence Tomography (SWE-OCT) scans of the human eye, capturing the retina and cornea / anterior segment simultaneously.
+  facebookresearch/OpenSFEDS: OpenSFEDS, a near-eye gaze estimation dataset containing approximately 2M synthetic camera-photosensor image pairs sampled at 500 Hz under varied appearance and camera position.
+  facebookresearch/veet: The Visual Environment Evaluation Tool (VEET) device is a pair of temple arm form-factor devices that allow a researcher to gather visual information that the eye receives throughout the day without interruption of normal activities.This is a repository of VEET management software and device firmware for researchers using the VEET.
+### term: gaze
+  facebookresearch/gaze-hci: Data for publication "An explanation of Fitts’ Law-like performance in gaze-based selection tasks using a Psychophysics approach" (CHI 2019)
+  facebookresearch/OpenSFEDS: OpenSFEDS, a near-eye gaze estimation dataset containing approximately 2M synthetic camera-photosensor image pairs sampled at 500 Hz under varied appearance and camera position.
+### term: aria
+  facebookresearch/projectaria_tools: projectaria_tools is an C++/Python open-source toolkit to interact with Project Aria data. 
+  facebookresearch/Aria_data_tools: Aria data tools provide the open-source toolkit in C++ and Python to interact with data from Project Aria
+  facebookresearch/projectaria_eyetracking: Project Aria Social Eye Tracking Model
+  facebookresearch/ATEK: Aria Training and Evaluation Kit
+  facebookresearch/projectaria-plugins: Official Claude Code marketplace for Project Aria — install ARK plugins for Aria SDK development, VRS data processing, MPS workflows, and device operations.
+  facebookresearch/projectaria_gen2_pilot_dataset: Data loader and visualization tool for Project Aria Gen2 pilot dataset.
+  facebookresearch/projectaria_gen2_depth_from_stereo: A tutorial and a set of tools to compute depth-from-stereo with Project Aria Gen2 devices. This includes stereo image rectification as well as disparity estimation
+  facebookresearch/projectaria_unity_tools: Unity toolkit for interacting with Aria devices.
+  facebookresearch/projectaria_hloc_example: A reference example for building metric maps and performing visual relocalization with Aria Gen 2 recordings, MPS outputs, and HLOC.
+  facebookresearch/projectaria_timecode_bridge: Reference firmware and 3D-printable enclosure for a SubGHz LTC beacon (STEVAL-FKI868V2) that time-aligns Project Aria Gen2 captures with any SMPTE LTC source.
+### term: eyetracking
+  facebookresearch/projectaria_eyetracking: Project Aria Social Eye Tracking Model
+
+## 5. Project Aria open dataset list: see projectaria_resources_page.txt in this folder.
+Gen 2: Aria Gen 2 Pilot. Gen 1: HOT3D, Nymeria, Aria Digital Twin, Aria Synthetic Environments, Aria Everyday Activities, Aria Everyday Objects, Digital Twin Catalog, Reading Recognition in the Wild. No eye-tracking calibration or ET-model training dataset is listed.
+
+## 6. Paper citations followed
+- arXiv 2503.16742 sec. 4.1.2 sentence 'We leverage the open-source dataset from Project Aria ...' carries no citation and no link (see arxiv_html_2503.16742v1_sec4.1.2.txt: the <p> holds plain text only). The paper's nearby Aria references are [7] Engel et al., Project Aria device paper (arXiv 2308.13561) and [36] 'Facebook Research. Project aria tools'.
+- arXiv 2308.13561 sec. 4.4 (Eye Gaze Tracking) describes MPS eye gaze output; it announces no eye-tracking training dataset.
+- arXiv 2604.02509 sec. 4.1 cites [29] Mansour et al., IEEE Access 2025, for the 2,222-participant data. That paper open-sources the model only, and sec. IX says the eye-tracking work took place with Meta employees.
+- arXiv 2605.22359 appendix A.2.1 uses 'a dataset of annotated Aria data' with no release link.
+- The public checkpoint's embedded training config names the training set 'skymobile' and Meta-internal storage paths (manifold://frl_eyetracking/...). See checkpoint_training_config.txt.
+
+## 7. Web searches (WebSearch tool, standard mode), queries and outcome
+- '"projectaria_eyetracking" model trained 1,200 individuals 2 million frames': no Meta page states 1,200 / 2M; only arXiv 2502.05554 does.
+- 'Aria eye tracking dataset open source 2,100 subjects 6.11M frames 3D gaze': only AEA / ADT / HOT3D pages, no ET training dataset.
+- '"Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria" IEEE Access': found the paper (DOI 10.1109/ACCESS.2025.3583623); no dataset link.
+- 'Project Aria eye tracking calibration dataset release download VOR crowd-sourced gaze targets 2,222 participants': no release found.
+- '"Project Aria" "eye tracking" dataset "6.11 million" OR "2,222 participants" OR "2100 identities"': only arXiv 2503.16742 and 2604.02509 themselves.

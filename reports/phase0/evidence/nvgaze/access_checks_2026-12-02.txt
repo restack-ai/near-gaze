@@ -1,0 +1,33 @@
+Source: https://web.archive.org/cdx/search/cdx?url=sites.google.com/nvidia.com/nvgaze*&output=json&limit=200&fl=timestamp,original,statuscode
+Fetched 2026-12-02 with curl. Wayback Machine capture history of the NVGaze project page (timestamp, url, HTTP status).
+[["timestamp","original","statuscode"],
+["20210802160347","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20210820212210","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20210820230430","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20210821043608","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20210821055921","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20210821070407","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20210823064528","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20210823182318","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20210825171845","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20210825183743","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20220722033441","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20221017080110","http://sites.google.com/nvidia.com/nvgaze","301"],
+["20221027234640","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20231207204110","https://sites.google.com/nvidia.com/nvgaze","200"],
+["20241219071355","http://sites.google.com/nvidia.com/nvgaze","301"],
+["20251121184945","https://sites.google.com/nvidia.com/nvgaze","302"],
+["20240512032713","http://sites.google.com/nvidia.com/nvgazeDataset","301"]]
+
+Live check 2026-12-02: curl https://sites.google.com/nvidia.com/nvgaze ->
+HTTP 302 redirect_to=https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://sites.google.com/nvidia.com/nvgaze&followup=https://sites.google.com/nvidia.com/nvgaze
+Live check 2026-12-02: curl https://drive.google.com/drive/folders/1GuDI_BINOaXzk5KIDTpVFXLAnGLDxp-4 (code 'Repository folder') ->
+HTTP 302 redirect_to=https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://drive.google.com/drive/folders/1GuDI_BINOaXzk5KIDTpVFXLAnGLDxp-4&followup=https://drive.google.com/drive/folders/1GuDI_BINOaXzk5KIDTpVFXLAnGLDxp-4
+Live check 2026-12-02: curl https://drive.google.com/file/d/10_qiwrlAM3Kk7eXW4moGE8ib4Ut3q050/view (paper) ->
+HTTP 401
+Live check 2026-12-02: curl https://drive.google.com/file/d/1aGg2_Lm6KG4q5WztHWc6MkTtO4OXjtoo/view (supplemental) ->
+HTTP 401
+Live check 2026-12-02: curl https://drive.google.com/file/d/1GjkAbhhkrvg70sLx574W8hTBpMYmKVRH/view (bibtex) ->
+HTTP 401
+Live check 2026-12-02: curl https://docs.google.com/forms/d/e/1FAIpQLSfQc7CvZ75UWs2AywKao4XFhgfiDhB0VDEL2VmuFlo24P30QQ/viewform (dataset 'download form') ->
+HTTP 200

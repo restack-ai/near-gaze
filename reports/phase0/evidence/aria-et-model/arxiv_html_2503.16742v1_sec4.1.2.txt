@@ -1,0 +1,163 @@
+Source: https://arxiv.org/html/2503.16742v1 (raw HTML of section 4.1.2 'Datasets', kept as HTML so the absence of any <cite> or <a href> on the open-source dataset sentence is visible)
+Fetched: 2026-12-02 by the aria-et-model Phase 0 worker.
+----
+<section id="S4.SS1.SSS2" class="ltx_subsubsection">
+<h4 class="ltx_title ltx_title_subsubsection"><span class="ltx_tag ltx_tag_subsubsection">4.1.2 </span>Datasets</h4>
+
+<div id="S4.SS1.SSS2.p1" class="ltx_para">
+<p id="S4.SS1.SSS2.p1.1" class="ltx_p">For a summary of dataset sizes and number of identities, please refer to Tab. <a href="#S4.T1" title="Table 1 ‣ Synthetic Dataset ‣ 4.1.2 Datasets ‣ 4.1 Comparing Real- and Synthetic-trained Model Perfomance ‣ 4 Experiments ‣ Digitally Prototype Your Eye Tracker: Simulating Hardware Performance using 3D Synthetic Data" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1</span></a>.</p>
+</div>
+<section id="S4.SS1.SSS2.Px1" class="ltx_paragraph">
+<h5 class="ltx_title ltx_title_paragraph">Real-life dataset</h5>
+
+<div id="S4.SS1.SSS2.Px1.p1" class="ltx_para">
+<p id="S4.SS1.SSS2.Px1.p1.1" class="ltx_p">We leverage the open-source dataset from Project Aria, which includes ET camera images from over  2100 identities with  6.11 million frames.
+Each frame is labelled with a 3D gaze vector.
+We split the Project Aria dataset into three non-overlapping datasets (Big Aria, Small Aria, Aria Test) to control the effect of dataset size and number of identities on training performance.
+Because we are limited in the number of real identities we were able to scan in our light-dome, the Small Aria dataset was created to have an equal number of identities for training between the synthetic and real datasets.
+Then, the Big Aria dataset contains 10 times the number of identities to compare the effect of having much greater identity diversity.
+Finally, a separate Aria test set is created for evaluation, with a ratio of 1:4 compared to the Big Aria set.
+This split allows for a comprehensive evaluation of model performance on both small and large datasets.</p>
+</div>
+</section>
+<section id="S4.SS1.SSS2.Px2" class="ltx_paragraph">
+<h5 class="ltx_title ltx_title_paragraph">Synthetic Dataset</h5>
+
+<div id="S4.SS1.SSS2.Px2.p1" class="ltx_para">
+<p id="S4.SS1.SSS2.Px2.p1.1" class="ltx_p">Our synthetic dataset comes from scans of 195 identities, each with hybrid reconstructions of 114 gaze targets.
+We employ a 4:1 training and testing dataset split on the identities.
+Test sets are composed of identities unseen during training.
+In order to create a dataset with a comparable number of images to the with the real-life Small Aria dataset, we render 24 uniformly-sampled random slippage variations <math id="S4.SS1.SSS2.Px2.p1.m1" class="ltx_Math" alttext="(\Delta x,\Delta y,\Delta z)" display="inline" intent=":literal"><semantics><mrow><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">Δ</mi><mo lspace="0em" rspace="0em">​</mo><mi>x</mi></mrow><mo>,</mo><mrow><mi mathvariant="normal">Δ</mi><mo lspace="0em" rspace="0em">​</mo><mi>y</mi></mrow><mo>,</mo><mrow><mi mathvariant="normal">Δ</mi><mo lspace="0em" rspace="0em">​</mo><mi>z</mi></mrow><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(\Delta x,\Delta y,\Delta z)</annotation></semantics></math> in 3D per gaze target,
+giving a total of 2,736 images per identity for the synthetic data.
+This achieves a similar total number of identities and total images for the Synth Train and Small Aria datasets (Tab. <a href="#S4.T1" title="Table 1 ‣ Synthetic Dataset ‣ 4.1.2 Datasets ‣ 4.1 Comparing Real- and Synthetic-trained Model Perfomance ‣ 4 Experiments ‣ Digitally Prototype Your Eye Tracker: Simulating Hardware Performance using 3D Synthetic Data" class="ltx_ref"><span class="ltx_text ltx_ref_tag">1</span></a>).
+Our slippage ranges of <math id="S4.SS1.SSS2.Px2.p1.m2" class="ltx_Math" alttext="\Delta x,\Delta y\in[-3,3]\text{mm}" display="inline" intent=":literal"><semantics><mrow><mrow><mrow><mi mathvariant="normal">Δ</mi><mo lspace="0em" rspace="0em">​</mo><mi>x</mi></mrow><mo>,</mo><mrow><mi mathvariant="normal">Δ</mi><mo lspace="0em" rspace="0em">​</mo><mi>y</mi></mrow></mrow><mo>∈</mo><mrow><mrow><mo stretchy="false">[</mo><mrow><mrow><mo>−</mo><mn>3</mn></mrow><mo>,</mo><mn>3</mn></mrow><mo stretchy="false">]</mo></mrow><mo lspace="0em" rspace="0em">​</mo><mtext>mm</mtext></mrow></mrow><annotation encoding="application/x-tex">\Delta x,\Delta y\in[-3,3]\text{mm}</annotation></semantics></math> and <math id="S4.SS1.SSS2.Px2.p1.m3" class="ltx_Math" alttext="\Delta z\in[-6,6]\text{mm}" display="inline" intent=":literal"><semantics><mrow><mrow><mi mathvariant="normal">Δ</mi><mo lspace="0em" rspace="0em">​</mo><mi>z</mi></mrow><mo>∈</mo><mrow><mrow><mo stretchy="false">[</mo><mrow><mrow><mo>−</mo><mn>6</mn></mrow><mo>,</mo><mn>6</mn></mrow><mo stretchy="false">]</mo></mrow><mo lspace="0em" rspace="0em">​</mo><mtext>mm</mtext></mrow></mrow><annotation encoding="application/x-tex">\Delta z\in[-6,6]\text{mm}</annotation></semantics></math> cover 2 standard deviations of slippages extracted from Aria accelerometer data.
+Finally, we take camera calibrations provided by Project Aria <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib36" title="" class="ltx_ref">36</a>]</cite> and input them into our framework to generate images at Aria ET camera viewpoints in device coordinates.
+A visualization of synthetic and real images is given in Fig. <a href="#S4.F4" title="Figure 4 ‣ 4.1 Comparing Real- and Synthetic-trained Model Perfomance ‣ 4 Experiments ‣ Digitally Prototype Your Eye Tracker: Simulating Hardware Performance using 3D Synthetic Data" class="ltx_ref"><span class="ltx_text ltx_ref_tag">4</span></a>.</p>
+</div>
+<figure id="S4.T1" class="ltx_table">
+<div id="S4.T1.3" class="ltx_inline-block ltx_align_center ltx_transformed_outer" style="width:188.8pt;height:57.8pt;vertical-align:-26.9pt;"><span class="ltx_transformed_inner" style="transform:translate(-23.8pt,7.3pt) scale(0.798527934974254,0.798527934974254) ;">
+<table id="S4.T1.3.1" class="ltx_tabular ltx_guessed_headers ltx_align_middle">
+<thead class="ltx_thead">
+<tr id="S4.T1.3.1.1" class="ltx_tr">
+<th id="S4.T1.3.1.1.1" class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_th_row ltx_border_r">Dataset</th>
+<th id="S4.T1.3.1.1.2" class="ltx_td ltx_align_center ltx_th ltx_th_column ltx_border_r">Identities</th>
+<th id="S4.T1.3.1.1.3" class="ltx_td ltx_align_center ltx_th ltx_th_column">Number of Images (M)</th></tr>
+</thead>
+<tbody class="ltx_tbody">
+<tr id="S4.T1.3.1.2" class="ltx_tr">
+<th id="S4.T1.3.1.2.1" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r ltx_border_tt">Big Aria</th>
+<td id="S4.T1.3.1.2.2" class="ltx_td ltx_align_center ltx_border_r ltx_border_tt">1550</td>
+<td id="S4.T1.3.1.2.3" class="ltx_td ltx_align_center ltx_border_tt">4.11</td></tr>
+<tr id="S4.T1.3.1.3" class="ltx_tr">
+<th id="S4.T1.3.1.3.1" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">Small Aria</th>
+<td id="S4.T1.3.1.3.2" class="ltx_td ltx_align_center ltx_border_r">155</td>
+<td id="S4.T1.3.1.3.3" class="ltx_td ltx_align_center">0.46</td></tr>
+<tr id="S4.T1.3.1.4" class="ltx_tr">
+<th id="S4.T1.3.1.4.1" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">Aria Test</th>
+<td id="S4.T1.3.1.4.2" class="ltx_td ltx_align_center ltx_border_r">388</td>
+<td id="S4.T1.3.1.4.3" class="ltx_td ltx_align_center">1.11</td></tr>
+<tr id="S4.T1.3.1.5" class="ltx_tr">
+<th id="S4.T1.3.1.5.1" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">Synth Train</th>
+<td id="S4.T1.3.1.5.2" class="ltx_td ltx_align_center ltx_border_r">155</td>
+<td id="S4.T1.3.1.5.3" class="ltx_td ltx_align_center">0.42</td></tr>
+<tr id="S4.T1.3.1.6" class="ltx_tr">
+<th id="S4.T1.3.1.6.1" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">Synth Test</th>
+<td id="S4.T1.3.1.6.2" class="ltx_td ltx_align_center ltx_border_r">40</td>
+<td id="S4.T1.3.1.6.3" class="ltx_td ltx_align_center">0.11</td></tr>
+</tbody>
+</table>
+</span></div>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table"><span id="S4.T1.5" class="ltx_text" style="font-size:90%;">Table 1</span>: </span><span id="S4.T1.6" class="ltx_text ltx_font_bold" style="font-size:90%;">Dataset Sizes.<span id="S4.T1.6.1" class="ltx_text ltx_font_medium"> Number of identities and images (M = million) per dataset. Each identity in all datasets (both synthetic and Aria) has an average of 2727 frames.
+</span></span></figcaption>
+</figure>
+</section>
+</section>
+<section id="S4.SS1.SSS3" class="ltx_subsubsection">
+<h4 class="ltx_title ltx_title_subsubsection"><span class="ltx_tag ltx_tag_subsubsection">4.1.3 </span>Baseline comparison</h4>
+
+<div id="S4.SS1.SSS3.p1" class="ltx_para">
+<p id="S4.SS1.SSS3.p1.1" class="ltx_p">We first evaluate the the performance of models trained on synthetic data versus models trained real-life Aria data with no additional optical effects from Sec. <a href="#S3.SS3" title="3.3 Optical Effects Simulator ‣ 3 Method ‣ Digitally Prototype Your Eye Tracker: Simulating Hardware Performance using 3D Synthetic Data" class="ltx_ref"><span class="ltx_text ltx_ref_tag">3.3</span></a> applied.
+We train a model on the Big Aria, Small Aria, and Synth datasets, and test on both the Aria and Synth test sets.
+Results are reported in Tab. <a href="#S4.T2" title="Table 2 ‣ 4.1.3 Baseline comparison ‣ 4.1 Comparing Real- and Synthetic-trained Model Perfomance ‣ 4 Experiments ‣ Digitally Prototype Your Eye Tracker: Simulating Hardware Performance using 3D Synthetic Data" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2</span></a>.</p>
+</div>
+<figure id="S4.T2" class="ltx_table">
+<div id="S4.T2.3" class="ltx_inline-block ltx_align_center ltx_transformed_outer" style="width:223.6pt;height:108.5pt;vertical-align:-52.0pt;"><span class="ltx_transformed_inner" style="transform:translate(-13.1pt,6.3pt) scale(0.895329766667671,0.895329766667671) ;">
+<table id="S4.T2.3.1" class="ltx_tabular ltx_guessed_headers ltx_align_middle">
+<thead class="ltx_thead">
+<tr id="S4.T2.3.1.1" class="ltx_tr">
+<th id="S4.T2.3.1.1.1" class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_th_row ltx_border_r">Training Set</th>
+<th id="S4.T2.3.1.1.2" class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_th_row ltx_border_r">Metric</th>
+<th id="S4.T2.3.1.1.3" class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_border_r">Synth Test</th>
+<th id="S4.T2.3.1.1.4" class="ltx_td ltx_align_left ltx_th ltx_th_column">Aria Test</th></tr>
+</thead>
+<tbody class="ltx_tbody">
+<tr id="S4.T2.3.1.2" class="ltx_tr">
+<th id="S4.T2.3.1.2.1" class="ltx_td ltx_th ltx_th_row ltx_border_r ltx_border_tt"></th>
+<th id="S4.T2.3.1.2.2" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r ltx_border_tt">P50 <math id="S4.T2.m1" class="ltx_Math" alttext="\downarrow" display="inline" intent=":literal"><semantics><mo stretchy="false">↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></th>
+<td id="S4.T2.3.1.2.3" class="ltx_td ltx_align_left ltx_border_r ltx_border_tt"><math id="S4.T2.m2" class="ltx_Math" alttext="8.45\pm 0.89" display="inline" intent=":literal"><semantics><mrow><mn>8.45</mn><mo>±</mo><mn>0.89</mn></mrow><annotation encoding="application/x-tex">8.45\pm 0.89</annotation></semantics></math></td>
+<td id="S4.T2.3.1.2.4" class="ltx_td ltx_align_left ltx_border_tt"><math id="S4.T2.m3" class="ltx_Math" alttext="2.72\pm 0.16" display="inline" intent=":literal"><semantics><mrow><mn>2.72</mn><mo>±</mo><mn>0.16</mn></mrow><annotation encoding="application/x-tex">2.72\pm 0.16</annotation></semantics></math></td></tr>
+<tr id="S4.T2.3.1.3" class="ltx_tr">
+<th id="S4.T2.3.1.3.1" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">Big Aria</th>
+<th id="S4.T2.3.1.3.2" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">P75 <math id="S4.T2.m4" class="ltx_Math" alttext="\downarrow" display="inline" intent=":literal"><semantics><mo stretchy="false">↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></th>
+<td id="S4.T2.3.1.3.3" class="ltx_td ltx_align_left ltx_border_r"><math id="S4.T2.m5" class="ltx_Math" alttext="11.70\pm 0.93" display="inline" intent=":literal"><semantics><mrow><mn>11.70</mn><mo>±</mo><mn>0.93</mn></mrow><annotation encoding="application/x-tex">11.70\pm 0.93</annotation></semantics></math></td>
+<td id="S4.T2.3.1.3.4" class="ltx_td ltx_align_left"><math id="S4.T2.m6" class="ltx_Math" alttext="4.10\pm 0.23" display="inline" intent=":literal"><semantics><mrow><mn>4.10</mn><mo>±</mo><mn>0.23</mn></mrow><annotation encoding="application/x-tex">4.10\pm 0.23</annotation></semantics></math></td></tr>
+<tr id="S4.T2.3.1.4" class="ltx_tr">
+<th id="S4.T2.3.1.4.1" class="ltx_td ltx_th ltx_th_row ltx_border_r"></th>
+<th id="S4.T2.3.1.4.2" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">P95 <math id="S4.T2.m7" class="ltx_Math" alttext="\downarrow" display="inline" intent=":literal"><semantics><mo stretchy="false">↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></th>
+<td id="S4.T2.3.1.4.3" class="ltx_td ltx_align_left ltx_border_r"><math id="S4.T2.m8" class="ltx_Math" alttext="19.05\pm 1.00" display="inline" intent=":literal"><semantics><mrow><mn>19.05</mn><mo>±</mo><mn>1.00</mn></mrow><annotation encoding="application/x-tex">19.05\pm 1.00</annotation></semantics></math></td>
+<td id="S4.T2.3.1.4.4" class="ltx_td ltx_align_left"><math id="S4.T2.m9" class="ltx_Math" alttext="8.84\pm 0.99" display="inline" intent=":literal"><semantics><mrow><mn>8.84</mn><mo>±</mo><mn>0.99</mn></mrow><annotation encoding="application/x-tex">8.84\pm 0.99</annotation></semantics></math></td></tr>
+<tr id="S4.T2.3.1.5" class="ltx_tr">
+<th id="S4.T2.3.1.5.1" class="ltx_td ltx_th ltx_th_row ltx_border_r ltx_border_t"></th>
+<th id="S4.T2.3.1.5.2" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r ltx_border_t">P50 <math id="S4.T2.m10" class="ltx_Math" alttext="\downarrow" display="inline" intent=":literal"><semantics><mo stretchy="false">↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></th>
+<td id="S4.T2.3.1.5.3" class="ltx_td ltx_align_left ltx_border_r ltx_border_t"><math id="S4.T2.m11" class="ltx_Math" alttext="11.79\pm 2.50" display="inline" intent=":literal"><semantics><mrow><mn>11.79</mn><mo>±</mo><mn>2.50</mn></mrow><annotation encoding="application/x-tex">11.79\pm 2.50</annotation></semantics></math></td>
+<td id="S4.T2.3.1.5.4" class="ltx_td ltx_align_left ltx_border_t"><math id="S4.T2.m12" class="ltx_Math" alttext="3.96\pm 0.20" display="inline" intent=":literal"><semantics><mrow><mn>3.96</mn><mo>±</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">3.96\pm 0.20</annotation></semantics></math></td></tr>
+<tr id="S4.T2.3.1.6" class="ltx_tr">
+<th id="S4.T2.3.1.6.1" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">Small Aria</th>
+<th id="S4.T2.3.1.6.2" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">P75 <math id="S4.T2.m13" class="ltx_Math" alttext="\downarrow" display="inline" intent=":literal"><semantics><mo stretchy="false">↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></th>
+<td id="S4.T2.3.1.6.3" class="ltx_td ltx_align_left ltx_border_r"><math id="S4.T2.m14" class="ltx_Math" alttext="17.05\pm 3.54" display="inline" intent=":literal"><semantics><mrow><mn>17.05</mn><mo>±</mo><mn>3.54</mn></mrow><annotation encoding="application/x-tex">17.05\pm 3.54</annotation></semantics></math></td>
+<td id="S4.T2.3.1.6.4" class="ltx_td ltx_align_left"><math id="S4.T2.m15" class="ltx_Math" alttext="5.93\pm 0.29" display="inline" intent=":literal"><semantics><mrow><mn>5.93</mn><mo>±</mo><mn>0.29</mn></mrow><annotation encoding="application/x-tex">5.93\pm 0.29</annotation></semantics></math></td></tr>
+<tr id="S4.T2.3.1.7" class="ltx_tr">
+<th id="S4.T2.3.1.7.1" class="ltx_td ltx_th ltx_th_row ltx_border_r"></th>
+<th id="S4.T2.3.1.7.2" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">P95 <math id="S4.T2.m16" class="ltx_Math" alttext="\downarrow" display="inline" intent=":literal"><semantics><mo stretchy="false">↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></th>
+<td id="S4.T2.3.1.7.3" class="ltx_td ltx_align_left ltx_border_r"><math id="S4.T2.m17" class="ltx_Math" alttext="27.43\pm 4.72" display="inline" intent=":literal"><semantics><mrow><mn>27.43</mn><mo>±</mo><mn>4.72</mn></mrow><annotation encoding="application/x-tex">27.43\pm 4.72</annotation></semantics></math></td>
+<td id="S4.T2.3.1.7.4" class="ltx_td ltx_align_left"><math id="S4.T2.m18" class="ltx_Math" alttext="13.42\pm 1.14" display="inline" intent=":literal"><semantics><mrow><mn>13.42</mn><mo>±</mo><mn>1.14</mn></mrow><annotation encoding="application/x-tex">13.42\pm 1.14</annotation></semantics></math></td></tr>
+<tr id="S4.T2.3.1.8" class="ltx_tr">
+<th id="S4.T2.3.1.8.1" class="ltx_td ltx_th ltx_th_row ltx_border_r ltx_border_t"></th>
+<th id="S4.T2.3.1.8.2" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r ltx_border_t">P50 <math id="S4.T2.m19" class="ltx_Math" alttext="\downarrow" display="inline" intent=":literal"><semantics><mo stretchy="false">↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></th>
+<td id="S4.T2.3.1.8.3" class="ltx_td ltx_align_left ltx_border_r ltx_border_t"><math id="S4.T2.m20" class="ltx_Math" alttext="2.99\pm 0.10" display="inline" intent=":literal"><semantics><mrow><mn>2.99</mn><mo>±</mo><mn>0.10</mn></mrow><annotation encoding="application/x-tex">2.99\pm 0.10</annotation></semantics></math></td>
+<td id="S4.T2.3.1.8.4" class="ltx_td ltx_align_left ltx_border_t"><math id="S4.T2.m21" class="ltx_Math" alttext="12.24\pm 1.07" display="inline" intent=":literal"><semantics><mrow><mn>12.24</mn><mo>±</mo><mn>1.07</mn></mrow><annotation encoding="application/x-tex">12.24\pm 1.07</annotation></semantics></math></td></tr>
+<tr id="S4.T2.3.1.9" class="ltx_tr">
+<th id="S4.T2.3.1.9.1" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">Synth</th>
+<th id="S4.T2.3.1.9.2" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">P75 <math id="S4.T2.m22" class="ltx_Math" alttext="\downarrow" display="inline" intent=":literal"><semantics><mo stretchy="false">↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></th>
+<td id="S4.T2.3.1.9.3" class="ltx_td ltx_align_left ltx_border_r"><math id="S4.T2.m23" class="ltx_Math" alttext="4.46\pm 0.16" display="inline" intent=":literal"><semantics><mrow><mn>4.46</mn><mo>±</mo><mn>0.16</mn></mrow><annotation encoding="application/x-tex">4.46\pm 0.16</annotation></semantics></math></td>
+<td id="S4.T2.3.1.9.4" class="ltx_td ltx_align_left"><math id="S4.T2.m24" class="ltx_Math" alttext="18.35\pm 1.28" display="inline" intent=":literal"><semantics><mrow><mn>18.35</mn><mo>±</mo><mn>1.28</mn></mrow><annotation encoding="application/x-tex">18.35\pm 1.28</annotation></semantics></math></td></tr>
+<tr id="S4.T2.3.1.10" class="ltx_tr">
+<th id="S4.T2.3.1.10.1" class="ltx_td ltx_th ltx_th_row ltx_border_r"></th>
+<th id="S4.T2.3.1.10.2" class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_r">P95 <math id="S4.T2.m25" class="ltx_Math" alttext="\downarrow" display="inline" intent=":literal"><semantics><mo stretchy="false">↓</mo><annotation encoding="application/x-tex">\downarrow</annotation></semantics></math></th>
+<td id="S4.T2.3.1.10.3" class="ltx_td ltx_align_left ltx_border_r"><math id="S4.T2.m26" class="ltx_Math" alttext="8.06\pm 0.51" display="inline" intent=":literal"><semantics><mrow><mn>8.06</mn><mo>±</mo><mn>0.51</mn></mrow><annotation encoding="application/x-tex">8.06\pm 0.51</annotation></semantics></math></td>
+<td id="S4.T2.3.1.10.4" class="ltx_td ltx_align_left"><math id="S4.T2.m27" class="ltx_Math" alttext="32.30\pm 1.49" display="inline" intent=":literal"><semantics><mrow><mn>32.30</mn><mo>±</mo><mn>1.49</mn></mrow><annotation encoding="application/x-tex">32.30\pm 1.49</annotation></semantics></math></td></tr>
+</tbody>
+</table>
+</span></div>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table"><span id="S4.T2.5" class="ltx_text" style="font-size:90%;">Table 2</span>: </span><span id="S4.T2.6" class="ltx_text ltx_font_bold" style="font-size:90%;">Baseline comparison.<span id="S4.T2.6.1" class="ltx_text ltx_font_medium"> Gaze estimation results on Synth and Aria test sets, without optical effects. All errors in degrees. </span></span></figcaption>
+</figure>
+<div id="S4.SS1.SSS3.p2" class="ltx_para ltx_noindent">
+<p id="S4.SS1.SSS3.p2.1" class="ltx_p"><span id="S4.SS1.SSS3.p2.1.1" class="ltx_text ltx_font_bold">Direct comparison of errors</span>
+First, we consider the “same domain” results, of real-trained models evaluated on real data, and synthetic-trained models evaluated on synthetic, from Tab. <a href="#S4.T2" title="Table 2 ‣ 4.1.3 Baseline comparison ‣ 4.1 Comparing Real- and Synthetic-trained Model Perfomance ‣ 4 Experiments ‣ Digitally Prototype Your Eye Tracker: Simulating Hardware Performance using 3D Synthetic Data" class="ltx_ref"><span class="ltx_text ltx_ref_tag">2</span></a>.
+We observe comparable performance between Synth and Big Aria, when tested on their respective test sets.
+Overall, the P50, P75 and P95 of both models are within standard deviations of each other.
+The discrepancies are larger with the P95 result, which could indicate that the synthetic training set still needs more identities and more diversity to include hard test cases.
+Errors on the Small Aria trained models (evaluated on Aria) are higher, which is expected for a model trained on fewer identities trying to generalize to a test set with many unseen identities.</p>
+</div>
+<div id="S4.SS1.SSS3.p3" class="ltx_para">
+<p id="S4.SS1.SSS3.p3.1" class="ltx_p">There are many factors affecting the absolute performance numbers of a model, so these experiments primarily demonstrate that the synthetically-trained models are of similar magnitude to real-trained model error.
+Because there is a difference in scale of the errors, the remaining experiments focus on showing that relative performance differences are preserved.</p>
+</div>
+<div id="S4.SS1.SSS3.p4" class="ltx_para">
+<p id="S4.SS1.SSS3.p4.1" class="ltx_p">We briefly note the results on the “different domain” case where Aria-trained models are evaluated on Synth data and vice-versa.
+These are uniformly higher than the same-domain case, demonstrating that a domain gap between the two datasets does exist.
+Ideally synthetic data would be realistic enough to have zero domain gap with real data, but we do not require this to be predictive of relative performance differences.</p>
+</div>
+</section>
+</section>
+<section 

@@ -1,0 +1,12 @@
+# https://cs.rit.edu/~cgaplab/RIT-Eyes/official_release/ fetched 2026-12-02 (Apache directory index)
+
+Index of /~cgaplab/RIT-Eyes/official_release
+Index of /~cgaplab/RIT-Eyes/official_release
+[?C=N;O=D] Name [?C=M;O=A] Last modified [?C=S;O=A] Size [?C=D;O=A] Description
+[/~cgaplab/RIT-Eyes/] Parent Directory   -
+[s-general.zip] s-general.zip 2021-02-08 04:19 14G
+[s-natural.rar] s-natural.rar 2021-01-30 20:48 27G
+[s-natural.zip] s-natural.zip 2021-02-08 21:37 31G
+[s-nvgaze.zip] s-nvgaze.zip 2021-01-29 23:45 16G
+[s-openeds.zip] s-openeds.zip 2021-01-30 02:38 12G
+Apache/2.4.58 (Ubuntu) Server at cs.rit.edu Port 443

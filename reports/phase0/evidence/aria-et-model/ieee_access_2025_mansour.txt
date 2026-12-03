@@ -1,0 +1,1544 @@
+Source: https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11052289 (PDF bytes served from https://ieeexplore.ieee.org/stampPDF/getPDF.jsp?tp=&arnumber=11052289)
+Mansour et al., "Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria", IEEE Access 13 (2025) 114736-114744, DOI 10.1109/ACCESS.2025.3583623, licensed CC BY 4.0.
+Fetched: 2026-12-02 by the aria-et-model Phase 0 worker.
+Part 1: pdftotext default reading order (used for quotes). Part 2: pdftotext -layout (two columns side by side, easier to read tables and equations).
+==== Part 1 ====
+Received 16 April 2025, accepted 3 June 2025, date of publication 26 June 2025, date of current version 10 July 2025.
+Digital Object Identifier 10.1109/ACCESS.2025.3583623
+
+Enabling Eye Tracking for Crowd-Sourced Data
+Collection With Project Aria
+YUSUF MANSOUR1 , AJOY SAVIO FERNANDES1 , KIRAN SOMASUNDARAM 1 , TAREK HEFNY1 ,
+MAHSA SHAKERI2 , OLEG V. KOMOGORTSEV1,3 , (Member, IEEE), ABHISHEK SHARMA1 ,
+AND MICHAEL J. PROULX 1 , (Member, IEEE)
+1 Meta Reality Labs Research, Redmond, WA 98052, USA
+2 Meta Reality Labs, Redmond, WA 98052, USA
+3 Department of Computer Science, Texas State University, San Marcos, TX 78666, USA
+
+Corresponding authors: Yusuf Mansour (ymans@meta.com) and Michael J. Proulx (michaelproulx@meta.com)
+This work involved human subjects or animals in its research. Approval of all ethical and experimental procedures and protocols was
+granted by the Research and Privacy Review Board.
+
+ABSTRACT Through a novel, multi-sensor platform in a wearable glasses form factor, paired with
+crowd-sourced data collection, we have enabled the collection of tens of thousands of egocentric gaze
+recordings across hundreds of daily tasks without the limitations posed by traditional eye-tracking or lab
+research. The eye tracking model that we describe and open source here was created with a large study
+of 1500 participants performing eye tracking calibration. Data collection utilized the device sensor suite,
+allowing us to leverage scene and contextual information across various environments and tasks. This paper
+will discuss the systems in place and technical steps we have taken to enable eye tracking for the project,
+and select lessons learned in the process. This large-scale data collection tool and open source eye tracking
+model will enable advances in mobile and pervasive eye tracking to understand nuances in eye movements
+and various future AI and eye-tracking applications.
+INDEX TERMS Contextual AI, egocentric perception, eye tracking, human–computer interaction, machine
+learning, pervasive computing.
+
+I. INTRODUCTION
+
+Eye tracking can enable many valuable applications. In the
+past, we gained an understanding, albeit a limited one, of how
+people use their eyes in controlled settings, often with their
+head fixed to a chinrest [1], [2], [3]. More recently, commercially available wearable eye trackers provide information on
+what people look at and their eye movements at specified
+times [4], [5], [6]. However, aside from a limited sample of
+AR/VR headsets [7], we have yet to have the opportunity
+to understand eye movements throughout a more significant
+portion of the day and collectively as a population at a
+massive scale. Furthermore, this has not been done with a
+combined sensor suite providing a deeper understanding of
+the environment and context around the participant.
+The associate editor coordinating the review of this manuscript and
+approving it for publication was Shadi Alawneh
+
+114736
+
+.
+
+To facilitate research and advance the understanding
+and applications of both egocentric machine and human
+perception, we used a newly launched device, Project Aria
+glasses, released in September 2020 [8]; the original paper
+for the device provides all necessary details on the sensor
+suite available, sensor resolution, other other specifications
+of the device. This project is a research platform developed
+to collect and analyze egocentric data, an area of increasing
+interest in numerous fields [9], [10], [11]. These custom
+devices provide an extensive suite of egocentric sensors, and
+we will make our tools and services to interact with devices
+that are also being made available to other researchers.
+This project enables thousands of participants to provide
+eye-tracking data. Then it allows us to compare this data,
+alongside other sensor and contextual data, across specified
+tasks through our internal efforts for crowd-sourced data
+collection.
+
+2025 The Authors. This work is licensed under a Creative Commons Attribution 4.0 License.
+For more information, see https://creativecommons.org/licenses/by/4.0/
+
+VOLUME 13, 2025
+
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+FIGURE 1. The ML model architecture for eye tracking contains a series of CNN feature extractors, followed
+by a fully connected layer, concatenation of left and right eye features, and then a final, fully connected
+layer to estimate the gaze ray represented in angular coordinates.
+
+The advent of eye tracking research required a stable, tabletop system with the participant head held fixed in place to
+isolate eye movement detection and classification [3]. Only in
+the past 40 years have head-mounted eye trackers started to be
+developed to enable mobile eye tracking to understand realworld behavior [12]. This provides an opportunity to assess
+fundamental gaze behavior differences between the lab and
+natural tasks and activity recognition [13], [14], among many
+other applications [15]. Yet, there are many challenges that
+had to be solved to address head and body movements, with
+intermediate solutions requiring multiple devices to provide
+the necessary input [16]. For example, it was discovered that
+head movements could help distinguish different types of eye
+movements [17]. It is important to note that Project Aria is
+not a product, and therefore should not be compared as one
+to available mobile eye trackers on the market that provide
+specific features and form factors for purposes that might be
+beneficial to researchers. Instead, this is a research platform
+to enable egocentric data collection with a suite of sensors
+to enable the next generation of machine learning models to
+develop with data that are otherwise unattainable on a larger
+scale than previously available [8]. Here we open source the
+eye tracking model developed for Project Aria, describe its
+development, and report on its performance. Therefore, each
+section of this paper we will include key references from the
+literature to compare the solutions that were developed for
+Project Aria based on specific challenges and relevant past
+work.
+Thus far, we have captured thousands of gaze recordings
+across hundreds of daily tasks. This paper will discuss how
+we’ve enabled eye-tracking data capture, which provides
+a unique opportunity to understand eye movements and
+participant tendencies at a larger scale. We will first describe
+the eye-tracking hardware used. Following this, we will
+go over the data training process, the machine learning
+(ML) model associated with this training process, and how
+that is applied to individual eye calibration data. We are
+open sourcing the ML model for eye tracking, and provide
+VOLUME 13, 2025
+
+details on its use. Next, we will examine how we’ve enabled
+efficient data capture through a custom, unique eye-tracking
+calibration app. Finally, we will briefly describe various
+applications and research questions the eye tracking we have
+enabled will help solve.
+II. EYE TRACKING HARDWARE SPECIFICATIONS
+
+As shown in Figure 2, the devices have a wide array of
+egocentric sensors that capture scene video, audio, motion
+data, and the wearer’s eye-tracking camera data. Each sensor
+on the device timestamps from a common clock, providing
+tight timing guarantees between the scene and eye-tracking
+cameras. These sensors are calibrated in the factory for
+intrinsic and extrinsic parameters, and these calibration
+values are available on every recording made using the
+device.
+Specifically to enable eye tracking research, the devices
+have 2 × 80 degree DFOV Eye-tracking Global Shutter mono
+cameras with diffused IR illumination and run nominally
+configured to 320 × 240 pix (MIPI CSI2 Mono camera
+interface) and at 640 × 480 pix for other capture resolutions.
+The frame rate of the eye tracking cameras is able to run in
+the range of 10 to 90 fps, the higher rate comes at the expense
+of other sensor frame rates, battery life, and resolution on the
+device.
+III. THE MACHINE LEARNING MODEL
+A. GAZE ESTIMATION
+
+Figure 1 provides a comprehensive overview of our Machine
+Learning model. In the following sections, we delve into the
+specifics of each component. We have now open sourced this
+model to advance eye tracking algorithmic development and
+research https://github.com/facebookresearch/projectaria_
+eyetracking.
+1) FEATURE EXTRACTOR
+
+Our model accepts pairs of left and right eye images as
+input. It independently extracts features from each eye using
+114737
+
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+FIGURE 2. The Project Aria devices are equipped with two 80 degree eye tracking cameras alongside a wide
+sensor suite and generous battery life enabling egocentric capture, which later allows for advanced
+analysis, scene and contextual understanding, and an understanding of human tendencies.
+
+FIGURE 3. Participant wearing the data collection device, while performing eye calibration with guidance on the mobile phone. In
+(A) a small arrow with a number in the center guides the wearer to rotate their head in a particular direction, with a magnitude
+described by the numbers. As the wearer rotates their head, while maintaining their gaze at the number, the number counts down
+in real time until it reaches 0, where the arrow transitions to a circle with a blinking dot, as shown in (B), indicating that the
+participant should hold their position. Once this process is complete, the participant is shown that they have completed 1 of
+10 movements in (C), and repeats the process of completing these Vestibular Ocular Reflex (VOR) movements 10 more times.
+
+a Convolutional Neural Network (CNN), applying the same
+weights to both eyes. The extracted features from each eye are
+then concatenated and forwarded to the head of the network.
+
+3) LOSS FUNCTION
+
+2) HEAD
+
+
+(y − ŷ)2
+
+
+
+if |y − ŷ| < β,
+ 0.5 ·
+β
+L(y, ŷ) =
+|y − ŷ| − 0.5 · β
+if β ≤ |y − ŷ| < θ,
+
+
+
+ k · (|y − ŷ| − 0.5 · β) if |y − ŷ| ≥ θ.
+
+The head of our network is a straightforward regressor,
+equipped with a single fully connected layer. This layer
+operates on the concatenated features derived from the feature
+extractor. The output is a gaze ray, represented in terms of yaw
+and pitch.
+114738
+
+Our model employs a smooth L1 outlier rejection loss,
+defined as follows:
+
+(1)
+VOLUME 13, 2025
+
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+B. INFLUENCE OF USER COUNT IN TRAINING ON
+PERFORMANCE
+
+We tested the impact of the number of users in the training
+set on eye gaze performance, starting with 10 users and
+incrementally increasing up to 1000. The test set of users
+unseen during model training were kept the same across all
+model training runs. Replicates of 3 were run for each user
+count, drawing a random set of users for training each time.
+The total number of batches seen during each experiment was
+constant. Figure 4 provides a detailed plot of the error change
+relative to 200 user trained model.
+C. UNCERTAINTY ESTIMATION
+
+FIGURE 4. Relative error ratio relative to the 200 user training set, as a
+function of the number of users (log) in the training set, with equal model
+training iterations. The baseline is 200 users which has relative error of
+100% by definition. These are plotted for the median (U50/E50), and
+other points of the user and error distributions (U75/E75, U95/E95) [18].
+
+Inspired by prior work by Tagasovska and Lopez-Paz [20],
+we have enriched our model with prediction interval estimation. Using the same backbone as for gaze estimation,
+we have added additional heads to the model to estimate four
+extra outputs. These outputs represent the upper and lower
+prediction interval bounds for each yaw and pitch.
+To estimate the desired quantiles, we employ pinball loss
+for the four additional outputs:
+(
+τ · (y − ŷ)
+if y − ŷ ≥ 0,
+Lp (ŷ, y) =
+(τ − 1.0) · (y − ŷ) else.
+Here, τ represents the desired quantile. The total loss used
+during training is a weighted sum of the gaze estimation loss
+and the pinball loss.
+Lt (ŷ, y) = αLg (ŷ, y) + (1.0 − α)Lp (ŷ, y)
+where α is between 0 and 1.0.
+IV. EYE TRACKING CALIBRATION WITH THE VESTIBULAR
+OCULAR REFLEX
+
+FIGURE 5. Top: CPF gaze targets from a single participant data collection
+session represented in pitch and yaw angles after processing the data.
+Bottom: Time series of the top figure.
+
+4) DATA AUGMENTATION
+
+The model’s inputs consist of left and right eye images,
+while the output is the gaze’s pitch and yaw from the Center
+Pupil Frame (CPF), that is in the coordinates of a cyclopean
+eye, or midpoint between the eyes to summarize gaze with
+a single vector [19]. The backbone of our model computes
+features from each eye. We chose to use a CNN with
+residual blocks as the feature extractor, with shared weights
+between the two CNN modules. The feature embeddings
+are concatenated, and a fully connected layer regresses
+to the targets. To enhance generalization, we performed
+data augmentation on the input images, including rotation,
+gamma, and gain during training.
+VOLUME 13, 2025
+
+We needed to enable reliable eye tracking for all participants.
+We did this by providing (1) a generalized eye-tracking model
+which works across participants and (2) individual calibration
+specific to the participant. This process first requires device
+wearers to provide ground truth data paired with video
+capture of the participant’s eyes.
+We enable participants to provide their ground truth data
+with the aid of a mobile phone. Internally, each device
+is paired with a companion application that runs on a
+smartphone. The application and device use requires all
+participants to give informed consent to participate in the
+overall research scheme, and agreement to the rules for
+recording data in their own homes, office, or in public. This
+system allows us to leverage the cellphone for a custom
+participant interface during the data collection phase, which
+guides wearers in performing the requested task as they wear
+the device. The app displays a fiducial marker which is
+captured by the RGB video sensors. This allows the system
+to know where the phone is relative to the glasses and the
+participant’s head.
+The app then guides the participant through Vestibular
+Ocular Reflex (VOR) eye movements [21]. We developed this
+114739
+
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+novel technique because it allows us to obtain images of the
+eye continuously, during a slow head rotation. This movement
+is advantageous in training a neural network-based gaze
+estimation pipeline. VOR movements are very low in latency
+and used by the human visual system to compensate for
+retinal slippage during a fixation on a target as people walk,
+run or move [22]. The low latency of VOR eye movements
+allows devoiding eye tracking signal from artifacts that
+usually occur in the step stimulus employed conventionally
+for eye tracking calibration [23]. Those artifacts occur during
+the onset/offset of saccades, where a transition between a
+saccade and a fixation occurs. That is, the advantage of
+VOR over saccades is that one can obtain much denser
+sampling (a continuum in the limit) of gaze directions and
+corresponding eye images for the operational range of the
+eye tracking device. In contrast, with saccades, the same
+density of sampling would require participants to provide
+thousands of discrete fixation points through a much longer
+procedure that is more prone to error and could be much more
+fatiguing to the user. Therefore, VOR-based calibration aims
+to provide better coverage and results in higher eye-tracking
+signal quality, but at the cost of longer calibration time. This
+method has been used for both the data collection required
+for training of the ML model described below for generalized
+calibration and for providing personalized calibration, so we
+will next describe the data collection process that was used
+for both of these processes, as shown in Figure 3.
+V. CALIBRATION DATA COLLECTION PROCEDURE
+DESIGN
+
+Successful eye tracking requires several factors to be
+executed well to ensure good data quality and participant
+experience [24]. The first step is for the wearer to correctly
+position the phone relative to their head. To enable accurate
+eye-tracking, the initial calibration quality is of utmost
+importance. Therefore, we needed them to position the
+cellphone within a predefined, but narrow depth range and
+rotation relative to their head. If we were to simply ask
+the participant to place the cellphone in front of them at a
+specified distance, we would likely incur frustration (wearers
+would have to measure position of cellphone [25]) and,
+secondly, it would likely result in unusable data, wasting both
+valuable time and recording space in the process.
+While we know precisely where the device is relative
+to the cellphone using fiducial markers for the analysis
+phase, we use face tracking APIs from the cellphone to
+provide real-time information to the participant of their head
+position relative to the phone. The app communicates correct
+positioning through the use of a movable ring and fixed
+donut-shaped graphic.The participant repositions the cell
+phone to match the size and position of the ring to the donut.
+The donut isn’t always larger - it can be larger or smaller
+than the ring depending on whether the phone is too close
+or too far. X and Y are communicated by the ring’s position
+relative to the donut, while the ring’s size communicates the
+Z position. If the ring fits within the bounds of the donut, the
+114740
+
+cellphone is within an acceptable z distance range from the
+user.
+Once the participant positions the phone correctly, they
+must perform VOR eye movements, as described earlier.
+Telling participants to arbitrarily move their heads while
+looking at a specific point can lead to a large variance
+in movements across participants. That is, no one truly
+understands what it means to rotate their head 10 degrees to
+the right while continuously looking at a target. Furthermore,
+such tasks could be quite frustrating and participants try their
+best to navigate the ambiguity of the tasks.
+We learned that we can manage variance in ambiguous
+tasks by designing a simple, intuitive, and interactive
+calibration procedure. To help participants achieve this
+relatively precise objective, and manage what could be
+substantial variance, we again use the cellphone’s headtracking APIs to interactively guide wearers on moving
+their heads while wearing the device. We get wearers to
+perform the task designed in a manner to minimize mental
+effort, and achieve VOR objectives almost unconsciously.
+We guide the wearer by using an interactive arrow pointing
+at the direction they should move their head. A number in
+the center of that arrow changes depending on how close
+the participant’s head is to the intended rotation. Thus a
+downward pointing arrow with a ‘‘10’’ communicates that
+the participant should rotate their head in the direction
+indicated by 10 degrees. The number rapidly counts down
+as the participant moves their head, and this by design,
+visually helps them maintain their attention on the center
+of the target because the rapid serial visual presentation is
+attentionally demanding [26]. Furthermore, we wanted to
+manage the speed at which participants rotated their heads participants needed to move their head below a certain
+angular velocity threshold. To enable this, we calculated the
+angular velocity of the participant’s head, and if it exceeded
+this threshold we flashed a ‘‘Slow Down’’ message in red.
+Between each VOR movement, the participant is directed to
+hold their gaze and position for a few seconds when shown a
+blinking dot instead of numbers. If they moved their head,
+they immediately flashed a ‘‘Hold still’’ message on the
+screen.
+Despite this, we noticed that some participants were still
+positioning the cellphone too far from their heads, which
+in turn didn’t allow the fiducial to be resolved by the
+RGB camera on the device. To resolve this issue, we used
+cellphone head tracking, along with another interactive UI to
+help participants position the cellphone at the right distance
+and position from the head prior to starting the calibration
+process. Following this, the process is repeated multiple times
+in different directions, guiding participants in successfully
+performing multiple VOR motions. Through this method,
+we capture samples representing participants looking through
+the glasses in many directions, which we use to calibrate eye
+tracking.
+In terms of the hardware settings for the calibration data
+collection, we run the eye tracking and RGB cameras at
+VOLUME 13, 2025
+
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+20 fps. The calibration typically lasts around 60 seconds,
+resulting in about 1200 frames per collection. Each eye
+tacking camera resolution is set to 640 × 480, but for
+the results presented in this paper, we’ve downsampled the
+frames to 320 × 240.
+VI. DATA PROCESSING
+
+Through the data collection process, we obtain a set of
+3 frames per timestamp; 1 RGB (forward facing) frame, one
+eye-tracking frame for the right eye, and one for the left eye.
+We process the RGB frames to estimate the 3D pose of the
+fiducial marker relative to the glasses. By doing so, we now
+have an estimate of the participant’s 3D gaze point in the
+device’s coordinate system. This 3D point and pair of eye
+tracking images forms the input/target pair to train the eye
+tracking ML model used.
+For the machine learning model training process, we convert each 3D gaze target point into a ray in the CPF,
+represented by the two angles, yaw and pitch defined by:
+yaw = arctan(x/z)
+pitch = arctan(y/z)
+In Figure 5 you can see the data from a single collection
+after being processed. Figure 6 shows the predicted compared
+the target results in terms of pitch and yaw. To date, we have
+collected and processed data from 1500 participants, some
+of whom have gone through the collection process multiple
+times. We are unable to share demographic information due
+to company policy. For ML model training and evaluation we
+split the training and test sets across participants, such that
+each participant only appears in one set, to best represent the
+accuracy of generalizing to a broader population.
+VII. PARTICIPANT CALIBRATION DATA OUTPUT
+
+As we described earlier, the data collection protocol serves a
+dual purpose. It allows the collection of large quantities of ML
+model training data, but it also enables individual participant
+calibration. The calibration aims to correct model predictions
+based on participant physiology (e.g. foveal offset) and
+fitment of the glasses. We have looked at a few different
+models, but it turns out that a simple linear model performs
+as well as more complex options:
+θfinal = θ0 + µθ ∗ θraw
+ϕfinal = ϕ0 + µϕ ∗ ϕraw
+(θraw , ϕraw ) are the model’s gaze estimates and (θfinal , ϕfinal )
+are the calibrated eye gaze estimates. We estimate the
+four linear parameters (θ0 , µθ , ϕ0 , µϕ ) from our participant
+calibration recording’s ground truth. We utilize all data points
+in the calibration sequence after the start of the protocol.
+This typically results in 1000 eye gaze points. We use L1
+loss and a standard python optimizer to estimate the four
+parameters for each user. The aim of this procedure is to make
+the parameters robust to potential outliers in the calibration
+sequence (i.e. blinks, non-compliance with the protocol,
+VOLUME 13, 2025
+
+FIGURE 6. Prediction and target from a single collection sequence in CPF
+coordinate system. Top plotted for pitch. Bottom plotted for yaw.
+
+etc.). This has been shown to reduce error significantly (see
+Table 1). We report the error as Error/User percentiles to
+provide a more nuanced understanding of the distribution of
+errors across all users, based on the nomenclature and method
+reported recently [18]. This reference provides a new way to
+describe eye tracking performance metrics that is useful for
+transitioning from lab research to applications in the wild.
+The median (E50/U50 – meaning the 50th percentile of the
+error distribution for the 50th percentile user/participant)
+is the most common metric reported in the literature to
+relay mean or median performance, yet to have eye tracking
+that works for a diversity of users it is more beneficial to
+characterize the whole distribution.
+VIII. EYE TRACKING SIGNAL QUALITY
+
+A common measure of eye tracking signal quality is spatial
+accuracy, which is defined as a distance between the target
+114741
+
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+TABLE 1. Error/User percentiles, in degrees, for calibrated (bottom) and
+uncalibrated (top) gaze estimates in the range of (-25, 25) degrees. These
+are shown for the median (U/E50), and other points of the distribution
+(U/E75, U/E90) to provide an understanding of how accurate the eye
+tracking is across all users [18].
+
+(generally the center point) and the measured position of
+gaze [27]. In this paper we use a much more detailed description of spatial accuracy that is defined by the same distance
+but shows distribution of this distance over operational range
+and users [18]. We were able to obtain aggregate eye tracking
+accuracy values as shown in Table 1. The accuracy numbers
+represent data from across participants in our validation set.
+The validation set is composed of 500 study participants, for a
+collective 1 million eye tracking images. The top three rows
+show the uncalibrated combinations of U50, U75, and U90
+for each E50, E75, and E90 gaze error values for participants
+before applying the personalized calibration. Similarly, the
+bottom three rows represent participants’ gaze error after
+applying personalized calibration. As noted earlier, this
+nomenclature and method follows that reported recently [18].
+These accuracy values enable us to understand anonymized
+data of where in the world people look at relative to objects
+in the world. We provided the distribution of these in the
+form of these two dimensional distributions because having
+eye tracking perform well nearly all of the time and for the
+majority of users (represented by E90/U90), rather than only
+half the time for half of the users (E50/U50), is critical for
+providing robust and reliable data.
+
+FIGURE 7. Eye tracking visualized with a green dot, of a recording
+captured with the Companion App.
+
+with a privacy statement provided as well [30]. Project Aria
+also has community guidance that all users must follow [31],
+and it provides an opportunity to further innovate in the
+privacy domain as well. As this work to enable eye tracking
+took place with employees, all provided consent for research
+participation through taking part in mandatory training for
+device use.
+
+IX. PRIVACY
+
+X. DATA COLLECTION TASKS AND EYE TRACKING
+
+Egocentric data collection with mobile, pervasive devices
+such as Project Aria or mobile eye tracking with an egocentric
+camera enables the opportunity to address novel challenges
+concerning privacy of the wearer and their surroundings.
+Project Aria, being an industry-academic collaborative tool,
+was in part developed to begin addressing these challenges
+through responsible innovation [8]. This includes the creation
+of privacy preservation principles and privacy-facilitating
+technology in the device, aligning with Meta’s Responsible
+Innovation Principles for building inclusive privacy-centric
+products [28]. For example, the Project Aria device includes
+an LED indicator to signal the device is recording that can be
+seen by others in the surroundings, and a privacy switch can
+immediately stop and delete the current recording if needed.
+Eye tracking might have a unique subset of privacy challenges
+that have been explored more broadly. For example, a white
+paper was shared that provided an explanation of eye tracking
+and how it was built responsibly for Meta Quest Pro [29]
+
+We provided participants with various ‘‘tasks’’ that they could
+perform, providing data as seen in Figure 7. Eye tracking
+specific tasks can involve actions as simple as ‘‘look at every
+green object in your room’’ or ‘‘look at the ArUco marker
+while moving around in the room.’’ Eye tracking data can also
+be collected alongside other tasks that are more representative
+of a wearer’s day to day. Such examples include typical eye
+movements for participants as they ‘‘cook a meal,’’ ‘‘drive a
+car,’’ ‘‘clean their house,’’ ‘‘walk through a park,’’ or even as
+they ‘‘read a book.’’ We are able to collect many hundreds of
+recordings per task. For each of these tasks we are provided
+with the 3D gaze vectors, and when this is provided with other
+sensors, we can obtain a 3D world gaze position relative to
+other elements in the scene.
+
+114742
+
+XI. LIMITATIONS AND LESSONS LEARNED
+
+As a research platform, this work was not yet aimed at broad
+population coverage. Much of the development took place
+VOLUME 13, 2025
+
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+within the research group of the organization, working with
+participants in a narrower age range and with more technical
+experience similar to that of early adopters of technology
+rather than what might be found in the wider population.
+As noted, though the sample size was large for this work, the
+demographic details are not available, so additional work has
+been required to understand how well this model generalizes
+across different users and tasks; this is an important area
+of ongoing research given the impact of ethnicity and
+experimental design on eye tracking [32]. Similarly, we do
+not yet know whether contact lenses have any detrimental
+effect on eye tracking here, though anecdotally no issues had
+been reported.
+Subsequent work with the device has included a broader
+age group, including older adults. This has revealed a
+number of features that might make eye tracking calibration
+more challenging using a mobile phone platform with older
+adults [33], [34], such as the size of the text and stimuli,
+plus the instructions for movements like VOR that might
+be unnatural to do volitionally. Adjusting the text and target
+size is a relatively simple change, though bound by the size
+of the mobile display. The VOR task required additional
+explanation before running the calibration to overcome the
+difficulty in understanding the task. Another issue with this
+age group was fatigue when asked to hold the phone up
+near eye-level for the required period of time. One way of
+addressing that was to use a stand to hold the device at
+the right level while the participants performed the VOR
+movements.
+Other lessons were learned at a more fundamental level
+related to the implementation of a machine-learning approach
+for eye tracking [35]. First of all, the eye tracking model was
+developed initially to run on the device (though the model
+characteristics do make it suitable for running on mobile
+platforms now). The result is that we were not able to provide
+participants with real time feedback during calibration as
+otherwise might be the case in a lab with a benchtop system
+and online results. The implication is that the eye tracking
+calibration may fail, but this will not be known until later
+and the participant cannot receive immediate feedback to
+correct it until it is too late. Calibration failures occurred
+due to two primary causes: the participant did not follow
+instructions properly; or the pattern on the screen, from
+which we estimate pose (for the eye position), is occluded
+or otherwise hard to detect. As a solution, we improved
+our instructions and added checks throughout the protocol
+to ensure better compliance. An ideal future implementation
+would have the model on the device, running in real time,
+and therefore allow us to provide direct feedback to the
+participant at the time of calibration. Eye tracking calibration
+accuracy can also suffer due to variation in fitment of the
+glasses on the same participant, as a wearable eye tracker
+necessarily will have greater stability issues compared to a
+benchtop system [36]. Though this is potentially an issue for
+all participants, certain participant demographics may have
+higher variation in fitment and therefore potential for larger
+VOLUME 13, 2025
+
+gaze errors. We found that a larger training dataset for the
+model was able to alleviate this problem to some extent. Even
+more challenging was getting calibration for each participant.
+As the data collection here was unsupervised, we could not
+restrict participants from sharing the device. This resulted in
+some data being collected for one participant on a device that
+was calibrated for another participant. This created some of
+the largest gaze errors in our validation dataset. Because the
+device did not identify individuals such that data collection
+would be anonymized, this required an additional step to
+request a new calibration for each participant taking part in
+data collection, which could not be enforced strictly.
+XII. EYE TRACKING APPLICATIONS
+
+Post calibration, we are able to access the combined 3D
+gaze vector of participants across different frames. A quick
+application would be where participants are looking through
+their glasses as they perform different tasks and activities,
+and see eye movements differ based on tasks [13], [37].
+The unique platform allows us to understand the scene,
+create a 3D map of it, and recognize objects within that
+scene [6]. Eye tracking data can be applied into research
+in eye-hand coordination, or locomotion [38]. It allows us
+to determine what groups of people pay attention to, and
+the sequence of objects people look at [39]. It allows us
+to look into social interaction research, taking into account
+the sequence of who and what people look at and for
+what duration [40]. Applications of this work can also be
+carried into learning, knowledge acquisition and human
+performance research. It allows us to understand patterns
+in how people pay attention, and how attention is affected
+by their environment. Importantly, real-world eye tracking
+provides insights into natural gaze behaviours [13], [14],
+which are crucial to use implicit gaze behaviors rather than
+new explicit behaviors that might be otherwise fatiguing
+or require extensive learning [41] This device with eye
+tracking can also be used as a UX tool to evaluate real world
+designs and how people react to them. The eye tracking can
+also be useful in health research and providing first steps
+to assistive technology. The work from this eye tracking
+effort can guide future hardware requirements, and device
+configurations, and gives us a sense of participant behavior
+with eye tracking on future head mounted wearables. Note
+that more information about the device and resources can be
+found online (https://www.projectaria.com/). In conclusion,
+holistically, we present a complete system with an eye
+tracking sensor suite, a method to collect data to calibration
+eyes, the models which enable eye tracking calibration, and
+the opportunity to access egocentric eye-tracking data as
+participants perform various tasks in their day to day.
+ACKNOWLEDGMENT
+
+The authors especially wish to thank Albert Sun for his
+crucial contributions to the engineering that implemented
+the eye calibration protocol, and our other colleagues from
+the Surreal and Eye Tracking teams for their support for
+114743
+
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+this work. Abhishek Sharma was at Cruise at the time of
+submission, but is now at Meta at the time of publication.
+REFERENCES
+[1] B. T. Carter and S. G. Luke, ‘‘Best practices in eye tracking research,’’ Int.
+J. Psychophysiol., vol. 155, pp. 49–62, Jun. 2020.
+[2] K. Holmqvist, M. Nyström, and F. Mulvey, ‘‘Eye tracker data quality: What
+it is and how to measure it,’’ in Proc. Symp. Eye Tracking Res. Appl.,
+Mar. 2012, pp. 45–52.
+[3] A. L. Yarbus, ‘‘Eye movements during perception of complex objects,’’
+Eye Movements Vis., vol. 1, pp. 171–211, Jan. 1967.
+[4] A. Bulling and H. Gellersen, ‘‘Toward mobile eye-based human–computer
+interaction,’’ IEEE Pervasive Comput., vol. 9, no. 4, pp. 8–12, Oct. 2010.
+[5] Y. Li, A. Fathi, and J. M. Rehg, ‘‘Learning to predict gaze in egocentric
+video,’’ in Proc. IEEE Int. Conf. Comput. Vis., Dec. 2013, pp. 3216–3223.
+[6] Y. Li, M. Liu, and J. M. Rehg, ‘‘In the eye of the beholder: Gaze and actions
+in first person video,’’ IEEE Trans. Pattern Anal. Mach. Intell., vol. 45,
+no. 6, pp. 6731–6747, Jun. 2023.
+[7] H. Griffith, D. Lohr, E. Abdulin, and O. Komogortsev, ‘‘GazeBase, a
+large-scale, multi-stimulus, longitudinal eye movement dataset,’’ Sci. Data,
+vol. 8, no. 1, p. 184, Jul. 2021.
+[8] J. Engel et al., ‘‘Project aria: A new tool for egocentric multi-modal AI
+research,’’ 2023, arXiv:2308.13561.
+[9] D. Damen, H. Doughty, G. M. Farinella, A. Furnari, E. Kazakos,
+J. Ma, D. Moltisanti, J. Munro, T. Perrett, W. Price, and M. Wray,
+‘‘Rescaling egocentric vision: Collection, pipeline and challenges for
+EPIC-KITCHENS-100,’’ Int. J. Comput. Vis., vol. 130, no. 1, pp. 33–55,
+Jan. 2022.
+[10] A. Bandini and J. Zariffa, ‘‘Analysis of the hands in egocentric vision:
+A survey,’’ IEEE Trans. Pattern Anal. Mach. Intell., vol. 45, no. 6,
+pp. 6846–6866, Jun. 2023.
+[11] I. Rodin, A. Furnari, D. Mavroeidis, and G. M. Farinella, ‘‘Predicting the
+future from first person (egocentric) vision: A survey,’’ Comput. Vis. Image
+Understand., vol. 211, Oct. 2021, Art. no. 103252.
+[12] M. F. Land, ‘‘Eye movements and the control of actions in everyday life,’’
+Prog. Retinal Eye Res., vol. 25, no. 3, pp. 296–324, May 2006.
+[13] C. S. Burlingham, N. Sendhilnathan, O. V. Komogortsev, T. S. Murdison,
+and M. J. Proulx, ‘‘Motor ‘laziness’ constrains fixation selection in realworld tasks,’’ Proc. Nat. Acad. Sci. USA, vol. 121, no. 12, Mar. 2024,
+Art. no. e2302239121.
+[14] C. S. Burlingham, N. Sendhilnathan, X. Wu, T. S. Murdison, and
+M. J. Proulx, ‘‘Real-world scanpaths exhibit long-term temporal dependencies: Considerations for contextual AI for AR applications,’’ in Proc.
+Symp. Eye Tracking Res. Appl., Jun. 2024, pp. 1–7.
+[15] X. Fu, J. M. Franchak, L. A. MacNeill, K. E. Gunther, J. I. Borjon,
+J. Yurkovic-Harding, S. Harding, J. Bradshaw, and K. E. Pérez-Edgar,
+‘‘Implementing mobile eye tracking in psychological research: A practical
+guide,’’ Behav. Res. Methods, vol. 56, no. 8, pp. 8269–8288, Aug. 2024.
+[16] A. Lanata, G. Valenza, A. Greco, and E. P. Scilingo, ‘‘Robust head mounted
+wearable eye tracking system for dynamical calibration,’’ J. Eye Movement
+Res., vol. 8, no. 5, pp. 1–15, Nov. 2015.
+[17] C. A. Rothkopf and J. B. Pelz, ‘‘Head movement estimation for wearable
+eye tracker,’’ in Proc. Symp. Eye Tracking Res. Appl., Jan. 2004,
+pp. 123–130.
+[18] S. Aziz, D. J. Lohr, L. Friedman, and O. Komogortsev, ‘‘Evaluation of eye
+tracking signal quality for virtual reality applications: A case study in the
+meta quest pro,’’ in Proc. Symp. Eye Tracking Res. Appl., New York, NY,
+USA, Jun. 2024, pp. 1–8.
+[19] T. Elbaum, M. Wagner, and A. Botzer, ‘‘Cyclopean, dominant, and nondominant gaze tracking for smooth pursuit gaze interaction,’’ J. Eye
+Movement Res., vol. 10, no. 1, pp. 1–14, Jan. 2017.
+[20] N. Tagasovska and D. Lopez-Paz, ‘‘Single-model uncertainties for
+deep learning,’’ in Proc. Adv. Neural Inf. Process. Syst., Jan. 2018,
+pp. 6417–6428.
+[21] F. A. Miles and S. G. Lisberger, ‘‘Plasticity in the vestibulo-ocular reflex:
+A new hypothesis,’’ Annu. Rev. Neurosci., vol. 4, no. 1, pp. 273–299,
+Mar. 1981.
+[22] R. J. Leigh and D. S. Zee, The Neurology of Eye Movements.
+USA: Oxord Univ. Press, 2015. [Online]. Available: https://doi.org/10.
+1093/med/9780199969289.001.0001
+114744
+
+[23] D. W. Hansen and Q. Ji, ‘‘In the eye of the beholder: A survey of models
+for eyes and gaze,’’ IEEE Trans. Pattern Anal. Mach. Intell., vol. 32, no. 3,
+pp. 478–500, Mar. 2010.
+[24] T. Le, F. Dietz, K. Pfeuffer, and F. Alt, ‘‘A practical method to eye-tracking
+on the phone: Toolkit, accuracy and precision,’’ in Proc. 21st Int. Conf.
+Mobile Ubiquitous Multimedia, Nov. 2022, pp. 182–188.
+[25] L. Punchoojit and N. Hongwarittorrn, ‘‘Usability studies on mobile user
+interface design patterns: A systematic literature review,’’ Adv. Hum.Comput. Interact., vol. 2017, pp. 1–22, Jan. 2017.
+[26] J. S. Joseph, M. M. Chun, and K. Nakayama, ‘‘Attentional requirements
+in a ‘preattentive’ feature search task,’’ Nature, vol. 387, no. 6635,
+pp. 805–807, Jun. 1997.
+[27] A. M. Feit, S. Williams, A. Toledo, A. Paradiso, H. Kulkarni, S. Kane,
+and M. R. Morris, ‘‘Toward everyday gaze input: Accuracy and precision
+of eye tracking and implications for design,’’ in Proc. CHI Conf. Hum.
+Factors Comput. Syst., May 2017, pp. 1118–1130.
+[28] Meta Responsible Innovation Principles. Accessed: Feb. 24, 2025.
+[Online].
+Available:
+https://about.meta.com/metaverse/responsibleinnovation/
+[29] Building Eye Tracking on Meta Quest Pro Responsibly. Accessed:
+Feb. 24, 2025. [Online]. Available: https://securecdn.oculus.com/sr/metaquest-pro-eye-tracking-white-paper
+[30] Eye Tracking Privacy Notice. Accessed: Feb. 24, 2025. [Online].
+Available:
+https://www.meta.com/legal/quest/eye-tracking-privacynotice/?srsltid=AfmBOorMxOLXbD7IAOuHVj9J5U19UbfFPx0H1win
+MP1gajBGsNw4gVWd
+[31] Project Aria Community Guidelines. Accessed: Jun. 6, 2025. [Online].
+Available: https://www.projectaria.com/community-guidelines/
+[32] P. Blignaut and D. Wium, ‘‘Eye-tracking data quality as affected by
+ethnicity and experimental design,’’ Behav. Res. Methods, vol. 46, no. 1,
+pp. 67–80, Mar. 2014.
+[33] A. Petrovčič, S. Taipale, A. Rogelj, and V. Dolničar, ‘‘Design of mobile
+phones for older adults: An empirical analysis of design guidelines and
+checklists for feature phones and smartphones,’’ Int. J. Hum.-Comput.
+Interact., vol. 34, no. 3, pp. 251–264, Mar. 2018.
+[34] T. Page, ‘‘Touchscreen mobile devices and older adults: A usability study,’’
+Int. J. Hum. Factors Ergonom., vol. 3, no. 1, pp. 65–85, 2014.
+[35] A. Gudi, X. Li, and J. V. Gemert, ‘‘Efficiency in real-time webcam
+gaze tracking,’’ in Proc. Comput. Vis.-ECCV Workshops, Jan. 2020,
+pp. 529–543.
+[36] T. Kinsman, K. Evans, G. Sweeney, T. Keane, and J. Pelz, ‘‘Ego-motion
+compensation improves fixation detection in wearable eye tracking,’’ in
+Proc. Symp. Eye Tracking Res. Appl., Mar. 2012, pp. 221–224.
+[37] J. Hadnett-Hunter, G. Nicolaou, E. O’Neill, and M. J. Proulx, ‘‘The effect
+of task on visual attention in interactive virtual environments,’’ ACM Trans.
+Appl. Perception, vol. 16, no. 3, pp. 1–17, Jul. 2019.
+[38] J. S. Matthis, J. L. Yates, and M. M. Hayhoe, ‘‘Gaze and the control of foot
+placement when walking in natural terrain,’’ Current Biol., vol. 28, no. 8,
+pp. 1224–1233, Apr. 2018.
+[39] S. Naspetti, R. Pierdicca, S. Mandolesi, M. Paolanti, E. Frontoni, and
+R. Zanoli, ‘‘Automatic analysis of eye-tracking data for augmented reality
+applications: A prospective outlook,’’ in Proc. Augmented Reality, Lecce,
+Italy, Jan. 2016, pp. 217–230.
+[40] N. J. Emery, ‘‘The eyes have it: The neuroethology, function and evolution
+of social gaze,’’ Neurosci. Biobehavioral Rev., vol. 24, no. 6, pp. 581–604,
+Aug. 2000.
+[41] N. Sendhilnathan, A. S. Fernandes, M. J. Proulx, and T. R. Jonker,
+‘‘Implicit gaze research for XR systems,’’ 2024, arXiv:2405.13878.
+
+YUSUF MANSOUR received the M.S. degree in applied mathematics
+from the University of Washington. His research interest includes machine
+learning approaches to eye tracking while working on Meta Reality Labs
+Research.
+
+AJOY SAVIO FERNANDES received the B.S. degree in computer science
+and psychology from the University of Illinois Urbana-Champaign, and
+the M.S. degree in computer science from Columbia University. He is
+currently a Research Prototyper at Meta Reality Labs Research. His research
+interests include human–computer interaction, applications of eye-tracking,
+and artificial intelligence.
+VOLUME 13, 2025
+
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+KIRAN SOMASUNDARAM received the Ph.D. degree in electrical and
+computer engineering from the University of Maryland, College Park,
+in 2010. He is currently a Senior Principal Engineer with Meta Reality
+Labs Research, Redmond, WA, USA, working on wearable technologies.
+Prior to joining Meta, he was with Qualcomm Research, on projects
+across robotics, mobile AR, and wireless technologies. He was involved in
+the standardization and implementation of LTE-Advanced and holds over
+20 patents in these areas.
+
+TAREK HEFNY received the B.Sc. degree in computer science from
+American University in Cairo. His research interests include CV/ML
+domains in addition to applied research and R2P efforts in eye tracking,
+media understanding, and generative AI.
+
+ABHISHEK SHARMA received the Bachelor of Science degree in electrical
+engineering from Indian Institute of Technology, Roorkee, in 2010, and
+the Ph.D. degree in computer science from the University of Maryland,
+College Park, in 2015. Following his academic training, he held technical
+roles at industry-leading companies, such as Apple, Meta, and Cruise, where
+he focused on advancing technologies in machine learning, biometrics,
+and augmented reality. He later led the technology team at Video-Gen,
+a private-equity-funded startup. He has authored, and co-authored, more
+than 20 papers in peer reviewed conferences and journals and holds several
+patents. His research interests include machine learning, deep learning,
+biometrics for consumer products (e.g., FaceID and AR/VR applications),
+and generative AI, with a strong focus on innovating practical, consumeroriented applications. He was a recipient of the Dean’s Fellowship at the
+University of Maryland during the Ph.D. degree.
+
+MAHSA SHAKERI received the M.S. degree in computer engineering from
+the Sharif University of Technology, Iran, in 2012, and the Ph.D. degree in
+computer engineering from the University of Montreal, Canada, in 2017.
+She is currently a Research Engineer with Meta Reality Labs Research,
+Redmond, WA, USA. Her research interest includes developing eye-tracking
+approaches using machine learning.
+
+OLEG V. KOMOGORTSEV (Member, IEEE) received the B.S. degree in
+applied mathematics from Volgograd State University and the M.S. and
+Ph.D. degrees in computer science from Kent State University. He was a
+Faculty Member or a Scientist at entities, such as Johns Hopkins University,
+Notre Dame University, Michigan State University, and Meta. He is currently
+a Professor of computer science with Texas State University. He conducts
+research in eye tracking with a focus on health assessment, cyber security
+(biometrics), bioengineering, human–computer interaction, and usability.
+This work has thus far yielded a multitude of publications and patents. In
+addition, his research was supported by the National Science Foundation,
+National Institute of Health, National Institute of Standards, and various
+industrial sources. His current grand vision is to push forward eye movementdriven user understanding with a very strong privacy backbone in the future
+virtual and augmented reality platforms. His research has been covered by
+national media, including NBC News, Discovery, Yahoo, Livescience, and
+others. He was a recipient of four Google and seven Facebook/Meta Research
+Awards. He has also received the National Science Foundation CAREER
+Award and the Presidential Early Career Award for Scientists and Engineers
+(PECASE) from President Barack Obama on the topic of cybersecurity with
+the emphasis on eye movement-driven biometrics and health assessment. He
+is also a Senior Elite Member of National Academy of Inventors.
+
+VOLUME 13, 2025
+
+MICHAEL J. PROULX (Member, IEEE) received the B.S. degree in
+psychology from Arizona State University, and the M.A. and Ph.D. degrees
+in psychological and brain sciences from Johns Hopkins University. He is
+currently a Research Scientist with Meta Reality Labs Research and a
+Professor of cognition and technology with the Department of Psychology,
+University of Bath. He is also the Co-Founder of the REVEAL Research
+Centre (REal and Virtual Environments Augmentation Labs), Department of
+Computer Science for Experimental Psychology and Cognitive Science, and
+a Fellow of the Royal Institute of Navigation. His research interests include
+the cognitive science of interactive technology, with a particular focus on eye
+tracking applications research and accessibility in over 130 peer-reviewed
+publications.
+
+114745
+
+
+==== Part 2 (layout) ====
+Received 16 April 2025, accepted 3 June 2025, date of publication 26 June 2025, date of current version 10 July 2025.
+Digital Object Identifier 10.1109/ACCESS.2025.3583623
+
+
+
+
+Enabling Eye Tracking for Crowd-Sourced Data
+Collection With Project Aria
+YUSUF MANSOUR1 , AJOY SAVIO FERNANDES1 , KIRAN SOMASUNDARAM 1 , TAREK HEFNY1 ,
+MAHSA SHAKERI2 , OLEG V. KOMOGORTSEV1,3 , (Member, IEEE), ABHISHEK SHARMA1 ,
+AND MICHAEL J. PROULX 1 , (Member, IEEE)
+1 Meta Reality Labs Research, Redmond, WA 98052, USA
+2 Meta Reality Labs, Redmond, WA 98052, USA
+3 Department of Computer Science, Texas State University, San Marcos, TX 78666, USA
+
+Corresponding authors: Yusuf Mansour (ymans@meta.com) and Michael J. Proulx (michaelproulx@meta.com)
+This work involved human subjects or animals in its research. Approval of all ethical and experimental procedures and protocols was
+granted by the Research and Privacy Review Board.
+
+
+
+
+  ABSTRACT Through a novel, multi-sensor platform in a wearable glasses form factor, paired with
+  crowd-sourced data collection, we have enabled the collection of tens of thousands of egocentric gaze
+  recordings across hundreds of daily tasks without the limitations posed by traditional eye-tracking or lab
+  research. The eye tracking model that we describe and open source here was created with a large study
+  of 1500 participants performing eye tracking calibration. Data collection utilized the device sensor suite,
+  allowing us to leverage scene and contextual information across various environments and tasks. This paper
+  will discuss the systems in place and technical steps we have taken to enable eye tracking for the project,
+  and select lessons learned in the process. This large-scale data collection tool and open source eye tracking
+  model will enable advances in mobile and pervasive eye tracking to understand nuances in eye movements
+  and various future AI and eye-tracking applications.
+
+
+  INDEX TERMS Contextual AI, egocentric perception, eye tracking, human–computer interaction, machine
+  learning, pervasive computing.
+
+
+
+I. INTRODUCTION                                                                                    To facilitate research and advance the understanding
+Eye tracking can enable many valuable applications. In the                                      and applications of both egocentric machine and human
+past, we gained an understanding, albeit a limited one, of how                                  perception, we used a newly launched device, Project Aria
+people use their eyes in controlled settings, often with their                                  glasses, released in September 2020 [8]; the original paper
+head fixed to a chinrest [1], [2], [3]. More recently, commer-                                  for the device provides all necessary details on the sensor
+cially available wearable eye trackers provide information on                                   suite available, sensor resolution, other other specifications
+what people look at and their eye movements at specified                                        of the device. This project is a research platform developed
+times [4], [5], [6]. However, aside from a limited sample of                                    to collect and analyze egocentric data, an area of increasing
+AR/VR headsets [7], we have yet to have the opportunity                                         interest in numerous fields [9], [10], [11]. These custom
+to understand eye movements throughout a more significant                                       devices provide an extensive suite of egocentric sensors, and
+portion of the day and collectively as a population at a                                        we will make our tools and services to interact with devices
+massive scale. Furthermore, this has not been done with a                                       that are also being made available to other researchers.
+combined sensor suite providing a deeper understanding of                                       This project enables thousands of participants to provide
+the environment and context around the participant.                                             eye-tracking data. Then it allows us to compare this data,
+                                                                                                alongside other sensor and contextual data, across specified
+   The associate editor coordinating the review of this manuscript and                          tasks through our internal efforts for crowd-sourced data
+approving it for publication was Shadi Alawneh              .                                   collection.
+
+                                                  2025 The Authors. This work is licensed under a Creative Commons Attribution 4.0 License.
+114736                                                   For more information, see https://creativecommons.org/licenses/by/4.0/                  VOLUME 13, 2025
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+
+
+
+                        FIGURE 1. The ML model architecture for eye tracking contains a series of CNN feature extractors, followed
+                        by a fully connected layer, concatenation of left and right eye features, and then a final, fully connected
+                        layer to estimate the gaze ray represented in angular coordinates.
+
+
+
+
+   The advent of eye tracking research required a stable, table-                   details on its use. Next, we will examine how we’ve enabled
+top system with the participant head held fixed in place to                        efficient data capture through a custom, unique eye-tracking
+isolate eye movement detection and classification [3]. Only in                     calibration app. Finally, we will briefly describe various
+the past 40 years have head-mounted eye trackers started to be                     applications and research questions the eye tracking we have
+developed to enable mobile eye tracking to understand real-                        enabled will help solve.
+world behavior [12]. This provides an opportunity to assess
+fundamental gaze behavior differences between the lab and                           II. EYE TRACKING HARDWARE SPECIFICATIONS
+natural tasks and activity recognition [13], [14], among many                      As shown in Figure 2, the devices have a wide array of
+other applications [15]. Yet, there are many challenges that                       egocentric sensors that capture scene video, audio, motion
+had to be solved to address head and body movements, with                          data, and the wearer’s eye-tracking camera data. Each sensor
+intermediate solutions requiring multiple devices to provide                       on the device timestamps from a common clock, providing
+the necessary input [16]. For example, it was discovered that                      tight timing guarantees between the scene and eye-tracking
+head movements could help distinguish different types of eye                       cameras. These sensors are calibrated in the factory for
+movements [17]. It is important to note that Project Aria is                       intrinsic and extrinsic parameters, and these calibration
+not a product, and therefore should not be compared as one                         values are available on every recording made using the
+to available mobile eye trackers on the market that provide                        device.
+specific features and form factors for purposes that might be                         Specifically to enable eye tracking research, the devices
+beneficial to researchers. Instead, this is a research platform                    have 2 × 80 degree DFOV Eye-tracking Global Shutter mono
+to enable egocentric data collection with a suite of sensors                       cameras with diffused IR illumination and run nominally
+to enable the next generation of machine learning models to                        configured to 320 × 240 pix (MIPI CSI2 Mono camera
+develop with data that are otherwise unattainable on a larger                      interface) and at 640 × 480 pix for other capture resolutions.
+scale than previously available [8]. Here we open source the                       The frame rate of the eye tracking cameras is able to run in
+eye tracking model developed for Project Aria, describe its                        the range of 10 to 90 fps, the higher rate comes at the expense
+development, and report on its performance. Therefore, each                        of other sensor frame rates, battery life, and resolution on the
+section of this paper we will include key references from the                      device.
+literature to compare the solutions that were developed for
+Project Aria based on specific challenges and relevant past                         III. THE MACHINE LEARNING MODEL
+work.                                                                               A. GAZE ESTIMATION
+   Thus far, we have captured thousands of gaze recordings                         Figure 1 provides a comprehensive overview of our Machine
+across hundreds of daily tasks. This paper will discuss how                        Learning model. In the following sections, we delve into the
+we’ve enabled eye-tracking data capture, which provides                            specifics of each component. We have now open sourced this
+a unique opportunity to understand eye movements and                               model to advance eye tracking algorithmic development and
+participant tendencies at a larger scale. We will first describe                   research https://github.com/facebookresearch/projectaria_
+the eye-tracking hardware used. Following this, we will                            eyetracking.
+go over the data training process, the machine learning
+(ML) model associated with this training process, and how                          1) FEATURE EXTRACTOR
+that is applied to individual eye calibration data. We are                         Our model accepts pairs of left and right eye images as
+open sourcing the ML model for eye tracking, and provide                           input. It independently extracts features from each eye using
+
+VOLUME 13, 2025                                                                                                                             114737
+                                                                Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+
+
+
+                     FIGURE 2. The Project Aria devices are equipped with two 80 degree eye tracking cameras alongside a wide
+                     sensor suite and generous battery life enabling egocentric capture, which later allows for advanced
+                     analysis, scene and contextual understanding, and an understanding of human tendencies.
+
+
+
+
+          FIGURE 3. Participant wearing the data collection device, while performing eye calibration with guidance on the mobile phone. In
+          (A) a small arrow with a number in the center guides the wearer to rotate their head in a particular direction, with a magnitude
+          described by the numbers. As the wearer rotates their head, while maintaining their gaze at the number, the number counts down
+          in real time until it reaches 0, where the arrow transitions to a circle with a blinking dot, as shown in (B), indicating that the
+          participant should hold their position. Once this process is complete, the participant is shown that they have completed 1 of
+          10 movements in (C), and repeats the process of completing these Vestibular Ocular Reflex (VOR) movements 10 more times.
+
+
+a Convolutional Neural Network (CNN), applying the same                       3) LOSS FUNCTION
+weights to both eyes. The extracted features from each eye are                Our model employs a smooth L1 outlier rejection loss,
+then concatenated and forwarded to the head of the network.                   defined as follows:
+
+2) HEAD
+                                                                                          
+                                                                                                   (y − ŷ)2
+                                                                                                                     if |y − ŷ| < β,
+                                                                                          
+The head of our network is a straightforward regressor,                                    0.5 ·
+                                                                                          
+                                                                                                      β
+                                                                                          
+equipped with a single fully connected layer. This layer                       L(y, ŷ) =
+                                                                                            |y − ŷ| − 0.5 · β       if β ≤ |y − ŷ| < θ,
+operates on the concatenated features derived from the feature
+                                                                                          
+                                                                                          
+                                                                                           k · (|y − ŷ| − 0.5 · β) if |y − ŷ| ≥ θ.
+                                                                                          
+extractor. The output is a gaze ray, represented in terms of yaw
+and pitch.                                                                                                                                              (1)
+
+114738                                                                                                                                      VOLUME 13, 2025
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+
+
+
+                                                                                   B. INFLUENCE OF USER COUNT IN TRAINING ON
+                                                                                   PERFORMANCE
+                                                                                   We tested the impact of the number of users in the training
+                                                                                   set on eye gaze performance, starting with 10 users and
+                                                                                   incrementally increasing up to 1000. The test set of users
+                                                                                   unseen during model training were kept the same across all
+                                                                                   model training runs. Replicates of 3 were run for each user
+                                                                                   count, drawing a random set of users for training each time.
+                                                                                   The total number of batches seen during each experiment was
+                                                                                   constant. Figure 4 provides a detailed plot of the error change
+                                                                                   relative to 200 user trained model.
+
+                                                                                    C. UNCERTAINTY ESTIMATION
+                                                                                   Inspired by prior work by Tagasovska and Lopez-Paz [20],
+                                                                                   we have enriched our model with prediction interval esti-
+                                                                                   mation. Using the same backbone as for gaze estimation,
+FIGURE 4. Relative error ratio relative to the 200 user training set, as a
+                                                                                   we have added additional heads to the model to estimate four
+function of the number of users (log) in the training set, with equal model        extra outputs. These outputs represent the upper and lower
+training iterations. The baseline is 200 users which has relative error of         prediction interval bounds for each yaw and pitch.
+100% by definition. These are plotted for the median (U50/E50), and
+other points of the user and error distributions (U75/E75, U95/E95) [18].             To estimate the desired quantiles, we employ pinball loss
+                                                                                   for the four additional outputs:
+                                                                                                      (
+                                                                                                        τ · (y − ŷ)         if y − ŷ ≥ 0,
+                                                                                         Lp (ŷ, y) =
+                                                                                                        (τ − 1.0) · (y − ŷ) else.
+                                                                                     Here, τ represents the desired quantile. The total loss used
+                                                                                   during training is a weighted sum of the gaze estimation loss
+                                                                                   and the pinball loss.
+                                                                                               Lt (ŷ, y) = αLg (ŷ, y) + (1.0 − α)Lp (ŷ, y)
+                                                                                   where α is between 0 and 1.0.
+
+                                                                                   IV. EYE TRACKING CALIBRATION WITH THE VESTIBULAR
+                                                                                   OCULAR REFLEX
+                                                                                   We needed to enable reliable eye tracking for all participants.
+                                                                                   We did this by providing (1) a generalized eye-tracking model
+                                                                                   which works across participants and (2) individual calibration
+                                                                                   specific to the participant. This process first requires device
+                                                                                   wearers to provide ground truth data paired with video
+FIGURE 5. Top: CPF gaze targets from a single participant data collection          capture of the participant’s eyes.
+session represented in pitch and yaw angles after processing the data.                We enable participants to provide their ground truth data
+Bottom: Time series of the top figure.
+                                                                                   with the aid of a mobile phone. Internally, each device
+                                                                                   is paired with a companion application that runs on a
+4) DATA AUGMENTATION                                                               smartphone. The application and device use requires all
+The model’s inputs consist of left and right eye images,                           participants to give informed consent to participate in the
+while the output is the gaze’s pitch and yaw from the Center                       overall research scheme, and agreement to the rules for
+Pupil Frame (CPF), that is in the coordinates of a cyclopean                       recording data in their own homes, office, or in public. This
+eye, or midpoint between the eyes to summarize gaze with                           system allows us to leverage the cellphone for a custom
+a single vector [19]. The backbone of our model computes                           participant interface during the data collection phase, which
+features from each eye. We chose to use a CNN with                                 guides wearers in performing the requested task as they wear
+residual blocks as the feature extractor, with shared weights                      the device. The app displays a fiducial marker which is
+between the two CNN modules. The feature embeddings                                captured by the RGB video sensors. This allows the system
+are concatenated, and a fully connected layer regresses                            to know where the phone is relative to the glasses and the
+to the targets. To enhance generalization, we performed                            participant’s head.
+data augmentation on the input images, including rotation,                            The app then guides the participant through Vestibular
+gamma, and gain during training.                                                   Ocular Reflex (VOR) eye movements [21]. We developed this
+
+VOLUME 13, 2025                                                                                                                                 114739
+                                                         Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+
+
+
+novel technique because it allows us to obtain images of the           cellphone is within an acceptable z distance range from the
+eye continuously, during a slow head rotation. This movement           user.
+is advantageous in training a neural network-based gaze                   Once the participant positions the phone correctly, they
+estimation pipeline. VOR movements are very low in latency             must perform VOR eye movements, as described earlier.
+and used by the human visual system to compensate for                  Telling participants to arbitrarily move their heads while
+retinal slippage during a fixation on a target as people walk,         looking at a specific point can lead to a large variance
+run or move [22]. The low latency of VOR eye movements                 in movements across participants. That is, no one truly
+allows devoiding eye tracking signal from artifacts that               understands what it means to rotate their head 10 degrees to
+usually occur in the step stimulus employed conventionally             the right while continuously looking at a target. Furthermore,
+for eye tracking calibration [23]. Those artifacts occur during        such tasks could be quite frustrating and participants try their
+the onset/offset of saccades, where a transition between a             best to navigate the ambiguity of the tasks.
+saccade and a fixation occurs. That is, the advantage of                  We learned that we can manage variance in ambiguous
+VOR over saccades is that one can obtain much denser                   tasks by designing a simple, intuitive, and interactive
+sampling (a continuum in the limit) of gaze directions and             calibration procedure. To help participants achieve this
+corresponding eye images for the operational range of the              relatively precise objective, and manage what could be
+eye tracking device. In contrast, with saccades, the same              substantial variance, we again use the cellphone’s head-
+density of sampling would require participants to provide              tracking APIs to interactively guide wearers on moving
+thousands of discrete fixation points through a much longer            their heads while wearing the device. We get wearers to
+procedure that is more prone to error and could be much more           perform the task designed in a manner to minimize mental
+fatiguing to the user. Therefore, VOR-based calibration aims           effort, and achieve VOR objectives almost unconsciously.
+to provide better coverage and results in higher eye-tracking          We guide the wearer by using an interactive arrow pointing
+signal quality, but at the cost of longer calibration time. This       at the direction they should move their head. A number in
+method has been used for both the data collection required             the center of that arrow changes depending on how close
+for training of the ML model described below for generalized           the participant’s head is to the intended rotation. Thus a
+calibration and for providing personalized calibration, so we          downward pointing arrow with a ‘‘10’’ communicates that
+will next describe the data collection process that was used           the participant should rotate their head in the direction
+for both of these processes, as shown in Figure 3.                     indicated by 10 degrees. The number rapidly counts down
+                                                                       as the participant moves their head, and this by design,
+V. CALIBRATION DATA COLLECTION PROCEDURE                               visually helps them maintain their attention on the center
+DESIGN                                                                 of the target because the rapid serial visual presentation is
+Successful eye tracking requires several factors to be                 attentionally demanding [26]. Furthermore, we wanted to
+executed well to ensure good data quality and participant              manage the speed at which participants rotated their heads -
+experience [24]. The first step is for the wearer to correctly         participants needed to move their head below a certain
+position the phone relative to their head. To enable accurate          angular velocity threshold. To enable this, we calculated the
+eye-tracking, the initial calibration quality is of utmost             angular velocity of the participant’s head, and if it exceeded
+importance. Therefore, we needed them to position the                  this threshold we flashed a ‘‘Slow Down’’ message in red.
+cellphone within a predefined, but narrow depth range and              Between each VOR movement, the participant is directed to
+rotation relative to their head. If we were to simply ask              hold their gaze and position for a few seconds when shown a
+the participant to place the cellphone in front of them at a           blinking dot instead of numbers. If they moved their head,
+specified distance, we would likely incur frustration (wearers         they immediately flashed a ‘‘Hold still’’ message on the
+would have to measure position of cellphone [25]) and,                 screen.
+secondly, it would likely result in unusable data, wasting both           Despite this, we noticed that some participants were still
+valuable time and recording space in the process.                      positioning the cellphone too far from their heads, which
+   While we know precisely where the device is relative                in turn didn’t allow the fiducial to be resolved by the
+to the cellphone using fiducial markers for the analysis               RGB camera on the device. To resolve this issue, we used
+phase, we use face tracking APIs from the cellphone to                 cellphone head tracking, along with another interactive UI to
+provide real-time information to the participant of their head         help participants position the cellphone at the right distance
+position relative to the phone. The app communicates correct           and position from the head prior to starting the calibration
+positioning through the use of a movable ring and fixed                process. Following this, the process is repeated multiple times
+donut-shaped graphic.The participant repositions the cell              in different directions, guiding participants in successfully
+phone to match the size and position of the ring to the donut.         performing multiple VOR motions. Through this method,
+The donut isn’t always larger - it can be larger or smaller            we capture samples representing participants looking through
+than the ring depending on whether the phone is too close              the glasses in many directions, which we use to calibrate eye
+or too far. X and Y are communicated by the ring’s position            tracking.
+relative to the donut, while the ring’s size communicates the             In terms of the hardware settings for the calibration data
+Z position. If the ring fits within the bounds of the donut, the       collection, we run the eye tracking and RGB cameras at
+
+114740                                                                                                                               VOLUME 13, 2025
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+
+
+
+20 fps. The calibration typically lasts around 60 seconds,
+resulting in about 1200 frames per collection. Each eye
+tacking camera resolution is set to 640 × 480, but for
+the results presented in this paper, we’ve downsampled the
+frames to 320 × 240.
+
+VI. DATA PROCESSING
+Through the data collection process, we obtain a set of
+3 frames per timestamp; 1 RGB (forward facing) frame, one
+eye-tracking frame for the right eye, and one for the left eye.
+We process the RGB frames to estimate the 3D pose of the
+fiducial marker relative to the glasses. By doing so, we now
+have an estimate of the participant’s 3D gaze point in the
+device’s coordinate system. This 3D point and pair of eye
+tracking images forms the input/target pair to train the eye
+tracking ML model used.
+   For the machine learning model training process, we con-
+vert each 3D gaze target point into a ray in the CPF,
+represented by the two angles, yaw and pitch defined by:
+                           yaw = arctan(x/z)
+                          pitch = arctan(y/z)
+   In Figure 5 you can see the data from a single collection
+after being processed. Figure 6 shows the predicted compared
+the target results in terms of pitch and yaw. To date, we have
+collected and processed data from 1500 participants, some
+of whom have gone through the collection process multiple
+times. We are unable to share demographic information due
+to company policy. For ML model training and evaluation we
+split the training and test sets across participants, such that
+each participant only appears in one set, to best represent the
+accuracy of generalizing to a broader population.
+
+VII. PARTICIPANT CALIBRATION DATA OUTPUT
+As we described earlier, the data collection protocol serves a
+dual purpose. It allows the collection of large quantities of ML                   FIGURE 6. Prediction and target from a single collection sequence in CPF
+                                                                                   coordinate system. Top plotted for pitch. Bottom plotted for yaw.
+model training data, but it also enables individual participant
+calibration. The calibration aims to correct model predictions
+based on participant physiology (e.g. foveal offset) and
+                                                                                   etc.). This has been shown to reduce error significantly (see
+fitment of the glasses. We have looked at a few different
+                                                                                   Table 1). We report the error as Error/User percentiles to
+models, but it turns out that a simple linear model performs
+                                                                                   provide a more nuanced understanding of the distribution of
+as well as more complex options:
+                                                                                   errors across all users, based on the nomenclature and method
+                       θfinal = θ0 + µθ ∗ θraw                                     reported recently [18]. This reference provides a new way to
+                                                                                   describe eye tracking performance metrics that is useful for
+                       ϕfinal = ϕ0 + µϕ ∗ ϕraw
+                                                                                   transitioning from lab research to applications in the wild.
+   (θraw , ϕraw ) are the model’s gaze estimates and (θfinal , ϕfinal )            The median (E50/U50 – meaning the 50th percentile of the
+are the calibrated eye gaze estimates. We estimate the                             error distribution for the 50th percentile user/participant)
+four linear parameters (θ0 , µθ , ϕ0 , µϕ ) from our participant                   is the most common metric reported in the literature to
+calibration recording’s ground truth. We utilize all data points                   relay mean or median performance, yet to have eye tracking
+in the calibration sequence after the start of the protocol.                       that works for a diversity of users it is more beneficial to
+This typically results in 1000 eye gaze points. We use L1                          characterize the whole distribution.
+loss and a standard python optimizer to estimate the four
+parameters for each user. The aim of this procedure is to make                      VIII. EYE TRACKING SIGNAL QUALITY
+the parameters robust to potential outliers in the calibration                     A common measure of eye tracking signal quality is spatial
+sequence (i.e. blinks, non-compliance with the protocol,                           accuracy, which is defined as a distance between the target
+
+VOLUME 13, 2025                                                                                                                                     114741
+                                                                  Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+
+
+
+TABLE 1. Error/User percentiles, in degrees, for calibrated (bottom) and
+uncalibrated (top) gaze estimates in the range of (-25, 25) degrees. These
+are shown for the median (U/E50), and other points of the distribution
+(U/E75, U/E90) to provide an understanding of how accurate the eye
+tracking is across all users [18].
+
+
+
+
+(generally the center point) and the measured position of
+gaze [27]. In this paper we use a much more detailed descrip-
+tion of spatial accuracy that is defined by the same distance
+but shows distribution of this distance over operational range
+and users [18]. We were able to obtain aggregate eye tracking
+accuracy values as shown in Table 1. The accuracy numbers
+represent data from across participants in our validation set.
+The validation set is composed of 500 study participants, for a
+collective 1 million eye tracking images. The top three rows
+show the uncalibrated combinations of U50, U75, and U90
+for each E50, E75, and E90 gaze error values for participants
+before applying the personalized calibration. Similarly, the
+bottom three rows represent participants’ gaze error after
+                                                                                FIGURE 7. Eye tracking visualized with a green dot, of a recording
+applying personalized calibration. As noted earlier, this                       captured with the Companion App.
+nomenclature and method follows that reported recently [18].
+These accuracy values enable us to understand anonymized
+data of where in the world people look at relative to objects                   with a privacy statement provided as well [30]. Project Aria
+in the world. We provided the distribution of these in the                      also has community guidance that all users must follow [31],
+form of these two dimensional distributions because having                      and it provides an opportunity to further innovate in the
+eye tracking perform well nearly all of the time and for the                    privacy domain as well. As this work to enable eye tracking
+majority of users (represented by E90/U90), rather than only                    took place with employees, all provided consent for research
+half the time for half of the users (E50/U50), is critical for                  participation through taking part in mandatory training for
+providing robust and reliable data.                                             device use.
+
+IX. PRIVACY                                                                     X. DATA COLLECTION TASKS AND EYE TRACKING
+Egocentric data collection with mobile, pervasive devices                       We provided participants with various ‘‘tasks’’ that they could
+such as Project Aria or mobile eye tracking with an egocentric                  perform, providing data as seen in Figure 7. Eye tracking
+camera enables the opportunity to address novel challenges                      specific tasks can involve actions as simple as ‘‘look at every
+concerning privacy of the wearer and their surroundings.                        green object in your room’’ or ‘‘look at the ArUco marker
+Project Aria, being an industry-academic collaborative tool,                    while moving around in the room.’’ Eye tracking data can also
+was in part developed to begin addressing these challenges                      be collected alongside other tasks that are more representative
+through responsible innovation [8]. This includes the creation                  of a wearer’s day to day. Such examples include typical eye
+of privacy preservation principles and privacy-facilitating                     movements for participants as they ‘‘cook a meal,’’ ‘‘drive a
+technology in the device, aligning with Meta’s Responsible                      car,’’ ‘‘clean their house,’’ ‘‘walk through a park,’’ or even as
+Innovation Principles for building inclusive privacy-centric                    they ‘‘read a book.’’ We are able to collect many hundreds of
+products [28]. For example, the Project Aria device includes                    recordings per task. For each of these tasks we are provided
+an LED indicator to signal the device is recording that can be                  with the 3D gaze vectors, and when this is provided with other
+seen by others in the surroundings, and a privacy switch can                    sensors, we can obtain a 3D world gaze position relative to
+immediately stop and delete the current recording if needed.                    other elements in the scene.
+Eye tracking might have a unique subset of privacy challenges
+that have been explored more broadly. For example, a white                      XI. LIMITATIONS AND LESSONS LEARNED
+paper was shared that provided an explanation of eye tracking                   As a research platform, this work was not yet aimed at broad
+and how it was built responsibly for Meta Quest Pro [29]                        population coverage. Much of the development took place
+
+114742                                                                                                                                        VOLUME 13, 2025
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+
+
+
+within the research group of the organization, working with                        gaze errors. We found that a larger training dataset for the
+participants in a narrower age range and with more technical                       model was able to alleviate this problem to some extent. Even
+experience similar to that of early adopters of technology                         more challenging was getting calibration for each participant.
+rather than what might be found in the wider population.                           As the data collection here was unsupervised, we could not
+As noted, though the sample size was large for this work, the                      restrict participants from sharing the device. This resulted in
+demographic details are not available, so additional work has                      some data being collected for one participant on a device that
+been required to understand how well this model generalizes                        was calibrated for another participant. This created some of
+across different users and tasks; this is an important area                        the largest gaze errors in our validation dataset. Because the
+of ongoing research given the impact of ethnicity and                              device did not identify individuals such that data collection
+experimental design on eye tracking [32]. Similarly, we do                         would be anonymized, this required an additional step to
+not yet know whether contact lenses have any detrimental                           request a new calibration for each participant taking part in
+effect on eye tracking here, though anecdotally no issues had                      data collection, which could not be enforced strictly.
+been reported.
+   Subsequent work with the device has included a broader                           XII. EYE TRACKING APPLICATIONS
+age group, including older adults. This has revealed a                             Post calibration, we are able to access the combined 3D
+number of features that might make eye tracking calibration                        gaze vector of participants across different frames. A quick
+more challenging using a mobile phone platform with older                          application would be where participants are looking through
+adults [33], [34], such as the size of the text and stimuli,                       their glasses as they perform different tasks and activities,
+plus the instructions for movements like VOR that might                            and see eye movements differ based on tasks [13], [37].
+be unnatural to do volitionally. Adjusting the text and target                     The unique platform allows us to understand the scene,
+size is a relatively simple change, though bound by the size                       create a 3D map of it, and recognize objects within that
+of the mobile display. The VOR task required additional                            scene [6]. Eye tracking data can be applied into research
+explanation before running the calibration to overcome the                         in eye-hand coordination, or locomotion [38]. It allows us
+difficulty in understanding the task. Another issue with this                      to determine what groups of people pay attention to, and
+age group was fatigue when asked to hold the phone up                              the sequence of objects people look at [39]. It allows us
+near eye-level for the required period of time. One way of                         to look into social interaction research, taking into account
+addressing that was to use a stand to hold the device at                           the sequence of who and what people look at and for
+the right level while the participants performed the VOR                           what duration [40]. Applications of this work can also be
+movements.                                                                         carried into learning, knowledge acquisition and human
+   Other lessons were learned at a more fundamental level                          performance research. It allows us to understand patterns
+related to the implementation of a machine-learning approach                       in how people pay attention, and how attention is affected
+for eye tracking [35]. First of all, the eye tracking model was                    by their environment. Importantly, real-world eye tracking
+developed initially to run on the device (though the model                         provides insights into natural gaze behaviours [13], [14],
+characteristics do make it suitable for running on mobile                          which are crucial to use implicit gaze behaviors rather than
+platforms now). The result is that we were not able to provide                     new explicit behaviors that might be otherwise fatiguing
+participants with real time feedback during calibration as                         or require extensive learning [41] This device with eye
+otherwise might be the case in a lab with a benchtop system                        tracking can also be used as a UX tool to evaluate real world
+and online results. The implication is that the eye tracking                       designs and how people react to them. The eye tracking can
+calibration may fail, but this will not be known until later                       also be useful in health research and providing first steps
+and the participant cannot receive immediate feedback to                           to assistive technology. The work from this eye tracking
+correct it until it is too late. Calibration failures occurred                     effort can guide future hardware requirements, and device
+due to two primary causes: the participant did not follow                          configurations, and gives us a sense of participant behavior
+instructions properly; or the pattern on the screen, from                          with eye tracking on future head mounted wearables. Note
+which we estimate pose (for the eye position), is occluded                         that more information about the device and resources can be
+or otherwise hard to detect. As a solution, we improved                            found online (https://www.projectaria.com/). In conclusion,
+our instructions and added checks throughout the protocol                          holistically, we present a complete system with an eye
+to ensure better compliance. An ideal future implementation                        tracking sensor suite, a method to collect data to calibration
+would have the model on the device, running in real time,                          eyes, the models which enable eye tracking calibration, and
+and therefore allow us to provide direct feedback to the                           the opportunity to access egocentric eye-tracking data as
+participant at the time of calibration. Eye tracking calibration                   participants perform various tasks in their day to day.
+accuracy can also suffer due to variation in fitment of the
+glasses on the same participant, as a wearable eye tracker                          ACKNOWLEDGMENT
+necessarily will have greater stability issues compared to a                       The authors especially wish to thank Albert Sun for his
+benchtop system [36]. Though this is potentially an issue for                      crucial contributions to the engineering that implemented
+all participants, certain participant demographics may have                        the eye calibration protocol, and our other colleagues from
+higher variation in fitment and therefore potential for larger                     the Surreal and Eye Tracking teams for their support for
+
+VOLUME 13, 2025                                                                                                                            114743
+                                                                          Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+
+
+
+this work. Abhishek Sharma was at Cruise at the time of                                 [23] D. W. Hansen and Q. Ji, ‘‘In the eye of the beholder: A survey of models
+submission, but is now at Meta at the time of publication.                                   for eyes and gaze,’’ IEEE Trans. Pattern Anal. Mach. Intell., vol. 32, no. 3,
+                                                                                             pp. 478–500, Mar. 2010.
+                                                                                        [24] T. Le, F. Dietz, K. Pfeuffer, and F. Alt, ‘‘A practical method to eye-tracking
+REFERENCES                                                                                   on the phone: Toolkit, accuracy and precision,’’ in Proc. 21st Int. Conf.
+                                                                                             Mobile Ubiquitous Multimedia, Nov. 2022, pp. 182–188.
+ [1] B. T. Carter and S. G. Luke, ‘‘Best practices in eye tracking research,’’ Int.     [25] L. Punchoojit and N. Hongwarittorrn, ‘‘Usability studies on mobile user
+     J. Psychophysiol., vol. 155, pp. 49–62, Jun. 2020.                                      interface design patterns: A systematic literature review,’’ Adv. Hum.-
+ [2] K. Holmqvist, M. Nyström, and F. Mulvey, ‘‘Eye tracker data quality: What               Comput. Interact., vol. 2017, pp. 1–22, Jan. 2017.
+     it is and how to measure it,’’ in Proc. Symp. Eye Tracking Res. Appl.,             [26] J. S. Joseph, M. M. Chun, and K. Nakayama, ‘‘Attentional requirements
+     Mar. 2012, pp. 45–52.                                                                   in a ‘preattentive’ feature search task,’’ Nature, vol. 387, no. 6635,
+ [3] A. L. Yarbus, ‘‘Eye movements during perception of complex objects,’’                   pp. 805–807, Jun. 1997.
+     Eye Movements Vis., vol. 1, pp. 171–211, Jan. 1967.                                [27] A. M. Feit, S. Williams, A. Toledo, A. Paradiso, H. Kulkarni, S. Kane,
+ [4] A. Bulling and H. Gellersen, ‘‘Toward mobile eye-based human–computer                   and M. R. Morris, ‘‘Toward everyday gaze input: Accuracy and precision
+     interaction,’’ IEEE Pervasive Comput., vol. 9, no. 4, pp. 8–12, Oct. 2010.              of eye tracking and implications for design,’’ in Proc. CHI Conf. Hum.
+ [5] Y. Li, A. Fathi, and J. M. Rehg, ‘‘Learning to predict gaze in egocentric               Factors Comput. Syst., May 2017, pp. 1118–1130.
+     video,’’ in Proc. IEEE Int. Conf. Comput. Vis., Dec. 2013, pp. 3216–3223.          [28] Meta Responsible Innovation Principles. Accessed: Feb. 24, 2025.
+ [6] Y. Li, M. Liu, and J. M. Rehg, ‘‘In the eye of the beholder: Gaze and actions           [Online].     Available:      https://about.meta.com/metaverse/responsible-
+     in first person video,’’ IEEE Trans. Pattern Anal. Mach. Intell., vol. 45,              innovation/
+     no. 6, pp. 6731–6747, Jun. 2023.                                                   [29] Building Eye Tracking on Meta Quest Pro Responsibly. Accessed:
+ [7] H. Griffith, D. Lohr, E. Abdulin, and O. Komogortsev, ‘‘GazeBase, a                     Feb. 24, 2025. [Online]. Available: https://securecdn.oculus.com/sr/meta-
+     large-scale, multi-stimulus, longitudinal eye movement dataset,’’ Sci. Data,            quest-pro-eye-tracking-white-paper
+     vol. 8, no. 1, p. 184, Jul. 2021.                                                  [30] Eye Tracking Privacy Notice. Accessed: Feb. 24, 2025. [Online].
+                                                                                             Available:          https://www.meta.com/legal/quest/eye-tracking-privacy-
+ [8] J. Engel et al., ‘‘Project aria: A new tool for egocentric multi-modal AI
+                                                                                             notice/?srsltid=AfmBOorMxOLXbD7IAOuHVj9J5U19UbfFPx0H1win
+     research,’’ 2023, arXiv:2308.13561.
+                                                                                             MP1gajBGsNw4gVWd
+ [9] D. Damen, H. Doughty, G. M. Farinella, A. Furnari, E. Kazakos,
+                                                                                        [31] Project Aria Community Guidelines. Accessed: Jun. 6, 2025. [Online].
+     J. Ma, D. Moltisanti, J. Munro, T. Perrett, W. Price, and M. Wray,
+                                                                                             Available: https://www.projectaria.com/community-guidelines/
+     ‘‘Rescaling egocentric vision: Collection, pipeline and challenges for
+                                                                                        [32] P. Blignaut and D. Wium, ‘‘Eye-tracking data quality as affected by
+     EPIC-KITCHENS-100,’’ Int. J. Comput. Vis., vol. 130, no. 1, pp. 33–55,
+                                                                                             ethnicity and experimental design,’’ Behav. Res. Methods, vol. 46, no. 1,
+     Jan. 2022.
+                                                                                             pp. 67–80, Mar. 2014.
+[10] A. Bandini and J. Zariffa, ‘‘Analysis of the hands in egocentric vision:
+                                                                                        [33] A. Petrovčič, S. Taipale, A. Rogelj, and V. Dolničar, ‘‘Design of mobile
+     A survey,’’ IEEE Trans. Pattern Anal. Mach. Intell., vol. 45, no. 6,
+                                                                                             phones for older adults: An empirical analysis of design guidelines and
+     pp. 6846–6866, Jun. 2023.
+                                                                                             checklists for feature phones and smartphones,’’ Int. J. Hum.-Comput.
+[11] I. Rodin, A. Furnari, D. Mavroeidis, and G. M. Farinella, ‘‘Predicting the              Interact., vol. 34, no. 3, pp. 251–264, Mar. 2018.
+     future from first person (egocentric) vision: A survey,’’ Comput. Vis. Image       [34] T. Page, ‘‘Touchscreen mobile devices and older adults: A usability study,’’
+     Understand., vol. 211, Oct. 2021, Art. no. 103252.                                      Int. J. Hum. Factors Ergonom., vol. 3, no. 1, pp. 65–85, 2014.
+[12] M. F. Land, ‘‘Eye movements and the control of actions in everyday life,’’         [35] A. Gudi, X. Li, and J. V. Gemert, ‘‘Efficiency in real-time webcam
+     Prog. Retinal Eye Res., vol. 25, no. 3, pp. 296–324, May 2006.                          gaze tracking,’’ in Proc. Comput. Vis.-ECCV Workshops, Jan. 2020,
+[13] C. S. Burlingham, N. Sendhilnathan, O. V. Komogortsev, T. S. Murdison,                  pp. 529–543.
+     and M. J. Proulx, ‘‘Motor ‘laziness’ constrains fixation selection in real-        [36] T. Kinsman, K. Evans, G. Sweeney, T. Keane, and J. Pelz, ‘‘Ego-motion
+     world tasks,’’ Proc. Nat. Acad. Sci. USA, vol. 121, no. 12, Mar. 2024,                  compensation improves fixation detection in wearable eye tracking,’’ in
+     Art. no. e2302239121.                                                                   Proc. Symp. Eye Tracking Res. Appl., Mar. 2012, pp. 221–224.
+[14] C. S. Burlingham, N. Sendhilnathan, X. Wu, T. S. Murdison, and                     [37] J. Hadnett-Hunter, G. Nicolaou, E. O’Neill, and M. J. Proulx, ‘‘The effect
+     M. J. Proulx, ‘‘Real-world scanpaths exhibit long-term temporal depen-                  of task on visual attention in interactive virtual environments,’’ ACM Trans.
+     dencies: Considerations for contextual AI for AR applications,’’ in Proc.               Appl. Perception, vol. 16, no. 3, pp. 1–17, Jul. 2019.
+     Symp. Eye Tracking Res. Appl., Jun. 2024, pp. 1–7.                                 [38] J. S. Matthis, J. L. Yates, and M. M. Hayhoe, ‘‘Gaze and the control of foot
+[15] X. Fu, J. M. Franchak, L. A. MacNeill, K. E. Gunther, J. I. Borjon,                     placement when walking in natural terrain,’’ Current Biol., vol. 28, no. 8,
+     J. Yurkovic-Harding, S. Harding, J. Bradshaw, and K. E. Pérez-Edgar,                    pp. 1224–1233, Apr. 2018.
+     ‘‘Implementing mobile eye tracking in psychological research: A practical          [39] S. Naspetti, R. Pierdicca, S. Mandolesi, M. Paolanti, E. Frontoni, and
+     guide,’’ Behav. Res. Methods, vol. 56, no. 8, pp. 8269–8288, Aug. 2024.                 R. Zanoli, ‘‘Automatic analysis of eye-tracking data for augmented reality
+[16] A. Lanata, G. Valenza, A. Greco, and E. P. Scilingo, ‘‘Robust head mounted              applications: A prospective outlook,’’ in Proc. Augmented Reality, Lecce,
+     wearable eye tracking system for dynamical calibration,’’ J. Eye Movement               Italy, Jan. 2016, pp. 217–230.
+     Res., vol. 8, no. 5, pp. 1–15, Nov. 2015.                                          [40] N. J. Emery, ‘‘The eyes have it: The neuroethology, function and evolution
+[17] C. A. Rothkopf and J. B. Pelz, ‘‘Head movement estimation for wearable                  of social gaze,’’ Neurosci. Biobehavioral Rev., vol. 24, no. 6, pp. 581–604,
+     eye tracker,’’ in Proc. Symp. Eye Tracking Res. Appl., Jan. 2004,                       Aug. 2000.
+     pp. 123–130.                                                                       [41] N. Sendhilnathan, A. S. Fernandes, M. J. Proulx, and T. R. Jonker,
+[18] S. Aziz, D. J. Lohr, L. Friedman, and O. Komogortsev, ‘‘Evaluation of eye               ‘‘Implicit gaze research for XR systems,’’ 2024, arXiv:2405.13878.
+     tracking signal quality for virtual reality applications: A case study in the
+     meta quest pro,’’ in Proc. Symp. Eye Tracking Res. Appl., New York, NY,
+     USA, Jun. 2024, pp. 1–8.
+                                                                                        YUSUF MANSOUR received the M.S. degree in applied mathematics
+[19] T. Elbaum, M. Wagner, and A. Botzer, ‘‘Cyclopean, dominant, and non-               from the University of Washington. His research interest includes machine
+     dominant gaze tracking for smooth pursuit gaze interaction,’’ J. Eye
+                                                                                        learning approaches to eye tracking while working on Meta Reality Labs
+     Movement Res., vol. 10, no. 1, pp. 1–14, Jan. 2017.
+                                                                                        Research.
+[20] N. Tagasovska and D. Lopez-Paz, ‘‘Single-model uncertainties for
+     deep learning,’’ in Proc. Adv. Neural Inf. Process. Syst., Jan. 2018,
+     pp. 6417–6428.
+[21] F. A. Miles and S. G. Lisberger, ‘‘Plasticity in the vestibulo-ocular reflex:      AJOY SAVIO FERNANDES received the B.S. degree in computer science
+     A new hypothesis,’’ Annu. Rev. Neurosci., vol. 4, no. 1, pp. 273–299,              and psychology from the University of Illinois Urbana-Champaign, and
+     Mar. 1981.                                                                         the M.S. degree in computer science from Columbia University. He is
+[22] R. J. Leigh and D. S. Zee, The Neurology of Eye Movements.                         currently a Research Prototyper at Meta Reality Labs Research. His research
+     USA: Oxord Univ. Press, 2015. [Online]. Available: https://doi.org/10.             interests include human–computer interaction, applications of eye-tracking,
+     1093/med/9780199969289.001.0001                                                    and artificial intelligence.
+
+114744                                                                                                                                                    VOLUME 13, 2025
+Y. Mansour et al.: Enabling Eye Tracking for Crowd-Sourced Data Collection With Project Aria
+
+
+
+
+KIRAN SOMASUNDARAM received the Ph.D. degree in electrical and                     ABHISHEK SHARMA received the Bachelor of Science degree in electrical
+computer engineering from the University of Maryland, College Park,                engineering from Indian Institute of Technology, Roorkee, in 2010, and
+in 2010. He is currently a Senior Principal Engineer with Meta Reality             the Ph.D. degree in computer science from the University of Maryland,
+Labs Research, Redmond, WA, USA, working on wearable technologies.                 College Park, in 2015. Following his academic training, he held technical
+Prior to joining Meta, he was with Qualcomm Research, on projects                  roles at industry-leading companies, such as Apple, Meta, and Cruise, where
+across robotics, mobile AR, and wireless technologies. He was involved in          he focused on advancing technologies in machine learning, biometrics,
+the standardization and implementation of LTE-Advanced and holds over              and augmented reality. He later led the technology team at Video-Gen,
+20 patents in these areas.                                                         a private-equity-funded startup. He has authored, and co-authored, more
+                                                                                   than 20 papers in peer reviewed conferences and journals and holds several
+                                                                                   patents. His research interests include machine learning, deep learning,
+                                                                                   biometrics for consumer products (e.g., FaceID and AR/VR applications),
+                                                                                   and generative AI, with a strong focus on innovating practical, consumer-
+TAREK HEFNY received the B.Sc. degree in computer science from                     oriented applications. He was a recipient of the Dean’s Fellowship at the
+American University in Cairo. His research interests include CV/ML                 University of Maryland during the Ph.D. degree.
+domains in addition to applied research and R2P efforts in eye tracking,
+media understanding, and generative AI.
+
+
+
+
+MAHSA SHAKERI received the M.S. degree in computer engineering from
+the Sharif University of Technology, Iran, in 2012, and the Ph.D. degree in
+computer engineering from the University of Montreal, Canada, in 2017.
+She is currently a Research Engineer with Meta Reality Labs Research,
+Redmond, WA, USA. Her research interest includes developing eye-tracking
+approaches using machine learning.
+
+
+
+
+OLEG V. KOMOGORTSEV (Member, IEEE) received the B.S. degree in
+applied mathematics from Volgograd State University and the M.S. and
+Ph.D. degrees in computer science from Kent State University. He was a
+Faculty Member or a Scientist at entities, such as Johns Hopkins University,
+Notre Dame University, Michigan State University, and Meta. He is currently
+a Professor of computer science with Texas State University. He conducts
+research in eye tracking with a focus on health assessment, cyber security
+(biometrics), bioengineering, human–computer interaction, and usability.
+This work has thus far yielded a multitude of publications and patents. In         MICHAEL J. PROULX (Member, IEEE) received the B.S. degree in
+addition, his research was supported by the National Science Foundation,           psychology from Arizona State University, and the M.A. and Ph.D. degrees
+National Institute of Health, National Institute of Standards, and various         in psychological and brain sciences from Johns Hopkins University. He is
+industrial sources. His current grand vision is to push forward eye movement-      currently a Research Scientist with Meta Reality Labs Research and a
+driven user understanding with a very strong privacy backbone in the future        Professor of cognition and technology with the Department of Psychology,
+virtual and augmented reality platforms. His research has been covered by          University of Bath. He is also the Co-Founder of the REVEAL Research
+national media, including NBC News, Discovery, Yahoo, Livescience, and             Centre (REal and Virtual Environments Augmentation Labs), Department of
+others. He was a recipient of four Google and seven Facebook/Meta Research         Computer Science for Experimental Psychology and Cognitive Science, and
+Awards. He has also received the National Science Foundation CAREER                a Fellow of the Royal Institute of Navigation. His research interests include
+Award and the Presidential Early Career Award for Scientists and Engineers         the cognitive science of interactive technology, with a particular focus on eye
+(PECASE) from President Barack Obama on the topic of cybersecurity with            tracking applications research and accessibility in over 130 peer-reviewed
+the emphasis on eye movement-driven biometrics and health assessment. He           publications.
+is also a Senior Elite Member of National Academy of Inventors.
+
+
+
+
+VOLUME 13, 2025                                                                                                                                           114745
+

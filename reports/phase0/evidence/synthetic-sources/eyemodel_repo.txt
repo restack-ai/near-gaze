@@ -1,0 +1,260 @@
+# https://github.com/LeszekSwirski/eyemodel cloned 2026-12-02
+{
+  "full_name": "LeszekSwirski/eyemodel",
+  "description": "An eye/head model for rendering synthetic ground truth eye images",
+  "license": {
+    "key": "mit",
+    "name": "MIT License",
+    "spdx_id": "MIT",
+    "url": "https://api.github.com/licenses/mit",
+    "node_id": "MDc6TGljZW5zZTEz"
+  },
+  "size": 8440,
+  "pushed_at": "2024-07-23T09:36:08Z"
+}
+
+## git log (latest 6)
+68d9111 2024-07-23 Leszek Swirski | Merge pull request #6 from midstreeeam/patch-1
+45fb183 2024-07-23 Kaiyuan(Jeremy) Lou | Update blender_script.py.template
+4c84e08 2024-07-23 Kaiyuan(Jeremy) Lou | fit Blender 4.x and python 3.9+
+3054c98 2024-07-19 Kaiyuan(Jeremy) Lou | Update blender_script.py.template
+0372e7e 2024-07-19 Kaiyuan(Jeremy) Lou | Update blender_script.py.template
+fc92c53 2024-07-19 Kaiyuan(Jeremy) Lou | blender 4.1 fix
+
+## files
+997	./example.py
+19380	./eyemodel/blender_script.py.template
+17770	./eyemodel/__init__.py
+7929692	./eyemodel/Swirski-EyeModel.blend
+606180	./eyemodel/textures/head normal.png
+994312	./eyemodel/textures/ir color map.png
+360580	./eyemodel/textures/ireye-dark.png
+353042	./eyemodel/textures/ireye-light.png
+1199122	./eyemodel/textures/spec map.png
+46020	./eyemodel/textures/teeth.png
+56	./.gitignore
+1098	./LICENSE
+
+## LICENSE
+The MIT License (MIT)
+
+Copyright (c) 2014 Lech Swirski
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## example.py
+#!/usr/bin/python
+# coding=utf-8
+
+import eyemodel
+
+#   ^
+#   |    .-.
+#   |   |   | <- Head
+#   |   `^u^'
+# Y |      ¦V <- Camera    (As seen from above)
+#   |      ¦
+#   |      ¦
+#   |      o <- Target
+#
+#     ----------> X
+#
+# +X = left
+# +Y = back
+# +Z = up
+
+with eyemodel.Renderer() as r:
+    r.eye_target = [0, -1000, 0]
+    r.camera_position = [20, -50, -10]
+    r.camera_target = [0, -r.eye_radius, 0]
+    r.eye_closedness = 0.2
+    r.iris = "light"
+
+    r.lights = [
+        eyemodel.Light(
+            type="sun",
+            location = [10, -10, 100],
+            strength = 10,
+            target = [0,0,0]),
+        eyemodel.Light(
+            strength = 1,
+            location = [15, -50, -10],
+            target = r.camera_target),
+        eyemodel.Light(
+            strength = 1,
+            location = [25, -50, -10],
+            target = r.camera_target)
+    ]
+
+    r.render_samples = 50
+    r.render("example.png", "example.m")
+
+## eyemodel/__init__.py lines 82-200
+def check_blender_version():
+    blender_path = get_blender_path()
+    result = subprocess.run([blender_path, "--version"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    version_output = result.stdout.decode("utf-8")
+    version_match = re.search(r"Blender\s+(\d+\.\d+)", version_output)
+    if version_match:
+        version = version_match.group(1)
+        if not version.startswith("4."):
+            print(f"Blender version {version} detected. Please upgrade to Blender 4.x.")
+    else:
+        print("Unable to determine Blender version. Please ensure Blender is installed correctly.")
+
+
+class Light(collections.namedtuple('Light', ["location", "target", "type", "size", "strength", "view_angle"])):
+    def __new__(cls, location, target, type="spot", size=2, strength=2, view_angle=45):
+        return super(Light, cls).__new__(cls, location, target, type, size, strength, view_angle)
+
+
+class Renderer():
+    """Renderer.
+
+    ^
+    |    .-.
+    |   |   | <- Head
+    |   `^u^'
+    Y |      ¦V <- Camera    (As seen from above)
+    |      ¦
+    |      ¦
+    |      o <- Target
+
+        ----------> X
+
+    +X = left
+    +Y = back
+    +Z = up
+    """
+
+    _renderer_active = False
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, type, value, traceback):
+        Renderer._renderer_active = False
+
+    def __init__(self):
+        check_blender_version()
+        Renderer._renderer_active = True
+
+        self.eye_radius = 24/2
+        self.eye_position = [0,0,0]
+        self.eye_target = [0,-1000,0]
+        self.eye_up = [0,0,1]
+        self.eye_closedness = 0.0
+
+        self.iris = "dark"
+
+        self.cornea_refractive_index = 1.336
+
+        self.pupil_radius = 4/2
+
+        self.camera_position = None
+        self.camera_target = None
+        self.camera_up = [0,0,1]
+
+        self.image_size = (640, 480)
+        self.focal_length = (640/2.0) / math.tan(45*math.pi/180 / 2)
+        self.focus_distance = None
+
+        self.fstop = 2.0
+
+        self.lights = []
+
+        self.render_samples = 20
+        self.render_seed = None
+
+        self.camera_noise_seed = None
+
+    def render(self, path, params=None, background=True, cuda=True, attempts=5):
+        __, ext = os.path.splitext(path)
+        ext = ext.lower()
+        if ext == ".png":
+            render_format = "PNG"
+        elif ext == ".jpg" or ext == ".jpeg":
+            render_format = "JPEG"
+        elif ext == ".bmp":
+            render_format = "BMP"
+        else:
+            raise RuntimeError("Path extension needs to be one of png, jpg or bmp")
+
+        new_ireye_path = os.path.join(TEXTURE_PATH, "ireye-{}.png".format(self.iris))
+        if not os.path.exists(new_ireye_path):
+            raise RuntimeError("Eye texture {} does not exist. Create one in the textures folder.".format("ireye-{}.png".format(self.iris)))
+
+        with open(BLENDER_SCRIPT_TEMPLATE) as blender_script_template_file:
+            blender_script_template = blender_script_template_file.read()
+        blender_script_template = blender_script_template.replace("{","{{")
+        blender_script_template = blender_script_template.replace("}","}}")
+        blender_script_template = blender_script_template.replace("$INPUTS","{}")
+
+        if self.camera_position is None:
+            raise RuntimeError("Camera position not set")
+        if self.camera_target is None:
+            raise RuntimeError("Camera target not set")
+        if len(self.lights) == 0:
+            print("WARNING: No lights in scene")
+
+        if self.focus_distance is None:
+            focus_distance = math.sqrt(sum((a-b)**2 for a,b in zip(self.camera_position, self.camera_target)))
+        else:
+            focus_distance = self.focus_distance
+
+        maxint = int(2**(struct.calcsize("i")*8-1) - 1)
+
+        if self.render_seed is None:
+            render_seed = random.randint(0, maxint)
+        else:
+            render_seed = self.render_seed
+
+
+## eyemodel/blender_script.py.template lines 250-280
+camera.lens = camera.sensor_width * input_cam_focal_length / input_cam_image_size[0]
+camera.dof.focus_distance = input_to_world(input_cam_focus_distance)
+
+# Set Cycles render settings
+scene.cycles.aperture_fstop = input_cam_fstop
+scene.cycles.samples = input_render_samples
+scene.cycles.seed = input_render_seed % 2147483647  # Max int value for seed
+
+cam_rand = random.Random()
+cam_rand.seed(input_camera_noise_seed)
+compositing_tree.nodes["Line Noise"].inputs[0].default_value[0] = cam_rand.uniform(0, 1)
+compositing_tree.nodes["Line Noise"].inputs[0].default_value[1] = cam_rand.uniform(0, 1)
+compositing_tree.nodes["Shot Noise"].inputs[0].default_value[0] = cam_rand.uniform(0, 1)
+compositing_tree.nodes["Shot Noise"].inputs[0].default_value[1] = cam_rand.uniform(0, 1)
+
+bpy.context.view_layer.update()
+
+# Use CUDA if possible
+if input_use_cuda and bpy.context.preferences.addons['cycles'].preferences.compute_device_type != 'CUDA':
+    try:
+        print("Trying to set compute device to CUDA")
+        bpy.context.preferences.addons['cycles'].preferences.compute_device_type = 'CUDA'
+    except:
+        print("Warning: Setting compute device to CUDA failed, using CPU rendering (will be much slower)")
+
+if output_params_path:
+    def mlabVec(vec):
+        return "[{}]".format(", ".join(str(x) for x in vec))
+    def mlabMat(mat):
+        return "[{}]".format(";".join(mlabVec(x) for x in mat))
+
