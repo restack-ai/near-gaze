@@ -11,6 +11,10 @@ Read `CLAUDE.md`, then `reports/phase1/brief.md` in full. Its contract, shared-r
 - **Git.** Do not commit. The coordinator commits your slice after it checks your report, so list every file you created or changed under `What exists`.
 - **Coordinator files.** Do not edit `report.md`, `decisions.tsv`, `research.md`, or any file under `reports/` except your own report.
 
+## If your files already exist
+
+A usage limit can cut a worker off before it reports. If a file that your kickoff lists already exists, an earlier worker on your slice wrote it. Read it and check it, since the cut may have left it half-written, then continue from it. Do not redo work that is complete, and do not start over.
+
 ## Rules of every experiment
 
 - **Subjects.** VRGaze has 61 training subjects and 7 official test subjects. The baseline holds out 6 training subjects for validation with `val_subjects = 6` and `split_seed = 0`. Use the same split. Develop on the 6 validation subjects. Score the 7 test subjects only with configurations that you fixed in writing before you scored them.
