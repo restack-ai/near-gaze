@@ -1,0 +1,48 @@
+# Swirski eyemodel renders through the VRGaze left-eye camera: the matched-render pilot of Phase 2.
+# reports/phase2/matched-render-pilot.md gives the camera fit and every choice below.
+# Renderer frame: millimetres, eye centre at the origin, +X the subject's left, +Y back, +Z up.
+
+[camera]
+# Fitted without gaze labels to the released pupil and glint positions of 8,250 left-eye frames of 55 VRGaze
+# training subjects. The azimuth of the camera around the lens axis is fixed at 45 deg below the temporal
+# horizontal, from the headset photo. Positions are relative to the mean fitted eye centre.
+position = [14.62, -30.68, -13.88]
+target = [-1.38, -11.58, 2.81]
+up = [-0.4415, -0.7709, 0.4591]
+image_size = 400  # rendered, then box-reduced to 200 as the VRGaze cache halves its 400 px frames
+focal_px = 331.9  # at 400 px: a 62 deg field of view
+samples = 32
+
+[leds]
+# 10 LEDs on a ring around the lens axis, two groups of five with gaps at the camera and opposite it.
+centre = [-0.37, -31.78, 1.11]
+radius = 20.57
+azimuth_deg = [111.6, 79.9, 47.7, 15.4, -17.1, -69.9, -103.4, -136.4, 192.0, 160.8]
+push = 1.8  # see near_gaze.datasets.swirski._lights
+target = [0.0, -12.0, 0.0]
+size = 1.0
+view_angle = 120
+strength = 0.15
+
+[vary]
+frames = 4000
+subjects = 10  # frame index modulo 10: two of these pick the epoch, the rest train
+gaze_deg = 27  # labels cover yaw and pitch in [-27, 27] deg; VRGaze labels stay within 25
+# Where the visual axis sits from the rendered optical axis, in the eye's frame: (nasal, up) degrees.
+# Population angle kappa (Guestrin and Eizenman 2006 use 5 and 1.5); no VRGaze label sets it.
+kappa_deg = [5.0, 1.5]
+shift_sd_mm = [2.09, 3.28, 2.72]  # SD of the per-session eye positions of the camera fit
+closedness = [0.0, 0.3]
+pupil_radius_mm = [1.0, 2.5]
+irises = ["dark", "light"]
+led_strength_scale = [0.5, 2.0]
+
+[look]
+# Drawn per frame by prepare, so a change here needs no new render.
+falloff_centre = 0.2  # the falloff centre moves up to this fraction of the side from the middle
+falloff = [0.4, 1.5]  # brightness lost at the corner distance; above 1 the corners go black
+falloff_power = [1.5, 3.0]
+median = [150, 205]  # grey level the exposure puts the frame median at; real frames: 156 to 199 (p10 to p90)
+gamma = [0.8, 1.25]
+blur_px = [0.0, 1.5]  # at 400 px, before the reduction to 200
+noise = [0.0, 0.03]

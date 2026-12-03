@@ -1,0 +1,25 @@
+# Phase 2 matched-render pilot, data-size point: configs/swirski_pilot.toml on a subset of the renders, through
+# the VRGaze left-eye camera
+# (configs/swirski_vrgaze.toml), scored on the 6 VRGaze validation subjects, never on test subjects.
+# reports/phase2/matched-render-pilot.md gives the reasoning. VRGaze has no license: research evaluation only.
+name = "swirski_pilot_1k"
+cache = "data/cache/swirski/pilot_1k"
+eval_cache = "data/cache/vrgaze/r200s2"
+
+# 8 render groups train and 2 pick the epoch. No VRGaze label is read before the test.
+train_mask = "all"
+val_subjects = 2
+split_seed = 0
+eval_masks = ["label_ok", "static&label_ok"]
+# The 6 validation subjects of configs/vrgaze_supervised.toml (val_subjects = 6, split_seed = 0).
+eval_subjects = ["id003", "id022", "id025", "id037", "id202", "id214"]
+
+# Data-size point: the first 1,000 frames of the pilot render, 800 of them training, 6 steps of 128
+# eye images per epoch. 1667 epochs keep the 10,000 steps of configs/swirski_pilot.toml.
+augment = "weak"
+epochs = 1667
+batch_size = 128
+lr = 1e-3
+weight_decay = 0.05
+workers = 0  # the cache fits in the page cache, and a loader that starts 6 workers each epoch costs more than it saves
+device = "cuda"
