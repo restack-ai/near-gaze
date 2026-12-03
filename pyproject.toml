@@ -1,0 +1,28 @@
+[project]
+name = "near-gaze"
+version = "0.0.0"
+requires-python = "==3.11.*"
+dependencies = [
+    "huggingface-hub>=2.5.0",
+    "numpy",
+    "timm>=1.0.31",
+    "torch>=2.9",
+    "torchvision",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+# The cu130 build ships sm_120 kernels for the RTX 5080. scripts/check_env.py fails if a build drops them.
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
