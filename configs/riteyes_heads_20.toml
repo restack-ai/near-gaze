@@ -1,0 +1,25 @@
+# Head-count curve: GazeNet trained on all 20 RIT-Eyes S-General heads that are not test heads, and tested on
+# heads 7, 12, 15, and 18, the heads that riteyes_synthetic.toml used to pick its epoch. It is the primary
+# experiment with its last epoch kept. reports/phase2/head-count.md gives the reasoning.
+# RIT-Eyes has no license, so every number from this config is research evaluation only.
+name = "riteyes_heads_20"
+cache = "data/cache/rit-eyes/s-general"
+eval_subjects = ["7", "12", "15", "18"]
+eval_masks = ["all"]
+
+# No head is left for validation, so the run keeps its last epoch, as every head-count run does.
+train_mask = "all"
+train_subjects = 20
+val_subjects = 0
+split_seed = 0
+keep = "last"
+
+# 9,360 steps: 60 epochs of the 40,000 training images, 256 images per step, as in the primary.
+augment = "weak"
+epochs = 60
+epoch_rows = 40000
+batch_size = 256
+lr = 1e-3
+weight_decay = 0.05
+workers = 6
+device = "cuda"

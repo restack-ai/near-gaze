@@ -1,0 +1,21 @@
+# Phase 2 primary experiment: GazeNet trained on RIT-Eyes S-General renders alone, tested on the 7 official
+# VRGaze test subjects with both eyes. reports/phase2/synthetic-baseline.md gives the reasoning.
+# RIT-Eyes and VRGaze have no license, so every number from this config is research evaluation only.
+name = "riteyes_synthetic"
+cache = "data/cache/rit-eyes/s-general"
+eval_cache = "data/cache/vrgaze/r200s2"
+
+# 20 heads train and 4 heads (7, 12, 15, 18) pick the epoch. No VRGaze label is read before the test.
+train_mask = "all"
+val_subjects = 4
+split_seed = 0
+eval_masks = ["label_ok", "static&label_ok"]
+
+# 40,000 single-eye renders per epoch. 256 eye images per step match the supervised 128 pairs.
+augment = "weak"
+epochs = 60
+batch_size = 256
+lr = 1e-3
+weight_decay = 0.05
+workers = 6
+device = "cuda"

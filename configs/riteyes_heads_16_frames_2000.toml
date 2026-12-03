@@ -1,0 +1,27 @@
+# Control for the head-count curve: 2,000 training images, as many as one head has, spread over 16 heads with
+# 125 each. Set against riteyes_heads_01.toml, it separates the number of heads from the number of images.
+# Tested on heads 7, 12, 15, and 18. reports/phase2/head-count.md gives the reasoning.
+# RIT-Eyes has no license, so every number from this config is research evaluation only.
+name = "riteyes_heads_16_frames_2000"
+cache = "data/cache/rit-eyes/s-general"
+eval_subjects = ["7", "12", "15", "18"]
+eval_masks = ["all"]
+
+# The 16 heads left after the test heads and heads 6, 11, 14, and 19. The run seed draws the 125 images of each.
+# Those 4 heads only log a validation curve, and the run keeps its last epoch, as every head-count run does.
+train_mask = "all"
+train_subjects = 16
+frames_per_subject = 125
+val_subjects = 4
+split_seed = 0
+keep = "last"
+
+# 9,360 steps: 60 epochs of 40,000 images, 256 images per step, as in every head-count run.
+augment = "weak"
+epochs = 60
+epoch_rows = 40000
+batch_size = 256
+lr = 1e-3
+weight_decay = 0.05
+workers = 6
+device = "cuda"

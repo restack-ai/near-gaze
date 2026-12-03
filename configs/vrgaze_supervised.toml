@@ -1,0 +1,17 @@
+# Supervised ResNet-18 baseline on VRGaze. reports/phase1/train-eval.md gives the reasoning and the timings.
+name = "vrgaze_supervised"
+cache = "data/cache/vrgaze/r200s2"
+
+train_mask = "label_ok"
+eval_masks = ["label_ok", "static&label_ok"]
+val_subjects = 6
+split_seed = 0
+
+# 465,188 training pairs per epoch, about 217 s each. The GPU step bounds speed and is flat from 64 to
+# 256 pairs per batch, so the batch size only sets VRAM. 128 pairs peak at 2.8 GiB. At 400x400 use 64.
+epochs = 20
+batch_size = 128
+lr = 1e-3
+weight_decay = 0.05
+workers = 6
+device = "cuda"

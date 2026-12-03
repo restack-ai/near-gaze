@@ -1,0 +1,24 @@
+# Phase 2 diagnostic, not a result: the primary riteyes_synthetic config with one change, scored on VRGaze
+# validation subjects, never on test subjects. Strong augmentation: wider gamma
+# and scale, a shifted eye, blur, and sensor noise.
+# RIT-Eyes and VRGaze have no license, so every number from this config is research evaluation only.
+name = "riteyes_aug_strong"
+cache = "data/cache/rit-eyes/s-general"
+eval_cache = "data/cache/vrgaze/r200s2"
+
+# 20 heads train and 4 heads (7, 12, 15, 18) pick the epoch. No VRGaze label is read before the test.
+train_mask = "all"
+val_subjects = 4
+split_seed = 0
+eval_masks = ["label_ok", "static&label_ok"]
+# The 6 validation subjects of configs/vrgaze_supervised.toml (val_subjects = 6, split_seed = 0).
+eval_subjects = ["id003", "id022", "id025", "id037", "id202", "id214"]
+
+# 40,000 single-eye renders per epoch. 256 eye images per step match the supervised 128 pairs.
+augment = "strong"
+epochs = 60
+batch_size = 256
+lr = 1e-3
+weight_decay = 0.05
+workers = 6
+device = "cuda"
