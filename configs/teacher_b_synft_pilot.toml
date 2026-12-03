@@ -1,0 +1,24 @@
+# Phase 3 teacher adaptation, condition (b): DINOv2 fine-tuned on Swirski pilot renders through the estimated VRGaze camera.
+# reports/phase3/teacher-adaptation.md gives the reasoning. VRGaze and RIT-Eyes have no license: research evaluation only.
+name = "teacher_b_synft_pilot"
+method = "synft"
+backbone = "vit_base_patch14_dinov2.lvd142m"
+img_size = 224  # the 200 px cache image, resized: 16 x 16 patches of 14 px
+
+synthetic = ["data/cache/swirski/pilot"]
+synthetic_holdout = [2]  # render groups that only report: S-General heads 7, 12, 15, 18 and pilot groups 6, 7, as in Phase 2
+real = "data/cache/vrgaze/r200s2"
+val_subjects = 6  # id003, id022, id025, id037, id202, id214, as in configs/vrgaze_supervised.toml
+split_seed = 0
+eval_masks = ["label_ok", "static&label_ok"]
+
+# A fixed schedule that keeps the last step, so no real label picks a model.
+steps = 3000
+batch = 128  # synthetic eye images per step
+accumulate = 4  # 32 images per pass: ViT-B at 64 per pass peaked at 7.27 GiB, with about 8.5 GB free on the shared card
+lr = 1e-4  # the backbone; the head trains at head_lr
+head_lr = 1e-3
+weight_decay = 0.05
+log_every = 250
+workers = 4
+device = "cuda"

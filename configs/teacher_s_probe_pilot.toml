@@ -1,0 +1,16 @@
+# Phase 3 teacher adaptation, condition (a): frozen DINOv2 and a ridge probe on Swirski pilot renders through the estimated VRGaze camera.
+# reports/phase3/teacher-adaptation.md gives the reasoning. VRGaze and RIT-Eyes have no license: research evaluation only.
+name = "teacher_s_probe_pilot"
+method = "probe"
+backbone = "vit_small_patch14_dinov2.lvd142m"
+img_size = 224  # the 200 px cache image, resized: 16 x 16 patches of 14 px
+
+synthetic = ["data/cache/swirski/pilot"]
+synthetic_holdout = [2]  # render groups that only report: S-General heads 7, 12, 15, 18 and pilot groups 6, 7, as in Phase 2
+real = "data/cache/vrgaze/r200s2"
+val_subjects = 6  # id003, id022, id025, id037, id202, id214, as in configs/vrgaze_supervised.toml
+split_seed = 0
+eval_masks = ["label_ok", "static&label_ok"]
+
+workers = 4
+device = "cuda"
