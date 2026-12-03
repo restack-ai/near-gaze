@@ -1,6 +1,6 @@
 # Near-eye gaze 연구 보고서
 
-상태: Phase 0부터 3까지 마쳤다 (2026-12-03). Phase 4와 5는 시작하지 않았다. 운영자의 지시로 Phase 3 보고 뒤에 멈췄다. 운영자의 결정에 따라 1차 측정 기기는 VRGaze다.
+상태: Phase 0부터 3까지 마쳤다 (2026-12-03). Phase 4와 5는 시작하지 않았다. 2026-12-03에 운영자가 다음 작업으로 MPFB2 머리 여러 개 렌더 시험을 골랐고, 그 시험이 진행 중이다. 운영자의 결정에 따라 1차 측정 기기는 VRGaze다.
 
 VRGaze와 RIT-Eyes에는 라이선스가 없다. Nymeria는 비상업(CC BY-NC 4.0)이다. 아래의 모든 실험 수치는 이 자산들에 의존하므로 연구용 결과로만 읽어야 한다.
 
@@ -62,6 +62,12 @@ Phase 0에서 확인한 전제는 다음과 같다.
 - 기본 teacher는 DINOv2다. DINOv3는 운영자가 라이선스에 동의한 뒤에 비교 실험으로 추가한다.
 - VRGaze와 RIT-Eyes 세트를 연구용으로 쓴다. 이 자산에 의존하는 결과는 모두 따로 표시한다.
 - NVGaze, OpenSFEDS, TEyeD, OpenEDS에는 양식이나 이메일을 보내지 않는다.
+
+2026-12-03에 운영자가 Phase 3 결과를 보고 다음을 정했다.
+
+- 사용자별 짧은 보정을 받아들일지는 지금 정하지 않는다. Phase 4는 보정 없는 수치와 9프레임 보정 수치를 따로 보고한다.
+- 다음 작업은 MPFB2 머리 여러 개 렌더 시험 하나다. Phase 4와 Phase 5는 그 결과를 본 뒤에 시작한다.
+- 끝난 세부 작업은 검증한 뒤에 작업별로 커밋한다.
 
 ## 권고안
 
@@ -154,6 +160,27 @@ VRGaze를 1차 기기로 시작하고, Aria는 약관 결정이 나면 2차 기�
 - VRGaze에서의 격차 16.8°는 이 비용보다 훨씬 크다. 카메라 시점을 맞추는 일이 먼저다.
 - 프레임 중앙값 열은 조정자가 실행 파일에서 다시 계산했다. 평가한 4개 머리가 어느 실행의 학습에도 들어가지 않았다는 것도 확인했다. 상세는 [head-count](reports/phase2/head-count.md).
 
+### 머리와 눈 자산 조사
+
+머리 여러 개로 렌더링하는 데 쓸 수 있는 자산을 조사했다. 머리 자산 15개와 눈 자산 17개다. 어떤 약관에도 동의하지 않았고, 아무것도 구매하지 않았고, 렌더링도 하지 않았다.
+
+| 자산 | 지금 받을 수 있는가 | 정체성 | 상업적 사용 / 학습 모델 배포 | 약점 |
+| --- | --- | --- | --- | --- |
+| MPFB2 (MakeHuman) | 예 | 파라미터 생성. CC0 피부 36종 | 예 / 예. 자산은 CC0이고, 코드의 GPL은 출력에 미치지 않는다 | 눈 주변 피부가 mm당 약 2.6 텍셀이다. 눈꺼풀이 시선을 따라가지 않는다 |
+| ICT-FaceKit | 예 | 통계 모델, 정체성 모드 100개 | 예 / 예 (MIT) | 피부 텍스처가 없다 |
+| FLAME 2023 Open | 약관 동의 후. MPI 계정 가입 | 통계 모델, 형상 성분 300개 | 예 / 예 (CC BY 4.0) | 텍스처 공간은 비상업이다 |
+| 3D Scan Store | 구매. 48개 묶음에 R&D 라이선스 포함 약 1,260파운드 | 묶음당 6~48개 | 사내 R&D는 예 / 불명확 | 렌더로 만든 데이터셋의 배포를 금지한다 |
+| UnityEyes 2 | 예 | 스캔한 눈 주변 피부 20종 | 불명확 / 불명확 | 코드는 MIT다. 피부 텍스처는 구매한 스캔에서 나온 것으로 보인다(추론) |
+
+- 약관 없이 받을 수 있고 상업적으로 깨끗한 여러 명분의 자산은 MPFB2와 ICT-FaceKit뿐이다. 머리와 눈을 모두 CC0로 주는 것은 MPFB2 하나다.
+- SynthesEyes, NVGaze, RIT-Eyes는 모두 3D Scan Store의 유료 스캔을 썼다.
+- Reallusion과 MetaHuman은 AI 학습 용도를 막는다. BFM, FaceScape, Headspace, UHM은 비상업이다.
+- 상업적으로 쓸 수 있는 근적외선 홍채 텍스처는 찾지 못했다. CASIA, ND-IRIS-0405, PolyU는 연구용 한정이고 신청이 필요하다.
+- 850~940 nm에서는 홍채 색 차이가 거의 사라지고 구조가 남는다. 피부 밝기 차이도 줄어든다. NIST의 100명 스펙트럼에서 가장 밝은 피부와 가장 어두운 피부의 비가 550 nm에서 3.66배, 850 nm에서 1.36배다.
+- Meta의 근적외선 눈 스캔(195명)과 GazePrior의 데이터는 공개되지 않았다.
+- 조정자가 확인한 것. 두 보고서가 `python3 scripts/check_phase0.py`를 통과한다. 인용문은 174개다. MPFB2, ICT-FaceKit, UnityEyes 2의 라이선스 문구는 원본에서 직접 받아 대조했다. 나머지 값은 작업자가 가져온 것이다.
+- 상세는 [head-models](reports/phase2/head-models.md), [eye-assets](reports/phase2/eye-assets.md).
+
 ## Phase 3 결과: teacher 적응
 
 DistillGaze의 teacher 적응을 16 GB 한 장에서 다시 구현했다. backbone은 DINOv2 ViT-S/14와 ViT-B/14다. 합성 라벨은 VRGaze 카메라 추정치로 렌더링한 Swirski 파일럿 세트(머리 1개, 4,000장)에서 온다. 라벨 없는 실제 영상은 VRGaze 학습 피험자 55명의 507,636쌍이다. 모든 조건은 3,000 스텝이고, 라벨 없는 조건은 마지막 스텝의 모델을 쓴다.
@@ -209,10 +236,10 @@ DistillGaze의 teacher 적응을 16 GB 한 장에서 다시 구현했다. backbo
 
 ### 다음 단계 후보
 
-시작한 것은 없다. 운영자의 결정이 필요하다.
+운영자가 2026-12-03에 첫 항목을 골랐다([결정 기록](#결정-기록)).
 
-- 머리 여러 개로 렌더링한다. Phase 2와 3 모두 머리 하나를 병목으로 가리킨다. 자산 탐색과 라이선스 선택이 선행돼야 한다.
-- 짧은 사용자별 보정을 받아들일 수 있으면 ViT-B (c)를 Phase 4의 teacher로 쓴다.
+- 머리 여러 개로 렌더링한다. Phase 2와 3 모두 머리 하나를 병목으로 가리킨다. MPFB2의 CC0 자산으로 머리 16개 이상을 렌더링하는 시험이 진행 중이다. 지시문은 [mpfb-heads-kickoff](reports/phase2/mpfb-heads-kickoff.md)에 있다.
+- Phase 4에서 ViT-B (c)를 teacher로 쓸 때는 보정 없는 수치와 9프레임 보정 수치를 따로 보고한다.
 - 라벨 없는 모델 선택 신호를 쓴다. 작업자 측정으로는 라벨 없는 실제 프레임에서 예측이 퍼진 정도가 테스트 오차와 r = -0.84로 움직인다(실행 15개).
 - `evaluate`가 teacher 모델을 직접 읽도록 고친다. 지금은 `near_gaze/teacher.py`가 분해 코드를 복사해 쓴다.
 
@@ -258,7 +285,7 @@ DistillGaze의 teacher 적응을 16 GB 한 장에서 다시 구현했다. backbo
 | RIT-Eyes 렌더러 | 아니오. 공식 코드가 없고 장면 파일과 머리 모델이 비공개다 | 머리 24개는 3D Scan Store에서 구매 | 배포된 상태로는 아니오 | 없음 | 약관 | [synthetic-sources](reports/phase0/synthetic-sources.md) |
 | NVGaze synthetic | 약관 동의 후. NVGaze real과 같은 양식 | 약 2 TB(추론). 머리 10개 | 아니오 / 아니오 / 불명확 | [Participant Agreement](https://docs.google.com/forms/d/e/1FAIpQLSfQc7CvZ75UWs2AywKao4XFhgfiDhB0VDEL2VmuFlo24P30QQ/viewform) | 약관, 용량 | [nvgaze](reports/phase0/nvgaze.md) |
 | OpenSFEDS | 저자에게 이메일로 요청. 예전 Dropbox 링크는 죽었다 | 70~140 GB(추론). 합성 정체성 60개 | 예 / GPL로 예 / 불명확 | [GPL-3.0](https://github.com/facebookresearch/OpenSFEDS/blob/main/LICENSE) | 약관 | [synthetic-sources](reports/phase0/synthetic-sources.md) |
-| UnityEyes | 예. zip 직접 다운로드 | 229 MB. 절차적 생성 | 불명확 / 불명확 / 불명확 | 없음 | 없음 | [synthetic-sources](reports/phase0/synthetic-sources.md) |
+| UnityEyes | 예. zip 직접 다운로드. 소스는 UnityEyes 2 저장소에 있다 | 229 MB. 절차적 생성 | 불명확 / 불명확 / 불명확. 코드는 MIT이고 피부 텍스처의 권리는 불명확하다 | zip에는 없음. 소스는 [MIT](https://github.com/alexanderdsmith/UnityEyes2/blob/main/LICENSE) | 없음 | [synthetic-sources](reports/phase0/synthetic-sources.md), [eye-assets](reports/phase2/eye-assets.md) |
 
 ## `research.md` 3.3절 [미확인] 항목의 확인 결과
 
