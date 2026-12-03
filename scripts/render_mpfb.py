@@ -11,8 +11,11 @@ eyelashes, and iris texture. The script then changes it in five ways, each fixed
   - The lids turn about the eye's rotation centre by each frame's upper and lower angles (`lid_rig`), which the plan
     ties to the gaze pitch. The eyelashes turn with their lid.
   - Everything within 18 mm of the left eye's rotation centre shrinks by the head's eye scale, fading out by 36 mm.
-    MPFB's eye is about 1.2 times a human eye (cornea apex 16.4 mm, iris 13.8 mm across).
-  - The left eye becomes its own object, turned about its rotation centre.
+    MPFB's eye is about 1.2 times a human eye (cornea apex 16.4 mm, iris 13.8 mm across). A head with its own
+    `iris_diameter_mm` takes the scale that gives its iris that width instead.
+  - The left eye becomes its own object, turned about its rotation centre. A frame with `eye_offset_mm` and
+    `lid_pivot_mm` moves the eye by that offset and turns the lids about that pivot, which together turn the eye up
+    and down about a second centre in front of the first (near_gaze.datasets.mpfb.eye_offset).
   - The lashes shorten by the head's lash length (`shorten_lashes`).
   - Every material becomes an infrared one (see `ir_materials`).
 
@@ -247,9 +250,10 @@ def shorten_lashes(lashes, centre: Vector, length: float) -> None:
     lashes.data.update()
 
 
-def set_lids(parts, rig: dict, upper_deg: float, lower_deg: float) -> None:
-    """Turn the lids by their angles, positive up, through each object's "lids" shape key."""
-    c = rig["centre"]
+def set_lids(parts, rig: dict, upper_deg: float, lower_deg: float, pivot_mm=(0.0, 0.0, 0.0)) -> None:
+    """Turn the lids by their angles, positive up, through each object's "lids" shape key, about the eye's centre
+    moved by `pivot_mm`: the centre the eye turns up and down about."""
+    c = rig["centre"] + np.array(pivot_mm) * MM
     for kind in ("body", "eyelashes"):
         obj = parts[kind]
         rest, w_up, w_lo = rig[kind]
@@ -712,14 +716,32 @@ def pixel(world_point, size):
     return [p.x * size, (1 - p.y) * size]
 
 
+def iris_diameter_mm(eye, centre: Vector) -> float:
+    """The left iris's width (mm) as the build record measures it, read from a throwaway copy of the eyes."""
+    probe = eye.copy()
+    probe.data = eye.data.copy()
+    bpy.context.scene.collection.objects.link(probe)
+    left = split_left_eye(probe, centre)
+    image = next(n.image for n in left.active_material.node_tree.nodes if n.type == "TEX_IMAGE")
+    layout = iris_layout(left, image)
+    for obj in (left, probe):
+        mesh = obj.data
+        bpy.data.objects.remove(obj)
+        bpy.data.meshes.remove(mesh)
+    return 2 * float(np.interp(layout["limbus_uv"], layout["mm_to_uv"][1], layout["mm_to_uv"][0]))
+
+
 def build(head: dict):
     parts, macro = build_human(head["seed"], tuple(head["eye_details"]))
     licenses = asset_licenses(parts)
     for kind in ("body", "eyelashes"):
         bake_shape_keys(parts[kind])
     centre = vertex_group_centre(parts["body"], "joint-l-eye")
+    scale = head["eye_scale"]
+    if "iris_diameter_mm" in head:
+        scale = head["iris_diameter_mm"] / iris_diameter_mm(parts["high-poly"], centre)
     for kind in ("body", "high-poly", "eyelashes", "eyebrow"):
-        warp(parts[kind], centre, head["eye_scale"])
+        warp(parts[kind], centre, scale)
     left = split_left_eye(parts["high-poly"], centre)
     image = next(n.image for n in left.active_material.node_tree.nodes if n.type == "TEX_IMAGE")
     layout = iris_layout(left, image)
@@ -732,7 +754,7 @@ def build(head: dict):
         "macro": macro, "assets": licenses, "iris_texture": os.path.basename(image.filepath),
         "eye_centre_world": list(centre), "layout": layout,
         "iris_diameter_mm": 2 * float(np.interp(layout["limbus_uv"], layout["mm_to_uv"][1], layout["mm_to_uv"][0])),
-        "pupil_depth_mm": Vector(layout["pupil_point"]).length / MM, "eye_radius_mm": eye_radius,
+        "pupil_depth_mm": Vector(layout["pupil_point"]).length / MM, "eye_radius_mm": eye_radius, "eye_scale": scale,
     }
     return parts, left, centre, layout, rig, info
 
@@ -742,9 +764,11 @@ def render_frame(frame, parts, left, centre, layout, rig, size, out_dir):
     rest = aim(layout["axis"])
     rotation = aim(frame["eye_direction"]) @ rest.transposed()
     left.rotation_quaternion = rotation.to_quaternion()
+    # A plan with a vertical centre of rotation (near_gaze.datasets.mpfb.eye_offset) moves the eye and the lids' pivot.
+    left.location = centre + Vector(frame.get("eye_offset_mm", (0.0, 0.0, 0.0))) * MM
     left["pupil_uv"] = float(np.interp(frame["pupil_radius"], *layout["mm_to_uv"]))
     left.update_tag()
-    set_lids(parts, rig, frame["lids"]["upper"], frame["lids"]["lower"])
+    set_lids(parts, rig, frame["lids"]["upper"], frame["lids"]["lower"], frame.get("lid_pivot_mm", (0.0, 0.0, 0.0)))
     camera = scene.camera
     camera.location = centre + Vector(frame["camera_position"]) * MM
     look_at(camera, centre + Vector(frame["camera_target"]) * MM, Vector(frame["camera_up"]))

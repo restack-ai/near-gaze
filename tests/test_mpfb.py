@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import tomllib
@@ -121,11 +122,67 @@ def test_every_label_is_the_visual_axis_of_its_optical_axis_and_the_scene_is_the
     # The eye in Blender points along the optical axis: the plan hands the renderer the same direction.
     np.testing.assert_allclose(swirski.head_from_renderer([f["eye_direction"] for f in p["frames"]]), optical, atol=1e-12)
     pilot = tomllib.loads((ROOT / "configs" / "swirski_vrgaze.toml").read_text())
-    for name in ("mpfb_vrgaze.toml", "mpfb_vrgaze_heads80.toml", "mpfb_vrgaze_look.toml", "mpfb_vrgaze_lids.toml"):
+    for name in ("mpfb_vrgaze.toml", "mpfb_vrgaze_heads80.toml", "mpfb_vrgaze_look.toml", "mpfb_vrgaze_lids.toml",
+                 "mpfb_geo_vrgaze.toml"):
         config = tomllib.loads((ROOT / "configs" / name).read_text())
         assert config["camera"] == pilot["camera"] and config["leds"] == pilot["leds"]
         # Only the look-matched point departs from the pilot's look, and only in its gamma.
         assert {k for k in pilot["look"] if config["look"][k] != pilot["look"][k]} == ({"gamma"} if "look" in name else set())
+
+
+# SHA-256 of plan.json for each render config that has renders on disk, as the code before the eye-geometry slice wrote
+# it (equal to data/mpfb/<set>/plan.json, checked 2026-12-03). Runs and reports depend on these plans.
+EXISTING_PLANS = {
+    "mpfb_vrgaze.toml": "12dda579cdb76626e1c7c19f5a167479b4b4cfd5d8d9bb1cc0b2c6e31b7f6187",
+    "mpfb_vrgaze_heads80.toml": "dc498c67ef52afcf42126c4eaca53c47f19a852a15b4cbde6bec6d6705d8df7d",
+    "mpfb_vrgaze_look.toml": "4fe69bb9a41132a08bf6c4c652d97a0803655e2b69b0d1465c496da47bce8fa9",
+    "mpfb_vrgaze_lids.toml": "a1f4cdb2a6a31a0b35e6624aa157e2a1c01f5789e5b63f60e8feca68847e0f64",
+}
+
+
+@pytest.mark.parametrize("name", sorted(EXISTING_PLANS))
+def test_every_existing_render_config_still_gives_the_same_plan(tmp_path, name):
+    mpfb.plan(ROOT / "configs" / name, tmp_path)
+    assert hashlib.sha256((tmp_path / "plan.json").read_bytes()).hexdigest() == EXISTING_PLANS[name]
+
+
+def test_the_anatomical_eye_changes_only_the_eye(tmp_path):
+    # The corrected config draws the same heads and frames as the uncorrected one: only the iris width per head and
+    # the eye's offset and lid pivot per frame are new.
+    old, new = tmp_path / "old.toml", tmp_path / "new.toml"
+    for path, name in ((old, "mpfb_vrgaze.toml"), (new, "mpfb_geo_vrgaze.toml")):
+        text = (ROOT / "configs" / name).read_text()
+        text = re.sub(r"(?m)^frames_per_head = \d+.*$", "frames_per_head = 30", text)
+        path.write_text(text)
+    mpfb.plan(old, tmp_path / "old")
+    mpfb.plan(new, tmp_path / "new")
+    a, b = (json.loads((tmp_path / d / "plan.json").read_text()) for d in ("old", "new"))
+    assert [{k: v for k, v in h.items() if k != "iris_diameter_mm"} for h in b["heads"]] == a["heads"]
+    assert [{k: v for k, v in f.items() if k not in ("eye_offset_mm", "lid_pivot_mm")} for f in b["frames"]] == a["frames"]
+    assert all(10.2 <= h["iris_diameter_mm"] <= 12.1 for h in b["heads"])
+    assert all(f["lid_pivot_mm"] == pytest.approx([0.0, -2.8, 0.0]) for f in b["frames"])
+    assert "iris_diameter_mm" not in a["heads"][0] and "eye_offset_mm" not in a["frames"][0]
+
+
+def posed(point_head, optical, vertical_centre):
+    """Where a point of the resting eye (head frame, mm from the rotation centre) goes: turned as the renderer turns
+    the eye, then moved by the plan's offset."""
+    return swirski.eye_rotation(optical) @ point_head + mpfb.eye_offset(optical, vertical_centre)
+
+
+@pytest.mark.parametrize("deg", [-20.0, -5.0, 10.0, 25.0])
+def test_the_pupil_turns_about_the_horizontal_centre_for_yaw_and_a_forward_centre_for_pitch(deg):
+    # Ohlendorf et al. 2022: the vertical centre of rotation sits 2.8 mm in front of the horizontal one. A pupil 11.7
+    # mm in front of the horizontal centre then swings through 11.7 mm for yaw and 8.9 mm for pitch.
+    pupil, t = np.array([0.0, 0.0, 11.7]), np.radians(deg)
+    for yaw, pitch, radius in ((t, 0.0, 11.7), (0.0, t, 8.9)):
+        moved = posed(pupil, gaze.from_yaw_pitch(np.float64(yaw), np.float64(pitch)), 2.8)
+        chord = 2 * radius * np.sin(abs(t) / 2)
+        assert np.linalg.norm(moved - pupil) == pytest.approx(chord, rel=1e-9)
+    # The eye still points along the optical axis, and with no vertical centre nothing moves.
+    optical = gaze.from_yaw_pitch(np.float64(t), np.float64(-t / 2))
+    np.testing.assert_allclose(posed(pupil, optical, 2.8) - posed(np.zeros(3), optical, 2.8), 11.7 * optical, atol=1e-12)
+    np.testing.assert_allclose(mpfb.eye_offset(optical, 0.0), 0.0, atol=1e-15)
 
 
 def write_render(src, bad=None):
@@ -175,7 +232,7 @@ def test_prepare_refuses_a_frame_whose_eye_points_elsewhere(tmp_path):
 @pytest.mark.parametrize(
     "name",
     ["mpfb_heads20.toml", "mpfb_heads20_frames1000.toml", "mpfb_heads80.toml", "mpfb_heads20_look.toml",
-     "mpfb_heads20_lids.toml"],
+     "mpfb_heads20_lids.toml", "mpfb_geo_heads20_frames1000.toml"],
 )
 def test_training_configs_read_no_real_label_before_the_test_and_score_only_validation_subjects(name):
     config = tomllib.loads((ROOT / "configs" / name).read_text())

@@ -15,6 +15,12 @@ posed eye in Blender, applies the camera look of [look], and writes a cache with
 
 The renderer frame and the label follow the pilot: millimetres from the left eye's rotation centre, +X the subject's
 left, +Y back, +Z up, and the label is the visual axis, the optical axis turned by a population kappa.
+
+Two optional config keys make the eye anatomical (reports/phase2/eye-geometry.md). Without them a plan is the one
+earlier code wrote, byte for byte. `[vary] vertical_centre_mm` turns the eye up and down about a centre that far in
+front of the one it turns left and right about, as real eyes do: each frame then carries the eye's offset and the
+lids' pivot. `[heads] iris_diameter_mm` draws each head's iris width, and the renderer scales the eye region to it
+in place of `eye_scale`.
 """
 
 import argparse
@@ -64,6 +70,10 @@ def plan(config_path: Path, out: Path, seed: int = 0) -> None:
                 "lash_length": float(rng.uniform(*heads_cfg["lash_length"])),
             }
         )
+        if "iris_diameter_mm" in heads_cfg:
+            # Its own generator, so the draws above, and every frame, stay those of the same config without the key.
+            heads[-1]["iris_diameter_mm"] = float(np.random.default_rng([seed, h, 1]).uniform(*heads_cfg["iris_diameter_mm"]))
+    vertical_centre = vary.get("vertical_centre_mm")
     nasal, up = vary["kappa_deg"]
     half = vary["gaze_deg"]
     frames = []
@@ -92,6 +102,9 @@ def plan(config_path: Path, out: Path, seed: int = 0) -> None:
                     "label": visual_axis(optical, vary["kappa_deg"]).tolist(),
                 }
             )
+            if vertical_centre:
+                frames[-1]["eye_offset_mm"] = renderer_from_head(eye_offset(optical, vertical_centre)).tolist()
+                frames[-1]["lid_pivot_mm"] = renderer_from_head(np.array([0.0, 0.0, vertical_centre])).tolist()
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     text = json.dumps({"config": config, "image_size": cam["image_size"], "samples": cam["samples"], "heads": heads,
@@ -107,6 +120,20 @@ def plan(config_path: Path, out: Path, seed: int = 0) -> None:
     (out / "plan.json.tmp").write_text(text)
     (out / "plan.json.tmp").rename(out / "plan.json")
     print(f"wrote {len(heads)} heads and {len(frames)} frames to {out / 'plan.json'}")
+
+
+def eye_offset(optical, vertical_centre_mm: float) -> np.ndarray:
+    """Head-frame shift [3] (mm) of an eye that turns up and down about a centre `vertical_centre_mm` in front of the
+    centre it turns left and right about, from the eye turned about that one centre by the same optical axis.
+
+    The renderer turns the eye by a yaw about the head's vertical, then a pitch about the turned left axis. Turning
+    the pitch about the forward centre c instead adds R_yaw (I - R_pitch) c to every point of the eye. So a point
+    d in front of the first centre swings through radius d for yaw and d - vertical_centre_mm for pitch."""
+    yaw, pitch = gaze.to_yaw_pitch(np.asarray(optical, np.float64))
+    cy, sy, cp, sp = np.cos(yaw), np.sin(yaw), np.cos(pitch), np.sin(pitch)
+    turn_yaw = np.array([[cy, 0.0, sy], [0.0, 1.0, 0.0], [-sy, 0.0, cy]])
+    turn_pitch = np.array([[1.0, 0.0, 0.0], [0.0, cp, sp], [0.0, -sp, cp]])
+    return turn_yaw @ (np.eye(3) - turn_pitch) @ np.array([0.0, 0.0, vertical_centre_mm])
 
 
 def lid_angles(pitch: float, head: dict, vary: dict, r: np.random.Generator) -> dict:
