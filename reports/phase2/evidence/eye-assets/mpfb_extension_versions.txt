@@ -1,0 +1,603 @@
+Source: https://extensions.blender.org/add-ons/mpfb/versions/
+Fetched: 2026-12-02T16:24Z with curl; HTTP 200 text/html; charset=utf-8 111691
+
+December 2: Pay it forward.
+
+Blender is free for everyone, forever. Donate today to secure its future.
+
+Today, we're asking for $5.
+
+Together we can meet the entire funding goal for 2027. Every contribution counts.
+
+I already donated Remind me later
+Extensions
+Extensions
+
+  • Home
+  • Add-ons
+  • Asset Libraries
+  • Themes
+  • Approval Queue
+  • About
+
+  • [                    ]
+  • 
+  • Upload Extension
+  • 
+  • Sign in
+  • BLENDER.ORG
+
+      □ Download
+
+        Get the latest Blender, older versions, or experimental builds.
+
+      □ What's New
+
+        Stay up-to-date with the new features in the latest Blender releases.
+
+    DEVELOPMENT
+
+      □ Roadmap
+
+        See which projects are currently being worked on and what's next.
+
+      □ Documentation
+
+        Guidelines, release notes and development docs.
+
+    LEARNING & RESOURCES
+
+      □ Blender Studio
+
+        Access production assets and knowledge from the open movies.
+
+      □ Manual
+
+        Documentation on the usage and features in Blender.
+
+      □ Benchmark
+
+        A platform to collect and share results of the Blender Benchmark.
+
+      □ Blender Conference
+
+        The yearly event that brings the community together.
+
+    DONATE
+
+      □ Development Fund
+
+        Support core development with a monthly contribution.
+
+      □ One-time Donations
+
+        Perform a single donation with more payment options available.
+
+All Add-ons
+
+Add-on MPFB
+MPFB
+
+Human character generator and editor.
+Add-on by Joel-Palmius
+About What's New Permissions Reviews Version History
+
+Version History
+
+2.0.18
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 43.8 MB
+  □ 175339
+  □ October 10th, 2026
+
+Changelog
+
+This is a feature release focusing on:
+
+  □ Asymmetry targets
+  □ Improved UX for new users
+
+Full release notes are available at https://static.makehumancommunity.org/mpfb/releases/release_2018.html
+
+As before, note that the review field here is intended for reviews. It is not intended as a means to communicate with the devs. If you need support or want to report a bug, then please use the issue
+tracker at https://github.com/makehumancommunity/mpfb2/issues
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    175339
+Size
+    43.8 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Approved
+v2.0.18 43.8 MB
+2.0.17
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 42.9 MB
+  □ 67221
+  □ July 22nd, 2026
+
+Changelog
+
+This is a feature release focusing on:
+
+  □ Randomization of humans, including mass randomization
+  □ A new alternative material panel with an icon grid
+
+Full release notes can be read at https://static.makehumancommunity.org/mpfb/releases/release_2017.html
+
+As before, note that the review field here is intended for reviews. It is not intended as a way to communicate with the devs or asking for support. If you want to report a technical issue or need
+help, please use the issue tracker at https://github.com/makehumancommunity/mpfb2/issues
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    67221
+Size
+    42.9 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Approved
+v2.0.17 42.9 MB
+2.0.16
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 42.9 MB
+  □ 15798
+  □ June 13th, 2026
+
+Changelog
+
+This is a feature release focusing on the following:
+
+  □ A new expressions workflow has been added
+  □ The rigify UI has had a major overhaul with improved UX.
+
+See full release notes at https://static.makehumancommunity.org/mpfb/releases/release_2016.html
+
+As before, note that the review field here is intended for reviews. It is not intended as a way to communicate with the devs or asking for support. If you want to report a technical issue or need
+help, please use the issue tracker at https://github.com/makehumancommunity/mpfb2/issues
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    15798
+Size
+    42.9 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Approved
+v2.0.16 42.9 MB
+2.0.15
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 42.9 MB
+  □ 11596
+  □ May 5th, 2026
+
+Changelog
+
+In this release there are numerous bugfixes as well as:
+
+  □ Full lifecycle support for custom rigs
+  □ An integration layer for the LipSync addon
+  □ UX improvements for asset pack installation.
+
+For full release notes see https://static.makehumancommunity.org/mpfb/releases/release_2015.html
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    11596
+Size
+    42.9 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Approved
+v2.0.15 42.9 MB
+2.0.14
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 42.8 MB
+  □ 17444
+  □ February 25th, 2026
+
+Changelog
+
+This is a minor release, with the following updates:
+
+  □ A new tool for staging characters for export to external applications
+  □ A new bone roll strategy
+  □ Fixes for glitches with blender 5.1
+
+See https://static.makehumancommunity.org/mpfb/releases/release_2014.html for full release notes.
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    17444
+Size
+    42.8 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Approved
+v2.0.14 42.8 MB
+2.0.13
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 42.8 MB
+  □ 15370
+  □ December 25th, 2025
+
+Changelog
+
+This is a feature release focusing on OpenPose. There are also a few minor fixes.
+
+  □ New OpenPose rig
+  □ Support for generating OpenPose images
+  □ Fix broken eyefold target
+  □ Maintain selection context when unequipping clothes
+  □ UX fixes
+
+See https://static.makehumancommunity.org/mpfb/releases/release_2013.html for full release notes.
+
+And as before, a plea: If you want to report a technical problem or ask for support, then please do so at https://github.com/makehumancommunity/mpfb2/issues .. The "review" field here is for reviews,
+not for communicating with the devs.
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    15370
+Size
+    42.8 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Approved
+v2.0.13 42.8 MB
+2.0.12
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 42.6 MB
+  □ 17317
+  □ October 18th, 2025
+
+Changelog
+
+This is a minor bugfix release:
+
+  □ The T-pose for the unity mixamo rig still used the old name internally
+  □ Replaced shader nodes which broke compatibility with blender 5
+  □ Fixed wrong setting that broke compatibility with blender 4.2.x.
+
+Apart from this, a general plea: If you want to report a bug or a technical issue, then please use the bug reporting functionality at https://github.com/makehumancommunity/mpfb2/issues
+
+The review field is meant for reviews, not for communicating with the devs.
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    17317
+Size
+    42.6 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Approved
+v2.0.12 42.6 MB
+2.0.11
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 42.6 MB
+  □ 6813
+  □ September 22nd, 2025
+
+Changelog
+
+In this release the following are added:
+
+  □ Experimental support for geometry nodes hair
+  □ A mixamo rig with unity extensions
+
+There is also a minor bugfix for MakeClothes.
+
+See https://static.makehumancommunity.org/mpfb/releases/release_2011.html for full release notes.
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    6813
+Size
+    42.6 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Approved
+v2.0.11 42.6 MB
+2.0.10
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 42.2 MB
+  □ 17305
+  □ July 6th, 2025
+
+Changelog
+
+2.0.10 is a minor bug fix release.
+
+  □ Tilde paths are now resolved to the user's home directory
+  □ Rigid groups are now supported by the bundled MakeClothes
+
+See the full release notes on https://static.makehumancommunity.org/mpfb/releases/release_2010.html
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    17305
+Size
+    42.2 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Approved
+v2.0.10 42.2 MB
+2.0.9
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 42.2 MB
+  □ 16964
+  □ April 19th, 2025
+
+Changelog
+
+Material instances is now an explicit setting. This fixes a bug that caused problems with for example MakeUp.
+
+See https://static.makehumancommunity.org/mpfb/releases/release_209.html for full release notes.
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    16964
+Size
+    42.2 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Approved
+v2.0.9 42.2 MB
+2.0.8
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 42.2 MB
+  □ 19623
+  □ January 25th, 2025
+
+Changelog
+
+This is a patch release to adress changes requested from the extensions platform:
+
+  □ BREAKING CHANGE: Resolve location of user files via bpy.utils.extension_path_user instead of bpy.utils.resource_path (see below)
+  □ Use the term "save file" instead of "presets" in the UI to avoid confusion regarding what is seen in selection lists
+  □ Remove "modeling" keyword from manifest
+  □ Use more accurate terminology in catch-all fallbacks for rigify (these will normally never be seen by a user)
+  □ Refuse to perform socket interactions with MakeHuman if the "allow online access" preference is disabled
+  □ Address code style warning in VSCode, where VSCode would not recognize a submodule of rigify
+  □ Cut down on the number of mode switches when adding IK helpers to a rig
+
+Regarding the breaking change: Before upgrading to this version, you should move your user data to an explicit location instead of relying on the automatically resolved one. See the "user data"
+section of https://static.makehumancommunity.org/mpfb/faq/important_config.html
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    19623
+Size
+    42.2 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Approved
+v2.0.8 42.2 MB
+2.0.7
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 42.2 MB
+  □ 412
+  □ December 27th, 2024
+
+Changelog
+
+This is a patch release mainly to address comments from review on extensions platform:
+
+  □ More thorough checking for the availability of rigify, including removing operators from the UI if rigify is not available
+  □ Refactoring of model panels to avoid the use of exec()
+  □ Removed the dev functionality for registering a global exception hook
+
+Additionally, a confusing label regarding character proportions was changed.
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    412
+Size
+    42.2 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Awaiting Review
+v2.0.7 42.2 MB
+2.0.6
+Compatibility  
+    Blender 4.2 LTS and newer
+  □ 42.2 MB
+  □ 257
+  □ December 19th, 2024
+
+Changelog
+
+First stable release
+
+Compatibility  
+    Blender 4.2 LTS and newer
+Downloads
+    257
+Size
+    42.2 MB
+Permissions
+    This version requests the following:
+      ☆ 
+        Files Load and save data
+      ☆ 
+        Network (optional) Interact with local instance of MakeHuman
+License
+    GNU General Public License v3.0 or later
+Status
+    Awaiting Review
+v2.0.6 42.2 MB
+13 versions
+  □ About
+  □ Privacy Policy
+  □ Terms of Service
+About
+  □ Blender Foundation
+  □ Blender Institute
+  □ Blender Studio
+  □ License
+  □ Logo & Trademark
+  □ Credits
+  □ Privacy Policy
+  □ Code of Conduct
+Organization
+  □ People
+  □ Jobs
+Blender Network
+Download
+  □ Latest Blender
+  □ Blender LTS
+  □ Previous Versions
+  □ Experimental Builds
+  □ Source Code
+  □ Requirements
+  □ Benchmark
+  □ Flamenco
+Extensions
+  □ Add-ons
+  □ Themes
+Developers
+  □ Get Started
+  □ Roadmap
+  □ Projects
+  □ Docs
+  □ Blog
+  □ Forum
+  □ YouTube
+  □ Python API
+Blender Studio
+  □ Films
+  □ Training
+  □ Tools & Pipeline
+Support
+  □ Manual
+  □ Community
+  □ FAQ
+Get Involved
+  □ Documentation
+  □ Education
+News
+  □ Press Releases
+  □ User Stories
+Blender Conference
+Follow Blender
+  □  
+  □  
+  □  
+  □  
+  □  
+  □  
+  □  
+  □  
+  □  
+Support Blender
+  □ Donate
+  □ One-time Donation
+Artistic freedom starts with Blender The Free and Open Source 3D Creation Suite

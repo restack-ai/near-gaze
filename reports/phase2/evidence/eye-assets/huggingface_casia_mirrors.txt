@@ -1,0 +1,5 @@
+Source: Hugging Face API, fetched 2026-12-02T16:35Z. Metadata only; no data file was downloaded.
+## https://huggingface.co/api/datasets/chitradrishti/CASIA-IRIS
+{"id":"chitradrishti/CASIA-IRIS","gated":false,"private":false,"lastModified":"2023-12-15T08:45:35.000Z","cardData":"null","tags":["size_categories:10K<n<100K","format:imagefolder","modality:image","library:datasets","library:mlcroissant","region:us"],"n_files":6,"first_files":[".gitattributes","CASIA-Iris-Interval.zip","CASIA-Iris-Lamp.zip","CASIA-Iris-Syn.zip","CASIA-Iris-Thousand.zip"]}
+## https://huggingface.co/api/datasets/skyyttr/CASIA-Iris-Thousand
+{"id":"skyyttr/CASIA-Iris-Thousand","gated":false,"private":false,"lastModified":"2025-11-24T20:54:03.000Z","cardData":"{\"license\":\"mit\"}","tags":["license:mit","size_categories:1K<n<10K","format:imagefolder","modality:image","library:datasets","library:mlcroissant","region:us"],"n_files":3,"first_files":[".gitattributes","README.md","data.zip"]}

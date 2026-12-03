@@ -1,0 +1,89 @@
+Source: https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.1.0.zip (49,732,301 bytes, last-modified 2023-11-14), downloaded 2026-12-02.
+Opened with Blender 4.5.17 in background mode on the CPU (--factory-startup --disable-autoexec), no render. Script lists every mesh object; eye objects shown, plus part sizes for two of them.
+
+== zip listing
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2023-11-14 16:26   human-base-meshes-bundle-v1.1.0/
+      713  2023-11-14 16:08   human-base-meshes-bundle-v1.1.0/blender_assets.cats.txt
+ 48702776  2023-11-14 16:08   human-base-meshes-bundle-v1.1.0/human_base_meshes_bundle.blend
+        0  2023-09-30 13:38   human-base-meshes-bundle-v1.1.0/thumbnails/
+    76111  2023-09-30 13:51   human-base-meshes-bundle-v1.1.0/thumbnails/planar_head.png
+    72481  2023-09-30 13:51   human-base-meshes-bundle-v1.1.0/thumbnails/planar_skull.png
+    64344  2023-09-30 13:31   human-base-meshes-bundle-v1.1.0/thumbnails/primitive_body_female_realistic.png
+    61869  2023-09-30 13:26   human-base-meshes-bundle-v1.1.0/thumbnails/primitive_body_female_stylized.png
+    65643  2023-09-30 13:32   human-base-meshes-bundle-v1.1.0/thumbnails/primitive_body_male_realistic.png
+    65756  2023-09-30 13:28   human-base-meshes-bundle-v1.1.0/thumbnails/primitive_body_male_stylized.png
+    69019  2023-09-30 13:38   human-base-meshes-bundle-v1.1.0/thumbnails/primitive_head_generic.png
+    84386  2023-09-30 13:36   human-base-meshes-bundle-v1.1.0/thumbnails/primitive_head_realistic.png
+    32548  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/realistic_body_female.png
+    66179  2023-09-30 13:24   human-base-meshes-bundle-v1.1.0/thumbnails/realistic_body_male.png
+    37504  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/realistic_eye.png
+    44861  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/realistic_foot.png
+    36889  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/realistic_hand.png
+    57406  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/realistic_head_anim.png
+    56695  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/realistic_head_sculpt.png
+    52225  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/realistic_jaw.png
+    66590  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/realistic_skull.png
+    31134  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/stylized_body_female.png
+    33545  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/stylized_body_male.png
+    50533  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/stylized_eye.png
+    49571  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/stylized_foot.png
+    40899  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/stylized_hand.png
+    64317  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/stylized_head.png
+    57671  2023-05-17 12:08   human-base-meshes-bundle-v1.1.0/thumbnails/stylized_jaw.png
+---------                     -------
+ 50041665                     28 files
+license or readme files in the zip: 0
+
+== eye-related mesh objects
+BLEND /cache/Workspace/ziwon/near-gaze/data/_phase2/eye-assets/packs/hbm/human-base-meshes-bundle-v1.1.0/human_base_meshes_bundle.blend
+OBJ 'Eye - Realistic' verts=946 faces=944 parts=2 dims_m=(0.0337,0.0337,0.0337) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'Eye - Stylized' verts=1444 faces=1504 parts=2 dims_m=(0.0781,0.0791,0.0781) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-body_female_realistic.eye.L' verts=546 faces=544 parts=1 dims_m=(0.0240,0.0239,0.0240) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-body_female_realistic.eye.R' verts=546 faces=544 parts=1 dims_m=(0.0240,0.0239,0.0240) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-body_female_stylized.eye.L' verts=802 faces=832 parts=1 dims_m=(0.0767,0.0737,0.0767) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-body_female_stylized.eye.R' verts=802 faces=832 parts=1 dims_m=(0.0767,0.0737,0.0767) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-body_male_realistic.eye.L' verts=546 faces=544 parts=1 dims_m=(0.0240,0.0240,0.0239) uv_layers=1 materials=['Material.004'] shape_keys=[]
+OBJ 'GEO-body_male_realistic.eye.R' verts=546 faces=544 parts=1 dims_m=(0.0240,0.0240,0.0239) uv_layers=1 materials=['Material.004'] shape_keys=[]
+OBJ 'GEO-body_male_stylized.eye.L' verts=802 faces=832 parts=1 dims_m=(0.0765,0.0742,0.0768) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-body_male_stylized.eye.R' verts=802 faces=832 parts=1 dims_m=(0.0765,0.0742,0.0768) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eye_female_primitive_stylized.L' verts=162 faces=176 parts=1 dims_m=(0.0717,0.0697,0.0716) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eye_female_primitive_stylized.R' verts=162 faces=176 parts=1 dims_m=(0.0717,0.0697,0.0716) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eye_male_primitive_realistic.L' verts=162 faces=176 parts=1 dims_m=(0.0386,0.0376,0.0386) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eye_male_primitive_realistic.R' verts=162 faces=176 parts=1 dims_m=(0.0386,0.0376,0.0386) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eye_male_primitive_stylized.L' verts=162 faces=176 parts=1 dims_m=(0.0716,0.0697,0.0717) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eye_male_primitive_stylized.R' verts=162 faces=176 parts=1 dims_m=(0.0716,0.0697,0.0717) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eye_primitve.L' verts=162 faces=176 parts=1 dims_m=(0.0386,0.0376,0.0386) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eye_primitve.R' verts=162 faces=176 parts=1 dims_m=(0.0386,0.0376,0.0386) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eye_primitve_female_realistic.L' verts=162 faces=176 parts=1 dims_m=(0.0386,0.0376,0.0386) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eye_primitve_female_realistic.R' verts=162 faces=176 parts=1 dims_m=(0.0386,0.0376,0.0386) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_lower_female_primitive_stylized.L' verts=98 faces=96 parts=1 dims_m=(0.0848,0.0811,0.0525) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_lower_female_primitive_stylized.R' verts=98 faces=96 parts=1 dims_m=(0.0848,0.0811,0.0525) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_lower_male_primitive_realistic.L' verts=98 faces=96 parts=1 dims_m=(0.0459,0.0456,0.0279) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_lower_male_primitive_realistic.R' verts=98 faces=96 parts=1 dims_m=(0.0459,0.0456,0.0279) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_lower_male_primitive_stylized.L' verts=98 faces=96 parts=1 dims_m=(0.0845,0.0816,0.0527) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_lower_male_primitive_stylized.R' verts=98 faces=96 parts=1 dims_m=(0.0845,0.0816,0.0527) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_lower_primitve.L' verts=98 faces=96 parts=1 dims_m=(0.0456,0.0440,0.0284) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_lower_primitve.R' verts=98 faces=96 parts=1 dims_m=(0.0456,0.0440,0.0284) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_lower_primitve_female_realistic.L' verts=98 faces=96 parts=1 dims_m=(0.0459,0.0456,0.0279) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_lower_primitve_female_realistic.R' verts=98 faces=96 parts=1 dims_m=(0.0459,0.0456,0.0279) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_upper_female_primitive_stylized.L' verts=131 faces=129 parts=1 dims_m=(0.0852,0.0815,0.0783) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_upper_female_primitive_stylized.R' verts=131 faces=129 parts=1 dims_m=(0.0852,0.0815,0.0783) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_upper_male_primitive_realistic.L' verts=131 faces=129 parts=1 dims_m=(0.0453,0.0447,0.0403) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_upper_male_primitive_realistic.R' verts=131 faces=129 parts=1 dims_m=(0.0453,0.0447,0.0403) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_upper_male_primitive_stylized.L' verts=131 faces=129 parts=1 dims_m=(0.0847,0.0819,0.0783) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_upper_male_primitive_stylized.R' verts=131 faces=129 parts=1 dims_m=(0.0847,0.0819,0.0783) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_upper_primitve.L' verts=131 faces=129 parts=1 dims_m=(0.0456,0.0442,0.0422) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_upper_primitve.R' verts=131 faces=129 parts=1 dims_m=(0.0456,0.0442,0.0422) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_upper_primitve_female_realistic.L' verts=131 faces=129 parts=1 dims_m=(0.0453,0.0447,0.0403) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-eyelid_upper_primitve_female_realistic.R' verts=131 faces=129 parts=1 dims_m=(0.0453,0.0447,0.0403) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-head_stylized.eye.L' verts=1604 faces=1664 parts=2 dims_m=(0.0768,0.0733,0.0768) uv_layers=1 materials=[] shape_keys=[]
+OBJ 'GEO-head_stylized.eye.R' verts=1604 faces=1664 parts=2 dims_m=(0.0768,0.0733,0.0768) uv_layers=1 materials=[] shape_keys=[]
+images in the .blend: 1
+IMG Render Result (0, 0)
+
+== connected parts of two eye objects (world coordinates)
+PART 'Eye - Realistic' part0: verts=546 x[1532.70,1566.42] y[-22.58,11.08] z[950.26,984.01] mm
+PART 'Eye - Realistic' part1: verts=400 x[1541.23,1557.90] y[-19.05,-18.12] z[958.67,975.61] mm
+PART 'GEO-body_male_realistic.eye.L' part0: verts=546 x[-2243.44,-2219.44] y[-133.77,-109.87] z[1561.68,1585.71] mm

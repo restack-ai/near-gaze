@@ -1,0 +1,540 @@
+Source: https://arxiv.org/pdf/1505.05916
+Fetched: 2026-12-02T16:29Z with curl; HTTP 200 application/pdf 5865617
+
+                                                Rendering of Eyes for Eye-Shape Registration
+                                                            and Gaze Estimation
+                                            Erroll Wood1 , Tadas Baltrušaitis1 , Xucong Zhang2 , Yusuke Sugano2 , Peter Robinson1 , and Andreas Bulling2
+                                                              1
+                                                               University of Cambridge, United Kingdom {eww23,tb346,pr10}@cam.ac.uk
+                                                    2
+                                                        Max Planck Institute for Informatics, Germany {xczhang,sugano,bulling}@mpi-inf.mpg.de
+
+                                                                                                                                       Rendered training images   Eye-shape registration
+                                            Abstract—Images of the eye are key in several computer vision
+arXiv:1505.05916v1 [cs.CV] 21 May 2015
+
+
+
+
+                                         problems, such as shape registration and gaze estimation. Recent
+                                         large-scale supervised methods for these problems require time-
+                                         consuming data collection and manual annotation, which can
+                                         be unreliable. We propose synthesizing perfectly labelled photo-
+                                         realistic training data in a fraction of the time. We used computer
+                                         graphics techniques to build a collection of dynamic eye-region                                                             Gaze estimation
+                                         models from head scan geometry. These were randomly posed
+                                         to synthesize close-up eye images for a wide range of head
+                                         poses, gaze directions, and illumination conditions. We used
+                                         our model’s controllability to verify the importance of realistic
+                                         illumination and shape variations in eye-region training data.                                                             pitch = 15°, yaw = 9°
+
+                                         Finally, we demonstrate the benefits of our synthesized training
+                                         data (SynthesEyes) by out-performing state-of-the-art methods         Fig. 1: We render a large number of photorealistic images of eyes
+                                         for eye-shape registration as well as cross-dataset appearance-       using a dynamic eye region model. These are used as training data
+                                         based gaze estimation in the wild.                                    for eye-shape registration and appearance-based gaze estimation.
+
+                                                                  I. I NTRODUCTION
+                                             The eyes and their movements convey our attention and it undergoes with facial motion and eyeball rotation, and the
+                                         play a role in communicating social and emotional information complex material structure of the eyeball itself. For this reason,
+                                         [1]. Therefore they are important for a range of applications recent work on learning-by-synthesis for gaze estimation
+                                         including gaze-based human-computer interaction [2], visual employed only fundamental computer graphics techniques –
+                                         behavior monitoring [3], and – more recently – collaborative rendering low-resolution meshes without modeling illumination
+                                         human-computer vision systems [4, 5]. Typical computer vision changes or accounting for the varying material properties of
+                                         tasks involving the eye include gaze estimation: determining the face [9]. In addition, these models are not fully controllable
+                                         where someone is looking, and eye-shape registration: detecting and the synthesized datasets contain only gaze labels, limiting
+                                         anatomical landmarks of the eye, often as part of the face (e.g. their usefulness for other computer vision problems, such as
+                                         eyelids).                                                        facial landmark registration.
+                                             Machine learning methods that leverage large amounts of         We present a novel method for rendering realistic eye-region
+                                         training data currently perform best for many problems in images at a large scale using a collection of dynamic and
+                                         computer vision, such as object detection [6], scene recog- controllable eye-region models. In contrast to previous work,
+                                         nition [7], or gaze estimation [8]. However, capturing data we provide a comprehensive and detailed description of the
+                                         for supervised learning can be time-consuming and require model preparation process and rendering pipeline (see Figure 2
+                                         accurate ground truth annotation. This annotation process can for an overview of the model preparation process and Figure 4
+                                         be expensive and tedious, and there is no guarantee that human- for the eye model used). We then present and evaluate two
+                                         provided labels will be correct. Ground truth annotation is separate systems trained on the resulting data (SynthesEyes):
+                                         particularly challenging and error-prone for learning tasks that an eye-region specific deformable model and an appearance-
+                                         require accurate labels, such as tracking facial landmarks for based gaze estimator. The controllability of our model allows
+                                         expression analysis, and gaze estimation.                        us to quickly generate high-quality training data for these two
+                                             To address these problems, researchers have employed disparate tasks. Please note that our model is not only limited
+                                         learning-by-synthesis techniques to generate large amounts to these scenarios but can potentially be used for other tasks
+                                         training data with computer graphics. The advantages of this that require realistic images of eyes, e.g. gaze correction or
+                                         approach are that both data collection and annotation require evaluation of iris-biometrics or geometry-based gaze estimation
+                                         little human labour and image synthesis can be geared to [10].
+                                         specific application scenarios. The eye-region is particularly      The specific contributions of this work are threefold. We
+                                         difficult to model accurately given the dynamic shape changes first describe in detail our novel but straight-forward techniques
+(a)                         (b)                         (c)                         (d)                         (e)
+Fig. 2: An overview of our model preparation process: Dense 3D head scans (1.4 million polygons) (a) are first retopologised into an optimal
+form for animation (9,005 polygons) (b). High resolution skin surface details are restored by displacement maps (c), and 3D iris and eyelid
+landmarks are annotated manually (d). A sample rendering is shown (e).
+
+
+for generating large amounts of synthesized training data,             regions with ground-truth gaze directions, and hence cannot
+including wide degrees of realistic appearance variation using         be easily applied to different tasks. Since our model instead
+image-based-lighting. We then demonstrate the usefulness of            is realistic and fully controllable, it can be used to synthesize
+SynthesEyes by out-performing state-of-the-art methods for             close-up eye images with ground-truth eye landmark positions.
+eye-shape registration as well as challenging cross-dataset            This enables us to address eye shape registration via learning-
+appearance-based gaze estimation in the wild. Finally, to ensure       by-synthesis for the first time.
+reproducibility and stimulate research in this area, we will make
+the eyeball model and generated training data publicly available       B. Computational Modeling of the Eyes
+at time of publication.                                               The eyeballs are complex organs comprised of multiple
+                                                                   layers of tissue, each with different reflectance properties and
+                      II. R ELATED W ORK                           levels of transparency. Fortunately, given that realistic eyes are
+   Our work is related to previous work on 1) learning using important for many fields, there is already a large body of
+synthetic data and 2) computational modeling of the eyes.          previous work on modeling and rendering eyes (see Ruhland
+                                                                   et al. [22] for a recent survey).
+A. Learning Using Synthetic Data                                      Eyes are important for the entertainment industry, who
+   Despite their success, the performance of learning-based want to model them with potentially dramatic appearance.
+approaches critically depends on how well the test data distri- Bérard et al. [23] represents the state-of-the-art in capturing
+bution is covered by the training set. Since recording training eye models for actor digital-doubles. They used a hybrid
+data that covers the full distribution is challenging, synthesized reconstruction method to separately capture both the transparent
+training data has been used instead. Previous work demonstrates corneal surface and diffuse sclera in high detail, and recorded
+such data to be beneficial for tasks such as body pose estima- deformations of the eyeball’s interior structures. Visually-
+tion [11, 12], object detection/recognition [13, 14, 15, 16], and appealing eyes are also important for the video-game industry.
+facial landmark localization [17, 18]. Since faces exhibit large Jimenez et al. [24] recently developed techniques for modeling
+color and texture variability, some approaches side-stepped this eye wetness, refraction, and ambient occlusion in a standard ras-
+by relying on depth images [17, 19], and synthesizing depth terization pipeline, showing that approximations are sufficient
+images of the head using existing datasets or a deformable in many cases.
+head-shape model. Recent work has also synthesized combined           Aside from visual effects, previous work has used 3D models
+color and geometry data by sampling labelled 3D-videos for to examine the eye from a medical perspective. Sagar et al. [25]
+training a dense 3D facial landmark detector [18].                 built a virtual environment of the eye and surrounding face for
+   As discussed by Kaneva et al. [20], one of the most mechanically simulating surgery with finite element analysis.
+important factors is the realism of synthesized training images. Priamikov and Triesch [26] built a 3D biomechanical model of
+If the object of interest is highly complex, like the human the eye and its interior muscles to understand the underlying
+eye, it is not clear whether we can rely on overly-simplistic problems of visual perception and motor control. Eye models
+object models. Zhang et al. [8] showed that gaze estimation have also been used to evaluate geometric gaze estimation
+accuracy significantly drops if the test data is from a different algorithms, allowing individual parts of an eye tracking system
+environment. Similarly to facial expression recognition [21], to be evaluated separately. For example, Świrski and Dodgson
+illumination effects are a critical factor. In contrast, our model [10] used a rigged head model and reduced eyeball model to
+allows synthesizing realistic lighting effects – an important render ground truth images for evaluating pupil detection and
+degree of variation for performance improvements in eye-shape tracking algorithms.
+registration and gaze estimation.
+   Most similar to this work, Sugano et al. [9] used 3D                         III. DYNAMIC E YE -R EGION M ODEL
+reconstructions of eye regions to synthesize multi-view training      We developed a realistic dynamic eye-region model which
+data for appearance-based gaze estimation. One limitation of can be randomly posed to generate fully labeled training images.
+their work is that they do not provide a parametric model. Their Our goals were realism and controllability, so we combined
+data is a set of rigid and low-resolution 3D models of eye 3D head scan geometry with our own posable eyeball model
+Fig. 3: Our collection of head models and corresponding close-ups of the eye regions. The set exhibits a good range of variation in eye shape,
+surrounding bone structure, skin smoothness, and skin color.
+
+
+sclera            pupil
+                    iris                                                 irises to account for a small amount (10%) of variation in iris
+                                                                         size. We vary the texture of the eye by compositing images
+                                                                         in three separate layers: i) a sclera tint layer (white, pink,
+                                                                         or yellow); ii) an iris layer with four different photo-textures
+                                                                         (amber, blue, brown, grey); and iii) a veins layer (blood-shot
+                                                                         or clear).
+(a)             cornea     (b)
+Fig. 4: Our eye model includes the sclera, pupil, iris, and cornea (a)   B. 3D Head Scan Acquisition
+and can exhibit realistic variation in both shape (pupillary dilation)      For an eye-region rendering to be realistic, it must also
+and texture (iris color, scleral veins) (b).                             feature realistic nearby facial detail. While previous approaches
+                                                                         used lifelike artist-created models [10], we rely on high-quality
+                                                                         head scans captured by a professional photogrammetry studio
+– Figure 2 provides an overview of the model preparation                 (10K diffuse color textures, 0.1mm resolution geometry)1 .
+process. For the resulting training data to be useful, it should         Facial appearance around the eye varies dramatically between
+be representative of real-world variety. We therefore aimed              people as a result of different eye-shapes (e.g. round vs hooded),
+to model the continuous changes in appearance that the face              orbital bone structure (e.g. deep-set vs protruding), and skin
+and eyes undergo during eye movement, so they are accurately             detail (wrinkled vs smooth). Therefore our head models (see
+represented in close-up synthetic eye images. This is more               Figure 3) cover gender, ethnicity and age. As can be seen
+challenging than simply rendering a collection of static models,         in Figure 2a, the cornea of the original head scan has been
+as dynamic geometry must be correctly topologized and rigged             incorrectly reconstructed by the optical scanning process. This
+to be able to deform continuously. Next, we present our                  is because transparent surfaces are not directly visible, so
+anatomically inspired eyeball model and the procedure for                cannot be reconstructed in the same way as diffuse surfaces,
+converting a collection of static 3D head scans into dynamic             such as skin. For images to represent a wide range of gaze
+eye-region models.                                                       directions, the eyeball needed to be posed separately from the
+A. Simplified Eyeball Model                                              face geometry. We therefore removed the scanned eyeball from
+                                                                         the mesh, and placed our own eyeball approximation in its
+   Our eye model consists of two parts (see Figure 4a). The              place.
+outer part (red wireframe) approximates the eye’s overall shape
+with two spheres (r1 = 12mm, r2 = 8mm [22]), the latter C. Eye-Region Geometry Preparation
+representing the corneal bulge. To avoid a discontinuous seam         While the original head scan geometry is suitable for being
+between spheres, their meshes were joined, and the vertices rendered as a static model, its high resolution topology cannot
+along the seam were smoothed to minimize differences in face- be easily controlled for changes in eye-region shape. Vertical
+angle. This outer part is transparent, refractive (n = 1.376), and saccades are always accompanied by eyelid motion, so we
+partially reflective. The sclera’s bumpy surface is modeled need to control eyelid positions according to the gaze vector.
+with smoothed solid noise functions, and applied using a To do this, we need a more efficient (low-resolution) geometric
+displacement map – a 2D scalar function that shifts a surface in representation of the eye-region, where edge loops flow around
+the direction of its normal [27]. The inner part (blue wireframe) the natural contours of facial muscles. This leads to more
+is a flattened sphere – the planar end represents the iris and realistic animation as mesh deformation matches that of actual
+pupil, and the rest represents the sclera, the white of the eye. skin tissue and muscles [28].
+There is a 0.5mm gap between the two parts which accounts             We therefore retopologized the face geometry using a
+for the thickness of the cornea.                                   commercial semi-automatic system2 . As can be seen in
+   Eyes vary in both shape (pupillary dilation) and texture (iris Figure 2b, this way edge loops followed the exterior eye
+color and scleral veins). To model shape variation we use blend muscles, allowing for realistic eye-region deformations. This
+shapes to interpolate between several different poses created
+for the same topological mesh [28]. We created blend shapes          1 Ten24 3D Scan Store – http://www.3dscanstore.com/
+
+for dilated and constricted pupils, as well as large and small       2 ZBrush ZRemesher 2.0, Pixologic, 2015
+Fig. 5: Eyelids are posed by interpolating between blend shapes based
+on gaze direction (m2 as example).
+
+                                                                        (a)                               (b)
+retopologized low-poly mesh lost the skin surface detail of the         Fig. 6: The camera is positioned to simulate changes in head pose
+original scan, like wrinkles and creases (see Figure 2c). These         (a). At each position, we render many eye images for different gaze
+                                                                        directions by posing the eyeball model (b).
+were restored with a displacement map computed from the
+scanned geometry [27]. Although they are two separate organs,
+there is normally no visible gap between eyeball and skin.
+                                                                        goal was to sufficiently sample our model across these degrees
+However, as a consequence of removing the eyeball from the
+                                                                        of variation to create representative image datasets. In this
+original scan, the retopologized mesh did not necessarily meet
+                                                                        section we first describe how we posed our viewpoint and
+the eyeball geometry (see Figure 2b). To compensate for this,
+                                                                        model, and explain our approach for using image-based lighting
+the face mesh’s eyelid vertices were automatically displaced
+                                                                        [29] to model a wide range of realistic environments. We then
+along their normals to their respective closest positions on the
+                                                                        describe our landmark annotation process and finally discuss
+eyeball geometry (see Figure 2c). This prevented unwanted
+                                                                        the details of our rendering setup.
+gaps between the models, even after changes in pose. The
+face geometry was then assigned physically-based materials,             A. Posing the Model
+including subsurface scattering to approximate the penetrative
+light transfer properties of skin, and a glossy component to         For a chosen eye-region model, each rendered image is
+simulate its oily surface.                                        determined by parameters (c, g, L, E): 3D camera position
+                                                                  c; 3D gaze vector g; lighting environment L; and eye model
+D. Modeling Eyelid Motion and Eyelashes                           configuration E. Camera positions c were chosen by iterating
+   We model eyelid motion using blend shapes for upwards- over spherical coordinates (θ, φ), centered around the eyeball
+looking and downwards-looking eyelids, and interpolating center (see Figure 6). We used orthographic rendering, as this
+between them based on the global pitch of the eyeball model. simulates an eye region-of-interest being cropped from a wide-
+This makes our face-model dynamic, allowing it to continuously angle camera image. At each camera position c, we rendered
+deform to match eyeball poses. Rather than rendering a single multiple images with different 3D gaze vectors to simulate
+or perhaps several discrete head scans representing a particular the eye looking in different directions. Examples with fixed L
+gaze vector [9], we can instead create training data with are shown in Figure 6b. Gaze vectors g were chosen by first
+a dense distribution of facial deformation. Defining blend pointing the eye directly at the camera (simulating eye-contact),
+shapes through vertex manipulation can be a difficult and and then modifying the eyeball’s pitch (α) and yaw (β) angles
+time-consuming task but fortunately, only two are required and over a chosen range. Within E we randomly configure iris
+they have small regions of support. As the tissue around the eye color and pose eyelids according to g. For our generic dataset,
+                                                                                                       ◦
+is compressed or stretched, skin details like wrinkles and folds we rendered images with up to 45 horizontal and vertical
+                                                                                                                  ◦
+are either attenuated or exaggerated (see Figure 5). We modeled deviation from eye-contact, in increments of 10 . As we posed
+this by using smoothed color and displacement textures for the model in this way, there was the possibility of rendering
+downwards-looking eyelids, removing any wrinkles. These “unhelpful” images that either simulate impossible scenarios
+blend shape and texture modifications were carried out using or are not useful for training. To avoid violating anatomical
+photos of the same heads looking up and down as references. constraints, we only rendered images for valid eyeball rotations
+                                                                           ◦             ◦
+   Eyelashes are short curved hairs that grow from the edges of |α| ≤ 25 and |β| ≤ 35 [30]. Before rendering, we also verified
+the eyelids. These can occlude parts of the eye and affect that the projected 2D pupil center in the image was within the
+eye tracking algorithms, so are simulated as part of our 2D boundary of the eyelid landmarks – this prevented us from
+comprehensive model. We followed the approach of Świrski rendering images where too little of the iris was visible.
+and Dodgson [10], and modeled eyelashes using directed hair
+                                                                  B. Creating Realistic Illumination
+particle effects. Particles were generated from a control surface
+manually placed below the eyelids. To make them curl, eyelash        One of the main challenges in computer vision is illumination
+particles experienced a slight amount of gravity during growth    invariance    – a good system should work under a range of
+(negative gravity for the upper eyelash).                         real-life  lighting conditions. We realistically illuminate our
+                                                                  eye-model using image-based lighting, a technique where
+                IV. T RAINING DATA S YNTHESIS                     high dynamic range (HDR) panoramic images are used to
+   In-the-wild images exhibit large amounts of appearance provide light in a scene [29]. This works by photographically
+variability across different viewpoints and illuminations. Our capturing omni-directional light information, storing it in a
+                                                                       light rays per pixel, scattering light stochastically off physically-
+                                                                       based materials in the scene until they reach illuminants. A
+                                                                       GPU implementation is available for processing large numbers
+                                                                       of rays simultaneously (150/px) to achieve noise-free and
+                                                                       photorealistic images. We rendered a generic SynthesEyes
+(a) The four HDR environment maps we use for realistic lighting:       dataset of 11,382 images covering 40◦ of viewpoint (i.e. head
+bright/cloudy outdoors, and bright/dark indoors                        pose) variation and 90◦ of gaze variation. We sampled eye
+                                                                       colour and environmental lighting randomly for each image.
+                                                                       Each 120 × 80px rendering took 5.26s on average using a
+                                                                       commodity GPU (Nvidia GTX660). As a result we can specify
+                                                                       and render a cleanly-labelled dataset in under a day on a single
+                                                                       machine – a fraction of the time taken by traditional data
+                                                                       collection procedures [8].
+
+                                                                                               V. E XPERIMENTS
+
+(b) The environment is rotated to   (c) Renders using a single envi-
+                                                                        We evaluated the usefulness of our synthetic data generation
+simulate different head poses       ronment, rotated about Z         method on two sample problems, eye-shape registration and
+                                                                     appearance-based gaze estimation.
+Fig. 7: Appearance variation from lighting is modelled with poseable
+high dynamic range environment maps [29].                               Eye-shape registration attempts to detect anatomical land-
+                                                                     marks of the eye – eyelids, iris and the pupil. Such approaches
+                                                                     either attempt to model the shape of the eye directly by
+texture, and then projecting it onto a sphere around the object. relying on low-level image features, e.g. edges [31, 32] or by
+When a ray hits that texture during rendering, it takes that using statistically learnt deformable models [33]. Compared to
+texture’s pixel value as light intensity. At render time we Alabort-i Medina et al. [33], our dataset has been automatically
+randomly chose one of four freely available HDR environment labelled. This guarantees consistent labels across viewpoints
+images3 to simulate a range of different lighting conditions and people, avoiding human error.
+(see Figure 7). The environment is then randomly rotated to             Appearance-based gaze estimation systems learn a mapping
+simulate a continuous range of head-pose, and randomly scaled        directly  from eye image pixels to gaze direction. While most
+in intensity to simulate changes in ambient light. As shown          previous    approaches focused on person-dependent training
+in Figure 7c, a combination of hard shadows and soft light           scenarios    which require training data from the target user,
+can generate a range of appearances from only a single HDR           recently   more     attention has been paid to person-independent
+environment.                                                         training   [8,   9,  34, 35]. The training dataset is required to
+                                                                     cover the potential changes in appearance with different eye
+C. Eye-Region Landmark Annotation                                    shapes, arbitrary head poses, gaze directions, and illumination
+                                                                     conditions. Compared to Sugano et al. [9], our method can
+    For eye shape registration, we needed additional ground-truth
+                                                                     provide a wider range of illumination conditions which can be
+annotations of eye-region landmarks in the training images. As
+                                                                     beneficial to handle the unknown illumination condition in the
+shown in Figure 2d, each 3D eye-region was annotated once
+                                                                     target domain.
+in 3D with 28 landmarks, corresponding to the eyelids (12),
+iris boundary (8), and pupil boundary (8). The iris and pupil A. Eye-Shape Registration
+landmarks were defined as a subset of the eyeball geometry
+vertices, so deform automatically with changes in pupil and             As our method can reliably generate consistent landmark
+iris size. The eyelid landmarks were manually labelled with a        location   training data, we used it for training a Constrained
+separate mesh that follows the seam where eyeball geometry           Local    Neural      Field (CLNF) [36] deformable model. We
+meets skin geometry. This mesh is assigned shape keys and            conducted     experiments     to evaluate the generalizability of our
+deforms automatically during eyelid motion. Whenever an              approach    on   two   different use cases: eyelid registration in-the-
+image is rendered, the 2D image-space coordinates of these 3D        wild,  and   iris tracking   from  webcams.
+landmarks are calculated using the camera projection matrix                a)  Eyelid     Registration  In the Wild: We performed an
+and saved.                                                           experiment     to  see  how   our system  generalizes on unseen and
+                                                                     unconstrained images. We used the validation datasets from the
+D. Rendering Images                                                  300 Faces In-the-Wild (300-W) challenge [37] which contain
+    We use Blender’s inbuilt Cycles path-tracing engine for labels for eyelid boundaries. We tested all of the approaches
+                            4
+
+rendering. This Monte Carlo method traces the paths of many on the 830 (out of 1026) test images. We discarded images that
+                                                                     did not contain visible eyes (occluded by hair or sunglasses)
+   3 http://adaptivesamples.com/category/hdr-panos/                  or where face detection failed for other comparison systems
+   4 The Blender Project – http://www.blender.org/                   used in our experiment.
+                       1.0
+                                                                                  not exhibit emotion-related shape deformation, such as brow-
+                       0.8                                                        furrowing, squinting, and eye-widening.
+Proportion of images
+
+
+
+                                                                                     Our approach also allow us to examine what steps of the
+         0.6                                                                      synthesis are important for generating good training data. We
+                                     CLNF (Synth)                                 trained two further eye-specific CLNFs on different versions
+         0.4                         CLNF (300-W)                                 of SynthesEyes, one without eyelid motion and one with only
+                                     SDM [38]                     CLNF (Synth)
+         0.2                         Tree [40]                    Single env.     one fixed lighting condition. As can be seen in Figure 8, not
+                                     Face-CLNF [34]               No lid motion   using shape variation (Mdn = 0.0129) and using basic lighting
+                                     DRMF [39]                    Face-CLNF [34]
+         0.0                                                                      (Mdn   = 0.0120) lead to worse performance due to missing
+                  0.01       0.02      0.03              0.01             0.02
+                            Size-normalized RMS eyelids error                     degrees of variability in training sets.
+       Fig. 8: We outperform the state-of-the-art for eyelid-registration in           b) Eye-Shape Registration for Webcams: While the 300-
+       the wild. The right plot shows how performance degrades for training W images represent challenging conditions for eyelid registra-
+       data without important degrees of variation: realistic lighting and tion they do not feature iris labels and are not representative
+       eyelid movement.                                                           of conditions encountered during everyday human-computer
+                                                                                  interaction. We therefore annotated sub-pixel eyelid and iris
+                                                                                  boundaries for a subset of MPIIGaze [8] (188 images), a
+                                                                                  recent large-scale dataset of face images and corresponding
+                                                                                  on-screen gaze locations collected during everyday laptop use
+                                                                                  over several months [8]. Pupil accuracy was not evaluated as
+                                                                                  it was impossible to discern in in most images.
+                                                                               31
+                                                                                     We compared our eye-specific CLNF (CLNF Synth) with
+                                                                                  EyeTab [31], a state-of-the-art shape-based approach for
+                                                                                  webcam gaze estimation that robustly fits ellipses to the iris
+       Fig. 9: We perform comparably with state-of-the-art for iris-registration boundary using image-aware RANSAC [32]. Note we did not
+       on in-the-wild webcam images.                                              compare with other systems from the previous experiment
+                                                                                  as they do not detect irises. We used a modified version of
+                                                                                  the author’s implementation with improved eyelid localization
+          We trained CLNF patch experts using the generic Synthe- using CLNF [36]. As a baseline, we used the mean position of
+       sEyes dataset and used the 3D landmark locations to construct all 28 eye-landmarks following model initialization. Eyelid
+       a Point Distribution Model (PDM) using Principal Component errors were calculated as RMS distances from predicted
+       Analysis. As our rendered images did not contain closed eyes landmarks to the eyelid boundary. Iris errors were calculated
+       we generated extra closed eye landmark labels by moving by least-squares fitting an ellipse to the tracked iris landmarks,
+       the upper eyelid down to lower one or meeting both eyelids and measuring distances only to visible parts of the iris. Errors
+       halfway. We initialized our approach by using the face-CLNF were normalized by the eye-width, and are reported using
+       [36] facial landmark detector. To compare using synthetic or average eye-width (44.4px) as reference.
+       real training images, we trained an eyelid CLNF model on                      As shown in Figure 9, our approach (Mdn = 1.48px)
+       300-W images, but used the same PDM used for synthetic demonstrates comparable iris-fitting accuracy with EyeTab
+       data (CLNF 300-W). We also compared our approach with (Mdn = 1.44px). However, CLNF Synth is more robust, with
+       the following state-of-the-art facial landmark detectors trained EyeTab failing to terminate in 2% of test cases. As also
+       on in-the-wild data: CLNF [36], Supervised Descent Method shown by the 300-W experiment, the eye-specific CLNF Synth
+       (SDM) [38], Discriminative Response Map Fitting (DRMF) localizes eyelids better than the face-CLNF. See Figure 10b
+       [39], and tree based face and landmark detector [40].                      for example model fits.
+          The results of our experiments can be seen in Figure 8,
+       and example model fits are shown in Figure 10a. Errors were B. Appearance-Based Gaze Estimation
+       recorded as the RMS point-to-boundary distance from tracked                   To evaluate the suitability of our synthesis method for
+       eyelid landmarks to ground truth eyelid boundary, and were appearance-based gaze estimation we performed a cross-dataset
+       normalized by inter-ocular distance. First, our system CLNF experiment as described by Zhang et al. [8]. We synthesized
+       Synth (Mdn = 0.0110) trained on only 10 participants in four training images using the same camera settings as in the
+       lighting conditions results in very similar performance to a UT dataset [9]. The head pose and gaze distributions for the
+       system trained on unconstrained in-the-wild images, CLNF 300- three datasets are shown in Figure 11. We then trained the
+       W (Mdn = 0.0110). Second, the results show the eye-specific same convolutional neural network (CNN) model as in [8]
+       CLNF outperformed all other systems in eye-lid localization: on both synthetic datasets and evaluated their performance
+       SDM (Mdn = 0.0134), face-CLNF (Mdn = 0.0139), DRMF on MPIIGaze. As shown in Figure 12, the CNN model
+       (Mdn = 0.0238), and Tree based (Mdn = 0.0217). The first trained on our generic SynthesEyes dataset achieved similar
+       result suggests the importance of high-quality consistent labels. performance (µ = 13.91◦ ) as the model trained on the UT
+       In addition, we perform well despite the fact our models do dataset (µ = 13.55◦ ). This confirms that our approach can
+          (a)                                                                                                                                                 (b)
+          Fig. 10: Example fits of our SynthesEyes eye-CLNF on in-the-wild images (a) and webcam images (b). The top two rows illustrate successful
+          eye-shape registrations, while the bottom row illustrates failure cases, including unmodelled occlusions (hair), unmodelled poses (fully closed
+          eye), glasses, and incorrect model initialization. Note our algorithm generalizes well to eye images of different sizes.
+
+
+                                                                        SynthesEyes                     MPII Gaze                       UT Gaze
+                                                           50                                                                                                 head pose and gaze ranges. To study the ability of our method
+                                                                                                                                                              to perform such a targeting, we rendered an additional dataset
+                              gaze pitch (degrees)
+
+
+
+
+                                                           25
+                                                                                                                                                              (SynthesEyes targeted) for a typical laptop setting (10◦ pose
+                                                            0
+                                                                                                                                                              and 20◦ gaze variation). For comparison, we also re-sampled
+                                                           25
+                                                                                                                                                              the entire UT dataset to create a subset (UT subset) that has
+                                                           50                                                                                                 the same gaze and head pose distribution as MPIIGaze. To
+                                                           50                                                                                                 make a comparison assuming the same number of participants,
+                              head pose pitch (degrees)
+
+
+
+
+                                                           25                                                                                                 we further divided the UT subset into five groups with 10
+                                                            0
+                                                                                                                                                              participants each, and averaged the performance of the five
+                                                                                                                                                              groups for the final result. As shown in the third and forth bars
+                                                           25
+                                                                                                                                                              of Figure 12, having similar head pose and gaze ranges as the
+                                                           50                                                                                                 target domain improves performance compared to the generic
+                                                                 50     25   0     25     50    50     25   0    25        50   50     25    0    25    50
+                                                                                                     yaw (degrees)                                            datasets. Trained on our SynthesEyes dataset the CNN achieves
+          Fig. 11: The gaze direction (first row) and head pose (second row)                                                                                  a statistically significant performance improvement over the
+          distributions of different datasets: SynthesEyes, MPIIGaze [8], and                                                                                 UT dataset of 0.74◦ (Wilcoxon signed-rank test: p < 0.0001).
+          UT Multiview [9].                                                                                                                                      These results suggest that neither SynthesEyes nor the UT
+                              24
+                                                                                                                                                              dataset alone capture all variations present in the test set, but
+                                                                                                                                                              different ones individually. For example, while we cover more
+Error on MPIIGaze (degrees)
+
+
+
+
+                              20                                                                                                                              variations in lighting and facial appearance, the UT dataset
+                              16                                                                                                                              contains real eye movements captured from more participants.
+                                                                13.91            13.55                                                                        Recent works by Fu and Kara [13] and Peng et al. [16]
+                              12                                                                 11.12
+                                                                                                                    9.68              8.94
+                                                                                                                                                              demonstrated the importance of fine-tuning models initially
+                                                                                                                                                       7.90   trained on synthetic data on real data to increase performance.
+                                      8
+                                                          Lower bound µ=6.33 (within-MPIIGaze trained model)                                                  Finally, we therefore evaluated the performance by training
+                                     4
+                                                                                                                                                              and fine-tuning using both datasets (see Figure 12). We first
+                                      0                                                                                                                       trained the same CNN model on the SynthesEyes dataset
+                                                                 UT              Synth.        Synth.+UT        UT subset             Synth. Synth.targeted
+                                                                                                                                     targeted +UT subset      and fine-tuned the model using the UT dataset. This fine-
+          Fig. 12: Test performance on MPIIGaze; x-axis represents training set                                                                               tuned model achieved better performances in both settings
+          used. Dots are mean errors, and red line represents a practical lower-                                                                              (untargeted µ = 11.12◦ , targeted µ = 7.90◦ ). The performance
+          bound (within-dataset cross-validation score). Note how combining                                                                                   of the untargeted case significantly outperformed the state-of-
+          synthetic datasets for training lead to improved performance (blue
+          plots).                                                                                                                                             the-art result [8] (Wilcoxon signed-rank test: p < 0.0001), and
+                                                                                                                                                              indicates a promising way for a future investigation to fill the
+                                                                                                                                                              performance gap.
+         synthesize data that leads to comparable results with previous                                                                                             c) Person-Specific Appearance: Appearance-based gaze
+         synthesis procedures [9]. Note from Figure 12 that there is                                                                                          estimation performs best when trained and tested on the
+         still a performance gap between this cross-dataset and the                                                                                           same person, as the training data includes the same eye
+         within-dataset training (red line).                                                                                                                  appearances that occur during testing. However, eye images
+            While it is in general important to cover a wide range of head                                                                                    from SynthesEyes and MPIIGaze can appear different due to
+         poses to handle arbitrary camera settings , if the target setting                                                                                    differences in eye-shape and skin color. To examine the effects
+         is known in advance, e.g. laptop gaze interaction as in case of                                                                                      of this we conducted a second experiment where we trained 10
+         MPIIGaze, it is possible to target data synthesis to the expected                                                                                    separate systems (one trained on each SynthesEyes eye model)
+                                                                                      [4] D. P. Papadopoulos, A. D. Clarke, F. Keller, and V. Ferrari,
+                                                                                          “Training object class detectors from eye tracking data,” in ECCV,
+                                                                                          2014, pp. 361–376.
+SynthesEyes training model
+
+
+
+
+                                                                                      [5] H. Sattar, S. Müller, M. Fritz, and A. Bulling, “Prediction of
+                                                                                          Search Targets From Fixations in Open-World Settings,” in Proc.
+                                                                                          CVPR, 2015.
+                                                                                      [6] R. Girshick, J. Donahue, T. Darrell, and J. Malik, “Rich
+                                                                                          feature hierarchies for accurate object detection and semantic
+                                                                                          segmentation,” in CVPR, 2014, pp. 580–587.
+                                                                                      [7] B. Zhou, A. Lapedriza, J. Xiao, A. Torralba, and A. Oliva,
+                                                                                          “Learning deep features for scene recognition using places
+                                                                                          database,” in NIPS, 2014, pp. 487–495.
+                                                                                      [8] X. Zhang, Y. Sugano, M. Fritz, and A. Bulling, “Appearance-
+                                                                                          Based Gaze Estimation in the Wild,” in CVPR, 2015.
+                                                                                      [9] Y. Sugano, Y. Matsushita, and Y. Sato, “Learning-by-Synthesis
+                                                                                          for Appearance-based 3D Gaze Estimation,” in CVPR, 2014.
+                                          MPIIGaze test participant
+                                                                                     [10] L. Świrski and N. Dodgson, “Rendering synthetic ground truth
+  Fig. 13: Per–eye-model gaze estimation mean errors on MPIIGaze.                         images for eye tracker evaluation,” in ETRA, 2014.
+  Red represents worst scores. Note how some eye-models have proved                  [11] R. Okada and S. Soatto, “Relevant feature selection for human
+  more useful than others for training.                                                   pose estimation and localization in cluttered images,” in ECCV,
+                                                                                          2008.
+                                                                                     [12] J. Shotton, T. Sharp, A. Kipman, A. Fitzgibbon, M. Finocchio,
+ and tested on each participant in MPIIGaze. The results can                              A. Blake, M. Cook, and R. Moore, “Real-time human pose
+ be seen in Figure 13.                                                                    recognition in parts from a single depth image,” in CVPR, 2011.
+    This plot illustrates which SynthesEyes models were useful                       [13] L. Fu and L. B. Kara, “Neural network-based symbol recognition
+ for training and which ones were not. As we can see, training                            using a few labeled samples,” Computers & Graphics, vol. 35,
+                                                                                          no. 5, pp. 955–966, 2011.
+ with certain eye models lead to poor generalization, for example
+                                                                                     [14] J. Yu, D. Farin, C. Krger, and B. Schiele, “Improving person
+ f3, m2, and m4, perhaps due to differences in skin-tone                                  detection using synthetic training data,” in ICIP, 2010.
+ and eye-shape. Also, total errors for some target participants
+                                                                                     [15] J. Liebelt and C. Schmid, “Multi-view object class detection
+ are lower than for others, perhaps because of simpler eye-                               with a 3d geometric model,” in CVPR, 2010, pp. 1688–1695.
+ region shape that is matched to the training images. Although                       [16] X. Peng, B. Sun, K. Ali, and K. Saenko, “Exploring invariances
+ intuitive, these experiments further confirm the importance                              in deep convolutional neural networks using synthetic images,”
+ of correctly covering appearance variations in the training                              arXiv preprint, 2014.
+ data. They also open up potential directions for future work,                       [17] T. Baltrušaitis, P. Robinson, and L.-P. Morency, “3D constrained
+ including person-specific adaptation of the renderings and gaze                          local model for rigid and non-rigid facial tracking,” in CVPR,
+ estimation systems.                                                                      2012.
+                                                                                     [18] L. A. Jeni, J. F. Cohn, and T. Kanade, “Dense 3D Face Alignment
+                                     VI. C ONCLUSION                                      from 2D Videos in Real-Time,” FG, 2015.
+                                                                                     [19] G. Fanelli, J. Gall, and L. Van Gool, “Real time head pose
+    We presented a novel method to synthesize perfectly labelled                          estimation with random regression forests,” in CVPR, 2011.
+ realistic close-up images of the human eye. At the core of our                      [20] B. Kaneva, A. Torralba, and W. Freeman, “Evaluation of image
+ method is a computer graphics pipeline that uses a collection                            features using a photorealistic virtual world,” in ICCV, 2011, pp.
+ of dynamic eye-region models obtained from head scans to                                 2282–2289.
+ generate images for a wide range of head poses, gaze directions,                    [21] G. Stratou, A. Ghosh, P. Debevec, and L.-P. Morency, “Effect
+ and illumination conditions. We demonstrated that our method                             of illumination on automatic expression recognition: a novel 3D
+                                                                                          relightable facial database,” in FG, 2011.
+ outperforms state-of-the-art methods for eye-shape registration
+ and cross-dataset appearance-based gaze estimation in the                           [22] K. Ruhland, S. Andrist, J. Badler, C. Peters, N. Badler, M. Gle-
+                                                                                          icher, B. Mutlu, and R. Mcdonnell, “Look me in the eyes: A
+ wild. These results are promising and underline the significant                          survey of eye and gaze animation for virtual agents and artificial
+ potential of such learning-by-synthesis approaches particularly                          systems,” in Eurographics, 2014, pp. 69–91.
+ in combination with recent large-scale supervised methods.                          [23] P. Bérard, D. Bradley, M. Nitti, T. Beeler, and M. Gross,
+                                                                                          “Highquality capture of eyes,” ACM TOG, 2014.
+                                        R EFERENCES                                  [24] J. Jimenez, E. Danvoye, and J. von der Pahlen, “Photorealistic
+               [1] M. Argyle and J. Dean, “Eye-Contact, Distance and Affiliation.”        eyes rendering,” SIGGRAPH Advances in Real-Time Rendering,
+                   Sociometry, 1965.                                                      2012.
+               [2] P. Majaranta and A. Bulling, Eye Tracking and Eye-Based           [25] M. Sagar, D. Bullivant, G. Mallinson, and P. Hunter, “A virtual
+                   Human-Computer Interaction, ser. Advances in Physiological             environment and model of the eye for surgical simulation,” in
+                   Computing. Springer, 2014.                                             Computer graphics and interactive techniques, 1994.
+               [3] A. Bulling, J. A. Ward, H. Gellersen, and G. Tröster, “Eye       [26] A. Priamikov and J. Triesch, “Openeyesim - a platform for
+                   Movement Analysis for Activity Recognition Using Electroocu-           biomechanical modeling of oculomotor control,” in ICDL-Epirob,
+                   lography,” IEEE TPAMI, 2011.                                           Oct 2014, pp. 394–395.
+[27] A. Lee, H. Moreton, and H. Hoppe, “Displaced subdivision
+     surfaces,” in SIGGRAPH, 2000, pp. 85–94.
+[28] V. Orvalho, P. Bastos, F. Parke, B. Oliveira, and X. Alvarez, “A
+     facial rigging survey,” in Eurographics, 2012, pp. 10–32.
+[29] P. Debevec, “Image-based lighting,” IEEE Computer Graphics
+     and Applications, vol. 22, no. 2, pp. 26–34, 2002.
+[30] MIL-STD-1472G Design Criteria Standard: Human Engineering,
+     Department of Defence, USA, January 2012.
+[31] E. Wood and A. Bulling, “Eyetab: Model-based gaze estimation
+     on unmodified tablet computers,” in ETRA, 2014.
+[32] L. Świrski, A. Bulling, and N. Dodgson, “Robust real-time pupil
+     tracking in highly off-axis images,” in ETRA, 2012.
+[33] J. Alabort-i Medina, B. Qu, and S. Zafeiriou, “Statistically
+     learned deformable eye models,” in ECCVW, 2014.
+[34] K. A. Funes Mora and J.-M. Odobez, “Person independent 3D
+     gaze estimation from remote RGB-D cameras,” in ICIP, 2013.
+[35] T. Schneider, B. Schauerte, and R. Stiefelhagen, “Manifold align-
+     ment for person independent appearance-based gaze estimation,”
+     in Proc. ICPR. IEEE, 2014, pp. 1167–1172.
+[36] T. Baltrušaitis, P. Robinson, and L.-P. Morency, “Constrained
+     local neural fields for robust facial landmark detection in the
+     wild,” in ICCVW, 2013.
+[37] C. Sagonas, G. Tzimiropoulos, S. Zafeiriou, and M. Pantic, “300
+     faces in-the-wild challenge: The first facial landmark localization
+     challenge,” in ICCVW, 2013, pp. 397–403.
+[38] X. Xiong and F. De la Torre, “Supervised descent method and
+     its applications to face alignment,” in CVPR, 2013.
+[39] A. Asthana, S. Zafeiriou, S. Cheng, and M. Pantic, “Robust
+     discriminative response map fitting with constrained local
+     models,” in CVPR, 2013.
+[40] X. Zhu and D. Ramanan, “Face detection, pose estimation, and
+     landmark localization in the wild,” in CVPR, 2012.
+

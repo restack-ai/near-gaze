@@ -1,0 +1,135 @@
+                                           BASEL FACE MODEL 2019
+                                     License for Non-Commercial Use
+This AGREEMENT governs the relationship between the University of Basel, Petersgraben 35, CH-
+4003 Basel, Switzerland (hereinafter referred to as "UNIVERSITY OF BASEL") and you (hereinafter
+referred to as “LICENSEE”) when you download and use the “Basel Face Model 2019 (BFM-2019)”
+(hereinafter referred to as “DATA”). Please read the Agreement carefully. By downloading, using or
+uploading the DATA you acknowledge that you have read the Agreement, understand it and agree to
+be bound by its terms and conditions.
+
+LICENSE TERMS
+
+Introduction
+(i) UNIVERSITY OF BASEL Department of Computer Science (Prof. Dr. Thomas Vetter (PRINCIPAL
+INVESTIGATOR) has developed the product “Basel Face Model 2019 (BFM-2019)” (hereinafter re-
+ferred to as “DATA”).
+(ii) LICENSEE wishes to obtain a non-exclusive, non-transferable and royalty-free license of the DA-
+TA for internal research, evaluation or testing purposes as specified in this AGREEMENT.
+In consideration of the above premises LICENSEE agrees as follows:
+
+1. Definitions
+1.1 “DATA” are Linear Face Model, derived from 200 Neutral Expression Heads and 160 Expression
+    Deformations (BFM-2019) as described in the publication “Morphable Face Models - An Open
+    Framework”1 developed by Prof. Dr. T. Vetter and distributed by the Department of Computer
+    Science at UNIVERSITY OF BASEL. UNIVERSITY OF BASEL is the sole owner of any copy-
+    rights alleged with the DATA.
+2    Grant/Scope of License
+2.1 UNIVERSITY OF BASEL hereby grants to LICENSEE a non-exclusive, non-transferable, royalty-
+    free license to use the DATA and any related documentation for internal, non-commercial re-
+    search, evaluation or testing purposes.
+2.2 The DATA will be distributed over the Internet to LICENSEE. The DATA are provided as de-
+    scribed in the publication “Morphable Face Models - An Open Framework”1. Any associated doc-
+    umentation is licensed, not sold, to LICENSEE.
+
+2.3 UNIVERSITY OF BASEL will not provide any services or support in connection with the DATA or
+    technical support within the scope of this AGREEMENT.
+
+
+
+
+1 Thomas Gerig, Andreas Morel-Forster, Clemens Blumer, Bernhard Egger, Marcel Lüthi, Sandro Schönborn, Thomas
+Morphable Face Models - An Open Framework
+IN: 2018 13th IEEE International Conference on Automatic Face & Gesture Recognition (FG 2018), Xi'an, 2018, pp. 75-82.
+
+12/12/19                                                                                                                 1/3
+3. Permitted Use and Restrictions
+3.1 The license granted herein is for internal, non-commercial research, evaluation or testing purpos-
+    es only and may only be used by LICENSEE. LICENSEE may download the DATA on its servers,
+    and may allow use thereof by employees of LICENSEE.
+3.2 LICENSEE may make one back-up copy of the DATA for archival or disaster recovery purposes.
+    This back-up copy must include all copyright information contained in the original DATA.
+3.3 LICENSEE shall not reverse engineer, disassemble or modify the DATA, or create derivatives
+    based on the DATA, or rent, lease, loan, sub-license, or distribute the DATA in whole or in part to
+    a different organizational unit of the LICENSEE or any third party.
+3.4 LICENSEE shall not duplicate or use the DATA or its contents to manufacture or sell products or
+    technologies (or portions thereof) either directly or indirectly for any direct or indirect for-profit
+    purposes.
+3.5 LICENSEE agrees to reference the publication “Morphable Face Models - An Open Framework”1
+    and acknowledge Prof. Dr. T. Vetter, Department of Computer Science, and the UNIVERSITY OF
+    BASEL as the source of the DATA in any publications reporting use of it or any manual or docu-
+    ment. A copy of all reports and papers that are for public or general release that use the DATA
+    must be forwarded immediately upon release or publication to the DATA Principal Investigator.
+4.   Warranty Disclaimer
+4.1 THE LICENSED DATA IS PROVIDED "AS IS" AND UNIVERSITY OF BASEL MAKES NO REP-
+    RESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED. BY WAY OF EXAMPLE, BUT
+    WITHOUT LIMITATION, UNIVERSITY OF BASEL MAKES NO REPRESENTATIONS OR WAR-
+    RANTIES OF MERCHANTIBILY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT
+    THE FUNCTIONS CONTAINED IN THE DATA WILL MEET LICENSEE'S REQUIREMENTS OR
+    THAT THE USE OF THE DATA OR DOCUMENTATION WILL NOT INFRINGE ANY THIRD
+    PARTY'S PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS. FURTHERMORE,
+    UNIVERSITY OF BASEL DOES NOT WARRANT OR MAKE ANY REPRESENTATIONS RE-
+    GARDING THE USE OR THE RESULTS OF THE USE OF THE DATA IN TERMS OF COR-
+    RECTNESS, ACCCURACY, RELIABILITY, OR OTHERWISE OR THAT DEFECTS IN THE DA-
+    TA WILL BE CORRECTED. UNIVERSITY OF BASEL WILL NOT BE LIABLE FOR ANY CON-
+    SEQUENTIAL, INCIDENTAL, OR SPECIAL DAMAGES, OR ANY OTHER RELIEF, OR FOR
+    ANY CLAIM BY ANY THIRD PARTY, ARISING FROM THE USE OF THE DATA.
+4.2 The LICENSEE expressly acknowledges and agrees that the use of the DATA is at LICENSEE's
+    sole risk and to hold harmless and indemnify UNIVERSITY OF BASEL, and its affiliates, employ-
+    ees or partners, from and against any third party claim arising from or in any way related to LI-
+    CENSEE's use of DATA, violation of this AGREEMENT or any other actions in connection with
+    the use of DATA..
+
+5.   Title and Ownership.
+     Title, ownership rights, and intellectual property rights in and to the DATA shall remain with
+     UNIVERSITY OF BASEL.
+
+6.   Term and Termination
+6.1 This AGREEMENT shall become effective upon LICENSEE downloading the DATA.
+
+
+12/12/19                                                                                             2/3
+6.2 UNIVERSITY OF BASEL may terminate this AGREEMENT upon 30 (thirty) days advance written
+    e-mail notification to LICENSEE. Upon evidence of violation of any of the terms under this
+    AGREEMENT by LICENSEE, UNIVERSITY OF BASEL may terminate this AGREEMENT without
+    previous notice.
+6.3 Upon termination LICENSEE is obliged to uninstall the DATA from all its computers and to destroy
+    any copies of the DATA kept according to this AGREEMENT.
+6.4 Unless earlier terminated, this AGREEMENT shall automatically expire at the end of ten years af-
+    ter the execution of this AGREEMENT.
+6.5 Articles 4 and 5 shall survive the termination or expiration of this AGREEMENT for any reason in
+    addition to those articles surviving by operation of law.
+
+7. Miscellaneous
+7.1 This AGREEMENT and the license granted herein or any part thereof under this AGREEMENT
+    are not assignable by LICENSEE without the prior written approval of UNIVERSITY OF BASEL.
+
+7.2 Neither party shall use the names or trademarks of the other, its related entities and its employ-
+    ees, or any adaptations thereof, in any advertising, promotional or sales literature, or in any securi-
+    ties reports required by the respective authorities, without the prior written consent of the party so
+    affected.
+7.3 Each party is acting as an independent contractor and not as an agent, partner, or joint venture
+    with the other party for any purpose. Neither party shall have any right, power or authority to act
+    or create any obligation, express or implied, on behalf of the other.
+7.4 This AGREEMENT sets forth the entire AGREEMENT between the parties with respect to the
+    subject matter hereof. No supplement, modification or amendment of this AGREEMENT shall be
+    binding, unless in writing signed by a duly authorized representative of each party to the
+    AGREEMENT.
+7.5 Should some or several provisions of this AGREEMENT be ineffective or invalid, or should there
+    be an omission in this AGREEMENT, the effectiveness, respectively the validity of the remaining
+    provisions shall not be affected thereby. An ineffective, respectively, invalid provision shall be re-
+    placed by the interpretation of the agreement which comes nearest to the economic meaning and
+    the envisaged economic purpose of the ineffective respectively, invalid provision. The same ap-
+    plies in the case of a contractual gap
+7.6 The terms stipulated in this AGREEMENT may not be modified in any way without the mutual
+    consent of the parties in writing.
+
+8. Governing Law and Jurisdiction
+     THIS AGREEMENT SHALL BE GOVERNED BY THE LAWS OF SWITZERLAND. Any dispute
+     arising from or in connection with this AGREEMENT will be finally settled by the courts of Basel-
+     City, Switzerland.
+
+
+
+
+12/12/19                                                                                              3/3
+

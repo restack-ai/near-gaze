@@ -1,0 +1,436 @@
+Source: https://www.daz3d.com/eula
+Fetched: 2026-12-02
+
+JavaScript seems to be disabled in your browser.
+You must have JavaScript enabled in your browser to utilize the functionality of this website.
+
+[hamburger]
+Daz 3D
+[                    ]
+  • Shop
+  • 3D Software
+      □ Daz Studio Premier
+      □ Daz Studio
+      □ Install Manager
+      □ Exporters
+      □ Daz to Roblox
+      □ Daz to Maya
+      □ Daz to Blender
+      □ Daz to Unreal
+      □ Daz to Unity
+      □ Daz to 3ds Max
+      □ Daz to Cinema 4D
+  • 3D Models
+      □ Genesis 9
+      □ Genesis 8.1
+      □ Free 3D Models
+      □ Game Ready
+  • Community
+      □ Our Community
+      □ Gallery
+      □ Forums
+      □ Blog
+      □ Press
+      □ Help
+  • Memberships
+      □ Daz Premier
+      □ Daz Plus
+      □ Daz Base
+      □ 
+      □ Compare
+  • AI Solutions
+      □ Creative Tools
+      □ AI Scene Enhancer
+      □ Generative Credits
+      □ Enterprise Tools
+      □ Synthetic Training Data
+      □ Physical AI
+
+[                    ]
+Download Studio
+
+  •  
+  •  
+  •  
+
+Notifications
+
+You currently have no notifications.
+
+Loading...
+   
+
+  • 
+
+End User License Agreement  
+
+
+DAZ Productions, Inc. License Agreement
+
+By accepting this End User License Agreement (“EULA” or this “Agreement,” inclusive of the Addendums annexed hereto) or by downloading or using the software you signify that you have read and agree
+to all the terms of this Agreement, as it may be updated or amended from time to time.
+
+Preamble
+
+By pressing the "Accept" button below, User hereby indicates User's complete and unconditional acceptance of all the terms and conditions of this Agreement, including each and all of the Addendums
+attached to this Agreement. This Agreement constitutes the complete agreement between User and DAZ with regard to User's access, download, and/or use of Content except in the case where User has a
+version of the Agreement signed by both parties, in which case the signed agreement will supersede this Agreement. Except for any signed agreement between DAZ and User, this agreement supersedes and
+replaces any other agreement that was or will be presented at the time of content installation.
+
+If User does not agree to the terms of this Agreement, User must not select the "Accept" button below. User acknowledges and agrees that DAZ may update, amend, and/or modify this Agreement from time
+to time and that, by continuing to use DAZ’s website and services, the User agrees to be bound by all such updates, amendments, and/or modifications. It is the User’s responsibility to review this
+Agreement in connection with any use of DAZ’s website or services after the User’s initial acceptance of this Agreement. If the User does not intend to be bound by any updates, amendments, or
+modifications of this Agreement, the User should cease and desist from any further use of DAZ’s website or services and/or terminate the User’s acceptance of this Agreement in the manner provided
+below.
+
+The online DAZ store offers for sale a license to Content owned or licensed by DAZ and/or a license to Content owned or licensed by third-party published artists ("PA"). The Daz website also offers
+tools and services for the generation of images and other output leveraging AI. In this Agreement, "DAZ Content" shall refer to Content owned solely by DAZ or to libraries licensed by DAZ; "PA
+Content" shall refer to Content owned solely by a PA or to libraries licensed to PAs; and "Content" shall refer to both DAZ Content and PA Content. Output generated from the User having provided
+input to AI tools and services on the Daz website which were provided to deliver this output to the User for this purpose shall be referred to as “Generated Content”; and “Combined Content” shall
+refer to both Content and Generated Content.
+
+1.0 General License Agreement.
+
+  • Combined Content License. DAZ grants to User and User hereby accepts, subject to the limitations and obligations of this Agreement, a non-exclusive, non-transferable license to use the Combined
+    Content, duly obtained by payment of all applicable license fees, as provided in this Agreement.
+  • License Fees. User agrees to pay DAZ, prior to or concurrent with delivery of the Combined Content, the full license fee for use of the Combined Content. User agrees to pay DAZ any and all
+    applicable taxes that are levied in conjunction with the purchase of the license for the Combined Content whenever DAZ must collect and/or pay such taxes from or on behalf of User. Furthermore,
+    User agrees to pay DAZ all costs, expenses, and attorney's fees expended by DAZ in the collection of the license fees and any applicable taxes, whether by filing a lawsuit or through arbitration.
+  • Title and Ownership. The Content contains copyrighted and/or proprietary information protected by the laws of the United States and/or international laws and treaties. DAZ and its library
+    licensors retain all rights in, title to, and ownership of the DAZ Content. The applicable PAs and their library licensors retain all rights in, title to, and ownership of the PA Content. DAZ
+    hereby assigns to User all right, title and interest it has in Generated Content that was generated from input provided by User. DAZ gives no rights or warranties with regard to the use of any
+    objects, names, trademarks, service marks, or works of authorship depicted in any Content and User is solely responsible for separately obtaining all such necessary rights or consents that may be
+    required for any particular use of objects, names, trademarks, service marks or works of authorship.
+  • License Restrictions. The Content is provided solely for User's use as permitted herein and in conformity for its intended purpose. User does not have the right to provide the Content to others
+    in any form or on any media except as set forth in this Agreement. The Content may be copied in whole or in part solely for User's use as permitted herein.. Specifically, User may copy the
+    Content onto the storage device of an unlimited number of computers owned or controlled by User. The Content is for use solely by User and not by any other individual or entity. All individuals
+    or entities must obtain their license to use the Content. Notwithstanding anything to the contrary contained herein, the Content License expressly excludes the use, incorporation, or input of any
+    Content, in whole or in part, in connection with i) any AI engine, program, or system (including, without limitation, Image.ai, Nightcafe, Artbreeder, chatGPT, Shutterstock, DALL-E 2, Deep Dream
+    Generator, Hotpot ai, DeepAI) with capabilities or instructions to auto-generate materials that are derivative, imitative, or otherwise plagiaristic of the Content; and ii) any activity contrary
+    to the intended use of the Content License, or otherwise to circumvent the terms, restrictions, or safeguards applicable to this Content License. For the purposes of this EULA, "AI" means any
+    method of artificial intelligence such as deep learning, neural networks, or any other similar technologies intended to consume and analyze content for the intent of auto-generating new content.
+  • Terms of Use. Two-Dimensional Works. Subject to the terms and conditions of this Agreement, User may (i) access, use, copy and modify the Content in the creation and presentation of
+    two-dimensional animations and renderings, (ii) incorporate two-dimensional images (including two-dimensional images that simulate motion of three-dimensional objects) derived by User from the
+    Content in User's other works, and (iii) publish, market, distribute, transfer, sell or sublicense User's two-dimensional animations, renderings and other works; provided that User may not in any
+    case publish, market, distribute, transfer, sell or sublicense any renderings, animations, software applications, data or any other product from which any Content, or any part thereof, or any
+    substantially similar version of the Content can be separately exported, extracted or de-compiled into any re-distributable form or format.
+  • Additional Rights and/or Restrictions Related to Specific Products. Some products may have additional rights and/or restrictions beyond what is outlined in this Agreement. These additional rights
+    /restrictions, which the User is subject to, will be outlined on the products’ page in the marketplace.
+  • Three-Dimensional Works. DAZ wishes to encourage the expansion of the catalog of Content available to its users. Accordingly, User may access, use, copy, and modify the Content to create one or
+    more derived and/or additional three-dimensional works provided that:
+      □ If the online DAZ store identifies the Content as being for editorial use only, Users may use the content only in a manner that is allowable under the fair use doctrine which, in certain
+        circumstances may permit the use of copyrighted or trademarked material for an editorial, non-commercial purpose to illustrate Content that is newsworthy, or of public interest, provided,
+        however, that (i) DAZ makes no representation, warranty, or guaranty about the applicability of the fair use doctrine to any particular use of the Content, which the User should determine in
+        consultation with its own legal advisors, (ii) the User may not, in any event and regardless of the fair use doctrine, publish or distribute the Content through another stock media
+        clearinghouse, and (iii) the User must take all possible and reasonable efforts to credit the copyright and/or trademark owner of the Content;
+      □ any such derived or additional three-dimensional works are designed to require or encourage the use of Content available through the online DAZ store either by (i) requiring the use of such
+        Content in order for the works to function, or (ii) allowing only limited function when the works are not used in conjunction with Content from the online DAZ store; and
+      □ upon receipt of a written request from DAZ, User will immediately cease any and all distribution of the derived or additional three-dimensional works User has created from the Content, if DAZ
+        has determined, in its sole discretion, that such additional or derived work (i) is substantially similar to or is a clone of existing Content; (ii) fails to require or encourage the use of
+        Content available through the online DAZ store as described above, or (iii) otherwise violates the provisions of this EULA.
+
+The creation of three-dimensional physical representations (3D-print, molded copy, CNC-routed copy, and the like) of Content or any three-dimensional art derived from the Content is permitted only
+for personal, non-commercial use by the User. Additionally, the user may not grant other entities or individuals the right to produce such physical representations of the Content except for the sole
+purpose of providing the print to the User for their personal use.
+
+Some Content offers User the ability to purchase an add-on license for 3D Printing. The additional rights granted to User for a specific piece of Content due to the purchase of such an add-on license
+is outlined in the 5.0 Addendum to this Agreement.
+
+All other rights with respect to the Content and its use are reserved by DAZ, the PAs and their respective licensors.
+
+  • Other Restrictions. This Agreement is User's proof of license to exercise the rights granted herein and may be printed and retained by User. User shall not give, sell, rent, lease, sublicense, or
+    otherwise transfer or distribute any Content on a temporary or permanent basis without the prior written consent of DAZ. User may not reverse engineer, decompile, disassemble, or create
+    derivative works from the Content except as set forth in the Terms of Use Section above.
+  • Protection and Security. User agrees that the Content is the property of and proprietary to DAZ and its licensors, and further agrees to protect the Content and all parts thereof from
+    unauthorized disclosure and use by User's agents, employees, associates, family members, customers, or any other third party. User shall be exclusively responsible to ensure the selection,
+    supervision, management, control, and use of the Content conforms to all terms of this Agreement.
+  • Export Restrictions. The Content may be subject to the export controls of the United States Departments of State and Commerce and User agrees to fully comply with all applicable United States
+    export regulations governing export, destination, ultimate end user, and other restrictions relating to the Content.
+  • United States Government Restrictions Rights. If User is part of any agency, department, or other entity of the United States Government (the "Government"), the use, duplication, reproduction,
+    release, modification, disclosure or transfer of the Content is restricted in accordance with the Federal Acquisition Regulations as applied to civilian agencies and the Defense Federal
+    Acquisition Regulation Supplement as applied to military agencies. The Content is a "commercial item" and "commercial computer software". In accordance with such provisions, any use of the
+    Content by the Government shall be governed solely by the terms of this Agreement.
+  • Patent Copyright, and Trade Secret Indemnity. User agrees to defend, indemnify and hold DAZ harmless against all liability resulting from or related to any claim that (i) any content, Generated
+    Content or work created by User, or (ii) User's use of any Content, infringes any third-party patent right, copyright or other intellectual property right, or misappropriates, or misuses any
+    trade secret or other proprietary right, or any portion thereof, of any third party.
+  • Infringement Warranty. DAZ warrants to the User that, to the best of its knowledge, the digital data comprising the DAZ Content developed and owned by DAZ, does not infringe the rights, including
+    patent, copyright and trade secret rights, of any third party, nor was such digital data unlawfully copied or misappropriated from digital data owned by any third party; provided, however, that
+    DAZ makes no representation or warranty with respect to infringement of any third party's rights in any image, trademarks, works of authorship or object depicted by such Combined Content or in
+    any Combined Content developed by any of DAZ's licensors.
+  • Limited Warranty. DAZ warrants to the User that, to the best of its knowledge, the digital data comprising the DAZ Content developed and owned by DAZ, does not infringe the rights, including
+    patent, copyright and trade secret rights, of any third party, nor was such digital data unlawfully copied or misappropriated from digital data owned by any third party; provided, however, that
+    DAZ makes no representation or warranty with respect to infringement of any third party's rights in any image, trademarks, works of authorship or object depicted by such Combined Content or in
+    any Combined Content developed by any of DAZ's licensors.
+  • No other Warranties. Except as expressly provided above, the Combined Content and all related documentation are provided on an "as is" and "as available" basis, without warranty of any kind, and
+    DAZ hereby disclaims all other warranties, express, implied or statutory, including, but not limited to, any implied warranties of merchantability, non-infringement and fitness for a particular
+    purpose, and any warranties arising from usage of trade or course of dealing or performance. In no event shall DAZ or its dealers, distributors, officers, agents, employees, or suppliers be
+    liable for any indirect, incidental, special, punitive, or consequential damages whatsoever, whether based on contract, tort, warranty, or other legal or equitable grounds, including, without
+    limitation, damages for loss of business profits, business interruption, loss of business information, or other pecuniary loss, arising out of the use of or inability to use the Combined Content,
+    even if DAZ has been advised of the possibility of such damages. In addition, in no event shall DAZ's cumulative liability hereunder exceed the license fees paid by User to DAZ for licensing the
+    content. Because some states do not allow the exclusion or limitation of liability for consequential or incidental damages, the above limitation may not apply to User.
+  • No Liability for Hardware. User assumes complete responsibility for all hardware used in conjunction with the Combined Content. DAZ shall not be responsible in any way for the non-performance or
+    malfunction of any hardware.
+  • Remedies
+      □ Injunctive Remedies. The remedies provided herein shall not be deemed exclusive, but shall be cumulative and shall be in addition to all other remedies provided by law and equity. No delay or
+        omission in the exercise of any remedy herein provided or otherwise available to DAZ shall impair or affect DAZ's right to exercise the same. An extension of indulgence or forbearance (which
+        must be in writing) shall not otherwise alter or affect DAZ's rights or obligations nor be deemed to be a waiver thereof. The parties hereto agree that breach of any provisions of
+        non-disclosure, secrecy, confidentiality, copying, use, protection, and security in this Agreement by User will cause immediate and irreparable damage and injury to DAZ. Each of the parties
+        confirms that damages at law may be an inadequate remedy for breach or threatened breach of any such provisions. The parties agree that in such event DAZ shall be entitled by right to an
+        injunction restraining the User from violating any of said provisions, without the necessity of posting any bond or undertaking and without prejudice to DAZ’s other rights or remedies at law
+        or in equity. User hereby acknowledges that DAZ has disclosed or will disclose to User valuable proprietary data set products, which are new and unique and give DAZ a competitive advantage in
+        the marketplace; that DAZ intends to use such information to expand its business throughout the world; and that a violation of any of the provisions of this Agreement is material and
+        important and DAZ shall, in addition to all other rights and remedies available hereunder, at law or otherwise, be entitled to a temporary restraining order and an injunction to be issued by
+        any court of competent jurisdiction enjoining and restraining User from committing any violation of said provisions without the necessity of posting any bond or undertaking, and User shall
+        consent to the issuance of such injunction. User acknowledges that the remedies provided for in this Agreement are not injurious to or violative of any public interest or policy, and will not
+        create a hardship greater than is necessary to protect the interests of DAZ.
+      □ Arbitration Remedies. Any dispute arising out of or relating to this Agreement, or a breach thereof, shall be determined by arbitration administered by the American Arbitration Association in
+        accordance with its International Arbitration Rules. Any such arbitration shall take place exclusively in Salt Lake City, Utah and the language of the arbitration shall be English. The
+        arbitration shall be conducted by a single arbitrator and the decision of the arbitrator shall be final, conclusive and binding on the parties. Judgment may be entered on the arbitrator's
+        decision in any court having jurisdiction. DAZ and User shall each pay one-half of the costs and expenses of any arbitration, and the substantially non-prevailing party, as determined by
+        outcome of the arbitration, shall be liable for both parties' attorneys' fees and costs. Notwithstanding the foregoing, either party may apply to any court of competent jurisdiction for
+        injunctive or other equitable relief without breach of this arbitration provision.
+  • General Provisions.
+      □ Costs and Expenses of Enforcement. In the event of the failure of either party hereto to comply with any provisions of this Agreement, the defaulting party shall pay any and all costs and
+        expenses, including reasonable attorneys' fees arising out of or resulting from such default (including any incurred in connection with any appeal), incurred by the injured party in enforcing
+        its rights and remedies, whether such right or remedy is pursued by filing a lawsuit or otherwise.
+      □ Governing Law. This Agreement and the relationship of DAZ and User is governed by the laws of the State of Utah, without regard to its conflict of law provisions and without regard to the
+        United Nations Convention on Contracts for the International Sale of Goods.
+      □ Further Information. Should User have any questions concerning any of the provisions of this Agreement, or if User desires to contact DAZ, please write to:
+      □ DAZ Productions, Inc., 224 South 200 West, Suite 250, Salt Lake City, UT 84101
+      □ Trademark and Copyright. All DAZ products are trademarks or registered trademarks of DAZ Productions, Inc. and constitute copyrighted material owned or licensed by DAZ or the PAs, regardless
+        of whether such products are the subject of copyright registrations in any particular jurisdiction. All other brand and product names are trademarks or registered trademarks of their
+        respective holders.
+      □ Severability. If any part of this Agreement is found to be unenforceable, the other provisions shall remain fully valid and enforceable. It is the intention and agreement of the parties that
+        all of the terms and conditions hereof be enforced to the fullest extent permitted by law.
+      □ Assignment. This Agreement, and any rights and licenses granted hereunder, may not be transferred or assigned by User, but may be assigned by DAZ without restriction.
+      □ Statute of Limitations. Regardless of any statute or law to the contrary, any claim or cause of action arising out of or related to this Agreement or User's use of the Content must be filed
+        within one (1) year after such claim or cause of action arose or be forever barred.
+
+Notice: This DAZ Content contains software that is based in part on the work of the Independent JPEG Group (http://www.ijg.org/). This DAZ Content utilizes Zlib library compression technology that is
+proprietary to Jean-loup Gailly and Mark Adler (http://www.zlib.net/) copyright © 1995-2012.
+
+2.0 Academic Addendum
+
+The terms of this Academic Addendum (this “Addendum 2.0”) are in force only when the User has fully qualified as an academic or educational customer. User can request this qualification by contacting
+the DAZ sales team by submitting a help ticket.
+
+Once the User has been notified in writing by DAZ that he/she qualifies as an academic or educational customer, the terms of this Addendum 2.0 apply to all DAZ Content the User has licensed via their
+online DAZ store account. DAZ Content can be identified in the online DAZ store using the following criteria:
+
+  • The "Artist" field in the product page for the Content lists one of the Artists as: "DAZ Originals"
+
+The terms of this Addendum 2.0 do not apply to PA Content.
+
+ 1. Use and re-use of DAZ Content for academic purposes. All terms of the General License apply with the following extensions:
+      □ A single licensed copy of the DAZ Content is required for each Academic Effort (educational project, classroom instruction, demonstration, etc.) regardless of the number of computer systems
+        or users required to achieve the Academic Effort; however, at the end of each Academic Effort (project, classroom instruction, demonstration, etc.) the DAZ Content must be uninstalled from
+        all computer systems used in conjunction with the Academic Effort. The DAZ Content may be re-used (re-installed) for a subsequent Academic Effort provided it was uninstalled from all systems
+        used in the previous Academic Effort.
+      □ No commercial use of any kind can be made with the resulting work product from such Academic Efforts by any person or entity. All resulting work product must remain solely educational or
+        academic and all copies of the work product, electronic or otherwise, must remain solely with the applicable academic institution.
+
+3.0 Interactive License Addendum
+
+The terms of this Interactive License Addendum (this “Addendum 3.0”) are in force only when User has purchased a Game Developer License or an Interactive License Add-On (“Interactive License”) from
+the online DAZ store.
+
+For any User who has purchased one or more Game Developer Licenses the terms of this Addendum 3.0 apply to all Content for which the User has purchased a license via the DAZ store where the "Artist"
+field of the Content contains a list of one or more Artist Names, provided that the User has also purchased Game Developer Licenses for each of the Artist Names represented in the Artist Name field
+of the Content.
+
+For any User who has purchased one or more Interactive Licenses via the DAZ store, the terms of this Addendum 3.0 apply to all Content for which the User has purchased such an Interactive License.
+
+For any User who has purchased a Game Developer License for “Daz Originals” the terms of this section 3.0 apply to all Content which contains "Daz Originals" in the Artist Name, regardless of the
+presence of additional artist names also in that field.
+
+All Content that can be identified according to the criteria stated above in this Addendum 3.0 shall hereinafter be referred to as "CRT Content". The terms of this Addendum 3.0 do not apply to any
+Content other than CRT Content.
+
+  • Modified Terms of Use. This section replaces Section 1.0 Bullet 5: "TERMS OF USE" for CRT Content ONLY.
+    Two-Dimensional Works. Subject to the terms and conditions of this Agreement, User may (i) incorporate, copy and modify the CRT Content in the creation and presentation of two-dimensional
+    animations and renderings which may require access to the CRT Content by the User's customer during electronic execution of the User's application, and (ii) incorporate two dimensional images
+    (including two dimensional images that simulate motion of three dimensional objects) derived by User from the CRT Content in User's other two-dimensional works, and (iii) publish, market,
+    distribute, transfer, sell or sublicense such two-dimensional animations, renderings and other works; provided that User may not in any case: publish, market, distribute, transfer, sell or
+    sublicense any renderings, animations, software applications, data or any other product from which any CRT Content, or any part thereof, or any substantially similar version of the CRT Content
+    can be separately exported, extracted, or de-compiled into any re-distributable form or format. All other rights with respect to the CRT Content and its use are reserved by DAZ the PAs, and/or
+    their respective licensors. User warrants and is responsible to ensure that the CRT Content used in User's applications are not available to end users in their native formats and that every
+    effort is made to protect the CRT Content from theft or copyright infringement by employing technology, asset protection, encryption or any other resources at User's disposal.
+    Three-Dimensional Works. DAZ wishes to encourage the expansion of the catalog of CRT Content available to its users. Accordingly, User may access, use, copy, and modify the CRT Content to create
+    one or more derived or additional three-dimensional works provided that:
+      □ any such derived or additional three-dimensional works are designed to require or encourage the use of CRT Content available through the online DAZ store either by (i) requiring the use of
+        such CRT Content in order for the works to function, or (ii) allowing only limited function when the works are used other than in conjunction with CRT Content from the online DAZ store; and
+      □ upon receipt of a written request from DAZ, User immediately ceases any and all distribution of the art that User has created from the CRT Content, if DAZ has determined, in its sole
+        discretion, that such art (i) is substantially similar to or is a clone of existing Content; (ii) fails to require the use of Content available through the online DAZ store, or (iii)
+        otherwise violates the provisions of this EULA.
+        The creation of three-dimensional physical representations (3D-print, molded copy, CNC-routed copy, and the like) of CRT Content or any three-dimensional art derived from the CRT Content is
+        permitted only for personal, non-commercial use by the User. Additionally, the User may not grant other entities or individuals the right to produce such physical representations of the CRT
+        Content except for the sole purpose of providing the print to the User for their personal use.All other rights with respect to the CRT Content and its use are reserved by DAZ, the PAs, and
+        their respective licensors.
+
+While incorporation of the CRT Content into User's applications is authorized as set forth above, User expressly agrees and acknowledges that any discrete sale of CRT Content separate from a purchase
+of the User's application is allowable ONLY with express written consent of DAZ. Thus, for example, within the context of a game, the sale or purchase of the CRT Content, portions thereof, or either
+two-dimensional or three-dimensional derivatives thereof as a separately-purchased commodity or upgrade using items of actual or virtual worth is prohibited without prior written consent of DAZ.
+Written consent of DAZ may be sought at the address set forth herein.
+
+Additionally, the distribution of CRT Content to or through User’s applications in a form that is either a cloud based platform, or is providing updated and additional CRT content to individuals
+after the initial install of User’s application is allowed under this Addendum for any individuals or business entities with annual revenues less than $1,000,000 USD. Any individual or business
+entity with annual revenues in excess of $1,000,000 USD is allowed these distribution rights ONLY with the express written consent of DAZ.
+
+4.0 Forum, Gallery, and AI Prompt Submissions Addendum
+
+This Forum, Gallery, and AI Prompt Submissions Addendum to License Agreement (this "Addendum 4.0") is a legal and binding agreement between you, hereinafter also referred to as the "User", and DAZ
+Productions, Inc., hereinafter also referred to as "DAZ". User and DAZ are parties to that certain License Agreement accepted by User upon creating a user account at daz3d.com (the "Agreement"). The
+Agreement is hereby expressly supplemented by the terms and conditions contained in this Addendum 4.0.
+
+The Agreement, as supplemented by this Addendum 4.0, applies to and governs the rights and duties of the parties hereto with respect to images, text, video, and other materials uploaded or entered by
+User, or by an authorized representative of User or any other person using User’s equipment, internet connection or other communications protocols, to any of the websites, social media accounts,
+blogs or other Internet-based sites or accounts owned or operated by DAZ (collectively, the "Sites"). Such images, text, video, and other materials shall be collectively referred to hereinafter as
+the "User Creative".
+
+By pressing the "Accept" button below or by uploading User Creative to any of the Sites, User hereby indicates User's complete and unconditional acceptance of all the terms and conditions of the
+Agreement and this Addendum 4.0. The Agreement and this Addendum together constitute the entire agreement between User and DAZ with respect to the User Creative.
+
+If User does not agree to the terms of the Agreement and this Addendum 4.0, User must not select the "Accept" button below or upload or enter any User Creative to the Sites.
+
+  • License to Use the User Creative. User hereby grants to DAZ a worldwide, royalty-free, non-exclusive license to use the User Creative ("Right to Use") as follows:
+      □ to store, backup, copy, transfer, publicly display and exhibit the User Creative, or any part of the User Creative, digitally, as well as through other mediums such as print or video,
+        including, but not limited to, displaying the User Creative on any of the Sites; and
+      □ to modify, adapt, change, create derivative works, or otherwise alter the User Creative, or to incorporate the User Creative into one or more combined work(s) with images, text, video, or
+        other materials submitted by other DAZ users or with other elements (each a "Combined Work").
+  • Waiver of Moral Rights. User hereby waives, to the extent permitted by applicable law, all rights of paternity, integrity, attribution, disclosure, withdrawal, and any other rights that may be
+    known as "moral rights" ("Moral Rights") with respect to the use of the User Creative. To the extent this waiver is not permitted by applicable law, User hereby agrees not to enforce such Moral
+    Rights against DAZ and its permitted successors, licensees, and assigns.
+  • Ownership. Under this Addendum 4.0, DAZ acquires only a right to use the User Creative pursuant to the terms hereof, and does not acquire any title or ownership of the User Creative. Except as
+    provided in this Addendum 4.0, User retains all rights in, title to, and ownership of the User Creative. Other than its rights in the User Creative, User shall have no right, title, ownership or
+    other interest in any Combined Work. User acknowledges and agrees that just because Combined Work might have made use of, or taken inspiration from, User Creative, it does not mean the final
+    Combined Work contains any User Creative. For the avoidance of doubt, User has no right, interest, or title in or to any Combined Work except for any User Creative, or derivative User Creative,
+    that is otherwise separable and/or non-transformative.
+  • Term and Termination of the Right to Use.
+      □ Term. The term of this Addendum 4.0 shall begin on the date that any User Creative is first uploaded to any of the Sites and shall continue thereafter until DAZ's Right to Use is terminated
+        for all User Creative pursuant to Section 3.(b).
+      □ Termination. Either User or DAZ may terminate the Right to Use the User Creative, or any part thereof, at any time, with or without cause, by providing a written notice of termination to the
+        other party (each a "Notice of Termination"), which notice shall identify the User Creative, or part thereof, for which the Right to Use shall be terminated. A termination by User of DAZ's
+        Right to Use under this Section 3.(b) shall become effective on the date that is thirty (30) days after DAZ's receipt of the applicable Notice of Termination.
+      □ Effect of Termination. Within fourteen (14) days after termination of DAZ's Right to Use under Section 3.(b), DAZ shall remove the applicable User Creative from the Sites, and from all
+        Combined Works. The Agreement shall survive any expiration or termination of the Addendum 4.0 in accordance with the terms of the Agreement. Each and every section of this Addendum 4.0 that,
+        according to its terms reasonably should be understood to survive the termination or expiration of the Agreement, the Addendum or DAZ's Right to Use, shall so survive, including without
+        limitation the Right to Use with respect to any Combined Works sold or distributed prior to the effective date of such termination. Notwithstanding anything to the contrary contained herein,
+        to the extent any Right to Use shall survive termination pursuant to the foregoing, User hereby grants to DAZ a perpetual, worldwide, royalty-free, non-exclusive license to such User Creative
+        for such permitted purpose.
+  • Representations and Warranties. User hereby represents and warrants that:
+      □ User has the full right and power to enter into this Amendment and to grant DAZ the Right to Use the User Creative pursuant to the terms and conditions of the Agreement and this Addendum.
+      □ User has obtained consent from all persons whose image, likeness, name, identity or other personal attributes are contained in the User Creative to use such image, likeness, name, identity or
+        personal attributes in the User Creative.
+      □ The User Creative does not infringe, misappropriate or violate any rights of any third party, including, but not limited to, any trademark, copyright, patent, trade secret, right of privacy
+        or publicity, moral rights or other similar rights.
+      □ The User Creative does not violate any law, statute, ordinance or regulation.
+      □ The User Creative is not defamatory, libelous, threatening, pornographic, obscene, harmful to minors, and does not violate child pornography or child sexual exploitation laws.
+      □ The User Creative does not contain any spyware, adware, ransomware, rootkit, key-logger, virus, trojan, worm, or other code or mechanism designed to damage, collect information from or
+        provide unauthorized access to or control of DAZ's Sites, networks or other computer systems ("DAZ's Systems"), or which may restrict DAZ's ability to access, monitor and control DAZ's
+        Systems.
+      □ Indemnification. User shall defend, indemnify and hold DAZ harmless from and against any and all claims, liabilities, damages, costs and expenses (including reasonable attorneys' fees)
+        arising out of or relating to (i) any actual or alleged infringement, misappropriation or violation by the User Creative of a trademark, copyright, patent, trade secret, right of privacy or
+        publicity, moral rights or other right of any third party; or (ii) any breach by User of the representations and warranties contained in this Addendum 4.0 above. This Section shall survive
+        any expiration or termination of the Agreement or this Addendum.
+      □ DAZ's Performance. Notwithstanding any other provision of the Agreement or this Addendum 4.0, DAZ makes no commitment or warranty, and has no obligation to ensure, that the User Creative, or
+        any part thereof, will appear on the Sites. Additionally, DAZ has the right, in its sole discretion, at any time and without notice to User, to remove the User Creative or any part of the
+        User Creative from the Sites.
+      □ No Liability for Third-Party Use. User acknowledges and agrees that (i) the Sites are accessible to the public through the Internet; and (ii) DAZ cannot and does not warrant that the User
+        Creative will be protected from unauthorized access, copying or downloading. Accordingly, the parties agree that DAZ will not be liable for any third-party use of the User Creative unless
+        such use is both wrongful and expressly authorized in writing by DAZ.
+
+5.0 3D Print Add-On License
+
+For any User who has purchased one or more 3D Print Add-On Licenses via the DAZ store, the terms of this 3D Print Add-On License (this “Addendum 5.0”) apply to all Content for which the User has
+purchased such a 3D Print Add-On License.
+
+All Content that can be identified according to the criteria stated above in this Addendum 5.0 shall hereinafter be referred to as "Print Content". The terms of this Addendum 5.0 do not apply to any
+Content other than the Print Content.
+
+The creation of three-dimensional physical representations of the Print Content or any three-dimensional art derived from the Print Content is permitted for personal as well as commercial use by the
+User so long as it is produced by 3D Printing.
+
+
+[logo-blue]
+
+
+Please feel free to contact us with any questions:
+
+Contact information
+
+DAZ Productions, Inc.
+7533 S Center View Ct #4664
+West Jordan, UT 84084
+
+You must be logged in to sign the License Agreement
+
+
+Adding to Cart…
+
+[daz-logo-m]
+
+Daz 3D is part of Tafi
+
+Connect
+
+  •  
+  •  
+  •  
+  •  
+
+DAZ Productions, Inc.
+7533 S Center View Ct #4664
+West Jordan, UT 84084
+
+HELP
+
+Contact Us
+
+Tutorials
+
+Help Center
+
+Sell Your 3D Content
+
+Affiliate Program
+
+Documentation Center
+
+Open Source
+
+Consent Preferences
+
+JOIN DAZ
+
+Memberships
+
+Blog
+
+About Us
+
+Press
+
+Careers
+
+Bridges
+
+Community
+
+In the Studio
+
+Gallery
+
+Forum
+
+DAZ STORE
+
+Shop
+
+Freebies
+
+Published Artists
+
+Licensing Agreement | Terms of Service | Privacy Policy | EULA
+
+
+© 2026 Daz Productions Inc. All Rights Reserved.

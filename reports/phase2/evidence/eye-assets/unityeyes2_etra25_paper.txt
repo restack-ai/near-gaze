@@ -1,0 +1,206 @@
+Source: https://motion.cs.illinois.edu/papers/ETRA2025_Smith_UnityEyes2.pdf
+Fetched: 2026-12-02T16:29Z with curl; HTTP 200 application/pdf 2427972
+
+               UnityEyes 2: Open source synthetic eye generation for
+                camera-based eye tracking with machine learning
+               Alexander D. Smith                                     Brijesh Muthumanickam                                   Yuanyi Feng
+                 ads10@illinois.edu                                        University of Illinois at                     University of Illinois at
+               University of Illinois at                                    Urbana-Champaign,                             Urbana-Champaign,
+                Urbana-Champaign,                                          Autonomy and Robotics                           Computer Science
+                 Computer Science                                               Urbana, USA                                  Urbana, USA
+                Urbana, Illinois, USA
+
+                                                 Wenzhou Ding                                          Kris Hauser
+                                             University of Illinois at                            University of Illinois at
+                                              Urbana-Champaign,                                    Urbana-Champaign,
+                                                 Mathematics                                        Computer Science
+                                                 Urbana, USA                                          Urbana, USA
+ABSTRACT
+This paper introduces UnityEyes 2, an open source and customizable
+synthetic image generator for training machine learning methods
+for eye tracking. Training models with synthesized images and
+ground truth is far more convenient than training from real images,
+which require manual annotation, but if viewing angles, distances,
+and lighting conditions do not match real conditions, model per-
+formance will degrade (the sim-to-real gap problem). UnityEyes 2
+supports customization of distributions of eye pose, camera intrinsic
+and extrinsic parameters, multi-camera setups, and varied lighting
+conditions. A graphical user interface enables rapid prototyping
+of the data distribution and model evaluation. Experiments show
+that training convolutional neural network models from camera-
+specific synthetic datasets leads to better transfer to the real world                      Figure 1: UnityEyes 2 example application, using a
+compared to training from generic-viewpoint synthetic datasets.                             robotically-aligned camera array. A custom dataset for eyes
+                                                                                            must be generated to accurately resolve the 3D pupil center
+KEYWORDS                                                                                    and align our robot robustly. Observe that pupil ground truth
+                                                                                            (GT) and predictions (Pred) are nearly coincident.
+Machine learning, pupil tracking, gaze vector estimation, simulation
+                                                                                            gaze detection methods do exist, they are typically trained on for-
+ACM Reference Format:                                                                       ward, centered views of the eye. Hence, their performance suffers
+Alexander D. Smith, Brijesh Muthumanickam, Yuanyi Feng, Wenzhou Ding,                       in applications such as AR glasses, teleconferencing cameras, and
+and Kris Hauser. 2025. UnityEyes 2: Open source synthetic eye generation
+                                                                                            automated optometric devices. Capturing datasets of real images
+for camera-based eye tracking with machine learning. In 2025 Symposium on
+                                                                                            and performing manual annotation is one way to customize to a
+Eye Tracking Research and Applications (ETRA ’25), May 26–29, 2025, Tokyo,
+Japan. ACM, New York, NY, USA, 3 pages. https://doi.org/10.1145/3715669.                    new hardware instantiation, but annotation is expensive and labori-
+3726838                                                                                     ous. Moreover, experimenters must strive to sample representative
+                                                                                            distributions in subject appearance, head and eye movement, blink-
+                                                                                            ing, accessories like false eyelashes, and environmental conditions
+1     INTRODUCTION                                                                          such as lighting and the background.
+Despite significant progress in eye tracking, high-accuracy tracking                           Simulated datasets are a promising approach for training be-
+from varying viewpoints, facial appearances, and lighting condi-                            cause models can be trained on photorealistic images and precise
+tions remains a challenge. Although general-purpose pupil and                               ground truth annotations, with huge datasets generated at little
+                                                                                            cost, but doing so faces the so-called “sim-to-real gap” problem.
+Permission to make digital or hard copies of part or all of this work for personal or       Specifically, such models will degrade under mismatches in facial
+classroom use is granted without fee provided that copies are not made or distributed       and ocular appearance, background objects, lighting, camera arti-
+for profit or commercial advantage and that copies bear this notice and the full citation
+on the first page. Copyrights for third-party components of this work must be honored.      facts, and viewpoint changes. Fine-tuning on annotated real data
+For all other uses, contact the owner/author(s).                                            is one approach to this problem, but we argue that the first line of
+ETRA ’25, May 26–29, 2025, Tokyo, Japan                                                     attack should be better aligning simulators to reality.
+© 2025 Copyright held by the owner/author(s).
+ACM ISBN 979-8-4007-1487-0/2025/05.                                                            UnityEyes 2 is a software package in development that supports
+https://doi.org/10.1145/3715669.3726838                                                     greater customization in camera hardware choice and appearance
+ETRA ’25, May 26–29, 2025, Tokyo, Japan                                                                                        Trovato and Tobin, et al.
+
+
+variation than prior packages. Specifically, given the calibrated          3    METHODS
+intrinsics and extrinsics of one or more (real world) cameras, it          UnityEyes 2 enables a user to automatically generate a dataset with
+generates realistic images that closely match images generated by          a specified distribution over eye pose, camera parameters, and scene
+real cameras. Eye pose, lighting conditions, and subject appearance        lighting. It also supports multi-camera setups, generating associated
+variations can also be specified. We explore an application of this        images, pupil, and gaze outputs for all cameras viewing a single
+method to a robotic eye alignment system, which uses a custom              scene. Features in development include the ability to customize
+camera configuration to resolve the pupil position (Figure 1). Due to      the distributions of face and environment parameters. We will also
+its varied position and oblique angles to the subject’s eye, existing      implement user-specified custom faces and environments.
+methods trained on frontal, centered views degrade in eye tracking            UnityEyes 2 is based on the original UnityEyes source [Wood
+performance. We show that using synthetic data from UnityEyes 2,           et al. 2016]. Users specify a desired set of parameters and their dis-
+we can train models from synthetic data with high accuracy in the          tributions using a front-end user interface in the Unity application,
+real world.                                                                or in a JSON interface. Camera extrinsics include a mean relative
+    Ethics statement: This work describes a method to leverage             pose (translation and rotation) of the camera with respect to the
+synthetic data generation, which faces fewer ethical concerns than         eye center, as well as the distribution about the mean for which
+collecting data from humans. Synthesizing diverse appearances can          poses are sampled. Camera intrinsics include the image width 𝑤
+also represent more diverse populations than small studies, which          and height ℎ, focal lengths 𝑓𝑥 , 𝑓𝑦 , and the image center 𝑐 𝑥 , 𝑐 𝑦 , all
+is a potential way to mitigate algorithmic bias.                           given in units of pixels. These parameters can be calibrated from
+                                                                           hardware using standard toolboxes [Zhang 2000].
+2    RELATED WORK                                                             UnityEyes 2 is available as an open-source tool on GitHub. We
+                                                                           also provide executable releases for Windows, Linux, and MacOS.
+Eye tracking has seen a growth in open-source image datasets that
+                                                                              The outputs of our data generator include randomly generated
+can be used to evaluate and train accurate models [Egawa and
+                                                                           eye images from a user’s specification, ground-truth locations of
+Shirayama 2012; Garbin et al. 2019; Krafka et al. 2016; Porta et al.
+                                                                           the pupil center, a normalized vector representing the optical axis,
+2019; Sugano et al. 2013, 2014; Swirski et al. 2012; Tonsen et al. 2016;
+                                                                           the center of the globe of the eye, and the 2D parameters provided
+Wood et al. 2015, 2016; Wu et al. 2020; Zhang et al. 2020, 2015a,b].
+                                                                           previously by UnityEyes, all with respect to the camera center.
+However, researchers developing specialized eye tracking hardware
+                                                                           Our tests show that for an M3 Max MacBook Pro, UnityEyes 2
+will face several forms of data distribution mismatch when applying
+                                                                           generates 85.7 images per second. UnityEyes generates 82.0 images
+these datasets to their hardware:
+                                                                           per second, and U2Eyes generates 1.3 images per second.
+    (1) Relative positioning: relative transformation (translation
+        and rotation) of the eye relative to the camera.                   4    IMPACT ON LEARNING
+    (2) Eye Pose Variation: distribution of eye positions (pitch and       We use EfficientNetV2 [Tan and Le 2021] for pupil center and gaze
+        yaw) and movements.                                                vector estimation with our hardware shown in Figure 1, training
+    (3) Camera intrinsics: the intrinsic parameters of the camera,         on 10,000 samples from both the original UnityEyes data generator
+        such as field of view, resolution, and frame rate.                 [Wood et al. 2016] and for each camera on a dataset generated by
+    (4) Multiple cameras: whether multiple views can be gener-             UnityEyes 2.
+        ated for the same scene for multi-camera tracking setups.              Input images are resized to 224 × 224, and the final fully con-
+    (5) Facial Appearance: the face characteristics, including facial      nected layer of EfficientNetV2 is modified to output a 2D vector
+        prominences, blink state, scale of features, skin tone, scars,     representing the pupil center in the resized image space. The model
+        tattoos, accessories, and others.                                  is trained by optimizing MSE loss with an Adam optimizer [Kingma
+    (6) Environment appearance: the locations and parameters of            and Ba 2017] using a learning rate of 1 × 10 −3 and weight decay of
+        the environment, including light sources, surrounding scene,       1 × 10 −4 The models are trained for 50 epochs, with early stopping
+        and light spectrum (such as visible light or infrared).            if no improvement in testing performance is observed for 10 con-
+Moreover, synthesizers should be able to generate datasets rapidly         secutive epochs. The predicted pupil position is transformed back
+from a specified distribution of the parameters above, without man-        into the original image space for comparison.
+ual intervention, a characteristic we call automatic generation.               The results are shown in Table 1. Using mean squared pixel error,
+   Our work builds on the UnityEyes package, which enables gen-            the models are compared to a hand-labeled 263 frame dataset with
+eration of high-fidelity and easily configurable simulated eye gaze        three 640×480 camera views. These results indicate that configuring
+datasets [Wood et al. 2016]. UnityEyes provides a generation in-           a custom dataset specific to hardware increases accuracy of transfer
+terface that enables users to rapidly create datasets on 18 different      to real eyes.
+environments and 20 different face meshes by adjusting the pitch
+and yaw of one camera, and adjusting the pitch and yaw of the              5    CONCLUSIONS AND FUTURE WORK
+eye. All other scene configurations, such as pupil constriction, light-    With UnityEyes 2, we show that a simulated data generator for eye-
+ing, and distributions of noise are decisions made for the user. Our       feature prediction can be directly applied to eye tracking on novel
+work enables the user to make decisions about these configura-             hardware configurations. We believe that our comprehensive, fully-
+tions, expanding the dataset generation capability of UnityEyes            configurable eye tracking and gaze estimation data generator will
+dramatically.                                                              be broadly beneficial to the eye tracking research community. Our
+UnityEyes 2: Open source synthetic eye generation for camera-based eye tracking with machine learning                                 ETRA ’25, May 26–29, 2025, Tokyo, Japan
+
+
+Table 1: Mean squared pixel error from ground truth com-                                     synthesised images. In Proceedings of the Ninth Biennial ACM Symposium on Eye
+paring UnityEyes and UnityEyes 2 on custom hardware                                          Tracking Research & Applications (ETRA ’16). Association for Computing Machinery,
+                                                                                             New York, NY, USA, 131–138. https://doi.org/10.1145/2857491.2857492
+                                                                                          Zhengyang Wu, Srivignesh Rajendran, Tarrence van As, Joelle Zimmermann, Vijay
+  Model                        Cam1          Cam2          Cam3          Overall             Badrinarayanan, and Andrew Rabinovich. 2020. MagicEyes: A Large Scale Eye Gaze
+                                                                                             Estimation Dataset for Mixed Reality. CoRR abs/2003.08806 (2020). arXiv:2003.08806
+                                                                                             https://arxiv.org/abs/2003.08806
+  UnityEyes [Wood              62.542±       10.129±       19.603±       30.758±          Xucong Zhang, Seonwook Park, Thabo Beeler, Derek Bradley, Siyu Tang, and Otmar
+  et al. 2016]                 65.569        4.882         9.464         38.352              Hilliges. 2020. ETH-XGaze: A Large Scale Dataset for Gaze Estimation under Ex-
+                                                                                             treme Head Pose and Gaze Variation. CoRR abs/2007.15837 (2020). arXiv:2007.15837
+  UnityEyes 2 (Ours)           10.699±       5.976 ±       5.501 ±       7.392 ±             https://arxiv.org/abs/2007.15837
+                               7.124         3.110         3.625         4.952            Xucong Zhang, Yusuke Sugano, Mario Fritz, and Andreas Bulling. 2015a. Appearance-
+                                                                                             based Gaze Estimation in the Wild. In Proc. of the IEEE Conference on Computer
+* all intervals reported as mean ± one standard deviation in pixels                          Vision and Pattern Recognition (CVPR). 4511–4520.
+                                                                                          Xucong Zhang, Yusuke Sugano, Mario Fritz, and Andreas Bulling. 2015b. Appearance-
+model-based approach is a simple demonstration that UnityEyes                                Based Gaze Estimation in the Wild. CoRR abs/1504.02863 (2015). arXiv:1504.02863
+2 is valuable for real-world applications, and we leave optimal                              http://arxiv.org/abs/1504.02863
+strategies for resolving gaze vectors from UnityEyes 2 datasets to                        Z. Zhang. 2000. A flexible new technique for camera calibration. IEEE Transactions on
+                                                                                             Pattern Analysis and Machine Intelligence 22, 11 (Nov. 2000), 1330–1334. https://doi.
+future exploration.                                                                          org/10.1109/34.888718 Conference Name: IEEE Transactions on Pattern Analysis
+   Future work will explore environment augmentations, improved                              and Machine Intelligence.
+human appearance, a Python API, predictive model improvements,
+and application of this work to 3D gaze vector prediction and track-
+ing in robotic eye examinations, VR and AR headsets, and video
+conferencing cameras.
+
+ACKNOWLEDGMENTS
+This work is supported by the NIH National Robotics Initiative
+under award number NIH R01 EY035106 A. We thank Erroll Wood
+for sharing his work and insights on the original UnityEyes project.
+
+REFERENCES
+Akira Egawa and Susumu Shirayama. 2012. A method to construct an importance
+   map of an image using the saliency map model and eye movement analysis. In
+   Proceedings of the Symposium on Eye Tracking Research and Applications (Santa
+   Barbara, California) (ETRA ’12). Association for Computing Machinery, New York,
+   NY, USA, 21–28. https://doi.org/10.1145/2168556.2168559
+Stephan J. Garbin, Yiru Shen, Immo Schuetz, Robert Cavin, Gregory Hughes, and
+   Sachin S. Talathi. 2019. OpenEDS: Open Eye Dataset. CoRR abs/1905.03702 (2019).
+   arXiv:1905.03702 http://arxiv.org/abs/1905.03702
+Diederik P. Kingma and Jimmy Ba. 2017. Adam: A Method for Stochastic Optimization.
+   arXiv:1412.6980 [cs.LG] https://arxiv.org/abs/1412.6980
+Kyle Krafka, Aditya Khosla, Petr Kellnhofer, Harini Kannan, Suchendra Bhandarkar,
+   Wojciech Matusik, and Antonio Torralba. 2016. Eye Tracking for Everyone. In 2016
+   IEEE Conference on Computer Vision and Pattern Recognition (CVPR). 2176–2184.
+   https://doi.org/10.1109/CVPR.2016.239
+Sonia Porta, Benoît Bossavit, Rafael Cabeza, Andoni Larumbe-Bergera, Gonzalo Garde,
+   and Arantxa Villanueva. 2019. U2Eyes: A Binocular Dataset for Eye Tracking and
+   Gaze Estimation. In 2019 IEEE/CVF International Conference on Computer Vision
+   Workshop (ICCVW). 3660–3664. https://doi.org/10.1109/ICCVW.2019.00451 ISSN:
+   2473-9944.
+Yusuke Sugano, Yasuyuki Matsushita, and Yoichi Sato. 2013. Graph-based joint clus-
+   tering of fixations and visual entities. ACM Trans. Appl. Percept. 10, 2, Article 10
+   (June 2013), 16 pages. https://doi.org/10.1145/2465780.2465784
+Yusuke Sugano, Yasuyuki Matsushita, and Yoichi Sato. 2014. Learning-by-Synthesis
+   for Appearance-Based 3D Gaze Estimation. In 2014 IEEE Conference on Computer
+   Vision and Pattern Recognition. 1821–1828. https://doi.org/10.1109/CVPR.2014.235
+Lech Swirski, Andreas Bulling, and Neil Dodgson. 2012. Robust real-time pupil tracking
+   in highly off-axis images. In Proceedings of the Symposium on Eye Tracking Research
+   and Applications (Santa Barbara, California) (ETRA ’12). Association for Computing
+   Machinery, New York, NY, USA, 173–176. https://doi.org/10.1145/2168556.2168585
+Mingxing Tan and Quoc V. Le. 2021. EfficientNetV2: Smaller Models and Faster
+   Training. arXiv:2104.00298 [cs.CV] https://arxiv.org/abs/2104.00298
+Marc Tonsen, Xucong Zhang, Yusuke Sugano, and Andreas Bulling. 2016. Labelled
+   pupils in the wild: a dataset for studying pupil detection in unconstrained environ-
+   ments. In Proceedings of the Ninth Biennial ACM Symposium on Eye Tracking Research
+   and; Applications (ETRA ’16). ACM. https://doi.org/10.1145/2857491.2857520
+Erroll Wood, Tadas Baltruaitis, Xucong Zhang, Yusuke Sugano, Peter Robinson, and
+   Andreas Bulling. 2015. Rendering of Eyes for Eye-Shape Registration and Gaze
+   Estimation. In 2015 IEEE International Conference on Computer Vision (ICCV). 3756–
+   3764. https://doi.org/10.1109/ICCV.2015.428
+Erroll Wood, Tadas Baltrušaitis, Louis-Philippe Morency, Peter Robinson, and Andreas
+   Bulling. 2016. Learning an appearance-based gaze estimator from one million
+

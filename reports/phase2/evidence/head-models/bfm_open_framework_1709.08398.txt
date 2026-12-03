@@ -1,0 +1,545 @@
+Source: https://arxiv.org/pdf/1709.08398
+Fetched: 2026-12-02
+
+                                                                Morphable Face Models - An Open Framework
+                                                  Thomas Gerig, Andreas Morel-Forster, Clemens Blumer, Bernhard Egger, Marcel Lüthi,
+                                                                        Sandro Schönborn and Thomas Vetter
+                                                       Gravis Research Group, Department for Mathematics and Computer Science, University of Basel
+
+
+                                             Abstract— In this paper, we present a novel open-source         framework models deformations from a reference surface to
+                                         pipeline for face registration based on Gaussian processes as       a target surface as a Gaussian process GP(µ, k) with mean
+                                         well as an application to face image analysis. Non-rigid regis-     function µ : Ω → R3 and covariance (or kernel) function
+                                         tration of faces is significant for many applications in computer
+                                         vision, such as the construction of 3D Morphable face models        k : Ω × Ω → R3×3 . The kernel function k describes the type
+                                         (3DMMs). Gaussian Process Morphable Models (GPMMs)                  of deformations, and the Gaussian process itself models a
+                                         unify a variety of non-rigid deformation models with B-splines      probability distribution over the deformations, which is also
+                                         and PCA models as examples. GPMM separate problem specific          called prior model.
+                                         requirements from the registration algorithm by incorporating
+                                                                                                                In this paper, we derive a method for face registration
+                                         domain-specific adaptions as a prior model. The novelties of this
+arXiv:1709.08398v2 [cs.CV] 26 Sep 2017
+
+
+
+
+                                         paper are the following: (i) We present a strategy and modeling     based on Gaussian Process Morphable Models, where face
+                                         technique for face registration that considers symmetry, multi-     specific domain knowledge is modeled with a Gaussian
+                                         scale and spatially-varying details. The registration is applied    process. This approach has the following advantages:
+                                         to neutral faces and facial expressions. (ii) We release an
+                                         open-source software framework for registration and model-            • The method is conceptually simple because problem
+                                         building, demonstrated on the publicly available BU3D-FE                specific adaptions are decoupled from the registration
+                                         database. The released pipeline also contains an implementation         algorithm.
+                                         of an Analysis-by-Synthesis model adaption of 2D face images,         • Domain knowledge is modeled intuitively using build-
+                                         tested on the Multi-PIE and LFW database. This enables the              ing blocks in terms of kernels.
+                                         community to reproduce, evaluate and compare the individual
+                                                                                                               • Extending the model does not require changing the
+                                         steps of registration to model-building and 3D/2D model fitting.
+                                         (iii) Along with the framework release, we publish a new version        registration algorithm.
+                                         of the Basel Face Model (BFM-2017) with an improved age               • As the deformation prior is generative, random samples
+                                         distribution and an additional facial expression model.                 can be drawn to check modeling assumptions visually.
+                                                                I. I NTRODUCTION                                We show how to build a prior model for faces incremen-
+                                                                                                             tally:
+                                            A popular approach for modeling the variability of human
+                                                                                                                1) The geometric variability of the face can be decoupled
+                                         faces is the Morphable Model. Besides its capability to ana-
+                                                                                                             into multiple levels of detail. We model this variability with
+                                         lyze a population of shapes, its primary purpose is the recon-
+                                                                                                             multi-scale B-spline kernels and propose an adaption scheme
+                                         struction of the 3D face surface from single face images as
+                                                                                                             to damp the predefined regions on different deformation
+                                         proposed in [8]. Crucial for the construction of the morphable
+                                                                                                             scales spatially.
+                                         model is a dense correspondence between the points of the
+                                                                                                                2) Facial shapes are nearly mirror symmetric. We model
+                                         training surfaces. This is established with shape registration,
+                                                                                                             this by modeling symmetry with a mirror symmetric kernel.
+                                         which deforms a reference shape to match a given target
+                                                                                                                3) We propose a simple statistical shape model kernel built
+                                         shape. The quality of the provided target shapes heavily
+                                                                                                             from facial expression prototypes to model the opening and
+                                         depends on the scanning process itself and is often corrupted
+                                                                                                             closing of the mouth.
+                                         with artifacts (hair, eyebrows), missing data and outliers.
+                                         Facial expressions add another layer of complexity, which is           4) To build a shape and texture model from the registered
+                                         mainly associated with the mouth opening and closing. Also,         data, we propose a model-building method, which also
+                                         typical faces contain variability on different levels of detail     handles regions with missing data.
+                                         and symmetrically correlating features. Algorithms, tailored           A further primary purpose of this work is full repro-
+                                         for faces, such as [5], successfully deal with these domain         ducibility on publicly available data. We release the full
+                                         specific issues. One fundamental problem, however, is that          face registration and model-building pipeline together with
+                                         the prior assumptions about the data are not separated from         experiments on the model adaption of a single 2D image. By
+                                         the registration algorithm itself. This results in a complex        releasing the complete pipeline, tested on publicly available
+                                         mix of concepts, all implemented as algorithmic components          data, we provide full reproducibility for all the individual
+                                         in the registration algorithm. Recently, [20] proposed a            steps and the end-result of the pipeline.
+                                         framework, based on Gaussian processes, which enables                  We also release a new Basel Face Model (BFM-2017). The
+                                         to model prior assumptions about the registration problem           model contains facial expressions, is based on an improved
+                                         decoupled from the registration algorithm itself. The GPMM          age distribution compared to the model published by [24]
+                                                                                                             and is built with training samples that have been recorded in
+                                           This work was not supported by any organization.                  a well-controlled environment.
+   The paper is organized as follows: Section II describes         a model-fitting problem, where the model is obtained by
+work related to this topic. Gaussian processes and their usage     modelling the possible deformation of a reference surface,
+for modeling deformation priors are described in Section III-      using a Gaussian process. More precisely, let ΓR ⊂ R3 be
+A and III-B. In Section III-C we propose a new kernel for          the reference surface, which should be in our case be a face
+face registration. The registration pipeline itself is explained   mesh of high quality and anatomically normal shape. To
+in Section III-D. Section IV explains the different datasets       define the model, we assume that any target face ΓT ⊂ R3
+that are used for this work. In Section V the quantitative and     can be written as a deformed version of this reference shape
+qualitative results of the BU3D-FE registration and a model        with a deformation field u : ΓR → Rd , i.e.
+adaption application of single 2D images are shown. At last,
+our conclusions are drawn in Section VI.                                            ΓT = {x + u(x)|x ∈ ΓR }.                    (1)
+                    II. R ELATED W ORK                                We define a prior over the possible deformations using a
+   The iterative closest point algorithm (ICP) [7] and its non-    Gaussian process u ∼ GP (µ, k), where µ : ΓR → R3 is
+rigid extension (NICP), introduced by [5] and [2] are the          a mean function and k : ΓR × ΓR → R3×3 is a covariance
+most popular algorithms used for establishing the correspon-       function. The mean function defines the average deformation
+dence of 3D face shapes ([24],[10],[3],[12],[16]). Extending       from the reference that we expect (which is typically the zero
+the non-rigid ICP to a specific problem domain or data-            function, assuming that the reference is an average face)
+set requires changes in point search heuristics and stiffness      and the covariance function defines the characteristics of
+weights, which makes the method complicated to adapt in            the allowed deformations. The resulting model is a fully
+practice. Additional extensions the NICP algorithm have also       probabilistic model over face shapes. To see this, notice
+been proposed: [3] introduced independent local components         that for every face ΓT we can now assign a probability
+for the NICP algorithm to handle the difficulty of facial          p(ΓT ) = p(u) = GP (µ, k) determined by the Gaussian
+expressions. In [12], local statistical models, trained from       process. Conceptually, the registration problem is now cast
+registered data, are embedded as constraints in the NICP           as the MAP problem
+algorithm. In addition to NICP, alternative approaches for
+face registration have been proposed: In [18], a registration         arg max p(u|ΓT , ΓR ) = arg max p(u)p(ΓT |u, ΓR ).        (2)
+algorithm with a B-spline based deformation model is shown.               u                           u
+
+In [27], the authors propose an algorithm based on thin-plate-        To turn this conceptual problem into a practical one, we
+splines, which handles different levels of detail and mirror       need to fix the likelihood function p(ΓT |u, ΓR ) and find a
+symmetry. [11] propose to model facial expressions with            strategy to optimize the problem. For the likelihood function
+mouth opening as isometric deformations on the face surface.       we define the distance between a point x and the target
+[25] handle the expression problem by fitting an expression        surface as
+model of blendshapes before the shape registration step. In
+case of model-building, the BFM [24] is the most used Mor-
+                                                                    dΓT ,ΓR (xi , u) = ρ(CPΓT (xi + u(xi )) − (xi + u(xi )))). (3)
+phable Model in literature, and it was built on 200 neutral
+faces using NICP. Recently a large scale Morphable Model             with ρ as a loss function and CPΓT (x) as the closest point
+built from 10’000 faces has been proposed using NICP for           on surface ΓT to x:
+registration [10]). Both those models lack facial expressions.
+The Surrey face model contains facial expressions, which are                      CPΓT (x) = min kx − xt k2 .                   (4)
+                                                                                                  xt ∈ΓT
+built from 6 blendshapes and provides multiple resolutions of
+their shape model [19]. A statistical shape model (no color)         Assuming independence of the errors at every vertex, we
+was built on the BU-3DFE face database using a multilinear         obtain the likelihood function:
+expression model [9]. After registration and model-building,                            1 Y          dΓ ,Γ (xi , u))2
+                                                                       p(ΓT |u, ΓR ) =          exp(− T R 2           )   (5)
+we demonstrate the applicability of the model with an inverse                           Z                  σ
+                                                                                           xi ∈ΓR
+rendering application of 2D face images. Unlike the approach
+by [26], which is used in this work, most methods only             To parameterize the infinite dimensional optimization prob-
+recover shape but ignore color and illumination. An overview       lem, [20] propose to approximate the model using a truncated
+over current inverse rendering techniques is contained in          Karhunen-Loève expansion. This leads to a parametric model
+[26]. A recent publication presents an end-to-end learning         ũ(α, x) of the form
+of rendering and model adaptation incorporating a 3DMM                                     r
+                                                                                           X       √
+[28].                                                                 ũ(α, x) := µ(x) +         αi λi φi (x), αi ∼ N (0, 1),   (6)
+                                                                                           i=1
+                        III. M ETHOD
+                                                                   where λi ∈ R are weights and φi : ΓR → R3 correspond-
+A. Gaussian Processes for Face Registration                        ing basis function. Note that under this approximation, the
+   For establishing correspondence among the individual sur-       probability of observing the target shape ΓT is completely
+faces, we use an approach for non-rigid registration proposed      determined by the parameter vector α = (α1 , . . . , αr )T and
+by [20]. In this approach, registration is formulated as           thus
+                                                                   coarse scale levels are able to deform more than finer levels.
+             p(ΓT ) = p(ũ) = p(α)                                 This kernel defines smoothly varying function on multiple
+                               1                             (7)   scale-levels. The individual scales can be decoupled as a
+              = N (0, Ir×r ) = exp(−kαk2 ).                        superposition of different levels as shown Figure 1. All scale
+                               Z
+                                                                   layers combined to the fully detailed registration result are
+  The final registration problem is then:                          shown next to the target shape in blue. The increasing level
+          arg max p(α)p(ΓT |α, ΓR ) =                              of scale from Level 1 until Level 4 is shown for comparison.
+              α                                                    Level 1 is defined as kBSp (x, x0 ) with j = 1 to 1 and Level 4
+                    1                                              as j = 1 to 4. While in Level 1 and Level 2 coarse details
+                      exp(−kαk2 )
+                    Z                                        (8)   are globally adapted, skin details and eye shape are deformed
+               Y       dΓ ,Γ (xi , ũ(α, xi )))2                   with small scale deformations (Level 4).
+                 exp(− T R                       )
+                                σ2                                    2) Spatially Varying Scales: Typical face shapes contain
+             xi ∈ΓR
+                                                                   small scale variability around the eyes and mouth, but are
+  This is a parametric optimization problem, which can be          rather smooth around the cheeks. Therefore we have divided
+approached using standard optimization algorithms. For this        the face into smooth regions and combine this information
+work, an implementation of LBGFS [22] was used.                    with the multi-scale B-spline kernel. This leads to a model
+B. Combining Kernels                                               with small scale deformations around the eyes and mouth
+                                                                   region, while the cheeks are still restricted to smooth, large
+   The covariance function k : ΓR × ΓR → R3×3 , which is
+                                                                   scale deformations (see Figure 2: Regions).
+also referred to as the kernel function, defines the charac-
+teristics of the deformations. Let g, h : Ω × Ω → R be two                                     j
+symmetric positive semi-definite kernels and f : Ω → R an
+                                                                                               X
+                                                                                        0
+                                                                             ksvms (x, x ) =         χj (x)χj (x0 )kj (x, x0 )   (13)
+arbitrary function. Then the following rules can be used to                                    j=j
+generate new positive semi-definite kernels, which is well
+described in [13]:                                                    where χj : ΓR → [0, 1] are smooth indicator functions
+                                                                   that determine if the kernel is active (i.e. χj (x) = 1) at
+                                                                   location x for level j and kj (x, x0 ) is a single scale B-spline
+                  k(x, x0 ) = g(x, x) + h(x, x)                    kernel defined as in (11). In Figure 2, random samples of the
+                  k(x, x0 ) = αg(x, x), α ∈ R+                     described kernel are shown in comparison to samples from
+                                                             (9)
+                  k(x, x0 ) = g(x, x0 )h(x, x0 )                   the standard non-varying kernel.
+                                                                      3) Symmetry: A face is nearly mirror symmetric, which
+                  k(x, x0 ) = f (x)f (x0 ).
+                                                                   should be reflected in the model. We follow an approach to
+C. A Shape Prior tailored for Face Registration                    define axial symmetric kernels proposed in [21]. Given an
+   In this section we show how to build a deformation prior        arbitrary scalar-valued kernel function k : ΓR × ΓR → R,
+for face registration. As the reference surface ΓR we have         the authors have shown how to define valid matrix-valued
+chosen the mean shape of the Basel Face Model. It is               kernel k : ΓR × ΓR → R3 for modelling mirror-symmetric
+therefore a good assumption to choose the mean deformation         deformation fields. The symmetric covariance function is
+to be the zero function,                                           given by
+
+                    µ(x) = (0, 0, 0)T , x ∈ ΓR .            (10)                                            ¯
+                                                                            ksym (x, x0 ; k) = Ik(x, x0 ) + Ik(x, x̄0 ) ,        (14)
+  1) Multi-scale Deformations: As the basis of the model,          where I is the 3 × 3 identity matrix and
+we chose the multi-scale B-spline kernel, introduced in [23].                                            0
+                                                                                  −1 0 0                −x1 
+Given a univariate third order B-spline b3 and the function
+                                                                             I¯ =   0 1 0 , x̄0 =           x0   .               (15)
+ψ(x) = b3 (x1 )b3 (x2 )b3 (x3 ), the kernel reads                                                          20 
+                                                                                    0 0 1                   x3
+                                                                                              
+
+                    X                                                 Intuitively, this construction takes a definition k(x, x) of
+    kj (x, x0 ) =          22−j ψ 2j x − k ψ 2j x0 − k
+                                                      
+                                                            (11)   how the function values at two points x, x0 on the surface
+                    k∈Zd                                           ΓR are correlated. Then the correlations of the three com-
+with k evaluated in the support of the B-spline. The multiple      ponents of the resulting deformation field are constructed by
+scales are defined as                                              multiplying with the identity matrix I. To achieve mirror-
+                                    j
+                                                                   symmetry, the minus sign is introduced in the first component
+                           0
+             kBSp (x, x ) = I3x3
+                                    X
+                                           sj kj (x, x0 )   (12)   to ensure that correlation between two points, which are on
+                                     j=j
+                                                                   the opposite side of the symmetry plane lead to the inverse
+                                                                   correlations. The symmetry is integrated in the face model
+with level j from coarse j to fine j and multiplied by the         by combining symmetric and asymmetric deformations to
+identity matrix I to get a matrix valued kernel. The value         make the face samples look more realistic. In Figure 3 a
+s is the deformation scale per level and thus defines how          comparison between a normal and a symmetrized kernel is
+far the correlating points can deform. It is chosen such that      visualized.
+Fig. 1. Multi-scale registration example. On the left, the registration results with different levels of details are shown. Shape Level 1 is the result of the
+registration simply with the lowest scale. From Level 1 to Level 4 the number of levels is increased, which leads to details on finer scales. It is to point
+out that the changes in Level 1 to Level 2 are of coarse nature and represent head shape and coarse positioning of nose and eyes. In Level 3 to Level
+4, fine deformation changes, such as folds, eye and nose shape are visible. On the right side, the full registration result (all scales) in comparison to the
+target shape in blue is visualized.
+
+
+
+
+Fig. 2. Comparison of a spatially-varying multi-scale kernel (top) and a
+kernel without spatially-varying scales (bottom). The region map indicates
+where the scale levels are active. The red area restricts the kernel to the
+lowest deformation level, which results in coarse scale deformations around
+the ears. The yellow region around the cheeks allows more levels than
+red, which yields more details. From green to blue the amount of levels
+and the details increase, which is especially visible around the eyes. For
+comparison we show samples of a kernel without spatially varying, where
+all deformation scales are present over the whole domain.
+
+
+
+
+                                                                                 Fig. 4. Closed and open-mouth registration examples with and without a
+                                                                                 core expression model. The top row shows registrations to three expression
+                                                                                 examples using a reference shape with a closed mouth. The middle row
+                                                                                 shows that a reference shape with an open mouth leads to bad results with
+                                                                                 the neutral and sad example. The registration using the core model yields
+                                                                                 successful results for all three examples.
+
+
+
+
+                                                                                    4) Core Expression Model: In facial expressions, the
+                                                                                 opening and closing of the mouth cannot be modelled simply
+                                                                                 with a smooth kernel, such as a B-spline or radial basis
+                                                                                 function. Since the points on the upper and lower lip are
+                                                                                 close, they correlate strongly, which hinders an opening
+                                                                                 deformation. One approach is the usage of a new reference
+Fig. 3. A comparison between a normal and a symmetrized kernel. The
+results of the symmetry kernel are illustrated on the top row. The samples       with an open mouth. However, the registration with multiple
+illustrated in the bottom row do not represent realistic face examples because   templates is inconvenient in practice. The second row in
+of strong asymmetry.                                                             Figure 4 visualizes the registration using an open mouth
+                                                                                 reference. Although it gives perfect results for open mouth
+                                                                                 registrations, the mouth does not close properly for neutral
+faces. To build a model that can cope with both situations, we      deformation ûi := lTi − lR
+                                                                                              i
+                                                                                                between a landmark pair lR  i
+                                                                                                                              , lTi ,
+combine a simple statistical shape model with the previously        as a noisy observation of the true deformation û, i.e.
+described prior model. To build this facial expression kernel
+                                                                                        i
+we make use of the facial expression reference shapes (anger,                        u(lR ) = ûi + ,  ∼ N (0, σI3×3 ),                    (20)
+disgust, fear, happy, sad, surprise) ui to compute the mean
+                                                                    and applying Gaussian regression to it, as described in [20].
+                                 n
+                                1X                                  The resulting posterior distribution assigns a low probability
+                    µsm (x) =           ui (x)              (16)    to any deformation u that does not match the specified
+                                n i=1
+                                                                    landmarks (up to the specified uncertainty σ). The posterior
+and covariance function                                             model is again a Gaussian process, and thus can be used
+                                                                    instead of the original prior, without changing the algorithm.
+                           1
+         ksm (x, x0 ) =                                             The registration problem (8) is optimized in different steps
+                          n−1                                       with decreasing regularization weights. In each step, all the
+         n                                                  (17)
+         X
+           (ui (x) − µsm (x))(ui (x0 ) − µsm (x0 ))T .              points of the model for which the current fit is further away
+         i=1
+                                                                    from the target surface than some predefined threshold or
+                                                                    whose closest point is a boundary point (indicating a hole in
+   The facial expression kernel kssm (x, x0 ) can be combined       the target surface) are eliminated from the optimization.
+with another kernel according to the rules in (9), which               To describe the distance metric that has been used, we
+again results in a valid kernel function. For the face regis-       denote CPΓT (x) as defined in (4) and calculate the distance
+tration we use the kernel formulated in the previous sections       (3) with ρ as the Huber loss function defined by
+ksvms (x, x0 ) in combination with the core model. The final
+                                                                                                  x2
+                                                                                        
+deformation model is defined by symmetrizing the spatially-                                                 if|x| < k
+                                                                                ρ(x) =            2                            (21)
+varying kernel                                                                             k(|x| − k/2) otherwise.
+            ksym (x, x0 ) = k(x, x0 ; ksvms (x, x0 ))       (18)    E. Building the Morphable Model
+and augment the function with the facial expression kernel:            1) Missing Data: To build a color model, the closest
+                                                                    corresponding color value of the target mesh is extracted
+          kexpr (x, x0 ) = ksm (x, x0 ) + ksym (x, x0 )     (19)    at all points on of the registered mesh. Since the target scans
+                                                                    are often incomplete and contain holes, not every point in
+   In Figure 4, bottom row, the results of a registration using     the registration can be assigned a color value. To address this
+kexpr (x, x0 ) are shown. All the test-cases, the closed, as well   issue we introduce a binary indicator variable z ∈ {0, 1} to
+as the open mouth samples, have been accurately registered.         specify whether a reliable color at a point x exists or not.
+                                                                    We then compute the color mean using only the available
+D. The registration algorithm
+                                                                    colors
+
+Algorithm 1 High level overview: Registration procedure                                                         n
+                                                                                                  1             X
+ 1: procedure R EGISTRATION                                                           µmd (x) = Pn                   zi ui (x).              (22)
+                                                                                                        i=1 zi i=1
+ 2:    Compute posterior model GP (µp , kp ) for landmarks
+ 3:    α ← 0n                               . (initial solution)       When estimating the covariance function for the color
+ 4:    for η ← (1e − 1, 1e − 2, . . . , 1e − 5) do                  model we use an additional kernel kcs (x, x0 ) to express our
+ 5:        Γ(α) ← Current best fit (surface)                        prior similar to the smoothness assumption for the shape
+ 6:        Find and discard outliers using Γ(α)                     surface.1 Based on zi and zi0 we use either the empirical
+ 7:        if line annotations available then                       covariance or the the covariance specified by the prior kernel.
+ 8:             Find matching line landmarks using Γ(α)             The full color covariance function handling missing data is
+ 9:             Compute posterior model for lines                   then
+10:        end if
+11:        α ←solution to (8) with regularization weight η                kmd (x, x0 ) =
+                                                                                  n
+12:    end for                                                              1 X                                                              (23)
+                                                                                      (zi zi0 c(x, x0 ) + (1 − zi zi0 )kcs (x, x0 ))
+13: end procedure                                                         n − 1 i=1
+
+   So far we have described how the registration algorithm             with c(x, x0 ) as the same term used in the empirical
+works in principle: We formulate a Gaussian process model           estimate:
+GP (µ, k) as a prior and minimize (8). The steps are sum-
+marized in Algorithm 1. In the first step we make use of
+                                                                       c(x, x0 ) = (ui (x) − µmd (x))(ui (x0 ) − µmd (x0 ))T .               (24)
+the provided landmark points in the registration. Gaussian
+process morphable models [20] make it possible to include             1 In practice, we use a single level square exponential kernel with a scaling
+those landmarks directly into the prior by considering the          of 1.0e−4 and a correlation of σ = 10, where the units are millimeters.
+   2) Expression Model: We extend the original face model
+to a multi-linear model to handle expressions as described in
+[4]. The multi-linear statistical model consists of two inde-
+pendent models for face shape and face color as well as an
+additional model for the deformations by facial expression.
+Facial expression is modeled as a difference from the neutral
+face shape.
+
+                          IV. DATA
+A. BU-3DFE Database
+                                                                   Fig. 5. Age distribution of the new model compared to the original BFM
+   The Binghamton University 3D Facial Expression                  and to the European Union (EU-28 in 2013 [1]). The lack of older people
+Database (BU-3DFE) [29] has neutral and expression scans           was corrected.
+of 100 individuals. Per individual it contains 6 facial expres-
+sions with 4 levels of strength. For the registration pipeline             Face Region      Dist [mm](Ours)    Dist [mm](Salazar)
+                                                                          Left Eyebrow        4.69 ± 4.64         6.25 ± 1.84
+we use the raw data without cropping and a single expression              Right Eyebrow       5.35 ± 4.69         6.75 ± 3.51
+strength (Level 4).                                                          Left Eye         3.10 ± 3.43         3.25 ± 1.84
+   For the F3D data 83 detected landmarks are given. The                    Right Eye         3.33 ± 3.53         3.81 ± 2.06
+                                                                               Nose           3.94 ± 2.58         3.96 ± 2.22
+RAW data has 5 landmarks. We used an ICP alignment to                         Mouth           3.66 ± 3.13         5.69 ± 4.45
+transfer the F3D landmarks onto the RAW data. Additionally,                    Chin          11.37 ± 5.85         7.22 ± 4.73
+we clicked 23 landmarks for all neutral scans and expression                Left Face        12.52 ± 6.04        18.48 ± 8.52
+                                                                            Right Face       10.76 ± 5.34        17.36 ± 9.17
+scans of level 4 for the registration and used the F3D points
+for correspondence evaluation.                                                                     TABLE I
+   All scans have a texture file which is constructed from           T HE LANDMARKS USED FOR THE EVALUATION CORRESPOND TO THE
+two pictures (±45 degrees), see also the bottom row of              BU-3DFE DATABASE LANDMARKS AND ARE SEMANTICALLY SORTED
+                                                                    AS IN [25]. I N THIS TABLE , THE AVERAGE DISTANCE ERROR BETWEEN
+Figure 4. However, no ambient illumination was ensured,
+                                                                     THE ESTIMATED POSITION OF THE REGISTRATION RESULT AND THE
+and many illumination effects (e.g., shadows on both sides of
+                                                                     POSITION PROVIDED BY THE BU-3DFE DATABASE IS SHOWN ( THE
+the nose or strong specular highlights) are visible. Additional
+                                                                     SMALLER , THE BETTER ). T HE RESULT IS COMPUTED OVER ALL THE
+disadvantages like make-up, facial hair or hair falling into
+                                                                    REGISTRATION RESULTS OF ALL FACIAL EXPRESSIONS . T HE RESULTS
+the facial area do occur. We demonstrate the advantages of
+                                                                                          ARE COMPARED TO [25].
+controlled data compared to the BU-3DFE data in Section V.
+
+B. Basel Scans
+   We used the face scans introduced in [24] which are
+scanned under a strictly controlled environment. For further         •   100 male and 100 female shape examples.
+details about the data we refer the reader to the original           •   100 male and 100 female color examples.
+publication. In contrast to [24], we used an improved age             • 160 expression examples, equally distributed on expres-
+distribution which includes more people over 40 years. The               sion types.
+advantages of using the Basel scans for building a high               In Figure 5 it is visible that the selected data is closer to the
+quality morphable face model are:                                  real age distribution (e.g., from the European Union). More-
+   • Strict setting for scanning: No make-up, beards or hair       over, the improved age distribution reflects the importance of
+      in the facial area.                                          people older than 40 years. This group has facial attributes
+   • Number of scans: more individuals than in BU-3DFE.            like sacking and wrinkles, which young people (below 30)
+   • Texture quality: Ambient illumination and the texture         are mostly lacking off.
+      in high resolution and good quality.
+   • Age: Known at scanning time.
+                                                                                              V. R ESULTS
+   • Expressions: 6 types (anger, disgust, fear, happy, sad,       A. Landmark Evaluation
+      surprise), controlled conditions.                               To provide a measure of the registration accuracy with
+   In case of the Basel scans, also contour lines are available.   the BU-3DFE database, we compare our registrations to the
+We have included them in the registration by calculating a         landmarks, which are provided with the BU-3DFE database.
+posterior model to the closest points on the line before every     To evaluate an average distance error, the landmarks of the
+registration step, as mentioned in Algorithm 1.                    registrations are compared to the positions that are provided
+   For the new Basel Face Model (BFM-2017), a more rep-            with the BU-3DFE dataset. In Table I, the average distance
+resentative data distribution compared to the original BFM         error per region is shown. We sorted the BU-3DFE land-
+(see also [24]) has been selected. Also, a facial expression       marks as described in [25], to match their evaluation scheme.
+model has been included, built from 160 examples. The data         The proposed registration shows a similar correspondence as
+has been chosen the following:                                     annotated in the BU-3DFE database and are on par with the
+                                                                     probe         15◦             30◦              45◦            smile
+evaluation in [25]. The high standard deviation is due to the       probe id    01 140 16       01 130 16        01 080 16       02 050 16
+fact that all expressions are evaluated together. Expressions,     BFM ’17         98.8            98.0             90.0            87.6
+such as anger and fear heavily affect the shape of the eye         BFM ’09         97.6            95.2             89.6             -
+                                                                   BU3D-FE         90.4            82.7             68.7            59.4
+and eyebrows, which in turn has impacts on the standard
+deviation. To enable a better comparison in future work, we                                 TABLE II
+provide our manually clicked landmarks on the reference             FACE R ECOGNITION RESULTS ON THE M ULTI -PIE DATABASE . T HE
+mesh together with the source code.                                NEUTRAL IMAGES WITH 0 ◦ OF YAW ANGLE BUILD THE GALLERY. W E
+                                                                   PRESENT RESULTS FOR THE PROBE IMAGES OVER DIFFERENT POSES
+B. Inverse Rendering                                              AND FOR SMILE . W E COMPARE THE RESULTS OBTAINED WITH THE NEW
+
+    The original application of 3D Morphable Face Models           BFM VS . THE ORIGINAL BFM-2009 AND THE MODEL BUILT ON THE
+proposed in [8] is an inverse rendering task. Inverse rendering                         BU3D-FE DATASET.
+aims to estimate all necessary parameters θ of an image
+formation process to generate a given target image. The full
+model consists of the statistical shape, color and expression
+model, a pinhole camera model as well as spherical harmon-        reach full reproducibility based on open data. Part of the
+ics for illumination modeling ([6], [30]). To complete the        framework is a model-building pipeline, which enables the
+framework, we include an implementation of a recent tech-         construction of a morphable model from registered data, and
+nique to estimate the parameters from a single still image.       an inverse rendering software, which applies the built model
+The framework we are implementing is a fully probabilistic        to 2D images of faces. Furthermore, we release a new BFM-
+model adaptation framework [26] based on Markov chain             2017 based on high-quality shape and color data with facial
+Monte Carlo sampling. The face model is integrated as a           expressions and an improved age distribution. With quali-
+prior on facial shape, expressions and color appearance into      tative and quantitative evaluations, we compared the model
+this model adaptation framework. Such a strong prior is           performance for inverse rendering and face recognition. We
+necessary to be able to reconstruct the 3D shape from a single    showed that the new Basel face model outperforms the
+2D image. We extended the model adaptation framework to           model built on the BU3D-FE dataset and also its predecessor
+handle facial expressions by including expression proposals       from 2009 [24]. With this work on face registration and the
+like the ones for the shape and color coefficients as described   release of an open pipeline for registration, model-building
+in [14]. This is the first publicly available implementation      and model fitting, we enable the community to reproduce
+of a 3D Morphable Model adaptation framework in an                and compare the results of neutral and facial expression
+Analysis-by-Synthesis setting including facial expressions.       registration, model-building and model-fitting. The pipeline
+                                                                  code has been released on Github2 and the new BFM-2017
+    We present results of our face model adaptation method
+                                                                  with expressions is available for download on our website3 .
+on the Multi-PIE database [15]. For our experiments we
+used the neutral and smiling photographs of 249 individuals                                   R EFERENCES
+in the first session in four poses (0◦ camera 051, 15◦
+camera 140, 30◦ camera 130, 45◦ camera 080) under                 [1] Eurostat database. http://ec.europa.eu/eurostat/data/
+                                                                      database. Accessed: 2017-08-18.
+frontal illumination (illumination 16). We show the different     [2] B. Allen, B. Curless, and Z. Popović. The space of human body
+poses and expressions together with there fitting results in          shapes: reconstruction and parameterization from range scans. In ACM
+                                                                      transactions on graphics (TOG), volume 22, pages 587–594. ACM,
+Figure 6. We perform an unconstrained face recognition                2003.
+experiment over pose and expressions, see Table II. The           [3] N. Alyuz, B. Gokberk, H. Dibeklioglu, and L. Akarun. Component-
+face recognition results are competitive compared to state of         based registration with curvature descriptors for expression insensitive
+                                                                      3d face recognition. In 2008 8th IEEE International Conference on
+the art inverse rendering techniques. Additionally we present         Automatic Face Gesture Recognition, pages 1–6, Sept 2008.
+qualitative results in a more realistic setting on the Labeled    [4] B. Amberg, R. Knothe, and T. Vetter. Expression invariant 3d face
+Faces in the Wild (LFW) database [17] in Figure 7. For all            recognition with a morphable model. In Automatic Face & Gesture
+                                                                      Recognition, 2008. FG’08. 8th IEEE International Conference on,
+fitting experiments we initialized the pose with 9 manually           pages 1–6. IEEE, 2008.
+annotated landmarks.                                              [5] B. Amberg, S. Romdhani, and T. Vetter. Optimal step nonrigid icp
+                                                                      algorithms for surface registration. In Computer Vision and Pattern
+                     VI. C ONCLUSION                                  Recognition, 2007. CVPR’07. IEEE Conference on, pages 1–8. IEEE,
+                                                                      2007.
+   As a first central contribution, we presented a non-rigid      [6] R. Basri and D. W. Jacobs. Lambertian reflectance and linear sub-
+                                                                      spaces. Pattern Analysis and Machine Intelligence, IEEE Transactions
+registration method for facial shapes based on Gaussian pro-          on, 25(2):218–233, 2003.
+cess registration. The framework cleanly separates domain-        [7] P. J. Besl, N. D. McKay, et al. A method for registration of 3-d shapes.
+specific knowledge as modeled by a Gaussian process from              IEEE Transactions on pattern analysis and machine intelligence,
+                                                                      14(2):239–256, 1992.
+the actual registration algorithm. We specifically demon-         [8] V. Blanz and T. Vetter. A morphable model for the synthesis
+strated how to build a prior model for face registration              of 3d faces. In Proceedings of the 26th annual conference on
+                                                                      Computer graphics and interactive techniques, pages 187–194. ACM
+by combining multiple deformation scales, symmetry and                Press/Addison-Wesley Publishing Co., 1999.
+mouth opening for facial expressions using kernel modeling
+techniques. The pipeline has been made available open              2 https://github.com/unibas-gravis/basel-face-pipeline
+
+source together with the publicly available face database to       3 http://gravis.dmi.unibas.ch/pmm/
+Fig. 6. Qualitative model adaption result on the Multi-PIE face database for the first of 249 individuals (compare Table II). The second row shows
+qualitative model adaptation results using the BFM-2017 model.
+
+
+
+                                                                                [14] B. Egger, S. Schönborn, C. Blumer, and T. Vetter. Probabilistic
+                                                                                     morphable models. In Statistical Shape and Deformation Analysis.
+                                                                                     Elsevier, 2017.
+                                                                                [15] R. Gross, I. Matthews, J. Cohn, T. Kanade, and S. Baker. Multi-PIE.
+                                                                                     Image and Vision Computing, 28(5):807–813, May 2010.
+                                                                                [16] N. Hasler, C. Stoll, M. Sunkel, B. Rosenhahn, and H.-P. Seidel. A
+                                                                                     statistical model of human pose and body shape. Computer Graphics
+                                                                                     Forum, 28(2):337–346, 2009.
+                                                                                [17] G. B. Huang, M. Ramesh, T. Berg, and E. Learned-Miller. La-
+                                                                                     beled faces in the wild: A database for studying face recognition in
+                                                                                     unconstrained environments. Technical Report 07-49, University of
+                                                                                     Massachusetts, Amherst, October 2007.
+                                                                                [18] X. Huang, N. Paragios, and D. N. Metaxas. Shape registration in
+                                                                                     implicit spaces using information theory and free form deformations.
+                                                                                     IEEE Transactions on Pattern Analysis and Machine Intelligence,
+                                                                                     28(8):1303–1318, Aug 2006.
+                                                                                [19] P. Huber, G. Hu, J. R. Tena, P. Mortazavian, W. P. Koppen, W. J.
+                                                                                     Christmas, M. Rätsch, and J. Kittler. A multiresolution 3d morphable
+                                                                                     face model and fitting framework. In VISIGRAPP (4: VISAPP), pages
+                                                                                     79–86, 2016.
+                                                                                [20] M. Lüthi, T. Gerig, C. Jud, and T. Vetter. Gaussian process mor-
+                                                                                     phable models. IEEE Transactions on Pattern Analysis and Machine
+                                                                                     Intelligence, PP(99):1–1, 2017.
+                                                                                [21] A. Morel-Forster. Generative shape and image analysis by combining
+                                                                                     Gaussian processes and MCMC sampling. PhD thesis, University of
+                                                                                     Basel, 2017.
+                                                                                [22] J. Nocedal. Updating quasi-newton matrices with limited storage.
+                                                                                     Mathematics of computation, 35(151):773–782, 1980.
+                                                                                [23] R. Opfer. Multiscale kernels. Advances in computational mathematics,
+                                                                                     25(4):357–380, 2006.
+                                                                                [24] P. Paysan, R. Knothe, B. Amberg, S. Romdhani, and T. Vetter. A 3d
+                                                                                     face model for pose and illumination invariant face recognition. In
+                                                                                     Advanced video and signal based surveillance, 2009. AVSS’09. Sixth
+                                                                                     IEEE International Conference on, pages 296–301. IEEE, 2009.
+                                                                                [25] A. Salazar, S. Wuhrer, C. Shu, and F. Prieto. Fully automatic
+                                                                                     expression-invariant face correspondence. Machine Vision and Ap-
+                                                                                     plications, 25(4):859–879, 2014.
+                                                                                [26] S. Schönborn, B. Egger, A. Morel-Forster, and T. Vetter. Markov chain
+                                                                                     monte carlo for automated face image analysis. International Journal
+Fig. 7. Qualitative model adaptation results on the LFW database. On                 of Computer Vision, 123(2):160–183, 2017.
+the left the original target image followed by the results obtained by the      [27] J. R. Tena, M. Hamouz, A. Hilton, and J. Illingworth. A validated
+different models. The new model leads to consistently better results than the        method for dense non-rigid 3d face registration. In 2006 IEEE
+old one and the one built on lower quality data from the BU3D-FE dataset.            International Conference on Video and Signal Based Surveillance,
+                                                                                     pages 81–81, Nov 2006.
+                                                                                [28] A. Tewari, M. Zollhöfer, H. Kim, P. Garrido, F. Bernard, P. Pérez, and
+                                                                                     C. Theobalt. Mofa: Model-based deep convolutional face autoencoder
+ [9] T. Bolkart and S. Wuhrer. A robust multilinear model learning                   for unsupervised monocular reconstruction. arXiv, (1703.10580),
+     framework for 3d faces. In Proceedings of the IEEE Conference on                2017.
+     Computer Vision and Pattern Recognition, pages 4911–4919, 2016.            [29] L. Yin, X. Wei, Y. Sun, J. Wang, and M. J. Rosato. A 3d facial
+[10] J. Booth, A. Roussos, A. Ponniah, D. Dunaway, and S. Zafeiriou.                 expression database for facial behavior research. In 7th international
+     Large scale 3d morphable models. International Journal of Computer              conference on automatic face and gesture recognition (FGR06), pages
+     Vision, pages 1–22, 2017.                                                       211–216. IEEE, 2006.
+[11] A. M. Bronstein, M. M. Bronstein, and R. Kimmel. Expression-               [30] J. Zivanov, A. Forster, S. Schönborn, and T. Vetter. Human face
+     invariant representations of faces. IEEE Transactions on Image                  shape analysis under spherical harmonics illumination considering self
+     Processing, 16(1):188–197, 2007.                                                occlusion. In ICB-2013, 6th International Conference on Biometrics,
+[12] S. Cheng, I. Marras, S. Zafeiriou, and M. Pantic. Statistical non-rigid         Madrid, 2013.
+     {ICP} algorithm and its application to 3d face alignment. Image and
+     Vision Computing, 58:3 – 12, 2017.
+[13] D. Duvenaud. Automatic Model Construction with Gaussian Pro-
+     cesses. PhD thesis, Computational and Bilogical Learning Laboratory,
+     University of Cambridge, 2014.
+

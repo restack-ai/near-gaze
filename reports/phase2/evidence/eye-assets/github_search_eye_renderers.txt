@@ -1,0 +1,13 @@
+# gh search repos, 2026-12-02T16:28Z
+## query: gazeprior
+## query: digitally prototype eye tracker
+## query: UnityEyes2
+alexanderdsmith/UnityEyes2	mit	2026-10-14T00:00:25Z	Updated camera and scene functionality for the UnityEyes Package by Erroll Wood
+## query: UnityEyes 2
+## query: unityeyes
+alexanderdsmith/UnityEyes2	mit	2026-10-14T00:00:25Z	Updated camera and scene functionality for the UnityEyes Package by Erroll Wood
+shlomospi/unityeyes_dataset_creation		2024-03-13T06:35:36Z	
+dlsuroviki/UnityEyesModel		2026-11-22T14:26:34Z	
+SamuelSSan28/Machine-Leaning-Gaze-Estimation		2021-01-20T06:29:47Z	Utilizing UnityEyes, GAN, and TensorFlow, to build a diverse training set for gaze estimation.
+datovard/UnityEyes		2023-03-07T05:25:16Z	
+codeysun/unityeyes_dataset_creation		2024-10-14T23:47:36Z	

@@ -1,0 +1,70 @@
+Source: https://help.humgen3d.com/faq
+Fetched: 2026-12-02
+
+Cruip LogoHumGen3D
+
+  • Pricing
+  • Documentation
+
+  • Try for free
+  • Buy
+
+Menu
+Contents
+Start
+
+  • Home
+  • Guides
+  • Contact Us
+
+Guide
+Process
+Batch
+Custom content
+API
+FAQ
+
+  • License FAQ
+  • Human Generator Asset License
+  • How to install HG
+  • Where to find my downloads
+  • How to update HG
+  • How to report a bug
+  • How do I upgrade from personal to commercial license
+  • How do I add my own clothing, poses, etc.
+  • How do I export to another software
+  • How to fix Filepath selected, but couldn't find any humans
+  • How to request a refund
+  • Invalid File Structure Error
+
+Releases
+
+  • V4
+
+Docs›FAQ
+
+Frequently Asked Questions
+
+License
+
+  • License FAQ
+  • Full license text
+
+Installation & updating
+
+  • How to install HG
+  • Where to find my downloads
+  • How to update HG
+
+Common issues & bugs
+
+  • How to fix "Filepath selected, but coudn't find any humans"
+  • How to report a bug
+
+Other FAQ's
+
+  • How do I upgrade from personal to commercial license
+  • How do I add my own clothing, poses, etc.
+  • How do I export to another software
+
+← APILicense FAQ →

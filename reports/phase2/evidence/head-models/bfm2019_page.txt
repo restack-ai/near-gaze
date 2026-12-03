@@ -1,0 +1,63 @@
+Source: https://faces.dmi.unibas.ch/bfm/bfm2019.html
+Fetched: 2026-12-02
+
+unilogo
+morphlogo
+
+Download the Basel Face Model 2019
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Terms of Non-Commercial Use
+
+[ ] YOU ACKNOWLEDGE THAT YOU HAVE READ THE LICENSE AGREEMENT, UNDERSTAND IT AND AGREE TO BE BOUND BY ITS TERMS AND CONDITIONS.
+
+It is important that you read the entirety of and understand the License Agreement. There are, however, a few key points that we need to emphasise again:
+
+  • [ ] NON-COMMERCIAL USE: The license granted is for internal, non-commercial research, evaluation or testing purposes only. Any use of the DATA or its contents to manufacture or sell products or
+    technologies (or portions thereof) either directly or indirectly for any direct or indirect for-profit purposes is strictly prohibited.
+  • [ ] NO WARRANTY: The data are provided "as is" and any express or implied warranties are disclaimed.
+  • [ ] NO DISTRIBUTION: You are not allowed to sublicense or distribute the DATA in whole or in part to any third party.
+  • [ ] CITATION: You agree to reference the publication "Morphable Face Models - An Open Framework"[1] and acknowledge Prof. Dr. T. Vetter, Department of Computer Science, and the UNIVERSITY OF
+    BASEL as the source of the DATA in any publications reporting use of it or any manual or document. A copy of all reports and papers that are for public or general release that use the DATA must
+    be forwarded immediately upon release or publication to the DATA Principal Investigator.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Basel Face Model
+
+To download the Basel Face Model, in addition to agreeing to all terms of the license agreement, you must provide your real full name, institution, and valid e-mail address. Upon submission, an
+e-mail containing your login credentials and the download link will be sent to the address provided.
+
+
+Your name:                 [                    ]
+Your institution:          [                    ]
+Your e-mail address:       [                    ]
+Captcha: (request another) Result of captcha expression:
+CAPTCHA Image              [                    ]
+                                  [Submit Request]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Additional data
+
+Currently there is no additional data available for the BFM 2019. Please see the BFM 2017 for more informations.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[1] Thomas Gerig, Andreas Morel-Forster, Clemens Blumer, Bernhard Egger, Marcel Lüthi, Sandro Schönborn and Thomas Vetter
+    Morphable Face Models - An Open Framework
+    IN: 2018 13th IEEE International Conference on Automatic Face & Gesture Recognition (FG 2018), Xi'an, 2018, pp. 75-82. (see here)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Commercial Licenses
+
+For all commercial licensing questions please contact:
+
+Unitectra
+Steinengraben 5
+4001 Basel
+Switzerland
+
+or send an e-mail with the subject "Basel Face Model" to mail@unitectra.ch.
+

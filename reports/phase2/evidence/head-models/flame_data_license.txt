@@ -1,0 +1,85 @@
+Source: https://flame.is.tue.mpg.de/datalicense.html
+Fetched: 2026-12-02
+
+  • Home
+  • Downloads
+  • Data License
+  • Model License
+  • Texture License
+
+FlameFlame
+
+  • Home
+  • Downloads
+  • Data License
+  • Model License
+  • Texture License
+    Sign In
+    Logout
+
+  • 
+
+Data License
+
+For non-commercial and scientific research purposes
+
+Please read carefully the following terms and conditions and any accompanying documentation before you download and/or use the registered D3DFACS data. By downloading and/or using the data, you
+acknowledge that you have read these terms and conditions, understand them, and agree to be bound by them. If you do not agree with these terms and conditions, you must not download and/or use the
+data.
+
+Ownership
+
+The data has been developed at the Max Planck Institute for Intelligent Systems (hereinafter "MPI") and is owned by and proprietary material of the Max-Planck-Gesellschaft zur Förderung der
+Wissenschaften e.V. (hereinafter “MPG”; MPI and MPG hereinafter collectively “Max-Planck”).
+
+License Grant
+
+To use the provided D3DFACS registrations, the Max-Planck grants you a non-exclusive, non-transferable, free of charge right:
+
+  • To use the data on computers owned, leased or otherwise controlled by you and/or your organization;
+  • To use the data for the sole purpose of performing non-commercial scientific research.
+
+Any other use, in particular any use for commercial purposes, is prohibited. This includes, without limitation, incorporation in a commercial product, use in a commercial service, or production of
+other artifacts for commercial purposes including, for example, 3D models, movies, or video games. The data may not be reproduced, modified and/or made available in any form to any third party
+without Max-Planck’s prior written permission. The Data may further not be used to create fake, libelous, misleading, or defamatory content of any kind excluding analyses in peer-reviewed scientific
+research.
+
+No Distribution
+
+The Data and the license herein granted shall not be copied, shared, distributed, re-sold, offered for re-sale, transferred or sub-licensed in whole or in part except that you may make one copy for
+archive purposes only.
+
+Disclaimer of Representations and Warranties
+
+You expressly acknowledge and agree that the data results from basic research, is provided “AS IS”, may contain errors, and that any use of the data is at your sole risk. MAX-PLANCK MAKES NO
+REPRESENTATIONS OR WARRANTIES OF ANY KIND CONCERNING THE DATA, NEITHER EXPRESS NOR IMPLIED, AND THE ABSENCE OF ANY LEGAL OR ACTUAL DEFECTS, WHETHER DISCOVERABLE OR NOT. Specifically, and not to limit
+the foregoing, Max-Planck makes no representations or warranties (i) regarding the merchantability or fitness for a particular purpose of the data, (ii) that the use of the data will not infringe any
+patents, copyrights or other intellectual property rights of a third party, and (iii) that the use of the data will not cause any damage of any kind to you or a third party.
+
+Limitation of Liability
+
+Under no circumstances shall Max-Planck be liable for any incidental, special, indirect or consequential damages arising out of or relating to this license, including but not limited to, any lost
+profits, business interruption, loss of programs or other data, or all other commercial damages or losses, even if advised of the possibility thereof.
+
+No Maintenance Services
+
+You understand and agree that Max-Planck is under no obligation to provide either maintenance services, update services, notices of latent defects, or corrections of defects with regard to the data.
+Max-Planck nevertheless reserves the right to update, modify, or discontinue the data at any time.
+
+Publications using the Data
+
+If you use the registered D3DFACS dataset, you agree to cite the FLAME paper which describes the used registration method. This website lists the most up to date bibliographic information on the
+front page. Further, you agree to cite:
+
+@INPROCEEDINGS{Cosker2011,
+  author = {D. Cosker and E. Krumhuber and A. Hilton},
+  title = {A {FACS} valid {3D} dynamic action unit database with applications
+        to {3D} dynamic morphable facial modeling},
+  booktitle = {International Conference on Computer Vision},
+  year = {2011},
+  pages = {2296--2303}
+}
+
+© 2020 Max-Planck-Gesellschaft -Imprint-Privacy Policy-License
+RegisterSign In
+© 2020 Max-Planck-Gesellschaft

@@ -1,0 +1,70 @@
+Source: https://humgen3d.com/docs/guide.md
+Fetched: 2026-12-02
+
+# The Human Generator Guide
+
+> Human Generator for Blender documentation. Web version: https://humgen3d.com/docs/guide
+
+*This guide goes step by step through the process of creating a human in Human Generator!*
+
+> **New here? Start with [Installation](https://humgen3d.com/docs/guide/installation): installing the add-on and its content. If the setup shows an error, see [Setup troubleshooting](https://humgen3d.com/docs/guide/setup-troubleshooting).**
+
+> **Besides the Human Generator Guide, we also have:**
+> - The [Batch Generator Guide](https://humgen3d.com/docs/batch)
+> - The [Process System Guide](https://humgen3d.com/docs/process)
+> - The [Custom Content Guide](https://humgen3d.com/docs/custom-content)
+> - The [Python API Guide](https://humgen3d.com/docs/api)
+
+## Creating a new human:
+When no other human is selected, the Human Generator interface will show the options for creating a **new human**. Select one of the available genders and click the selection square to see the available starting humans. If needed, you can use the categories dropdown to narrow down the selection.
+
+Press **Generate new human** to generate the selected preset at the location of the 3D cursor (you place the 3D cursor in Blender with `shift + right click`).
+
+[CleanShot 2023-04-06 at 00.18.29.mp4](https://humgen3d.com/docs-media/CleanShot%202023-04-06%20at%2000.18.29.mp4)
+
+> **Info**
+> If you've already generated a human, and want to **generate another one**, but the creation panel is not showing:
+> - Select an object in the scene that is not part of a human, (i.e. the camera).
+> - OR use the `deselect` button in the header of the Human Generator panel
+> 
+> ![CleanShot 2023-04-06 at 00.24.42@2x](https://humgen3d.com/docs-media/CleanShot%202023-04-06%20at%2000.24.42%402x.webp)
+
+> **Python API - Creating new humans**
+> To get a list of possible starting humans, use this code:
+> ```python
+> from HumGen3D import Human
+> gender = "female" # or "male"
+> starting_human_options = Human.get_preset_options(gender)
+> ```
+> To create the human in the Blender scene:
+> ```python
+> chosen_preset = starting_human_options[0]
+> human = Human.from_preset(chosen_preset)
+> ```
+> 
+> For more info, see the [Overview](https://humgen3d.com/docs/api)
+
+>**Save your edits as a starting human**
+>You can also add your own starting humans. See [Custom starting humans](https://humgen3d.com/docs/custom-content/custom-starting-humans).
+
+## Editing the human:
+Once a new human has been created, you will see the section overview panel:
+
+![CleanShot 2023-04-06 at 00.27.28@2x](https://humgen3d.com/docs-media/CleanShot%202023-04-06%20at%2000.27.28%402x.webp)
+
+Editing the human is divided into these sections. Click on these links to see the guide for each section.
+1. [Body](https://humgen3d.com/docs/guide/body) - Change the body proportions of the human, including muscle and cartoon effects
+2. [Age](https://humgen3d.com/docs/guide/age) - Make the human look younger or older
+3. [Face](https://humgen3d.com/docs/guide/face) - Change the facial proportions of this human
+4. [Height](https://humgen3d.com/docs/guide/height) - Make the human shorter or taller
+5. [Skin](https://humgen3d.com/docs/guide/skin) - Change the skin material of the human, including eye color
+6. [Hair](https://humgen3d.com/docs/guide/hair) - Use hairstyles from our library, including eyebrows and facial hair
+7. [Clothing](https://humgen3d.com/docs/guide/clothing) - Add outfits and footwear to the human
+8. [Pose](https://humgen3d.com/docs/guide/pose) - Posing your human from our library, or with a Rigify rig
+9. [Expression](https://humgen3d.com/docs/guide/expression) - Options for adding facial expressions, a facial rig, and facial motion capture
+
+## Finalising your human
+Once you're finished editing, you might want to have a look at these guides:
+- [Exporting the human](https://humgen3d.com/docs/process) to Unity, Unreal Engine, Godot or any other program, or making a lightweight baked copy for rendering
+- [Generating many humans at once](https://humgen3d.com/docs/batch) with the batch generator
+- [Saving your human](https://humgen3d.com/docs/custom-content) as a starting human, or saving its clothing, hairstyle or pose to the library

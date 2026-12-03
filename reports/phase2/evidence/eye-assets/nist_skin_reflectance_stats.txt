@@ -1,0 +1,10 @@
+Source: https://opendata.nist.gov/1832_Data_JResNIST_skinrefl%20v3.txt (data DOI 10.18434/M38597), downloaded 2026-12-02, 2,119,696 bytes. Statistics computed by a script over the 'Average' column of each subject.
+subjects (Average columns): 100; wavelengths: 751 from 250 to 2500 nm
+451 nm: mean 0.256  min 0.073  max 0.359  max/min 4.90
+550 nm: mean 0.316  min 0.114  max 0.416  max/min 3.66
+649 nm: mean 0.556  min 0.262  max 0.657  max/min 2.51
+751 nm: mean 0.601  min 0.399  max 0.675  max/min 1.69
+850 nm: mean 0.603  min 0.489  max 0.664  max/min 1.36
+940 nm: mean 0.532  min 0.468  max 0.581  max/min 1.24
+spread (max/min across subjects) at 550 nm = 3.66, at 850 nm = 1.36, at 940 nm = 1.24
+per-subject ratio R(850)/R(550): min 1.52 median 1.88 max 4.31

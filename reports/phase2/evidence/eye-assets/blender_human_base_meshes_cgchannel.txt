@@ -1,0 +1,128 @@
+Source: https://www.cgchannel.com/2023/06/download-blender-studios-free-human-base-meshes
+Fetched: 2026-12-02T16:36Z with curl; HTTP 200 text/html; charset=UTF-8 32084
+
+    
+ 
+ 
+[logo-deskt]
+[                    ] [svg]
+  • News
+  • Featured
+  • Training
+  • Eye Candy
+  • Free Resources
+  • Advertise
+
+    
+[                    ] [svg]
+[avw]
+Wednesday, June 28th, 2023 Posted by Jim Thacker
+
+Download Blender Studio’s free Human Base Meshes
+
+[230629_HumanMeshesBundle_Free3DCharacterMeshes]
+
+
+One unexpected bonus from the release of Blender 3.6 earlier this week was the Human Base Meshes bundle: an accompanying set of 17 character meshes created by the Blender Studio.
+
+The files, which are intended to give Blender artists a base from which to sculpt their own custom characters, include stylised and photorealistic male and female figures, plus a range of body parts.
+
+The assets are provided as a .blend file, but can be exported from Blender for use in other DCC apps.
+
+Photorealistic and stylised 3D characters to use as a base for sculpting, rigging and animation
+Created by the team behind the Blender open movies, with contributions from the Blender community, the new asset bundle provides a useful base from which to create custom 3D characters.
+
+It includes 17 separate meshes, including complete male and female figures, plus individual body parts like feet, hands, heads, jaws and eyeballs.
+
+There are versions for both photorealistic and stylised characters, making them suitable for a range of uses, including animation, motion graphics, game art and VFX.
+
+All are closed volumes with clean quad topology – the realistic assets have multi-resolution details – and come with UV maps, with support for the UDIM UV layout format.
+
+
+
+Can be added to an asset library in Blender, then exported to other DCC applications
+The asset bundle is provided as a .blend file. To use it, you will need to open the file in Blender and add the bundle to an Asset Library, from where assets can be added to a scene.
+
+There are instructions on-screen when you open the file, or you can see the process in the video above.
+
+Anyone interested in using the assets in other DCC apps could then export them in any of the file formats that Blender supports, including Alembic, FBX, OBJ and USD.
+
+Licence and system requirements
+The Human Base Meshes bundle is available free under a Creative Commons CC0 licence. The assets are provided as a .blend file and are compatible with Blender 3.2+.
+
+Download the free Human Base Meshes bundle from the Blender website
+
+Related Posts
+
+ 1. Get Javier Zuccarino’s free male and female base meshes
+ 2. Download KitBash3D’s free Mission to Minerva model kit
+ 3. Blender 3.0 ships
+ 4. Blender 3.1 ships
+
+Related Topics
+
+# 3d character # 3D figure # 3D modeling # Alembic # animation # Blend # Blender # Blender 3.6 # Blender Studio # CC0 # CC0 licence # Character Animation # character rigging # closed volume #
+commercial use # digital sculpting # FBX # free # free 3D character # free foot model # free hand model # free head model # free human figure # game art # game development # Human Base Meshes #
+licence # motion graphics # multi-resolution # OBJ # open source # photorealistic character # quad topology # stylized character # system requirements # UDIM # USD # UV map # vfx # visual effects
+[avw]
+
+Latest News
+
+Watch WeFX's spectacular VFX breakdown for Reacher Season 4
+
+Digi-doubles, digital water, and death-defying stunts: see how WeFX created 250 VFX shots for the hit Amazon Prime crime drama.
+
+Wednesday, December 2nd, 2026
+
+Check out neat new Blender multiphysics add-on Flo-Dynamics
+
+Promising, production-proven tool simulates interactions between fire, water, sand, cloth and rigid bodies for serious VFX work.
+
+Tuesday, December 1st, 2026
+
+Watch PFX's VFX breakdown for Drive: The Pretenders
+
+See how the studio created the cheering CG crowds for the racing sequences from the hit Amazon Prime Original motorsport drama.
+
+Tuesday, December 1st, 2026
+
+Otoy releases OctaneRender 2027.1
+
+Major release of the GPU renderer adds neural rendering, SDF-to-mesh baking and a new Physical Optics material. See all the changes.
+
+Monday, November 30th, 2026
+
+Black Friday, Cyber Week and New Year 2026 deals for CG artists
+
+Discover over 175 great Cyber Week discounts on CG software, plugins, assets and hardware - including new deals on 3ds Max and Maya.
+
+Monday, November 30th, 2026
+
+Maxon releases Cinema 4D 2027.1 with new AI workflows
+
+3D animation and motion graphics software gets new Agentic licenses and integrates with Maxon's new online generative AI platform.
+
+Sunday, November 29th, 2026
+
+More News
+
+Maxon releases ZBrush 2027.1 with links to Maxon Plus OctaneStudio+ 2027 launches with Greyscalegorilla x KitBash3D Nekki releases Cascadeur 2026.3 and offers 40% off for Black Friday Tutorial:
+Introduction to Marvelous Designer Discover BOT VFX's hybrid AI VFX pipeline for Young Washington Escape Motions releases Rebelle 8.4 Boris FX releases Silhouette 2027 Tutorial: check out this
+essential Introduction to Unreal Engine 5 Watch VFX breakdowns for Backrooms in one place Autodesk releases 3ds Max 2027.3 Autodesk releases Maya 2027.3 with new agentic AI features Nevercenter
+releases Silo 2027.0 Older Posts
+ 
+
+CG Channel is part of the Gnomon group of companies
+
+  
+
+  • About
+  • Contact
+  • Advertise
+  • Privacy
+
+    
+
+We use cookies to improve your site visit. Find out more.
+
+Accept All Accept Essential

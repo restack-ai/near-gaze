@@ -1,0 +1,7 @@
+file 1284 .gitignore
+file 99 .vsconfig
+dir 0 Assets
+file 19089 LICENSE.md
+dir 0 Packages
+dir 0 ProjectSettings
+file 2675 README.md

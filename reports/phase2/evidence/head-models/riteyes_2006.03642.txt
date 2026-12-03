@@ -1,0 +1,654 @@
+Source: https://arxiv.org/pdf/2006.03642
+Fetched: 2026-12-02
+
+                                                   RIT-Eyes: Rendering of near-eye images for eye-tracking
+                                                                        applications
+                                                             Nitinraj Nair                                              Rakshit Kothari                               Aayush K. Chaudhary
+                                                       nrn2741@rit.edu                                               rsk3900@rit.edu                                     akc5959@rit.edu
+                                               Rochester Institute of Technology                             Rochester Institute of Technology                   Rochester Institute of Technology
+                                                  Rochester, NY, USA 14623                                         Rochester, NY, USA                                  Rochester, NY, USA
+
+                                                            Zhizhuo Yang                                                 Gabriel J. Diaz                                       Jeff B. Pelz
+                                                       zy8981@rit.edu                                              gabriel.diaz@rit.edu                                jeff.pelz@cis.rit.edu
+                                               Rochester Institute of Technology                             Rochester Institute of Technology                   Rochester Institute of Technology
+arXiv:2006.03642v1 [cs.CV] 5 Jun 2020
+
+
+
+
+                                                  Rochester, New York, USA                                         Rochester, NY, USA                                  Rochester, NY, USA
+
+                                                                                                                       Reynold J. Bailey
+                                                                                                                      rjb@cs.rit.edu
+                                                                                                             Rochester Institute of Technology
+                                                                                                                   Rochester, NY, USA
+
+
+
+
+                                        Figure 1: Sample images generated using our synthetic eye image generation platform. RGB images (top). Corresponding
+                                        simulated infrared images (bottom). Pixels assigned a label through the process of semantic segmentation are shown on the
+                                        bottom rightmost images with and without skin (to illustrate placement of the eyeball). Red = pupil, green = iris, blue = sclera.
+                                        ABSTRACT                                                                                      platform, we render images reflecting the represented gaze distri-
+                                        Deep neural networks for video-based eye tracking have demon-                                 butions inherent in two publicly available datasets, NVGaze and
+                                        strated resilience to noisy environments, stray reflections, and low                          OpenEDS. We also report on the performance of two semantic seg-
+                                        resolution. However, to train these networks, a large number of                               mentation architectures (SegNet and RITnet) trained on rendered
+                                        manually annotated images are required. To alleviate the cumber-                              images and tested on the original datasets.
+                                        some process of manual labeling, computer graphics rendering is
+                                        employed to automatically generate a large corpus of annotated                                CCS CONCEPTS
+                                        eye images under various conditions. In this work, we introduce                               •Computing methodologies → Cross-validation; Mesh geom-
+                                        a synthetic eye image generation platform that improves upon                                  etry models; Rendering;
+                                        previous work by adding features such as an active deformable
+                                        iris, an aspherical cornea, retinal retro-reflection, gaze-coordinated
+                                                                                                                                      KEYWORDS
+                                        eye-lid deformations, and blinks. To demonstrate the utility of our
+                                                                                                                                      eye-tracking, synthetic datasets, semantic segmentation, neural
+                                        Permission to make digital or hard copies of all or part of this work for personal or         networks
+                                        classroom use is granted without fee provided that copies are not made or distributed
+                                        for profit or commercial advantage and that copies bear this notice and the full citation
+                                        on the first page. Copyrights for components of this work owned by others than ACM            ACM Reference format:
+                                        must be honored. Abstracting with credit is permitted. To copy otherwise, or republish,       Nitinraj Nair, Rakshit Kothari, Aayush K. Chaudhary, Zhizhuo Yang, Gabriel
+                                        to post on servers or to redistribute to lists, requires prior specific permission and/or a
+                                                                                                                                      J. Diaz, Jeff B. Pelz, and Reynold J. Bailey. 2016. RIT-Eyes: Rendering of near-
+                                        fee. Request permissions from permissions@acm.org.
+                                        Conference’17, Washington, DC, USA                                                            eye images for eye-tracking applications. In Proceedings of ACM Conference,
+                                        © 2016 ACM. 978-x-xxxx-xxxx-x/YY/MM. . . $15.00                                               Washington, DC, USA, July 2017 (Conference’17), 10 pages.
+                                        DOI: 10.1145/nnnnnnn.nnnnnnn                                                                  DOI: 10.1145/nnnnnnn.nnnnnnn
+Conference’17, JulyNitinraj
+                    2017, Washington,
+                            Nair, Rakshit
+                                       DC,Kothari,
+                                            USA Aayush K. Chaudhary, Zhizhuo Yang, Gabriel J. Diaz, Jeff B. Pelz, and Reynold J. Bailey
+
+
+
+
+                                                                                                                                NVGaze
+
+                                                                                                                                         Swirski
+1    INTRODUCTION AND RELATED WORK
+
+
+
+
+                                                                                                                       Synth
+                                                                                                               Unity
+
+
+
+
+                                                                                                                                                   Ours
+                                                                                                               Eyes
+
+
+                                                                                                                       Eyes
+Modern video-based eye-trackers use infrared cameras to monitor
+movements of the eyes in order to gather information about the                     Aspherical cornea             ×       ×      ×        ×         X
+visual behavior and perceptual strategies of individuals engaged in
+various tasks. Eye-trackers have traditionally been mounted to com-                  Retroreflection             ×       ×      ×        ×         X
+puter screens or worn directly on the head for mobile applications                Segmentation mask              ×       ×      X        ×         X
+and are increasingly being embedded in head-mounted-displays
+to support rendering and interaction in virtual and augmented re-                  Infrared rendering            ×       ×      X        X         X
+ality applications. Contemporary algorithms for estimating gaze                      RGB rendering               X       X      ×        ×         X
+direction rely heavily on the segmentation of specific regions of
+                                                                                   Reflective eye-wear           ×       ×      X        ×         X
+interest in the eye images, such as the pupil (see Figure 1 bottom
+right). These features are then used to estimate the causal 3D ge-                  Lacrimal caruncle            ×       ×      ×        ×         X
+ometry, in the form of a 3D model of the spherical eye in camera                Variable eyelid position         ×       ×      X        X         X
+space [32]. Segmentation is complicated by the presence of cor-
+rective lenses or by reflections of the surrounding environment                   Real-time rendering            X       ×      ×        ×         ×
+upon intervening physiology, such as the cornea and the tear layer.         Table 1: Comparison between existing synthetic rendering
+Convolutional neural networks (CNNs) have presented a promis-               pipelines and datasets.
+ing new approach for the annotation of eye images even in these
+challenging conditions [14, 18, 21, 33, 36, 37]. However promising,
+the use of CNNs trained through supervised learning requires a
+large corpus of annotated eye images. Manual annotation is time-
+intensive and, although these datasets exist, they are susceptible to
+errors introduced during human annotation, and only a few exist
+that include manually segmented image features other than the               real-world eye imagery. By augmenting the synthetic data with
+pupil center which are necessary for building an accurate 3D model          a few real-world images, they observed an improvement in per-
+of the eye. For a comprehensive list of existing datasets, please           formance [25]. Together these studies suggest that the underlying
+refer to Garbin et al. [15]. Although existing dataset images may           distribution within existing synthetic datasets cannot capture the
+include reflections of the surrounding environment, their inclusion         variability observed in real world eye imagery. While techniques
+has been unsystematic, and their contributions to the robustness            such as few shot learning [25] and joint learning/un-learning [2]
+of segmentation remain unclear.                                             may help combat these issues, an inherently better training set dis-
+    To alleviate these limitations, solutions proposed by Bohme et          tribution should aid in improving the performance of convolutional
+al. [8], Swirski et al. [31], Wood et al. [34, 35], and Kim et al. [18]     networks.
+involve rendering near-eye images in which the location of image               Here, we present a novel synthetic eye image generation platform
+features is known, circumventing the need for manual annotation.            and test its utility in the development of CNNs for semantic seg-
+In this work, we present a new dataset (see example images in               mentation. This test involves using our framework to render three
+Figure 1), which builds on the success of our predecessors. Similar         synthetic datasets: two that approximate the eye/camera/emitter
+to previous efforts, we use a 3D model of the human eye to render 2D        position properties of publicly available datasets, one synthetic -
+imagery similar to what is captured by an eye-tracker. Our synthetic        NVGaze [18], and one of real eye imagery - OpenEDS [15]. The
+eye image generation platform introduces several improvements               third dataset approximates the eye/camera/emitter properties of
+including an accurate aspherical corneal model, a deformable iris,          the Pupil Labs Core wearable eye tracker [16] and is referred to as S-
+the lacrimal caruncle (the small pink nodule located at the inner           General. Renderings which mimic NVGaze-synthetic and OpenEDS
+corner of the eye), gaze-coordinated blinks, and a retina with retro-       will be referred to as S-NVGaze and S-OpenEDS respectively. These
+reflective properties which can aid in developing ‘bright pupil’            datasets enable us to test the generalizability of our rendering
+solutions [22] for head-mounted or remote eye trackers (see section         pipeline. For example, if two CNNs trained on S-NVGaze and S-
+3 and Table 1 for a comprehensive list of improvements).                    OpenEDS respectively exhibit little or no difference in performance
+    The real evaluation of the effectiveness of any synthetic dataset       when tested on an external image, we can conclude that properties
+lies in its ability to be leveraged in real-world problems. Although        differentiating S-NVgaze and S-OpenEDS (namely the camera orien-
+initial efforts demonstrate that CNNs trained on artificial stimuli for     tation, and placement and number of emitters) do not contribute to
+semantic segmentation can generalize to true imagery [18, 26, 27],          the semantic understanding of different eye regions in the external
+these initial tests are limited to specific applications. Kim et al. [18]   image.
+showed that despite their best efforts to model realistic distribu-            This work records the performance of two semantic segmenta-
+tions of natural eye imagery in a virtual reality headset, training         tion models with varying complexity (SegNet [4] and RITnet [9])
+on synthetic eye images while testing on real data resulted in a            trained on S-OpenEDS and S-NVgaze followed by testing on all
+3.1◦ accuracy error on average, which is ∼ 1◦ higher than training          available datasets (S-NVGaze, S-OpenEDS, S-General, NVGaze and
+on real imagery. Park et al. utilized the UnityEyes dataset [34] to         OpenEDS). Network performance is used to identify the factors
+train a stacked hourglass architecture [23] to detect landmarks in          which limit our pipeline from generalizing across varying eye ap-
+                                                                            pearances and camera positions.
+RIT-Eyes: Rendering of near-eye images for eye-tracking applications                     Conference’17, July 2017, Washington, DC, USA
+
+
+2    HEAD MODELS
+Our rendering platform currently incorporates 24 head models with
+varying skin color, gender, and eye shape. Figure 1 provides several
+example near-eye renderings. Head models were purchased from
+an online repository1 . The associated textures contain 8K color
+maps captured using high-quality cameras. Eighteen models were
+selected to capture diversity (9 male, 9 female) in generating a
+training set, while the remaining 6 models (3 male and 3 female)
+were used to generate a testing set. To approximate the properties
+of human skin in the infrared domain, the red channel from the          Figure 2: Comparison renderings to illustrate improve-
+original diffuse texture map is incorporated for rendering purposes.    ments offered by our model. With tear film (left). Without
+   To overcome the challenge of controlling the placement of eye-       (right).
+lashes relative to the eye-lid position, we replaced each of the
+model’s original eyelashes with Blender’s built-in hair particle edi-
+tor which provides a plausible physical simulation of hair behavior.
+This is similar to the approach used by Swirski et al. [31]. We also
+replaced the basic 3D eyeball included with the 3D head models
+with our own customized 3D eyeball that provides greater control
+and more faithfully simulates the structure of real eyes.
+
+3    EYE MODEL
+Reconstructing all parameters that influence the imaging of a per-
+son’s eye is a difficult task, and it is common to make simplifying
+assumptions regarding its structure. We used a modified Emsley-         Figure 3: Comparison renderings to illustrate improve-
+reduced optical model of the human eye [3, 11]. Table 2 summarizes      ments offered by our model. With aspherical cornea (left).
+the various basic physical properties. Modeling and rendering were      With no cornea (right).
+accomplished using Blender-2.8.
+                                                                           Deformable eyelids: In order to avoid any visible gaps between
+                                                                        the eyelids and the eyeball, the original 3D vertices in each eye
+       Feature            Radius (mm)   Refractive index (n)            socket were morphed to a snug fit around our custom eyeball.
+        Cornea              7.8 mm             1.3375                   Using Blender’s inbuilt wrapping function, we deformed the eyelid
+          Pupil             1-4 mm                ×                     mesh to conform to the corneal contour below it. To mimic human
+        Iris disc            6 mm                 ×                     behavior, the amount of eyelid closure was approximated by a linear
+     Eyeball sphere          12 mm                ×                     function of eye rotation in the vertical axis (see Figure 4).
+Table 2: Basic physical properties of our eye model. Radius
+and refractive index values courtesy of Dierkes et al. [11]
+
+
+
+Furthermore, our eye model incorporates the following features:
+
+   Tear film: Similar to previous work [35], we designed a tear film
+on the outermost surface of the eyeball with glossy and transparent
+properties to produce plausible environmental reflections on the
+surface of the eye (see Figure 2).
+
+   Aspherical cornea: In contrast to previous work, we chose to
+render a physiologically accurate corneal bulge (see Figure 3). The
+corneal topography is modeled as a spheroid, x 2 + y 2 + (1 + Q)z 2 −
+2Rz = 0 [12], where Q is the asphericity and R is the corneal radius
+of curvature. Research has shown that the human eye exhibits Q
+value of µ = −0.250, σ = 0.12 [12]. Our corneal models incorpo-
+rate three asphericity values, -0.130, -0.250 and -0.370, which were
+represented uniformly during rendering.                                 Figure 4: Renderings to illustrate improvements offered by
+                                                                        our model. Eye lid deformation (shown at extreme gaze an-
+1 https://www.3dscanstore.com/                                          gles).
+Conference’17, JulyNitinraj
+                    2017, Washington,
+                            Nair, Rakshit
+                                       DC,Kothari,
+                                            USA Aayush K. Chaudhary, Zhizhuo Yang, Gabriel J. Diaz, Jeff B. Pelz, and Reynold J. Bailey
+
+
+    Pupil aperture: Previous datasets have modeled the pupil as
+an opaque black disc. The pupil in our eye model was accurately
+modeled as an aperture such that constriction or dilation of the
+pupil was accompanied by appropriate deformation of surrounding
+iris texture (see Figure 5). The pupil aperture opening was uniformly
+distributed between 1 mm to 4 mm in radius [11].                        Figure 7: Renderings to illustrate improvements offered by
+                                                                        our model. Bright pupil effect at varying degrees of angular
+                                                                        separation between the imaging optical axis and the light
+                                                                        source. From left to right: 0◦ , 1.16◦ , 1.51◦ , 2.25◦ .
+
+
+
+
+Figure 5: Renderings to illustrate improvements offered by
+our model. Variable size pupil aperture. 1 mm radius(left)
+to 3 mm radius(right).
+                                                                        Figure 8: Renderings with (left) and without (middle) glasses.
+                                                                        Corresponding HDR environment map (right).
+   Lacrimal caruncle: In contrast to previous works, we included
+the lacrimal caruncle, a small pink nodule positioned at the inner
+corner of the eye (see Figure 6). The lacrimal caruncle consists        online repository.2 Of these, nine were indoor, and 16 were outdoor
+of skin, sebaceous glands, sweat glands, and hair follicles. Hence      scenes (see Supplementary Material). The pixel intensity of the
+when generating the segmentation mask of the respective synthetic       environment texture was varied between ±50% of its original value.
+eye image, the lacrimal caruncle was considered to be part of the       Textures were chosen at random, and their global intensity scaled
+skin (see Figure) 9) as opposed to OpenEDS [15], which segmented        to ensure equal proportions of dark, well lit, and saturated imagery.
+lacrimal caruncle as a part of sclera.                                  The environment map was rotated up to 360◦ along the y-axis and
+                                                                        up to ±60◦ on the x and z-axis to induce a unique reflection pattern
+    Bright pupil response: The bright pupil response occurs when        on the model for every rendered image. Figure 8 shows examples
+a light source is within ∼2.25◦ of separation from the imaging opti-    of environment mapping with and without reflective eye-wear.
+cal axis [24]. To simulate eye physiology, we added retroreflectivity
+to the retinal wall.Reflectivity increases as the angle of separation      Iris and sclera textures. Our rendering platform currently in-
+decreases following a Beckmann distribution (see Figure 7).             corporates 9 infrared (IR) textures of the iris 7 obtained using IR
+                                                                        photography of the human eye (courtesy of John Daugman [10])
+    Environment mapping and reflective eye-wear: Following              and 2 artificial renderings previously used by Swirksi et al. [30].
+Wood et al. [35], we used 360◦ HDR images to simulate the reflec-       Note that among the 7 photographed textures of the iris, parts may
+tions from the external environment. The environment texture            be occluded due to eye lashes, eye lid position, or by reflections. In
+is mapped onto a sphere with the eye model at its center. Each          order to remove these artifacts, the images were manually edited
+pixel intensity on the texture acts as a separate light source that     using Photoshop. The texture for the sclera was purchased from an
+illuminates the model. We used 25 HDR images obtained from an           online repository 3 . Since, we only had access to one sclera texture
+                                                                        and 9 iris textures, a random rotation between 0◦ and 360◦ was
+                                                                        applied to the sclera and iris textures to increase variability in the
+                                                                        rendered eye images.
+
+                                                                        4    RENDERED DATASETS
+                                                                        Three new datasets were rendered for use in the training of multiple
+                                                                        independent (CNNs) for the semantic segmentation of eye features,
+                                                                        and to test the ability for these CNNs to generalize across datasets
+                                                                        collected using different configurations of the eye, camera, and in-
+                                                                        frared emitter(s). Two of the new datasets, S-NVGaze (see Figure 11)
+                                                                        and S-OpenEDS (see Figure 10), are synthetic renderings intended to
+Figure 6: Comparison renderings to illustrate improve-                  mimic the synthetic NVGaze [18] and real OpenEDS [15] datasets.
+ments offered by our model. With lacrimal caruncle (left).              2 https://hdrihaven.com/
+Without (right).                                                        3 https://www.cgtrader.com/
+RIT-Eyes: Rendering of near-eye images for eye-tracking applications                      Conference’17, July 2017, Washington, DC, USA
+
+
+
+
+Figure 9: Sample synthetic image along with ground truth
+mask of pupil (red), iris (green), and sclera (blue) with and
+without skin.
+                                                                         Figure 10: Comparison of images from S-OpenEDS (odd
+                                                                         columns) with corresponding images from OpenEDS (even
+                                                                         columns).
+The third dataset, S-General (see Figure 12) reflects a wide distribu-
+tion of possible camera positions and orientations in the Pupil Labs
+Core mobile eye tracker. Each new dataset includes 51,600 path-
+traced images rendered using Blender’s Cycles rendering engine
+for a total of 154,800 images.
+   Eivazi et al. [13] augmented a dataset of real eye images by
+recording scene reflections off the anterior side of black coated
+glasses and superimposing them on the real eye imagery. To achieve
+similar reflections, we incorporate a 3 mm thick eyeglasses with
+black frames. Half the images in each dataset were rendered with
+eyeglasses.
+   Eye pose was uniformly distributed within ± 30◦ in both azimuth
+and elevation. For each rendered image in the dataset, we generated      Figure 11: Comparison of image from S-NVGaze (left) with
+ground truth masks of the sclera, iris, and pupil with and without       corresponding image from NVGaze (right).
+the skin (see Figure 9) to facilitate evaluation of new and existing
+eye-tracking algorithms. We record additional metadata, including
+the 2D and 3D center of various eye features relative to the camera,     the vertical and horizontal axes (see Figure 13) to match the simu-
+as well as eye pose in degrees and the eye camera intrinsic matrix.      lated headgear slippage conditions observed in the NVGaze dataset.
+A comprehensive list of the properties of the various datasets is        One point light source was placed near to the camera. Figure 11
+provided in Table 3.                                                     shows a side-by-side comparison of an image from NVGaze with
+                                                                         the corresponding image from S-NVGaze.
+4.1    S-OpenEDS
+OpenEDS is a dataset containing 12,759 off-axis images of real eyes      4.3    S-General
+that were captured with IR eye cameras positioned within a head          This dataset approximates the conditions imposed by the Pupil
+mounted display [15]. To mimic the appearance of this dataset,           Labs Core mobile eye tracker. The camera position was uniformly
+we approximate eye camera orientation by overlaying and com-             distributed within an eye-centered spherical manifold subtending
+paring segmentation masks. In order to approximate the lighting          -20◦ to 60◦ along the azimuth and -20◦ to 40 ◦ in elevation (see
+conditions of the OpenEDS dataset, 16 point-sources were arranged        Figure 13), which encompasses the range of camera positions af-
+near the virtual eye camera in a circular pattern. Blender’s native      forded by the Pupil Labs Core mobile eye tracker. A smaller jitter
+compositor was used to imitate the resulting reflection pattern. The     of ±1 mm in the vertical and horizontal plane is added to account
+camera position is uniformly shifted ±5 mm in the horizontal axis        for possible variation due to eye tracker slippage. Figure 12 shows
+and vertical axis (see Figure 13) to simulate slippage of the HMD.       example images of a fixed gaze with varying camera positions from
+The camera was rotated -10◦ along the elevation and the distance         the S-General dataset.
+was uniformly varied from 3.5 cm to 4.5 cm from the tip of the
+eye based on empirical observations. Figure 10 shows side-by-side
+                                                                         5     MODEL ARCHITECTURE
+comparisons of images from OpenEDS and S-OpenEDS.
+                                                                         Two architectures were used when testing the ability for models to
+                                                                         generalize across datasets collected using differing configurations
+4.2    S-NVGaze
+                                                                         of the eye, camera, and emitter(s): RITnet [9] (0.25M parameters)
+The NVGaze dataset contains 2M synthetic eye images generated            and SegNet [4] (24.9M parameters).
+using an on-axis camera configuration. For S-NVGaze, we rendered
+images at a resolution of 640 x 480 pixels with 200 rays per pixel.        Dataset: Each dataset (S-OpenEDS, S-NVGaze, and S-General)
+Similar to S-OpenEDS, we placed the camera in front of the eyes          consists of 39600 training images (36000 open eye cases, 1800 ran-
+within an empirically derived distance of 3.5 cm to 4.5 cm from          dom eyelid position cases ranging from 80% to <100% closure and
+the tip of the eye. Eye camera position was varied ±5 mm along           1800 completely closed eye cases) of 18 head models and 12000
+Conference’17, JulyNitinraj
+                    2017, Washington,
+                            Nair, Rakshit
+                                       DC,Kothari,
+                                            USA Aayush K. Chaudhary, Zhizhuo Yang, Gabriel J. Diaz, Jeff B. Pelz, and Reynold J. Bailey
+
+
+           Dataset           Number Images        Resolution      Number of Subjects     Camera distance        Number of emitters
+           NVGaze                2M               1280 x 960            10 (5)                   ×                      4
+        S-NVGaze (ours)         51,600             640 x 480           24 (12)            3.5 cm to 4.5 cm              1
+           OpenEDS              12,759             400 x 640          152 (82)                   ×                    16*
+       S-OpenEDS (ours)         51,600             400 x 640           24 (12)            3.5 cm to 4.5 cm             16
+        S-General (ours)        51,600             640 x 480           24 (12)            2.5 cm to 4.5 cm              1
+Table 3: Comparison of the image properties and camera setting used in NVGaze, S-NVGaze, OpenEDS, S-OpenEDS, S-General.
+The × symbol denotes a property that was either not reported, or not applicable. () indicated the number of female subjects.
+*Count based on number of corneal reflections.
+
+
+
+                                                                         network architectures (RITnet and SegNet), are trained under three
+                                                                         different configurations: a) training with S-NVGaze, b) training
+                                                                         with S-OpenEDS, and c) training with a combination of randomly
+                                                                         selected S-NVGaze and S-OpenEDS images (50% each). A subset
+                                                                         of images was set aside for model testing, including the entirety
+                                                                         of the S-General dataset, 1500 random images extracted from each
+                                                                         head model of the NVGaze dataset (60k images), and 2392 images
+                                                                         present in the official OpenEDS validation set.
+                                                                            Training: We trained our models using the Adam optimizer [19]
+                                                                         with a learning rate of 5e−4 for 40 epochs. We reduced the learning
+                                                                         rate by a factor of 10 when the validation loss plateaued for more
+                                                                         than 5 epochs. Both models are trained using the loss function
+                                                                         strategy proposed in RITnet [9]. This strategy involves using a
+                                                                         weighted combination of four loss functions:
+                                                                               • cross-entropy loss LC EL
+                                                                               • generalized dice loss [29] LG DL
+                                                                               • boundary aware loss L BAL
+Figure 12: Sample images form S-General showing eye with
+                                                                               • surface loss [17] LS L
+fixed gaze and varying camera position. The camera position
+at -20◦ , 0◦ , 60◦ (left to right) in azimuthal plane and -20◦ , 0◦ ,       The total loss L is given by a weighted combination of these
+40◦ in elevation plane (top to bottom).                                  losses as L = LC EL (λ 1 + λ 2 L BAL ) + λ 3 LG DL + λ 4 LS L . In our
+                                                                         experiments, we used λ 1 = 1, λ 2 = 20, λ 3 = (1 fi?! α) and λ 4 = α,
+                                                                         where α = epoch/125.
+                                                                             Image Augmentation: Image augmentation aids in broadening
+                                                                         the statistical distribution of information content and combats over-
+                                                                         fitting [13]. Previous efforts [9, 27] have shown that data augmen-
+                                                                         tation on eye images improves the performance of convolutional
+                                                                         networks under naturalistic conditions such as varying contrast,
+                                                                         eye makeup, eyeglasses, multiple reflections and image distortions.
+                                                                         In this work, we utilize the following image augmentation schemes:
+                                                                             (1) Since our work contains left-eye images exclusively, images
+                                                                                 were flipped about the vertical axis to simulate right eye
+                                                                                 conditions
+                                                                             (2) Image blurring using a Gaussian kernel (width = 7 pixels,
+Figure 13: Camera positions used for S-NVGaze (left col-                         σ = 2 - 7 pixels)
+umn), S-OpenEDS (middle column), and S-General (right col-                   (3) Thin lines drawn around a random center (120 ¡ x ¡ 280,
+umn). Side-view (top). Top-view (bottom).                                        192 ¡ y ¡ 448) [9] to simulate glare on glasses
+                                                                             (4) Gamma correction with one of the following random fac-
+                                                                                 tors: 0.6, 0.8, 1.2, or 1.4
+testing images of 6 different head models. Each training set is fur-         (5) Intensity offset up to ±25 levels)
+ther divided into a 80-20 training/validation stratified split based         (6) Down-sampling followed by the addition of random Gauss-
+on binned pupil center locations of each image.                                  ian noise (mean=0, σ = 2 to 16 levels) and up-sampling by
+   To derive conclusions about varying eye camera poses and do-                  factor of 2-5
+main generalizability, each of the previously mentioned neural               (7) No augmentation
+RIT-Eyes: Rendering of near-eye images for eye-tracking applications                      Conference’17, July 2017, Washington, DC, USA
+
+
+    Each augmentation scheme occurs with 14% probability.                 TEST         \ S-NVGaze          S-OpenEDS S-NVGaze +
+                                                                          TRAIN                                           S-OpenEDS
+                                                                          S-NVGaze          96.31/95.96    93.32/95.04    96.41/96.08
+                                                                          S-OpenEDS         86.81/88.75    95.30/95.99    95.28/95.62
+                                                                          S-General         88.71/86.11    88.06/84.11    88.40/86.37
+                                                                          NVGaze            73.38/85.57    76.17/83.61    81.36/84.36
+                                                                          OpenEDS           69.46/68.67    73.94/80.31    73.81/79.07
+                                                                        Table 4: Overall mIoU scores of the two models (RIT-
+                                                                        net / SegNet) when trained (listed on top row) on S-
+                                                                        NVGaze, S-OpenEDS and both (S-NVGaze + S-OpenEDS) and
+                                                                        tested (listed on the left column) on S-NVGaze, NVGaze, S-
+                                                                        OpenEDS, OpenEDS, S-General. The best performing model
+                                                                        is indicated using bold font. The highlighted colors are used
+                                                                        as an easy references to explain the hypotheses discussed in
+                                                                        Section 6. (This figure is best viewed in color.)
+
+
+
+
+                                                                        Do the CNNs generalize to head models not present during
+                                                                        training? Tests reveal that models performed well above global
+                                                                        mIoU when the CNNs were trained and tested using different head
+                                                                        models, while keeping the manifold of camera positions/orientations
+Figure 14: Results for overall mIoU and pupil-class mIoU.               constant across training and testing. This suggests that a CNN
+The horizontal axis consists of number of vertical blocks               specifically trained for use with a particular eye tracker can gener-
+representing various test-dataset (S-OpenEDS, OpenEDS, S-               alize well to previously unseen faces that differ in both structure and
+NVGaze, NVGaze and S-General). Each block represents                    appearance from the training set. Both S-OpenEDS and S-NVGaze
+the performance of the particular dataset under various                 achieved mIoU scores above 95 when tested on head models not
+training conditions and models. Each block is further di-               used during training, as shown in Table 4 (highlighted in red).
+vided into unshaded and shaded blocks representing two
+model architectures, RITnet and SegNet respectively. Each               How does the range of camera poses represented by the train-
+of the unshaded/shaded block is further divided into three              ing dataset affect the ability to generalize to new camera poses?
+columns (S-OpenEDS (left), S-Both (middle) and S-NVGaze                 Our results demonstrate that the CNNs can generalize beyond the
+(right). Each row indicate different cases (the overall mIoU            spatial area in which they were trained. This conclusion is sup-
+and pupil class mIoU). The error bars show the standard de-             ported by the fact that when the CNNs were tested on datasets
+viation of the respective scores.                                       in which the spatial distribution of camera positions/orientations
+                                                                        were distinct from that represented by the training dataset, we
+                                                                        observed performance at levels equal to or above the global mIoU.
+6    RESULTS AND DISCUSSION                                             As shown in Table 4 (highlighted in green), when a model trained
+Performance is evaluated using the mean Intersection over Union         on S-OpenEDS was tested on S-NVGaze, the scores were 93.32 with
+(mIoU) metric (in %) for both models in different test conditions for   RITnet and 95.04 with SegNet, and when trained on S-NVGaze and
+each class (pupil, iris, sclera, and background) and for all classes    tested on S-OpenEDS, the scores were 86.81 with RITnet, 88.75 with
+combined (which we refer to as the overall mIoU ).                      SegNet.
+   Results for overall mIoU and the pupil-class are summarized in          Our models also demonstrated an ability to generalize across two
+Figure 14. Overall, the models performed quite well, with a global      distinct distributions of camera poses represented in the training
+mIoU score (mean of all mIoU scores, indicated by the dotted line)      set without a need to increase its size. There was no appreciable
+of 86.06. However, there is a large standard deviation in the overall   degradation of mIoU score when training using a dataset of the
+mIoU (8.52) with scores ranging from 77.54- 94.59. For the pupil        same size, with half of the images coming from S-OpenEDS and
+class, the standard deviation was 5.17 with a range of (84.09-94.43).   half coming from S-NVGaze, and testing with either S-OpenEDS
+Results for the other semantic classes (iris, sclera, and background)   or S-NVGaze (see Table 4, highlighted in red). Since there was no
+are included in the Supplementary Materials.                            drop in performance relative to training and testing the datasets
+   Below, we test several hypotheses related to model performance       on subsets of their own imagery, we can conclude that the 39,600
+through targeted comparisons of training/testing data. For the sake     image training dataset was a sufficiently dense sampling to account
+of reference throughout the discussion section, and to better un-       for simulated eye imagery taken from a camera position falling
+derstand fluctuations in model performance, performance on these        within the manifold spanning the regions represented in the first
+specific tests will be compared to the global mIoU.                     two columns presented in Figure 13.
+Conference’17, JulyNitinraj
+                    2017, Washington,
+                            Nair, Rakshit
+                                       DC,Kothari,
+                                            USA Aayush K. Chaudhary, Zhizhuo Yang, Gabriel J. Diaz, Jeff B. Pelz, and Reynold J. Bailey
+
+
+Do the CNNs trained on one narrow spatial area generalize to             feature that is used to compute gaze direction in many current eye-
+a broader spatial area? Models are also able to perform at levels        trackers. We observe that pupil segmentation performance is indeed
+equal to or greater than the global mIoU when converged CNNs             higher than the other eye regions (global mIoU for pupil/iris/sclera
+were tested against a synthetic dataset that represents a distribution   are 89.26/84.67/72.76 respectively). Furthermore, we observe that
+of camera positions/orientations far larger than those present dur-      architectures trained on S-OpenEDS segment pupillary locations
+ing training. When S-NVGaze (Figure 13, first column) was tested         with higher accuracy on the S-NVGaze dataset (RITnet 93.76/SegNet
+against S-General (Figure 13, third column), model performance           95.24) whereas the reverse (trained on S-NVGaze and tested on
+reached an mIoU of 88.71 with RITnet, and 86.11 with SegNet. Sim-        S-OpenEDS) is slightly degraded (RITnet 86.14 / SegNet 89.67).
+ilarly, when S-OpenEDS (Figure 13, middle column) was tested             A potential reason for this behavior could be the difference in
+against S-General, model performance reached an mIoU of 88.06            the number of glints present in S-OpenEDS (16) compared to S-
+with RITnet, and 84.11 with SegNet (see Table 4 highlighted in blue).    NVGaze (1). Intuitively, if a network can accurately segment regions
+                                                                         despite the presence of multiple glints, then that network would
+Do the CNNs trained on our synthetic imagery generalize to               also perform well with fewer glints.
+the datasets they were intended to mimic? We examine how
+the mIoU scores change when testing on our own synthetic data
+vs. when testing on the original datasets we are attempting to
+mimic. When trained on S-NVGaze and tested on S-NVGaze and               7   LIMITATIONS AND FUTURE WORK
+NVGaze, we observe that the mIoU scores dropped from (S-NVGaze)          The models tested here suffered moderate drops in performance
+96.31→(NVGaze) 73.38 with RITnet and from and (S-NVGaze)                 when trained on our synthetic imagery, and then tested on the
+95.96→(NVGaze) 85.57 for SegNet. Similarly, when trained on              original datasets, which the synthetic imagery was intended to
+S-OpenEDS and tested on S-OpenEDS and OpenEDS, we observe                approximate. There are several ways in which one might improve
+that the mIoU scores dropped from (S-OpenEDS) 95.30→(OpenEDS)            the ability to generalize to the original datasets. We might see
+73.94 for RITnet and (S-OpenEDS) 95.99→(OpenEDS) 80.31 for Seg-          performance gains by more accurately or fully accounting for a
+Net (see Table 4).                                                       wider range of complicating visual features. For example, although
+    One might speculate that this drop in performance is due to a        our datasets include near-eye images with eyeglasses, the simulated
+poor match between the manifold of camera positions represented          glasses currently only reflect incoming light, they did not refract
+in the training dataset and the testing dataset. However all the         light. Similarly, the presence of makeup, such as eye liner, eye
+trained CNN models performed better when tested on S-General             shadow or mascara, which have been shown to interfere with many
+(see Table 4 highlighted in blue), which has a much different range      conventional algorithms for pupil detection and gaze estimation [15,
+of camera positions and poses compared to the training datasets,         18], is not accounted for. Earlier works also do not address this.
+than when the models are tested on the datasets they are trying to          Although the experimental design here was sufficient to test
+mimic. This suggests that the drop in performance may not be due         several hypotheses related to the utility of synthetic imagery, there
+to a mismatch in camera positions/orientations, but to differences       are also several ways in which our methodology can be improved
+related to appearance and pixel level statistics. A likely reason        upon. Our test was limited to few segmentation models and fixed
+for this could be poor identification of scleral regions (mIoU of        hyper-parameters. A detailed exploration of multiple segmentation
+34.42 for RITnet, and 49.04 for SegNet when training and testing on      models and hyper-parameter settings might improve the results.
+S-OpenEDS and OpenEDS respectively and mIoU of 47.74 for RIT-            We use a traditional train/test paradigm to evaluate architecture
+Net and 75.60 for SegNet when training and testing on S-NVGaze           performance, and this paradigm is particularly sensitive to image
+and NVGaze respectively). Since we only have one scleral texture,        selection. We attempted to alleviate this limitation by opting for
+the failure to generalize may be due to a lack of variability in ap-     a stratified sampling approach based on binned pupil center loca-
+pearance. The fact that we also consider the lacrimal caruncle as        tions. This approach might be improved upon through the use of
+belonging to the background while OpenEDS annotations consider           techniques such as double cross-validation. The sensitivity of tests
+it an extension to scleral regions may also be a contributing factor.    might also be improved through the use of other metrics such as
+                                                                         deviation in pupil centers.
+Which model demonstrates better generalization? SegNet no-                  The tests also suggest that the gap between synthetic and real
+tably out performs RITnet when tested on OpenEDS ((RITnet)               image distributions could be one of the reasons why the CNN mod-
+73.94→ (SegNet) 80.31) and NVGaze ((RITnet) 73.38→ (SegNet)              els trained on synthetic images could not generalize well to the
+85.57) after training on their synthetic counterparts. One cannot        real world imagery. Recently, advances in generative adversarial
+attribute these differences to loss functions, which were identical      networks (GANs) have shown great promise for improving style
+for all models presented here (note that these loss functions are        transfer from one image to another. GANs have been used to refine
+different than those presented in [4]). The difference in perfor-        the appearance of images from the Unity Eyes synthetic dataset [28].
+mance may be due to the fact that RITNet has significantly fewer         The improved appearance resulted in a smaller gaze error when
+parameters (0.25M) compared to SegNet (24.9M).                           compared to the unrefined images. Alternatively, it has been ob-
+                                                                         served that the ability to generalize to real world imagery improves
+Do the CNNs generalize across our synthetic datasets when                when a small number of hand-labelled real world eye images is in-
+considering only the pupil region? The pupil is comparatively            cluded into the training set of synthetic eye imagery [18]. We plan
+easier to segment than other eye regions and also it is the primary      to extend our rendering pipeline to leverage similar approaches.
+RIT-Eyes: Rendering of near-eye images for eye-tracking applications                             Conference’17, July 2017, Washington, DC, USA
+
+
+   In contrast to previous synthetic rendering pipelines that gener-       REFERENCES
+ate temporally non-contiguous frames, our framework can generate            [1] Ioannis Agtzidis, Mikhail Startsev, and Michael Dorr. 2019. A Ground-Truth Data
+sequences of eye movements similar to those in real-world datasets              Set and a Classification Algorithm for Eye Movements in 360-degree Videos.
+                                                                                (2019). http://arxiv.org/abs/1903.06474
+like Gaze-in-Wild [20] and 360em [1]. We plan to explore if tem-            [2] Mohsan Alvi, Andrew Zisserman, and Christoffer Nellåker. 2019. Turning a
+porally contiguous eye images can be leveraged to improve the                   blind eye: Explicit removal of biases and variation from deep neural network
+                                                                                embeddings. Lecture Notes in Computer Science (including subseries Lecture Notes
+accuracy of gaze estimation algorithms.                                         in Artificial Intelligence and Lecture Notes in Bioinformatics) 11129 LNCS (2019),
+   Finally, although our work provides improvements to various                  556–572. https://doi.org/10.1007/978-3-030-11009-3 { }34
+eye features, it is still based on a simplified eye model and thus there    [3] David A. Atchison and Larry N. Thibos. 2016. Optical models of the human eye.
+                                                                                Clinical and Experimental Optometry 99, 2 (2016), 99–106. https://doi.org/10.
+is room for improvement. Recent work has attempted to extract                   1111/cxo.12352
+accurate 3D information about various features of the eye, including        [4] Vijay Badrinarayanan, Alex Kendall, and Roberto Cipolla. 2017. SegNet: A
+the sclera and iris, from high resolution imagery [5–7]. We plan to             Deep Convolutional Encoder-Decoder Architecture for Image Segmentation.
+                                                                                IEEE Transactions on Pattern Analysis and Machine Intelligence 39, 12 (11 2017),
+explore if incorporating such information in our rendering pipeline             2481–2495. https://doi.org/10.1109/TPAMI.2016.2644615
+can enhance the visual appearance of the synthetic eye imagery              [5] Pascal Bérard, Derek Bradley, Markus Gross, and Thabo Beeler. 2016. Lightweight
+                                                                                eye capture using a parametric model. ACM Transactions on Graphics (TOG) 35,
+and improve performance of gaze estimation.                                     4 (2016), 1–12.
+                                                                            [6] Pascal Bérard, Derek Bradley, Markus Gross, and Thabo Beeler. 2019. Practical
+8   CONCLUSION                                                                  Person-Specific Eye Rigging. In Computer Graphics Forum, Vol. 38. Wiley Online
+                                                                                Library, 441–454.
+This paper presents a novel synthetic eye image generation platform         [7] Pascal Bérard, Derek Bradley, Maurizio Nitti, Thabo Beeler, and Markus Gross.
+that provides several improvements over existing work to support                2014. High-quality capture of eyes. ACM Transactions on Graphics (TOG) 33, 6
+                                                                                (2014), 1–12.
+the development and evaluation of eye-tracking algorithms. This             [8] Martin Böhme, Michael Dorr, Mathis Graw, Thomas Martinetz, and Erhardt
+platform is used to render synthetic datasets, S-NVGaze and S-                  Barth. 2008. A software framework for simulating eye trackers. Eye Tracking
+OpenEDS, reflecting the spatial arrangement of eye cameras in two               Research and Applications Symposium (ETRA) 1, 212 (2008), 251–258. https:
+                                                                                //doi.org/10.1145/1344471.1344529
+publicly available datasets, NVGaze and OpenEDS. We demonstrate             [9] Aayush K. Chaudhary, Rakshit Kothari, Manoj Acharya, Shusil Dangi, Nitinraj
+that networks trained solely with our synthetic images have the                 Nair, Reynold Bailey, Christopher Kanan, Gabriel Diaz, and Jeff B. Pelz. 2019.
+                                                                                RITnet: Real-time Semantic Segmentation of the Eye for Gaze Tracking. (2019),
+ability to generalize to unseen eye images. We also conclude that the           1–5. http://arxiv.org/abs/1910.00694
+spatial arrangement of eye camera does not contribute as heavily           [10] John Daugman. 2009. How Iris Recognition Works. The Essential Guide to Image
+as the variation in eye image appearance. Images rendered from                  Processing 14, 1 (2009), 715–739. https://doi.org/10.1016/B978-0-12-374457-9.
+                                                                                00025-1
+our dataset and converged models are made publicly available to            [11] Kai Dierkes, Moritz Kassner, and Andreas Bulling. 2018. A novel approach
+aid researchers in developing novel gaze tracking solutions.                    to single camera, glint-free 3D eye model fitting including corneal refraction.
+                                                                                Eye Tracking Research and Applications Symposium (ETRA) June (2018). https:
+                                                                                //doi.org/10.1145/3204493.3204525
+ACKNOWLEDGMENTS                                                            [12] Georges M. Durr, Edouard Auvinet, Jeb Ong, Jean Meunier, and Isabelle Brunette.
+We thank Dr. Errol Wood for providing the iris RGB textures from                2015. Corneal Shape, Volume, and Interocular Symmetry: Parameters to Optimize
+                                                                                the Design of Biosynthetic Corneal Substitutes. Investigative Opthalmology &
+the Unity Eyes[34] and SynthEyes [35]. We thank Professor John                  Visual Science 56, 8 (7 2015), 4275. https://doi.org/10.1167/iovs.15-16710
+Daugman[10] for providing infrared iris textures.                          [13] Shaharam Eivazi, Thiago Santini, Alireza Keshavarzi, Thomas Kübler, and Andrea
+                                                                                Mazzei. 2019. Improving real-time CNN-based pupil detection through domain-
+                                                                                specific data augmentation. In Proceedings of the 11th ACM Symposium on Eye
+                                                                                Tracking Research & Applications - ETRA ’19. ACM Press, New York, New York,
+                                                                                USA, 1–6. https://doi.org/10.1145/3314111.3319914
+                                                                           [14] Wolfgang Fuhl, Thiago Santini, Gjergji Kasneci, Wolfgang Rosenstiel, and Enkele-
+                                                                                jda Kasneci. 2017. PupilNet v2.0: Convolutional Neural Networks for CPU based
+                                                                                real time Robust Pupil Detection. (10 2017). http://arxiv.org/abs/1711.00112
+                                                                           [15] Stephan J. Garbin, Yiru Shen, Immo Schuetz, Robert Cavin, Gregory Hughes,
+                                                                                and Sachin S. Talathi. 2019. OpenEDS: Open Eye Dataset. (4 2019). http:
+                                                                                //arxiv.org/abs/1905.03702
+                                                                           [16] Moritz Kassner, William Patera, and Andreas Bulling. 2014. Pupil: An open source
+                                                                                platform for pervasive eye tracking and mobile gaze-based interaction. UbiComp
+                                                                                2014 - Adjunct Proceedings of the 2014 ACM International Joint Conference on
+                                                                                Pervasive and Ubiquitous Computing (2014), 1151–1160. https://doi.org/10.1145/
+                                                                                2638728.2641695
+                                                                           [17] Hoel Kervadec, Jihene Bouchtiba, Christian Desrosiers, ftric Granger, Jose Dolz,
+                                                                                and Ismail Ben Ayed. 2018. Boundary loss for highly unbalanced segmentation.
+                                                                                http://arxiv.org/abs/1812.07032
+                                                                           [18] Joohwan Kim, Michael Stengel, Alexander Majercik, Shalini De Mello, David
+                                                                                Dunn, Samuli Laine, Morgan McGuire, and David Luebke. 2019. NVGaze: An
+                                                                                anatomically-informed dataset for low-latency, near-eye gaze estimation. Con-
+                                                                                ference on Human Factors in Computing Systems - Proceedings 12 (2019), 1–12.
+                                                                                https://doi.org/10.1145/3290605.3300780
+                                                                           [19] Diederik P. Kingma and Jimmy Ba. 2014. Adam: A Method for Stochastic
+                                                                                Optimization. AIP Conference Proceedings 1631, 2 (12 2014), 58–62. https:
+                                                                                //doi.org/10.1016/j.jneumeth.2005.04.009
+                                                                           [20] Rakshit Kothari, Zhizhuo Yang, Christopher Kanan, Reynold Bailey, Jeff B. Pelz,
+                                                                                and Gabriel J. Diaz. 2020. Gaze-in-wild: A dataset for studying eye and head
+                                                                                coordination in everyday activities. Scientific Reports (2020), 1–23. https://doi.
+                                                                                org/10.1038/s41598-020-59251-5
+                                                                           [21] Erik Lindén, Jonas Sjöstrand, and Alexandre Proutiere. 2018. Learning to Person-
+                                                                                alize in Appearance-Based Gaze Tracking. (7 2018). http://arxiv.org/abs/1807.
+Conference’17, JulyNitinraj
+                    2017, Washington,
+                            Nair, Rakshit
+                                       DC,Kothari,
+                                            USA Aayush K. Chaudhary, Zhizhuo Yang, Gabriel J. Diaz, Jeff B. Pelz, and Reynold J. Bailey
+
+
+     00664
+[22] Carlos H. Morimoto and Marcio R.M. Mimica. 2005. Eye gaze tracking techniques
+     for interactive applications. Computer Vision and Image Understanding 98, 1
+     (2005), 4–24. https://doi.org/10.1016/j.cviu.2004.07.010
+[23] Alejandro Newell, Kaiyu Yang, and Jia Deng. 2016. Stacked hourglass networks
+     for human pose estimation. In Lecture Notes in Computer Science (including
+     subseries Lecture Notes in Artificial Intelligence and Lecture Notes in Bioinformatics).
+     https://doi.org/10.1007/978-3-319-46484-8 { }29
+[24] Karlene Nguyen, Cindy Wagner, David Koons, and Myron Flickner. 2002. Dif-
+     ferences in the infrared bright pupil response of human eyes. Eye Track-
+     ing Research and Applications Symposium (ETRA) (2002), 133–138. https:
+     //doi.org/10.1145/507097.507099
+[25] Seonwook Park, Shalini De Mello, Pavlo Molchanov, Umar Iqbal, Otmar Hilliges,
+     and Jan Kautz. 2019. Few-shot Adaptive Gaze Estimation. (5 2019). http:
+     //arxiv.org/abs/1905.01941
+[26] Seonwook Park, Adrian Spurr, and Otmar Hilliges. 2018. Deep Pictorial Gaze Esti-
+     mation. Vol. 11217 LNCS. 741–757. https://doi.org/10.1007/978-3-030-01261-8 {
+     }44
+[27] Seonwook Park, Xucong Zhang, Andreas Bulling, and Otmar Hilliges. 2018.
+     Learning to find eye region landmarks for remote gaze estimation in uncon-
+     strained settings. In Eye Tracking Research and Applications Symposium (ETRA).
+     ACM Press, New York, New York, USA, 1–10. https://doi.org/10.1145/3204493.
+     3204545
+[28] Ashish Shrivastava, Tomas Pfister, Oncel Tuzel, Josh Susskind, Wenda Wang, and
+     Russ Webb. 2017. Learning from simulated and unsupervised images through
+     adversarial training. Proceedings - 30th IEEE Conference on Computer Vision and
+     Pattern Recognition, CVPR 2017 2017-Janua (2017), 2242–2251. https://doi.org/
+     10.1109/CVPR.2017.241
+[29] Carole H. Sudre, Wenqi Li, Tom Vercauteren, Sbastien Ourselin, and M. Jorge
+     Cardoso. 2017. Generalised Dice overlap as a deep learning loss function for
+     highly unbalanced segmentations. 10553 LNCS (7 2017), 240–248. https://doi.
+     org/10.1007/978-3-319-67558-9 { }28
+[30] Lech Świrski. 2015. Gaze estimation on glasses-based stereoscopic displays.
+     August (2015).
+[31] Lech Świrski and Neil Dodgson. 2014. Rendering synthetic ground truth images
+     for eye tracker evaluation. In Eye Tracking Research and Applications Symposium
+     (ETRA). 219–222. https://doi.org/10.1145/2578153.2578188
+[32] Lech Świrski and Neil A. Dodgson. 2013. A fully-automatic, temporal approach
+     to single camera, glint-free 3D eye model fitting. Pervasive Eye Tracking and
+     Mobile Eye-Based Interaction (PETMEI) (2013).
+[33] F. J. Vera-Olmos, E. Pardo, H. Melero, and N. Malpica. 2018. DeepEye: Deep con-
+     volutional network for pupil detection in real environments. Integrated Computer-
+     Aided Engineering 26, 1 (2018), 85–95. https://doi.org/10.3233/ICA-180584
+[34] Erroll Wood, Tadas Baltruaitis, Xucong Zhang, Yusuke Sugano, Peter Robinson,
+     and Andreas Bulling. 2015. Rendering of eyes for eye-shape registration and
+     gaze estimation. In Proceedings of the IEEE International Conference on Computer
+     Vision, Vol. 2015 Inter. IEEE, New York, NY, 3756–3764. https://doi.org/10.1109/
+     ICCV.2015.428
+[35] Erroll Wood, Tadas Baltrušaitis, Louis Philippe Morency, Peter Robinson, and
+     Andreas Bulling. 2016. Learning an appearance-based gaze estimator from one
+     million synthesised images. Eye Tracking Research and Applications Symposium
+     (ETRA) 14 (2016), 131–138. https://doi.org/10.1145/2857491.2857492
+[36] Yuk Hoi Yiu, Moustafa Aboulatta, Theresa Raiser, Leoni Ophey, Virginia L.
+     Flanagin, Peter zu Eulenburg, and Seyed Ahmad Ahmadi. 2019. DeepVOG:
+     Open-source pupil segmentation and gaze estimation in neuroscience using
+     deep learning. Journal of Neuroscience Methods 324 (2019), 108307. https:
+     //doi.org/10.1016/j.jneumeth.2019.05.016
+[37] Xucong Zhang, Yusuke Sugano, Mario Fritz, and Andreas Bulling. 2015.
+     Appearance-based gaze estimation in the wild. Proceedings of the IEEE Computer
+     Society Conference on Computer Vision and Pattern Recognition 07-12-June (2015),
+     4511–4520. https://doi.org/10.1109/CVPR.2015.7299081
+

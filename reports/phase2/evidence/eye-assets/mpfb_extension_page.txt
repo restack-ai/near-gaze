@@ -1,0 +1,344 @@
+Source: https://extensions.blender.org/add-ons/mpfb/
+Fetched: 2026-12-02T16:24Z with curl; HTTP 200 text/html; charset=utf-8 68128
+
+December 2: Pay it forward.
+
+Blender is free for everyone, forever. Donate today to secure its future.
+
+Today, we're asking for $5.
+
+Together we can meet the entire funding goal for 2027. Every contribution counts.
+
+I already donated Remind me later
+Extensions
+Extensions
+
+  • Home
+  • Add-ons
+  • Asset Libraries
+  • Themes
+  • Approval Queue
+  • About
+
+  • [                    ]
+  • 
+  • Upload Extension
+  • 
+  • Sign in
+  • BLENDER.ORG
+
+      □ Download
+
+        Get the latest Blender, older versions, or experimental builds.
+
+      □ What's New
+
+        Stay up-to-date with the new features in the latest Blender releases.
+
+    DEVELOPMENT
+
+      □ Roadmap
+
+        See which projects are currently being worked on and what's next.
+
+      □ Documentation
+
+        Guidelines, release notes and development docs.
+
+    LEARNING & RESOURCES
+
+      □ Blender Studio
+
+        Access production assets and knowledge from the open movies.
+
+      □ Manual
+
+        Documentation on the usage and features in Blender.
+
+      □ Benchmark
+
+        A platform to collect and share results of the Blender Benchmark.
+
+      □ Blender Conference
+
+        The yearly event that brings the community together.
+
+    DONATE
+
+      □ Development Fund
+
+        Support core development with a monthly contribution.
+
+      □ One-time Donations
+
+        Perform a single donation with more payment options available.
+
+All Add-ons
+
+Add-on MPFB
+MPFB
+
+Human character generator and editor.
+Add-on by Joel-Palmius
+About What's New Permissions Reviews Version History
+Using only CC0 assets and included materials Demonstrating skins with normal maps Action image from "Marginally Human" Graham Higgins: post-process whitebox cartoonization in Blender Parametric
+modeling of body features Procedural skin materials Rigify integration
+
+MPFB is a free and open source character generator for Blender. It builds complete humans - body, face, skin, eyes, hair, clothes, rig and weight painting - directly in the viewport. No subscription,
+no account, no hidden paid premium tier. The addon is GPL and the asset packs are CC0 or CC-BY, so what you make is yours, commercial work included.
+
+Getting more information
+
+  • Getting started (text version): install, add assets, and make your first character. About ten minutes.
+  • Getting started (video version) if you prefer watching a video over reading the textual introduction.
+  • Documentation: Explanation of core concepts and a description of the system
+  • FAQ: Answers to frequently asked questions
+
+Asset packs: install "MakeHuman system assets" first
+
+MPFB ships with a small built-in set of assets so the download stays reasonable. Everything else, such as skins, eyes, hair, clothes, proxies, poses, expressions, are free separate downloads from the
+asset packs page.
+
+If you only download one, make sure it is MakeHuman system assets. It holds the skins, eyes, teeth and proxy meshes that the other libraries assume you already have. If the asset libraries look
+empty, you are probably missing this asset pack.
+
+To install a pack: MPFB tab → Apply assets → Library settings → Load pack from zip file, pick the zip you downloaded, then restart Blender. The getting started tutorial shows this step with
+screenshots.
+
+What MPFB does
+
+  • One click from nothing to a rigged, textured, animation-ready human
+  • Parametric modelling: age, weight, muscle, height and proportions, plus detailed sliders for face and body shape
+  • Automatic rigging with a choice of rigs, including Rigify, with IK and FK
+  • Procedural skin and eye materials
+  • Asset library for clothes, hair, body parts, materials, poses and expressions
+  • Standard Blender meshes and armatures throughout — export to Mixamo, Unity, Unreal or Godot the usual way
+  • Optional: read assets and characters from an existing MakeHuman installation
+
+What MPFB is not
+
+MPFB is a parametric modelling tool, not a library of scanned photoreal humans. Every character starts from the same base mesh and is shaped by you, and the supplied skins and hair are hand-made
+rather than photoscanned. If you want a catalogue of finished photoreal people, other tools do that better. If you want to build characters yourself, keep the source, and pay nothing, that is what
+this is for.
+
+Getting support
+
+If you run into trouble, you are always welcome to open a support ticket.
+
+Project
+
+Developed by the MakeHuman Community. MPFB is a spiritual successor of the MakeHuman desktop application, implemented as a Blender extension. It uses the same asset formats as the original MakeHuman
+
+  • Source code
+  • Issue tracker
+  • Video channel
+  • Home page
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+What's New
+
+2.0.18 October 10th, 2026
+
+This is a feature release focusing on:
+
+  • Asymmetry targets
+  • Improved UX for new users
+
+Full release notes are available at https://static.makehumancommunity.org/mpfb/releases/release_2018.html
+
+As before, note that the review field here is intended for reviews. It is not intended as a means to communicate with the devs. If you need support or want to report a bug, then please use the issue
+tracker at https://github.com/makehumancommunity/mpfb2/issues
+
+See all versions
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Permissions
+
+This extension requests the following permissions:
+
+  • 
+    Files
+
+    Load and save data
+
+  • 
+    Network
+
+    (optional) Interact with local instance of MakeHuman
+
+Developer
+    Joel-Palmius
+Rating
+    (38)
+Version
+    2.0.18
+Published
+    Dec. 19th, 2024
+Updated
+    1 mo
+Downloads
+    367228
+Size
+    43.8 MB
+Compatibility  
+    Blender 4.2 LTS and newer
+Website
+    static.makehumancommunity.org/mpfb.html
+Report Issues
+    github.com/makehumancommunity/mpfb2/issues
+License
+    GNU General Public License v3.0 or later
+    Add Mesh Rigging
+
+Get Add-on
+Drag and Drop into Blender
+...or download and Install from Disk
+Other versions
+
+  • 43.8 MB
+
+Download Add-on ...and Install from Disk
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Reviews
+
+See all
+[26c13586a3]
+
+  • Ehman
+  • 
+  • v2.0.18
+  • 3 w
+  •  
+
+This addon is a game changer, it makes my workflow alot easier. Kudos to the Makehuman team and community
+
+[c02cbdc8f2]
+
+  • GabrielMontagné
+  • 
+  • v2.0.17
+  • 2 mo
+  •  
+
+Great addon. I've used it for a long long time and I'm very grateful for it. The addon is also very flexible, I've scripped a couple of simple "wrapper" operators on top of its API for my own
+specific workflows.
+
+  • Joel-Palmius replied
+  • 2 mo
+
+That's good to hear. Being scriptable has always been a goal for MPFB.
+
+For the protocol, and for anyone else interested in scripting, there are some getting started examples for scripting in https://github.com/makehumancommunity/mpfb2/blob/master/script_samples/index.md
+
+[blank-prof]
+
+  • Bradley-Hardenbrook
+  • 
+  • v2.0.17
+  • 2 mo
+  •  
+
+LOVE THE ADD-ON. PLEASE CONSIDER DEVELOPING A VERSION FOR ANIMALS.
+
+5.0
+
+38 reviews
+5
+4
+3
+2
+1
+Rate this Add-on Report an issue
+
+  • About
+  • Privacy Policy
+  • Terms of Service
+
+About
+
+  • Blender Foundation
+  • Blender Institute
+  • Blender Studio
+  • License
+  • Logo & Trademark
+  • Credits
+  • Privacy Policy
+  • Code of Conduct
+
+Organization
+
+  • People
+  • Jobs
+
+Blender Network
+Download
+
+  • Latest Blender
+  • Blender LTS
+  • Previous Versions
+  • Experimental Builds
+  • Source Code
+  • Requirements
+  • Benchmark
+  • Flamenco
+
+Extensions
+
+  • Add-ons
+  • Themes
+
+Developers
+
+  • Get Started
+  • Roadmap
+  • Projects
+  • Docs
+  • Blog
+  • Forum
+  • YouTube
+  • Python API
+
+Blender Studio
+
+  • Films
+  • Training
+  • Tools & Pipeline
+
+Support
+
+  • Manual
+  • Community
+  • FAQ
+
+Get Involved
+
+  • Documentation
+  • Education
+
+News
+
+  • Press Releases
+  • User Stories
+
+Blender Conference
+Follow Blender
+
+  •  
+  •  
+  •  
+  •  
+  •  
+  •  
+  •  
+  •  
+  •  
+
+Support Blender
+
+  • Donate
+  • One-time Donation
+
+Artistic freedom starts with Blender The Free and Open Source 3D Creation Suite

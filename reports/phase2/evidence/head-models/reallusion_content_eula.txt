@@ -1,0 +1,183 @@
+Source: https://www.reallusion.com/Content/EULA/EULA.htm
+Fetched: 2026-12-02
+
+Reallusion Content End User License Agreement
+
+Updated November 1^st, 2026
+
+This Reallusion Content End User License Agreement (“Agreement or EULA”) is made between you (either an individual or an entity, referred to herein as “you”) and Reallusion Inc. (“Reallusion”) and
+governs your use of the Content (as defined below).
+By creating a Reallusion member account or purchasing any Content from Reallusion’s Stores, you acknowledge that you have read these terms and conditions, understand them, and agree to be bound by
+them. If you do not agree with or understand these terms and conditions, you should not use the Reallusion member services or purchase the Content from Reallusion’s Stores.
+
+ 1. Definitions.
+     1. 1.1 Content - Refers to digital assets published at Reallusion’s Stores, including but not limited to 3D models, iModel, textures, materials, motions, audio, video, images, image sprites, or
+        any computer-generated artwork.
+     2. 1.2 Base Content - Refers to any mesh, motion, material, and all other contents originally created and published by Reallusion or Vendor.
+     3. 1.3 Derivative Content - Refers to any content that is modified from Base Content and republished at Reallusion’s Stores by Vendor. Derivative Content must have significant modifications to
+        the Base Content in order to be published for sale in Reallusion’s Stores.
+     4. 1.4 Member - Refers to any person who creates a member account at Reallusion and/or any person or business entity who purchases Contents at Reallusion’s Stores.
+     5. 1.5 Reallusion’s Stores - Refers to the Reallusion Content Store, Marketplace and ActorCore.
+     6. 1.6 Vendor - Refers to anyone, including Reallusion and Content Developer, who publishes Contents at Reallusion’s Stores.
+     7. 1.7 Developer - Refers to Reallusion’s Member who registers as a Content Developer (https://developer.reallusion.com/join.html) and plans to publish and distribute its creative contents at
+        Reallusion’s Stores.
+     8. 1.8 Royalty-Free - Refers to a one-time payment and there are no future payments, royalties, fees, costs, or expenses required or imposed upon you for the use of the Content.
+     9. 1.9 Editorial Use Only Contents - Refers to those Contents which may contain logos, business names, or recognizable people without model releases. Editorial Use Only Contents will be marked
+        at Reallusion’s Stores, and you may only use them for editorial use, such as news reports, articles, blogs or website posts, non-commercial multimedia presentations, theses, textbooks, or
+        documentaries.
+    10. 1.10 CC Component - Character Creator’s component contents, including but not limited to ccAvatar, ccProject, ccSlider, ccHair, ccCloth, ccShoes, and ccGloves, which can be used in the
+        Character Creator to compose, assemble, modify, or customize into various CC Characters are called CC Component.
+    11. 1.11 CC Character - A character that is created by Character Creator and saved as iAvatar is called CC Character.
+    12. 1.12 Unlimited Characters - One CC Component content can be applied to many characters. You can mix and match various CC Components and create unlimited number of different characters, across
+        multiple projects. These characters can be used in various projects, games, XR, and interactive services as well, as long as they share the same CC Component, subject to the conditions set
+        forth in Section 2.1(B).
+    13. 1.13 iContent - A proprietary file format developed by Reallusion, intended for use exclusively within Reallusion software environments (such as iClone or Character Creator) for creating
+        images and video output. Exporting iContent to other file formats (e.g., FBX, OBJ) for use outside Reallusion software is restricted and requires the acquisition of a Standard License.
+    14. 1.14 Reallusion Content One-Year Plan - A one-year licensing service provided by Reallusion, granting authorized access to designated content.
+    15. 1.15 DRM (Digital Rights Management) - A digital rights management system implemented by REALLUSION to enforce content protection.
+    16. 1.16 Character Generation System - Refers to any system, feature, or functionality (including but not limited to games, applications, online services, or virtual worlds) that utilizes
+        Reallusion Base Characters or Content to allow end-users at Runtime to generate, morph, or customize characters via morph sliders, bone manipulation, parametric shaping, or procedural
+        algorithms affecting facial features, anatomy, body shape, or skeletal proportions. A system that merely permits end-users to equip or unequip predefined clothing, hair, or accessories
+        without altering the underlying character mesh or skeletal proportions does not constitute a Character Generation System.
+    17. 1.17 Runtime - Refers to the period when the distributed application, game, or software service is being executed and operated by the end-user.
+ 2. License.
+
+    The Vendor grants you a Royalty-Free, non-exclusive, worldwide, limited commercial license to use the Content in accordance with terms of the applicable license. The Vendor retains all
+    copyrights, titles, and interests in the Content and associated files. The licenses granted herein may be divided into two classifications, each of which contains different authorizations and
+    restrictions. Members may decide which license to purchase according to their own needs.
+
+     2. 2.1 STANDARD LICENSE.
+         A. License Granted.
+
+            (A) You may use the Content to copy, adapt, or generate your creations, and provide, sell, and redistribute your creations with full ownership and use rights in Image or Video file
+            formats (“Imagery Use”) in accordance with the output guidelines in this Agreement. The Imagery Use includes using the Content in news, films, movies, television programs, video projects,
+            multimedia projects, theatrical displays, software user interfaces, architectural renderings, games, virtual worlds, advertising, and publication.
+
+            (B) You may use the Content to copy, adapt, and incorporate it into your own creations. Your resulting creations are granted full ownership and usage rights to provide, sell, and
+            redistribute them for use in commercial games, AR/VR projects, interactive software, and standalone applications, provided that the Content is fully integrated, compiled, or packaged into
+            the final application such that the underlying Content cannot be accessed, extracted, or used as standalone assets by end-users. With a one-time purchase of the Standard License, you may
+            repeatedly use CC components to create unlimited characters across multiple titles or projects. Note: For game developers using Reallusion Content to develop games, please refer to the
+            EULA Appendix: "Reallusion Licensing FAQ for Game Developers" for detailed licensing terms.
+
+            (C) Physical Form. The Imagery Use includes 2D and 3D print in physical form, such as packaging materials (e.g., boxes, stickers, and so on), books, caps, t-shirts, 3D-print, etc. The 2D
+            printed physical products are permitted for commercial purposes. Any three-dimensional art derived from the Content is permitted only for personal use.
+
+            (D) Made for Client. You may deliver your output work (Image, image sequence, video, physical form, game, application or AR/VR project) which is created for your client, and your client
+            may use the output work legally for Imagery use, physical form, game, application or AR/VR project subject to Article 2.1.A. However, if you wish to deliver the original project files
+            made by iClone/ Character Creator/ Cartoon Animator to your client, your client will need to clear the usage right if any copyrighted content is used or else your client will encounter a
+            watermark showing DRM content is used when your client opens the project. To clear the right, please contact sales@reallusion.com for quotation.
+
+         B. Restrictions.
+
+            (A) Competition. You may NOT use the Content or Derivative Content in a way that competes with Reallusion, including resell, distribute, repurpose and redistributing through image
+            library, stock video, 3D Model online market, or any similar service.
+
+            (B) Redistribution. You may NOT import, upload, reproduce, make available, publish, transmit, distribute, or sublicense the Content to any third party.
+
+            (C) You may NOT use the Content or any Derivative Content in any of the following scenarios or applications:
+
+             a. Standalone Asset Packages & Add-ons: As separately sold, distributed, or downloadable game DLC, add-on content, or asset packages containing Reallusion Content. For the avoidance of
+                doubt, unlocking pre-made characters, cosmetics, or gameplay features via in-game mechanics or in-app purchases within a compiled, protected game experience is permitted under the
+                Standard License, provided that the underlying Content cannot be separately extracted into standalone 3D file formats;
+             b. Character Generation Systems: For online or in-software character generation, or within any Character Generation System as defined in Section 1.16;
+             c. APIs & Online Services: In character-generation APIs, server-side services, or developer-facing API licensing;
+             d. Integration into Creation Platforms / Tools: As an integrated asset library, template gallery, or reusable digital asset resource within any third-party software, platform, creation
+                tool, or service where the Content is made available for end-users to select, customize, compose, download, or export as separate digital assets);
+             e. AI & Machine Learning: For machine learning, artificial intelligence (AI) training, fine-tuning, or model validation;
+             f. 3D Mass Production: For commercial 3D printing for resale, mass redistribution, or creating physical molds for mass manufacturing; or
+             g. Unlawful Use: In any pornographic, defamatory, infringing, or otherwise unlawful manner.
+
+     3. 2.2 ENTERPRISE LICENSE.
+
+        Any use of the Content not expressly permitted under the Standard License requires an Enterprise License. An Enterprise License is strictly required for special use cases including, but not
+        limited to:
+
+          ☆ In-game or in-app character creation/generation using Reallusion Content (Section 1.16);
+          ☆ Game DLC or add-on content containing Reallusion Content, whether paid or free;
+          ☆ Integrating Reallusion Content as an asset library, avatar catalog, or modular component within third-party creation tools, platforms, or general-purpose applications;
+          ☆ API or server-based character generation; and
+          ☆ AI training, fine-tuning, or machine learning.
+
+
+        Members may contact Reallusion at sales@reallusion.com to negotiate and obtain an Enterprise License.
+
+ 3. Reallusion Content One-Year Plan.
+     1. 3.1 By utilizing the Reallusion Content One-Year Plan, Reallusion grants you the licensing rights specified in Section 2 for the duration of the plan. Any output works created using the
+        included content—including images, image sequences, videos, physical products, games, applications, or AR/VR projects—will be granted ownership and commercial usage rights.
+     2. 3.2 If the plan is canceled or expires, any files created with the included content and saved in Reallusion’s proprietary format will revert to Trial Content and become subject to DRM
+        protection. While these files will remain accessible, they will display watermarks in the 3D viewer and cannot be exported. To restore them to their original state, you must either renew the
+        plan or purchase a Perpetual License for the Trial Content.
+
+ 4. Editorial Use Only.
+
+    If the Content you have purchased includes any Editorial Use Only Content, you may only use it in an editorial manner. The Editorial Use restricts in the following ways:
+
+     1. 4.1 Editorial Use Only Content may not be used on any item/product for resale.
+     2. 4.2 Editorial Use Only Content may not be used as part of billboards, trade shows, or exhibit displays.
+     3. 4.3 Editorial Use Only Content may not be incorporated into a logo, trademark, or service mark.
+     4. 4.4 Editorial Use Only Content may not be used for any commercial purpose.
+
+ 5. Workgroup Account.
+
+    The Content which is authorized under this EULA should be locked to the same purchase account. For multiple-seat AP users, Reallusion provides Workgroup Accounts for studios, corporations, and
+    production houses to consolidate stored assets under a cloud-synced central location to efficiently share, download, view, search, and organize workgroup assets.
+
+ 6. Member's Obligations.
+     1. 6.1 Member shall not use the Content in any way that may violate any laws, statutes, ordinances, or regulations.
+     2. 6.2 Member shall represent and warrant that its creation does not infringe, misappropriate, or violate any rights of any third party, including, but not limited to, any trademark, copyright,
+        patent, trade secret, right of privacy, or publicity.
+     3. 6.3 Member shall take all reasonable and industry-standard measures to protect and incorporate Content within its creations to prevent third parties from gaining access to or extracting such
+        Content. Content incorporated into distributed games or applications must be packaged in proprietary, compiled, or encrypted formats so that it cannot be opened, extracted, or imported into
+        third-party 3D software or publicly available applications. Member is strictly prohibited from distributing Content in any deployment architecture that permits end-users to extract standalone
+        3D meshes, textures, clothing, or skeletal components.
+     4. 6.4 For all Contents that are delivered to Member in electronic form, Member shall retain the copyright symbol, the name of Vendor, and any other information as may be embedded in the
+        electronic file containing the original Contents. Member shall NOT misrepresent itself as the creator of the Contents or Derivative Contents.
+     5. 6.5 Member acknowledges and agrees that any and all default contents in the Reallusion’s Software and the Contents are the properties of and proprietary to Reallusion or its licensor, and
+        cannot be published in any third-party marketplace. Member can only publish and sell its Derivative Contents in Reallusion’s Stores.
+ 7. Liability.
+     1. 7.1 Any violation of the terms and conditions specified in this EULA or the unauthorized sale, duplication, sub-licensing, or publishing of any Contents or Derivative Contents constitutes
+        copyright infringement and entitles Reallusion or its licensor to exercise all rights and remedies available to it under copyright laws around the world. The defaulting Member shall be
+        responsible for any damages resulting from any such copyright infringement or violations, including any claims by a third party.
+     2. 7.2 Member acknowledges and agrees that neither Vendor nor its board members, officers, employees, or agents, will be liable for any loss or damage arising out of or resulting from their
+        provision of the Contents or Derivative Contents under this Agreement. Member agrees to release Vendor to the extent from any such liability, loss, damage, or claim, however caused (including
+        through negligence) which may be directly or indirectly suffered in connection with any use of the Contents or Derivative Contents.
+ 8. Limited Warranty and Disclaimer.
+     1. 8.1 Reallusion has made efforts to ensure the Contents are free from defects and usable in Reallusion’s software applications; however, due to the instability and inconsistency of software,
+        hardware, and operating systems, it is not possible for Reallusion to provide any warranty or guarantee pertaining to the performance of the Contents.
+     2. 8.2 The Contents or Derivative Contents are provided by Vendor on an "AS IS" basis. Vendor makes no representations, warranties, conditions, or guarantees as to the usefulness, quality,
+        suitability, truth, or fitness for a particular purpose. Member acknowledges that it is the responsibility of Member to ensure that the Contents or Derivative Contents meet its own individual
+        requirements.
+     3. 8.3 TO THE EXTENT PERMITTED BY LAW, NO EXPRESS OR IMPLIED WARRANTY, TERM, CONDITION, OR UNDERTAKING WITH RESPECT TO THE CONTENTS OR DERIVATIVE CONTENTS IS GIVEN OR ASSUMED BY VENDOR,
+        INCLUDING, WITHOUT LIMITATION, ANY IMPLIED WARRANTY OF MERCHANTABILITY OR ANY FITNESS FOR A SPECIFIC PURPOSE. VENDOR SHALL NOT BE LIABLE TO MEMBER OR ANY OTHER PERSON OR ENTITY FOR ANY
+        PUNITIVE, SPECIAL, DIRECT OR INDIRECT, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY, OR OTHER SIMILAR DAMAGES (INCLUDING LOSS OF BUSINESS, REVENUE, PROFITS, GOODWILL, USE, DATA, ELECTRONICALLY
+        TRANSMITTED ORDERS OR OTHER ECONOMIC ADVANTAGE), COSTS OR LOSSES ARISING OUT OF OR IN CONNECTION WITH THIS AGREEMENT.
+ 9. Term and Termination.
+     1. 9.1 Your right and license to the Contents are contingent on your purchase. Any payment reversal of a purchase for any reason immediately terminates all rights granted under this Agreement.
+     2. 9.2 Except as otherwise specified in this Agreement, either Reallusion or Member shall have the right to terminate this Agreement, if the other party is in breach of this Agreement and fails
+        to cure such breach within ten (10) days after written notice of the breach.
+     3. 9.3 Upon termination, Member shall immediately:
+         A. stop using the Contents or Derivative Contents; and
+         B. delete or destroy the Contents or Derivative Contents.
+10. Modification.
+
+    Reallusion reserves the right to make changes to the Terms from time to time without notice to you. All changes shall be effective immediately, please check these Terms periodically for changes.
+    Unless otherwise noted, the amended Terms will be effective immediately, and, your continued use of our Services and Software confirm your acceptance of the changes. The most current version of
+    these Terms, which supersedes all previous versions.
+
+11. Governing Law.
+
+    The laws of the state of California govern this EULA, except that federal and international law governs copyrights, patents, and registered trademarks. Should any court having appropriate
+    jurisdiction find any provision of this EULA invalid, that particular provision will be deemed null and void and will not affect the validity of any other provision of this EULA.
+
+12. Contact Information.
+
+    If you have questions concerning this EULA or need to contact Customer Service, please contact Reallusion at this e-mail address below:
+
+    - Customer Service (returns, purchase): https://www.reallusion.com/support
+
+    - Licensing Requiring: sales@reallusion.com
+
+COPYRIGHT
+
+Copyright © 2000-2026 Reallusion Inc. All Rights Reserved.
+

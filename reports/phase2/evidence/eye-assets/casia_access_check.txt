@@ -1,0 +1,7 @@
+Access check of the CASIA-IrisV4 download links named on https://nlpr-sir.github.io/dataset/casia-irisv4, 2026-12-02T16:34Z. Only the connection result was read; no form was filled and no account was used.
+== http://biometrics.idealtest.org/downloadDB.do?id=4
+curl: (6) Could not resolve host: biometrics.idealtest.org
+http_code=000
+== http://biometrics.idealtest.org/
+curl: (6) Could not resolve host: biometrics.idealtest.org
+http_code=000

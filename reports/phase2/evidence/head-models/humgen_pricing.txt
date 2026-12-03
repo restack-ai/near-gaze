@@ -1,0 +1,198 @@
+Source: https://humgen3d.com/pricing
+Fetched: 2026-12-02
+
+Cruip LogoHumGen3D
+
+  • Pricing
+  • Documentation
+
+  • Try for free
+
+Menu
+Page illustration
+Secondary illustration
+
+Buy once. Use forever.
+
+Choose the perfect license for your needs. All licenses include lifetime access with no recurring fees.
+
+Personal
+
+For your own projects and portfolio.
+
+$68lifetime license for 1 user
+
+  • All features and content
+  • Personal, portfolio and educational work
+  • Public YouTube and Vimeo videos
+  • Commercial renders, animations and client work
+  • Games, apps and other software
+
+Buy from Superhive (formerly BlenderMarket)
+
+Commercial
+
+For paid work, studios and games.
+
+$128lifetime license for 1 user
+
+  • All features and content
+  • Personal, portfolio and educational work
+  • Public YouTube and Vimeo videos
+  • Commercial renders, animations and client work
+  • Games, apps and other software
+
+Buy from Superhive (formerly BlenderMarket)
+
+Not sure yet? Try Human Generator in your project today (limited trial features).
+
+Email me the trial
+
+Read the full license terms
+
+Everything you need. Unbeatable value.
+
+You don't need to spend $300+ to get high quality characters in Blender. Get character creation, hairstyles, outfits, poses, expressions, and more — all bundled at one low price!
+
+Don't just take our word for it:
+
+"This is by far the one add-on that I think is worth every penny."
+
+TobiFrom a review on Superhive
+
+"As a concept artist I cannot overstate the value of being able to generate realistic humans right inside Blender, and at a fraction of the price that tools like (Competitor) cost."
+
+Aaron AustinFrom a review on Superhive
+
+"The degree to which you can edit each human makes this a huge time saver and well worth the price."
+
+James TreweekFrom a review on Superhive
+
+Frequently Asked Questions
+
+  • If I use Human Generator as a starting point, can I sell the resulting 3D model to others? (i.e. using online marketplaces, other companies)
+
+    It's not allowed to share/sell the 3D models and/or textures of Human Generator to people who don't have a Human Generator license.This is still not allowed when you have customized the models
+    yourself (i.e. changed the textures, added your own clothes). This restriction is for both the personal and commercial license. We understand that this might seem as a strict rule, but it's very
+    hard to draw a clear line between something you created and something that is just reselling the models and textures we made for Human Generator.
+
+    If it's absolutely necessary for your business to share the 3D models/textures with freelancers and/or third party companies, please Contact Us.
+
+  • I am a commercial YouTube/Vimeo video creator. Do I need a commercial license?
+
+    We made an exception to our license for YouTube and Vimeo creators, so you don't need a commercial license if the only commercial activity you'll be doing is making public YouTube or Vimeo
+    videos.
+
+    Are you using another video platform than those two? This is how to determine if you need a commercial license for that platform:
+      □ Do people have to pay to see the video? Then you need a commercial license.
+      □ Are the videos publicly visible? Then you don't need a commercial license.
+  • If I make a game/software/website with Human Generator assets, does this count as sharing?
+
+    In short, don't worry, this is allowed with the commercial license. The only way it would NOT be allowed is if extracting the assets is a clear feature you offer to your users (like a download
+    button).
+
+  • Can I upgrade my license later?
+
+    Yes! The Superhive marketplace has the option to upgrade to the commercial license later and you only have to pay the difference in price.
+
+Don't just take our word for it
+
+This is why 15.000+ creatives are already using Human Generator!
+
+Aaron Austin
+Aaron Austin
+Rating is 5 out of 5
+This add-on has been an absolute game changer for me, I love it. As a concept artist I cannot overstate the value of being able to generate realistic humans right inside Blender, and at a fraction of
+the price that tools like Character Creator cost.
+Review on Superhive (formerly BlenderMarket)
+Curtis Holt
+Curtis Holt
+The excellent variety of presets and realtime sliders means that creating humans is now an enjoyable experience reminiscent of video game character creators. Also, it's all in Blender, meaning any
+character you create can be further modified using familiar tools, giving you full artistic freedom. A must have!
+Personal testimonial
+Zeshan
+Zeshan
+Rating is 5 out of 5
+I am truly impressed with the HumGen addon! The customization options for both body and face are exceptional, and the interface is intuitive and smooth. Rigify integration has been a huge help for my
+animation workflow, saving me a lot of time and effort. The level of detail is incredible, making it perfect for creating lifelike characters. My only wish is for even more clothing options in future
+updates, especially more diverse and creative styles. That said, I love how the developers have included the ability to create 3rd party clothing packs—such a thoughtful feature.
+Review on Superhive (formerly BlenderMarket)
+Alexander
+Alexander
+Rating is 5 out of 5
+How on earth did this rating get to 4 stars instead of 300 stars. This addon is beyond incredible. The ageing feature, the high quality textures and brilliant models, hairstyles and soo much more.
+Rigs are not too complex at all. Extremely easy to install and get going. Truly amazing.
+Review on Superhive (formerly BlenderMarket)
+Sofia Pahaoja
+Sofia Pahaoja
+Rating is 4 out of 5
+Very good body and face customization. Exceptionally smooth user interface and good documentation. Very good-looking faces and PG bodies. The sorely lacking part is clothing, as the selection is
+fairly small and the garment quality is mediocre at best.
+Review on Superhive (formerly BlenderMarket)
+David Raclet
+David Raclet
+Rating is 5 out of 5
+Absolutely wonderful. Great works. I appreciate the number of controls we have during the creation AND during the export process. A lot of settings are really interesting for games. I tried Character
+Creator CC4 which is far less simple, less performant, and with less game export possibilities.
+Review on Superhive (formerly BlenderMarket)
+Pete Burges
+Pete Burges
+Rating is 5 out of 5
+I am amazed at how well this works — you can generate a very decent human character parametrically, including clothes, hair and rig.
+Review on Superhive (formerly BlenderMarket)
+Stephen Jones
+Stephen Jones
+Rating is 4 out of 5
+It is like MetaHumans without the weight. The texturing around skin and eyes is amazing. Very easy to produce really good looking people. The body mesh provided can be cut up and made into clothes.
+Not convinced about the rig. But it is useful for posing the mesh for other rigging systems.
+Review on Superhive (formerly BlenderMarket)
+DepressedMariner
+DepressedMariner
+Rating is 5 out of 5
+It's better than it looks on the promo pictures and a huge time saver. I was super hesitant to buy this but I'm glad I did. If I need something more specific I use my own shape keys on top and it
+works like a charm.
+Review on Superhive (formerly BlenderMarket)
+James Treweek
+James Treweek
+Rating is 5 out of 5
+I was a little reluctant at first but this is amazing. The degree to which you can edit each human makes this a huge time saver and well worth the price.
+Review on Superhive (formerly BlenderMarket)
+Dawson
+Dawson
+Rating is 5 out of 5
+I suck at modeling humans. This makes life so much easier. Big ups to the team that made this, big fan!
+Review on Superhive (formerly BlenderMarket)
+Blurred shape
+Human Generator Logo
+
+Start creating amazing characters today!
+
+Everything you need in one add-on, for an unbeatable price!
+
+1-click results
+Includes 8K Textures
+Unlimited Possibilities
+Try for free->
+Footer illustration
+
+Product
+
+  • FAQ
+  • Pricing
+  • Privacy Policy
+  • Cookie Settings
+
+Resources
+
+  • Discord Community
+  • Human Generator license
+  • Report a bug
+  • Contact us
+
+Cruip Logo
+
+© Oliver J. Post & Alexander Lashko
+
+  •  
+  •  
+

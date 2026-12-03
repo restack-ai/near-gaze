@@ -1,0 +1,736 @@
+Source: https://arxiv.org/html/2309.06129v4
+Fetched: 2026-12-02T16:28Z with curl; HTTP 200 text/html; charset=utf-8 212808
+
+Report GitHub Issue
+
+×
+Title: [                    ]
+
+Content selection saved. Describe the issue below:
+
+Description: [                    ]
+Submit without GitHub Submit in GitHub
+[smileybone] arXiv is now an independent nonprofit! Learn more ×
+arXiv logo Back to arXiv
+Why HTML? Report Issue Back to Abstract Download PDF   
+
+ 1. Abstract
+ 2. References
+
+License: CC BY-SA 4.0
+arXiv:2309.06129v4 [cs.CV] 30 Apr 2025
+
+LEyes: A Lightweight Framework for Deep Learning-Based Eye Tracking using Synthetic Eye Images
+
+Sean Anthony Byrne Affiliation: MoMiLab, IMT School for Advanced Studies Lucca, Lucca, Italy Affiliation: sean.byrne@imtlucca.it, diederick_c.niehorster@humlab.lu.se    Virmarie Maquiling 
+Affiliation: Human-Centered Technologies for Learning, Technical University of Munich, Munich, Germany    Marcus Nyström Affiliation: Lund University Humanities Lab, Lund University, Lund, Sweden    
+Enkelejda Kasneci Affiliation: Human-Centered Technologies for Learning, Technical University of Munich, Munich, Germany    Diederick C. Niehorster Affiliation: Lund University Humanities Lab, Lund
+University, Lund, Sweden Affiliation: Department of Psychology, Lund University, Lund, Sweden Affiliation: sean.byrne@imtlucca.it, diederick_c.niehorster@humlab.lu.se
+
+Abstract
+
+Deep learning has bolstered gaze estimation techniques, but real-world deployment has been impeded by inadequate training datasets. This problem is exacerbated by both hardware-induced variations in
+eye images and inherent biological differences across the recorded participants, leading to both feature and pixel-level variance that hinders the generalizability of models trained on specific
+datasets. While synthetic datasets can be a solution, their creation is both time and resource-intensive. To address this problem, we present a framework called Light Eyes or "LEyes" which, unlike
+conventional photorealistic methods, only models key image features required for video-based eye tracking using simple light distributions. LEyes facilitates easy configuration for training neural
+networks across diverse gaze-estimation tasks. We demonstrate that models trained using LEyes are consistently on-par or outperform other state-of-the-art algorithms in terms of pupil and CR
+localization across well-known datasets. In addition, a LEyes trained model outperforms the industry standard eye tracker using significantly more cost-effective hardware. Going forward, we are
+confident that LEyes will revolutionize synthetic data generation for gaze estimation models, and lead to significant improvements of the next generation video-based eye trackers.
+
+Main
+
+Gaze estimation refers to the computational techniques employed to ascertain an individual’s point of visual focus. Commonly, algorithms in this field use eye images as inputs and yield an inferred
+gaze point or gaze direction, typically represented as x,y coordinates [1]. This field of research has recently witnessed a surge of new interest driven by technological advancements across various
+domains. Most notably, the widespread adoption of Virtual Reality (VR) headsets [17, 52], the integration of eye tracking technology into smartphones and tablets [64, 34], and the continuous
+improvement of both wearable eye tracking devices [59] and augmented reality systems [55] have fueled this growing interest. Further, there has been a remarkable expansion of high-resolution eye
+tracking experiments recorded in controlled laboratory settings, where participants are often positioned with chin and forehead rests to enable precise eye movement to be captured. This research
+spans across diverse domains, such as healthcare [54], economics [35, 6, 3], neuroscience and cognitive science [19, 46], and education [62, 4], highlighting the extensive potential and broad
+applicability of eye tracking technology.
+
+A prevalent gaze estimation technique involves recording videos of eye movements and monitoring the position of both the pupil (P) and any corneal reflections (CR) present in each frame. This
+process, known as P-CR eye tracking, together with a quick calibration procedure estimates where a person is looking and the movement of their eyes [26]. Beyond enhancing the precision of the device
+itself, a more accurate gaze estimation enables other less obvious benefits such as improved foveated rendering, optimizing GPU resources by rendering detailed areas while reducing peripheral
+resolution [26, 65]. This lowers the computational load of the system and improves the visual experience for the user [32, 52]. Improved gaze estimation also facilitates natural interactions in
+virtual environments through realistic eye contact between avatars [68], assists users with mobility impairments [40], and serves as a key tool for technical training and evaluation in fields such as
+surgery [63, 10], dentistry [7], and aviation [48].
+
+The deployment of deep learning algorithms has significantly enhanced the accuracy and robustness of gaze estimation techniques, as evidenced by multiple studies [15, 14, 13, 39, 33, 27, 42]. Deep
+learning algorithms address issues present in conventional algorithmic approaches, which are vulnerable to unpredictable factors like blinks or reflections in the recording [32]. Yet despite these
+benefits, the incorporation of deep learning algorithms continues to pose challenges, principally due to the complex task of gathering data for training the model [17, 52]. This data procurement
+obstacle in gaze estimation can be detailed as follows:
+
+Refer to caption
+Figure 1: A. Images from the four datasets we used to test the LEyes framework. B. The LEyes synthetic training sets corresponding to the real eye datasets in A. These images are based on the light
+distributions of the real eye datasets. C. This shows the predictions of the LEyes trained model on the real eye images. D. An overview of our approach: First, we establish a set of parameters based
+on the distributions of the collected data. These distributions pertain to pixel-level details like the iris and pupil intensity. Next, we employ a generator to efficiently produce new synthetic
+images from these parameters. The generated images are used to train a neural network which is then tested on real eye images recorded from the same device.
+
+ 1. 1.
+   
+    Data scarcity: While data scarcity is a common issue across many deep learning domains [2], this challenge is particularly acute in the field of eye-tracking research. Collecting a sufficient
+    amount of training data for the development of deep learning models in this area demands significant time and resources [5, 17].
+
+ 2. 2.
+   
+    Annotated datasets: The second challenge involves the necessity for annotating segmented regions within eye images. This annotation is essential for creating labels for supervised learning
+    algorithms that train deep learning models. It is a process that not only is time-consuming but also technically demanding, often requiring manual labeling by an experienced researcher [17, 52].
+
+ 3. 3.
+   
+    Differences in recorded eye images: The third challenge stems from disparities in eye images found in the limited amount of publicly available datasets. Differences can occur not just across
+    recording setups, but also from variation in eye image attributes like iris brightness, which lead to pixel level differences that contribute to sub-optimal network performance [42]. This is a
+    major issue as slight differences can have a substantial impact model performance and generalizability.
+
+A proposed solution to these challenges is the use of synthetic datasets which allows for the generation of vast amounts of annotated images [27, 5, 39, 42]. Synthetic data has been used successfully
+to train deep neural networks in fields such as medical imaging [16], autonomous driving [51], and microscopy [18]. Typically in the field of gaze estimation, synthetic eye images creation methods
+aims for photorealism by employing a 3D model of the human eye and surrounding facial region to produce 2D images akin to those captured by eye-trackers, using render software or game engines such as
+Blender or Unity. The goal of such processes is to match the synthetic dataset’s underlying distribution with the variability seen in real-world eye images [67, 42]. The photorealistic synthetic data
+approach, however, is not without limitations. One key challenge is the complexity of generating synthetic datasets that accurately emulate the distribution of real eye images. Additionally, concerns
+exist regarding the potential for achieving state-of-the-art outcomes when compared to models trained on genuine eye images. A study illustrated a decline in model accuracy by 1∘1^{\circ} when
+comparing a model trained on photorealistic synthetic images to one trained on a subset of real eye images using a neural network [27, 42]. We hypothesize that numerous intricate features must be
+precisely constructed during synthetic dataset creation, and even minor deviations in design can significantly impact a model’s inference capabilities during testing.
+
+In this study, we adopt an innovative approach that departs from the traditional practice of creating photorealistic images, choosing instead to capitalize on the inherent simplicity of eye images.
+Rather than meticulously recreating every visual aspect, we focus on modeling the light distributions of the key features within an eye image required for eye tracking. We have found that LEyes
+images are not only easy to create, but are fast to generate. Most importantly, our approach based on LEyes provides more accurate results than other synthetic data methods over a range of different
+eye tracker setups.
+
+Results
+
+Overview of the LEyes Framework
+
+Previous research [5, 50, 39] has shown that key features in eye images relevant for eye tracking can be effectively represented using 2D Gaussian distributions. Creating a synthetic dataset of eye
+images necessitates the accurate portrayal of such features, including the pupil, reflections, and pixel-level characteristics such as iris brightness [27, 42, 33], which can be affected by specific
+lighting conditions altering dimensions and luminosity of features located in the image such as the iris or pupil. Emulating essential hardware attributes, such as lighting conditions and camera
+parameters, is vital for replicating real-world situations [27, 42, 33]. LEyes shows that by generating abstract images using 2D Gaussian distributions that contain the relevant features for an eye
+tracker, one can effectively capture both eye features and camera attributes for neural network training. The approach is outlined as follows:
+
+First, to model key features such as the pupil, iris, and CRs, luminance attributes are derived by calculating the distributions of recorded data on a given device setup. To ensure generalizability
+of the model for a wide range of participants we use a larger parameter range than is derived from the distributions. Subsequently, these parameter ranges calculated from the distributions are
+utilized to craft images by layering and combining the parameter inputs through mathematical operations, achieving simple but realistic portrayals of eye features and noise within the created image.
+The images are then scaled and discretized to align with standard 8-bit camera output. Refer to the Methods section for a complete description of the process of generating LEyes images along with
+full descriptions of each model architecture used in the paper.
+
+To turn the feature parameters into images to be used to train the deep learning models we utilize the generator function from the DeepTrack 2.1 package [41]. The use of a generator combined with the
+relatively simple images created from 2D Gaussian distributions enables swift creation of customized synthetic images at reduced computational cost compared to photorealistic models. For example, the
+NVGaze dataset required 30 seconds to create each image; to create the entire dataset, would take approximately 3.8-years on a single GPU. In practice, this was reduced to a week as the researchers
+had access to a supercomputer [27]. Our models require no special computational resources and can be trained on platforms such as Google Colab, making them accessible to a wider group of researchers.
+The generator function also keeps track of both the image and corresponding label during training, which allows the generator to discard images after one pass to prevent over-training. Importantly,
+no images need to be pre-generated and occupy disk-space when a generator function is used [18].
+
+Pupil Localization
+
+We begin our analysis by considering the performance of the LEyes framework in a pupil center localization task in a VR setting, a common task for video based eye trackers [27]. To test our model we
+selected the widely used 2019 EDS challenge dataset (OpenEDS 2019) [17]. We chose this dataset to run a comparative analysis as it has been used extensively to assess the accuracy of other methods in
+gaze estimation tasks [42, 9, 28, 33, 32].
+
+OpenEDS 2019 [17] was collected using a VR head-mounted display equipped with dual eye-facing cameras, capturing images at 200 Hz under controlled lighting conditions. The dataset encompasses
+eye-region video footage from 152 participants for a total of 12,759 images featuring pixel-level annotations derived from human-annotated key points of the iris, pupil, and sclera. For a complete
+description of the data, refer to the original paper [17].
+
+Various deep learning architectures have been proposed for eye segmentation tasks and LEyes simulations are model agnostic, yet, in light of their prevalent use and proven efficacy in eye tracking
+tasks [11, 66], we chose to train a U-Net model with a ResNet-34 backbone. The model takes a grayscale eye image as its input and outputs a probability map indicating the location of the pupil in the
+image. To determine the center of the pupil we threshold this mask and employ a center of mass algorithm on the pupil region in the resulting binary image.
+
+We compare our results with other state-of-the-art models and frameworks, including Pistol [13], PuRe [58], the EllSeg framework [32, 33], and DeepVog [69]. These models employ a variety of methods,
+ranging from conventional ellipse fitting to deep learning architectures. Note that we stress the difference between model and framework where a “model” is a specific representation trained to make
+predictions, while a “framework” is a set of tools and libraries used to develop, train, and deploy such models.
+
+Estimation accuracy in eye-tracking applications is often evaluated using the cumulative detection rate, which shows how much of the pupil locations estimated by a method are within a given distance
+from the ground truth pupil center [27, 32, 14, 58]. Performance is often specifically assessed as the percentage of images for which the pupil location was estimated within a 5-pixel distance from
+the ground truth  [27, 14]. However, recent algorithms have demonstrated superior performance on VR datasets, often reaching ceiling performance well below this 5-pixel threshold. Consequently, we
+have narrowed our analysis to examine performance for errors up to just 2 pixels. As illustrated in Figure 2, we achieved a 2-pixel error rate of 75.8%, which surpasses EllSeg (model trained on all
+datasets) at 71.8% and is markedly superior to Pure (65.6%), DeepVOG (60.9%), and Pistol (55.4%). The violin plots in the bottom section of Figure 2 indicate that the distribution of performance
+across participants in the testing set at the 2-pixel level for a model trained on LEyes is comparable to other models. Notably, its median value at this error level is 80%, outperforming the next
+best model by 7%.
+
+We underscore comparisons with the different variants of the EllSeg framework [32, 33], one of the few public frameworks leveraging synthetic training data, like ours. The architecture used in the
+the EllSeg framework, named DenseElNet [33], has a comparable number of trainable parameters (2.24 million) compared to our model. The orange line in Figure 2(B) shows the EllSeg variant trained
+across multiple eye datasets. Notably, OpenEDS 2019 is one of the datasets included in its training set. Astonishingly, our LEyes model still surpasses this variant, even though there is evident data
+leakage with 88.6% of the training samples present in the test set. Two further comparisons of EllSeg models trained on purely synthetic datasets (RITeyes [42] and NVGaze [27]) show that the LEyes
+framework consistently outperforms other publicly available models that use only synthetic data.
+
+Taken together, the results highlight that LEyes achieves higher performance against other methods tested on the EDS 2019 dataset. In line with earlier observations on domain discrepancies and
+generalization in gaze estimation [33, 32, 42], our results demonstrate that models exhibit optimal performance when trained on datasets analogous to their respective test distributions, something
+that is easily achieved within the LEyes framework. Notably, this efficacy persists even when there are discernible differences, from a human perspective, between the training and test datasets.
+
+Refer to caption
+(A)
+
+Refer to caption
+(B)
+
+Refer to caption
+(C)
+
+Refer to caption
+(D)
+
+
+Figure 2: A. We compare the cumulative detection rate on the OpenEDS 2019 dataset of a U-Net model trained using the LEyes method at different pixel errors against PuRe [58], Pistol [13], DeepVOG [69
+], ELG [53]. B. We make special comparisons with several models trained using the EllSeg Framework  [31, 33]. C & D: The corresponding violin plots for panels A and B respectively, showing the
+detection rate at 2 pixel error for each participant in the testing set achieved by LEyes compared with the aforementioned models.
+
+Simultaneous Pupil and Corneal Reflection Localization
+
+Pupil and CR localization can be treated as two separate problems, yet since their positions in the eye images co-vary in a systematic way, it is advantageous to consider them together. In this
+section, we present a new P-CR eye tracking pipeline, trained entirely using LEyes images. Eye trackers often use several light sources to guarantee at least a pair of reflections for every gaze
+position, and for robust eye tracking it is necessary to reliably associate at least two corneal reflections with their specific light source across all anticipated eye movements [11]. Therefore, our
+pipeline is not only able to localize the pupil and CR centers in an eye image, but also match the CRs to specific light sources. While previous work has developed models that locate the pupil and
+CRs simultaneously and perform CR matching [49, 39], we introduce a novel method that importantly streamlines the process of robust P-CR eye tracking by using the maximum value of the model output to
+select only the ‘best’ two CRs. This ability of our method to robustly select CRs for gaze estimation is especially important due to the complex reality often encountered in eye images where CRs may
+be missing or additional, unwanted, reflections are often present.
+
+Through our novel pipeline, illustrated in Figure 3, we aim to demonstrate the power of LEyes in such challenging scenarios. First, since LEyes requires input images of a certain size that contain
+the pupil, we have developed a novel adaptive cropping strategy. Second, we demonstrate the success of our strategy to select the two ‘best’ CRs in an eye image.
+
+Refer to caption
+Figure 3: Flowchart of the simultaneous P-CR pipeline: Using an adaptive cropping strategy the center of the crop is determined using PuRe’s pupil center prediction ([XP​u​R​e,YP​u​R​e][X_{PuRe},Y_
+{PuRe}]) if the confidence metric for PuRe’s prediction (CC) is above a given confidence threshold (Ct​hC_{th}), otherwise, the crop is determined by the pupil prediction of the LEyes-trained model
+given a naive center crop ([Xi​m​g​_​c​e​n​t​e​r,Yi​m​g​_​c​e​n​t​e​r][X_{img\_center},Y_{img\_center}]). The pupil-centered crop is passed through the model, which outputs logits representing likely
+feature locations for each prediction, illustrated here as heat maps (MM) for both the pupil (MP​u​p​i​lM_{Pupil}) and for each CR (MC​R​1​…​5M_{CR1...5} in this example). For each CR map, the
+highest value is located. These peaks are compared between maps and the two highest values across all the maps determine which CRs are selected. The asterisks signify which maps contain the two
+highest values in this example. However, if the exclusion criteria are met, the image is deemed invalid (see text).
+
+We test our new P-CR pipeline using two VR datasets. First, we use a dataset compiled by Chugh, et al. (2021) [11] which contains eye images of 15 participants captured from a VR headset with an eye
+tracking attachment. The dataset includes manually annotated (x,y)(x,y) coordinates for the pupil-center and centers of the CRs. Second, we test on the OpenEDS 2020 Challenge dataset (OpenEDS 2020) [
+52], which consists of 200 participants and includes manually annotated segmentation labels for the pupil for 5% of the data, amounting to a total of 2605 images. The images were captured at a frame
+rate of 100 Hz under controlled illumination using a VR headset. Since only pupil, but no CR, annotations are provided with the Open EDS 2020 dataset [52], we provide illustrative examples instead of
+a quantitative comparison. Through these examples, we want to highlight that our model appears to provide accurate predictions also for CRs in this dataset, despite have more CRs (eight instead of
+five) with a different spatial configuration compared to the Chugh, et al. (2021) dataset. Figure 4 (bottom) illustrates how our model performs on a representative selection of eye images from the
+OpenEDS 2020 dataset. Predictions from all eye images are available in the repository associated with this paper.
+
+Adaptive Cropping Strategy
+
+Before inputting the eye image into the model, it needs to be cropped to the input size expected by the model in such a way that the pupil is in the crop. A naive cropping strategy assumes that the
+pupil is in the center of the eye image. However, this is not always the case and such a crop may exclude parts of, or even the entire pupil from the crop. To solve this challenge, we employ PuRe [58
+], a well known lightweight open-source pupil detection method based on ellipse fitting, to create a 128×\times128 pixel image centered on its detected pupil center. We ran PuRe over the two datasets
+and found that PuRe had average pixel errors of 13.23 and 20.77 in the OpenEDS 2020 and Chugh et al. 2021 datasets, respectively. Next, providing these crops based on PuRe’s pupil center estimate to
+LEyes still yielded high average errors of 11.0 and 7.76 pixels in those datasets due to cases where PuRe failed to locate the pupil. Therefore, we adopted an adaptive cropping strategy using PuRe’s
+confidence metric. This confidence, ranging between 0 and 1, is based on various metrics outlined in detail in the paper [58], with 0 indicating a poor ellipse outline. In our cropping method, if
+PuRe’s confidence is larger than or equal to a threshold, the crop used as input to the LEyes U-Net is based on PuRe’s pupil center estimate. If the confidence is below this threshold, we instead use
+the naive center crop on the image with no guarantee that the pupil will be present. This hybrid cropping strategy significantly improves our model accuracy. For the OpenEDS 2020 dataset the lowest
+average pupil error was 4.18 pixels, achieved when using a confidence threshold of 0.90 (the largest average pixel error was 4.76 for confidence thresholds between 0.50–0.95). For the Chugh et
+al. 2021 dataset, an average pixel error of 4.15 pixels was achieved at the 0.70 confidence threshold (largest error 5.11).
+
+Selecting the ’best’ CRs using model output
+
+Refer to caption
+Figure 4: Heat maps for both the Chugh et al. 2021 dataset and the Openeds 2020 dataset. The maximum of the corresponding logit value is shown under each heat map. In the Chugh et al. 2021 dataset,
+the labeling of the CRs starts at the top-most IR reflection and then proceeds clockwise (top right). In the OpenEDS 2020 dataset, the labels used when training the model start at the lower right CR
+and proceed clockwise. Our algorithm selects the two highest logit values from the CR maps along with the pupil value for a complete robust P-CR pipeline. The last column shows the prediction
+locations of the centers of the pupil and selected CRs on the corresponding eye image.
+
+The LEyes U-Net model takes a grayscale eye image as input and produces output maps for each feature (the pupil and each CR) that correspond to the confidence the model has that a given feature’s
+center is located at a given position in the input image. We will represent these unnormalized output values, which we will refer to as logit values, in the form of a heatmaps. The maximum value of
+each heatmap corresponds to where the model is most confident of the prediction for the pixel location of each eye feature’s center. To robustly select the two CRs the model is most confident about,
+we choose the two CRs with the highest corresponding logit values across the output heatmaps. Figure 4 shows the heat maps of each CR and their associated max values derived from real eye images from
+both datasets along with the predicted locations of the selected CRs overlaid onto the eye image. To exclude eye images clearly unsuitable for eye tracking, for instance images that contain a blink
+or when both cropping strategies failed to capture the pupil, our method excludes images that fail to produce at least two heatmaps where the max values are greater than or equal to one.
+
+To assess our model, we compared its average pixel error to the CR annotations in the Chugh et al. 2021 dataset [11]. They achieved successful matches of at least two CRs within five pixels for 91%
+of the images in their test set and an average error of 1.5 pixels on these images. It is worth mentioning that Chugh et al. 2021 had to sacrifice 88% of the dataset for both training and validation
+of the model [39], so their results include only a small part (12%) of the whole dataset. In contrast, since LEyes is trained on synthetic images, we can evaluate our model on the entire dataset.
+Therefore, direct comparisons between the two models are not straightforward since they are evaluated on a different number of images and use different exclusion criteria. To make the results more
+comparable, we apply our exclusion criterion that the maximum value of at least two heat maps is larger than one in conjunction with Chugh et al. (2021)’s criterion that evaluates model performance
+only on the images where the predicted locations of at least 2 CRs were less than 5 pixels away from the ground truth. Using these criteria, our model exhibited an average pixel error of 1.59 across
+all the CRs. Focusing solely on the best two CRs, this error was reduced by 18% to 1.30 pixels. Further, using both exclusion criteria we retain 70% of images from the dataset.
+
+High-Resolution Gaze Tracking
+
+Refer to caption
+Figure 5: Experimental setup: In a co-recorded setup we acquire eye images from the FLEX setup and gaze signals from the Eyelink 1000 Plus. We analyzed the eye images which we recorded from expert
+participants using a dual CNN approach. The pupil CNN localized the pupil center, while the CR CNN localized the center of the CR located in the eye image. Both CNNs achieved sub-pixel pixel error.
+Image of co-recording setup adapted from [50].
+
+The Pupil-Corneal Reflection (P-CR) eye tracking method, often employed in controlled lab settings for gaze estimation, requires accurate identification of both the pupil and Corneal Reflections
+(CRs) [21, 50, 14]. When estimating the smallest and fastest of eye movements, an eye tracker with high spatial and temporal resolution is required. This typically requires sub-pixel localization of
+the pupil and CR(s).
+
+To address these requirements, we developed a dual Convolutional Neural Network (CNN) model trained on LEyes images. One CNN focuses on locating the pupil center, while the other locates the CR
+center; an illustration of our setup is in Figure 5. Our model was compared with traditional thresholding methods, the LEyes U-Net model used in OpenEDS 2019 but with different parameters used in
+generator to account for the dataset, and a state-of-the-art commercial eye tracker (SR Research EyeLink 1000 Plus).
+
+The data for this high-resolution study was captured in a co-recorded experiment using our custom-built FLEX system [50, 24] and the EyeLink 1000 Plus eye tracker. Such co-recording was required
+since the eye images captured by the EyeLink are not accessible and a direct comparison of its image processing to the LEyes method is thus not possible. The EyeLink’s illuminator was used to deliver
+illumination for both systems. This setup resulted in eye images containing a single CR. Both the FLEX system and the EyeLink acquired data at 1000 Hz. Since the focus of this comparison is on eye
+tracking signal quality, data was recorded from 4 expert participants who performed a series of fixation and saccade tasks during eight minutes. To provide additional variation in the luminance
+profiles of the eye images, and thereby test the robustness of our model, the four participants were recorded a second time with the FLEX system configured to a sampling rate of 500 Hz. The captured
+eye images were brighter at this lower sampling rate due to the longer possible exposure time.
+
+The eye images captured by the FLEX system were first processed using a standard thresholding operation [50] to provide an initial localization of the pupil and CR centers. We then took 180x180 pixel
+crops centered on the pupil and the CR features from the original images and fed these to the LEyes CNNs. As shown in Figure 6, both thresholding and in particular the LEyes CNNs provided a
+significant improvement in stability of the pupil signal compared to using the LEyes U-Net model, which therefore was omitted from further analysis.
+
+Example raw pupil and CR signals resulting from the thresholding operations and the LEyes CNNs are shown in Figures 7a (1000 Hz) and 7c (500 Hz). As can be readily appreciated, the sample-to-sample
+variation in both the pupil center and the CR center signal is lower for the LEyes method than for the standard thresholding method for data acquired at both sampling rates. To formalize this
+observation, the precision in the form of root mean square of sample-to-sample deviations in the signal (RMS-S2S [20, 47, 45]) was computed across the dataset and plotted in Figures 7b (1000 Hz) and
+7d (500 Hz). This analysis confirms that for both the 1000 and the 500 Hz data sets, the LEyes CNNs consistently demonstrated superior precision (lower values) than the thresholding method.
+
+Researchers using eye tracking are rarely interested in the individual pupil and CR signals, but instead use the gaze signal derived from them. Does the improved precision of the pupil and CR center
+signals lead to an improved gaze signal? To examine this, we derived P-CR gaze signals using pupil and CR centers estimated by thresholding or by the LEyes CNNs and compared both with the gaze signal
+delivered by the EyeLink. Each signal was calibrated using standard methods and example segments are plotted in Figures 8a (1000 Hz) and 8b (500 Hz). Again, it can be readily appreciated that the
+gaze signal derived from the LEyes CNNs is smoother and more stable than that derived from standard thresholding operations or delivered by the EyeLink. To quantify this observation, we computed the
+RMS-S2S precision of these signals which quantifies short-timescale smoothness, as well as the STD precision [45] which quantifies the spatial spread of the signal and indicates its stability. These
+evaluations are presented in Figures 8c–e (1000 Hz) and 8f–h (500 Hz). This analysis confirms that the dual LEyes CNN method consistently demonstrated superior RMS-S2S precision (lower values) than
+the thresholding method and the results from the Eyelink 1000 Plus. It is important to note that all methods processed each video frame independently, without using any temporal information from
+preceding or future frames. Thus, the increased precision seen in the CNN method cannot be attributed to the use of temporal information [44, 45]. The signal stability (STD precision) achieved by the
+LEyes method was on par with the EyeLink for the 1000 Hz dataset and slightly better than the EyeLink for the 500 Hz dataset, and consistently outperformed the thresholding method for both datasets.
+The accuracy achieved did not systematically differ between the three methods, indicating that the gains in precision did not come at the cost of reduced accuracy.
+
+Refer to caption
+Figure 6: Representative segment of pupil and CR center locations derived from 1000 Hz eye images. The pupil center was determined using three different methods; thresholding (blue), a U-Net trained
+using the LEyes framework and derived from the EDS2019 U-Net (green), and a CNN trained for pupil center localization using LEyes images (red).
+
+Refer to caption
+Figure 7: CR and pupil center signals. Left column: representative segment raw pupil and CR center signals derived from eye images recorded at 1000 Hz (a) and 500 Hz (b). Right column (panels b and
+d): an RMS precision comparison between the thresholding and LEyes CNN methods for the pupil and CR signals on all data of four participants. Error bars depict standard error of the mean.
+
+Refer to caption
+Figure 8: Calibrated gaze signals. Left column: representative segment of calibrated P-CR signals derived from 1000 Hz data (a) and 500 Hz data (b) as derived from pupil and CR center locations
+determined using either thresholding or the dual LEyes CNN strategy, along with the EyeLink. The signals in both panels contain two small saccades and have been vertically offset for clarity.
+Further, an RMS precision, STD precision and an accuracy comparison for the 1000 Hz data (middle column, panels c–e) and the 500 Hz data (right column, panels f–h) between the three gaze tracking
+methods on data of all participants are shown. Error bars depict standard error of the mean.
+
+Discussion
+
+We developed a novel framework named LEyes for training gaze estimation algorithms, achieving cutting-edge results for both virtual reality (VR) and high-resolution, lab-based eye-tracker setups.
+LEyes outperformed other methods in a pupil center localization task by a margin of at least 4%. In a high-resolution setting, LEyes exceeded the performance of the industry-standard EyeLink 1000
+Plus eye tracker across two lighting conditions in a co-recorded experiment. Additionally, we introduced a novel LEyes-trained P-CR pipeline that both simplifies and improves CR detection by
+considering only the two best CRs in the recorded image. Overall, our results emphasize both the accuracy and flexibility in design of the LEyes framework, highlighting its applicability across gaze
+estimation applications.
+
+LEyes has the potential to be a game-changer for the many companies and startups attempting to enter the VR and eye-tracking space. LEyes enables these companies to bring their devices to market
+without the necessity of collecting or purchasing potentially millions of eye images from a third party, alleviating both the costs and hurdles related to data acquisition. This opens up a
+streamlined path to market, making it an attractive option for emerging companies. In an academic setting, LEyes significantly reduces the amount of data required to conduct an eye-tracking study
+that uses a deep learning model to analyze the data, by eliminating the need to sacrifice recorded data for model training and validation, resulting in both time and cost savings. For example, our
+model was able to run inference on the entirety of the Chugh et al. 2021 dataset, while the original paper used 88% of the data for both training and validation and were thus left with only 12% for
+evaluating there model [11, 39]. Furthermore, using Python, LEyes offers an alternative to the challenging task of creating photorealistic synthetic data. Many researchers may not possess the skills,
+time, or resources to access and use software platforms like Blender or Unity3D. Finally, when combined with the FLEX system which has a hardware cost of about $1000 USD, LEyes offers a low cost and
+open source alternative to the EyeLink 1000 Plus.
+
+Our study has limitations: First, the models were trained on simulated data but tested on real data. We did not investigate any potential learning differences between synthetic and real eye datasets.
+Future research may benefit from analyzing these differences to further improve the quality of the synthetic data generation. Second, we aim to explore "Domain Adaptation" techniques such as
+fine-tuning LEyes-trained models with real eye images to assess performance impact. Third, the low participant count in our high-resolution experiment, while sufficient for our purpose of
+demonstrating the power of a LEyes trained model, potentially limits the generalization of our findings for this specific test. Despite seeing promising results with the LEyes framework and good
+generalizability across large participant samples in the other tests, recruiting a broader participant base that encompasses both experts and novices can be seen as a worthwhile further study.
+
+Prior to LEyes, the development of gaze estimation algorithms using machine learning was confined to those who possessed the resources to amass large annotated datasets or the technical expertise and
+large computational resources to generate synthetic data. With LEyes, the training of deep learning models for gaze estimation has become easily accessible to everyone, democratizing the field and
+opening new avenues for exploration and application.
+
+Methods
+
+We have made the code for the various simulations and model training regimes described below, as well as the trained models and the code for evaluating the model on the various real image data sets
+available at the following link: https://github.com/dcnieho/Byrneetal_LEyes.
+
+Generating Light Simulations
+
+Five different simulations modeling the light distribution of eye images were used for training the U-Net for OpenEDS 2019, the U-Net models with attention used on the OpenEDS 2020 and Chugh et al.’s
+2021 datasets and the CR and pupil CNNs. Here we first present features shared between these simulations, and then detail the individual simulations in order of complexity. The full code to generate
+LEyes images is available at our GitHub Repository linked to this paper.
+
+Common features
+
+Following previous work [5, 39], we developed simulated images that model the light distributions of the relevant aspects of an eye image that the given model would have to deal with during
+inference. Blob-like features, such as the pupil and CR were modeled as 2D Gaussian distributions using the equation
+
+ G⁡(x,y)=A​e−a​(x−xc)2−b⁡(x−xc)​(y−yc)−c​(y−yc)2,G(x,y)=Ae^{-a(x-x_{c})^{2}-b(x-x_{c})(y-y_{c})-c(y-y_{c})^{2}},   (1)
+
+where
+
+ a\displaystyle a =cos⁡(θ)22​σα2+sin⁡(θ)22​σβ2,\displaystyle=\frac{\cos(\theta)^{2}}{2\sigma_{\alpha}^{2}}+\frac{\sin(\theta)^{2}}{2\sigma_{\beta}^{2}},  (2)
+ b\displaystyle b =sin⁡(2​θ)4​σα2−sin⁡(2​θ)4​σβ2,\displaystyle=\frac{\sin(2\theta)}{4\sigma_{\alpha}^{2}}-\frac{\sin(2\theta)}{4\sigma_{\beta}^{2}},      (3)
+ c\displaystyle c =sin⁡(θ)22​σα2+cos⁡(θ)22​σβ2,\displaystyle=\frac{\sin(\theta)^{2}}{2\sigma_{\alpha}^{2}}+\frac{\cos(\theta)^{2}}{2\sigma_{\beta}^{2}},  (4)
+
+and where θ\theta is the orientation of the 2D Gaussian and σα\sigma_{\alpha} and σβ\sigma_{\beta} its spread along the minor and major axes, respectively.
+
+The luminance of the pupil was determined per simulation by analyzing the eye images on which inference would be run, while the luminance of a CR was always set to full white. Regardless of the
+Gaussian amplitude AA of the feature, which was varied to create differently steep edges, the minor and major axis radii of the luminance plateau in each feature (the dark part of a pupil, or the
+bright part of a CR) were kept constant by parameterizing
+
+ σr=r/−2​log⁡1A,r∈{α,β}.\sigma_{r}=r/\sqrt{-2\log\frac{1}{A}},r\in\{\alpha,\beta\}.   (5)
+
+To create the final simulated image, first the relevant features were layered onto a background luminance distribution that differed between simulations. These layers were then collapsed into a
+single image by subtracting dark features (such as pupils) from the background, and by adding bright features to the collapsed image of the preceding layers using the operation m​a​x​
+(i​m​a​g​e,b​a​c​k​g​r​o​u​n​d)max(image,background). Pixel noise was added to the final image by adding a value from a Gaussian distribution X∼𝒩⁡(0,σn2)X\sim\mathcal{N}(0,\,\sigma_{n}^{2}) to the
+image that was drawn independently for each pixel. Finally, the resulting image was limited to the range [0,255][0,255], scaled to the range [0,1][0,1] and discretized to 256 levels, corresponding to
+8-bit camera images.
+
+CR 500 Hz & CR 1000 Hz
+
+The CNN for CR center localization used for the 500 Hz data was the same as presented in previous work[5]. As such, only the key points of this simulation are described. Circular CRs (σα=σβ∈[1,30]\
+sigma_{\alpha}=\sigma_{\beta}\in[1,30], A∈[2,20000]A\in[2,20000]) were placed on a background that was made up of two parts, divided by a randomly oriented straight line representing the pupil-iris
+border that passed close to the CR. On one side of the line the background was dark, with a luminance drawn from an exponential distribution with its scale parameter set to 10 pixel intensity values,
+and offset 1. The other part of the background was middle grey (pixel intensity value LC​R=128L_{CR}=128). The standard deviation of image noise was varied per generated image, with σn∈[0,30]\sigma_
+{n}\in[0,30].
+
+The simulations used for training the CNN for determining CR centers in the 1000 Hz eye videos were identical to those used for the 500 Hz data, except that the middle-grey part of the background
+varied in luminance between LC​R∈[32,153]L_{CR}\in[32,153].
+
+For both the 500 Hz and the 1000Hz models, in the second stage the location of the CR center was constrained to a range spanning 1.5 pixels around the image center.
+
+Pupil 500 Hz & Pupil 1000 Hz
+
+The simulated light distributions used for training the CNN for locating pupil centers differed from the simulations for the CR CNNs in a few ways. First, the simulated images contained a 2D Gaussian
+representing the darker pupil. Second, the images contained one or multiple bright 2D Gaussians representing CRs that were randomly positioned and could thus overlap the pupil. Third, instead of a
+background consisting of dark and grey segments separated by a straight line, the background now consisted of a uniform field at a range of grey levels, representing the iris at various illumination
+levels.
+
+Specifically, a randomly oriented dark 2D Gaussian with minor axis radius αp∈[20,60]\alpha_{p}\in[20,60] pixels, major axis radius βp∈[1​αp,1.3​αp]\beta_{p}\in[1\alpha_{p},1.3\alpha_{p}] and
+amplitude Ap∈[2,20000]A_{p}\in[2,20000] was used to represent the pupil. Its luminance LpL_{p} was drawn from an exponential distribution with a scale parameter of 10, and offset 1. Between 1 and 4
+corneal reflections (CRs) were generated with minor axis radius αc∈[4,12]\alpha_{c}\in[4,12] and major axis radius βc∈[1​αc,1.1​αc]\beta_{c}\in[1\alpha_{c},1.1\alpha_{c}] and Ac∈[2,20000]A_{c}\in
+[2,20000] and randomly positioned. Overlap between CRs was avoided by removing CRs whose center location was closer to another CR than 1.25 times the sum of the major axis radii of the two CRs, and
+replacing it with a new randomly positioned CR. The background luminance level representing the iris was Lb​a​c​k​g​r​o​u​n​d∈[64,179]L_{background}\in[64,179] pixel intensity values. The standard
+deviation of image noise was varied per generated image, with σn∈[0,30]\sigma_{n}\in[0,30].
+
+The simulations used for training the CNN for determining pupil centers in the 1000 Hz eye videos were identical to those used for the 500 Hz data, except that the background luminance level
+representing the iris was Lb​a​c​k​g​r​o​u​n​d∈[32,153]L_{background}\in[32,153] pixel intensity values to encompass the iris luminance values in the darker 1000 Hz eye images.
+
+For both the 500 Hz and the 1000Hz models, in the second stage the location of the pupil center was constrained to a range spanning 1.5 pixels around the image center and only 1 randomly positioned
+CR was generated.
+
+U-Net for OpenEDS 2019
+
+In order to ensure that the U-Net reliably detects the pupil and not the iris, the simulations used for training the U-Net contained several more features than those for the pupil CNN. Firstly, a
+bright background representing the sclera with luminance Ls←𝒩⁡(217, 26)L_{s}\leftarrow\mathcal{N}(217,\,26) was generated. On top of this an iris was generated as a randomly positioned and oriented
+ellipse (αi∈[30,42.5]\alpha_{i}\in[30,42.5] and major axis radius βi∈[1​αi,1.3​αi]\beta_{i}\in[1\alpha_{i},1.3\alpha_{i}] and Li←𝒩⁡(77, 16)L_{i}\leftarrow\mathcal{N}(77,\,16)) rendered with an edge
+modulated by a raised cosine function over a range of between [8,20][8,20] pixels. Then an irregularly shaped collarette was generated close to the center of the iris consisting of between 13 and 24
+vertices arranged around the collarette center at an average distance rc​o​l∈[.3​βi,.6​βi]r_{col}\in[.3\beta_{i},.6\beta_{i}], with the individual distance of vertices varied between
+[0.05​rc​o​l,0.2​rc​o​l][0.05r_{col},0.2r_{col}]. The resulting polygon was upsampled to five times the number of vertices using periodic cubic spline interpolation to create a shape with a smoothly
+varying edge, and the resulting polygon was rendered at luminance Lc​o​l=[1.25​Li,1.6​Li]L_{col}=[1.25L_{i},1.6L_{i}] with an edge modulated by a raised cosine function over a range of between [1,4]
+[1,4] pixels.
+
+On top of this were layered a randomly positioned and oriented pupil (minor axis radius αp∈[10,30]\alpha_{p}\in[10,30] and major axis radius βp∈[1​αp,1.3​αi]\beta_{p}\in[1\alpha_{p},1.3\alpha_{i}],
+Ap∈[2,2000]A_{p}\in[2,2000] and Lp←𝒩⁡(34, 15)L_{p}\leftarrow\mathcal{N}(34,\,15)) and between 1 and 8 randomly positioned and oriented CRs (minor axis radius αc∈[0.8,4]\alpha_{c}\in[0.8,4] and major
+axis radius βc∈[1​αc,1.4​αc]\beta_{c}\in[1\alpha_{c},1.4\alpha_{c}], Ac∈[2,20000]A_{c}\in[2,20000] and LC​R=255L_{CR}=255), again avoiding overlap. The standard deviation of image noise was varied
+per generated image, with σn∈[0,15]\sigma_{n}\in[0,15].
+
+U-Net for Chugh et al. 2021 dataset
+
+We use a simulation that improves on previous work [39] to perform pupil and CR localization and CR matching. The pupil is represented by a randomly oriented dark 2D Gaussian with a minor axis radius
+αp∈[6,22.5]\alpha_{p}\in[6,22.5] pixels, major axis radius βp∈[1​αp,1.3​αp]\beta_{p}\in[1\alpha_{p},1.3\alpha_{p}] and amplitude Ap∈[200,100000]A_{p}\in[200,100000]. Its luminance LpL_{p} is drawn
+from an exponential distribution with a scale parameter of 10 and offset 1. Five randomly oriented CRs are generated, each having a random minor axis αc∈[1,2.5]\alpha_{c}\in[1,2.5] pixels, a random
+major axis βc∈[αp,1.1​αp]\beta_{c}\in[\alpha_{p},1.1\alpha_{p}], and a random amplitude Ac∈[200,100000]A_{c}\in[200,100000]. Each CR has a drop-out rate of 16%. Between 1 and 5 spurious (non-CR)
+reflections may randomly appear in the image. These are generated in the same way as CRs, each with a random minor axis radius αs∈[1,2.5]\alpha_{s}\in[1,2.5] pixels and random major axis radius βs∈
+[αs,2.5​αs]\beta_{s}\in[\alpha_{s},2.5\alpha_{s}]. The location of each spurious reflection is generated using a rejection sampling method with an inverted Gaussian (1−G​(x,y)p1-G(x,y)_{p}, c.f. Eq 1
+) to make them less likely to appear near the pupil center. A grayscale gradient background was created by drawing two random values from a luminance range of Lb​a​c​k​g​r​o​u​n​d∈[63,178]L_
+{background}\in[63,178] and smoothly varying the luminance from one side to the other along a random axis. This is to prevent the model from interpreting any dark part of the image as part of the
+pupil. The standard deviation of image noise was varied per generated image, with σn∈[0,30]\sigma_{n}\in[0,30].
+
+As this model not only performs pupil and CR center localization but also matching of CRs to specific illuminators, the positions of the CRs need to follow the same pattern as in the real dataset.
+Specifically, for Chugh et al.’s 2021 dataset [11], this involves five IR lights that project to a house-shaped polygon that is usually close to the pupil. The polygon is modeled as a rectangle with
+an additional vertex above the middle of its top edge. The rectangle’s base width is randomly sampled from w∈[0.1​d,0.45​d]w\in[0.1d,0.45d] where d=128d=128 pixels, the length of one side of the
+synthetic image. The rectangle’s height is sampled from [0.5​w,0.6​w][0.5w,0.6w], and the height of the roof from [0.2​w,0.5​w][0.2w,0.5w]. The polygon is randomly rotated between ±[0,45]\pm[0,45]
+degrees.
+
+In order for the model to learn the matching correctly, the CR positions are always calculated in a certain order, starting from the topmost position and moving clockwise. Training this model was
+performed in two stages (see below). In the second stage, the maximum number of spurious reflections that could appear in the image is reduced to 3, the dropout probability for individual CRs is
+reduced to 10% and the range of rotation is reduced to ±[0,35]\pm[0,35].
+
+U-Net for OpenEDS 2020
+
+We reuse the simulation created for Chugh et al. 2021 dataset [11], adjusting the polygon so that it has eight vertices corresponding to the eight IR lights in the dataset, starting from the
+bottom-right CR and moving clockwise. The polygon’s radius is randomly sampled from the range w∈[0.15​d,0.4​d]w\in[0.15d,0.4d] where d=128d=128 pixels. As the OpenEDS 2020 dataset contained
+forward-facing eye images, the random rotation of the polygon is reduced to the range ±[0,0.57]\pm[0,0.57] degrees. Each CR has a dropout probability of 20%. The pupil luminance LpL_{p} is drawn from
+a Weibull distribution with a scale of 25, an offset of 18 and shape parameter of 2, while no other parameters were changed.
+
+Neural Network Architectures & Training Regimes
+
+U-Net model for pupil segmentation
+
+For the pupil segmentation task, we utilized an off-the-shelf U-Net [56] from the PyTorch Segmentation Modules library [25]. The encoder part uses a ResNet-34 backbone [30] pre-trained on ImageNet [
+12]. The decoder part consists of five convolutional layers of dimensions (256, 128, 64, 32, 16). The trained U-Net model accepts grayscale images of arbitrary dimensions and produces a probability
+map that represents the pupil segmentation. In total, the U-Net model contains 24,430,097 trainable parameters.
+
+The masks output by the U-Net (range [0,1][0,1]) were binarized using a threshold of 0.99, and then postprocessed with OpenCV (version 4.7.0.68) in Python 3.10. Specifically, morphological operations
+were performed on the resulting binary masks to fill holes, and the pupil was selected based on shape and size criteria[50]. The center of mass of the blob was then computed and an ellipse was then
+fit to the selected blob. If the center of mass was closer than the radius of the ellipse’s major axis to the edge of the eye image cutout, the cutout was recentered on the center of mass and
+inference run anew on this cutout.
+
+U-Net with attention mechanism
+
+In both cases, we used a modified U-Net model based on previous work [49]. The encoder and decoder consist of residual modules producing a feature map with a consistent depth, only decreasing/
+increasing in size using down-and upsampling respectively. The U-Net contains six residual modules with a consistent channel size of 256. The output of the U-Net are passed through two convolution
+blocks which produce the heat maps for the CRs and the pupil respectively. The peak in the heat maps is taken as the pixel location of each eye feature center and is found with an argmax operation.
+
+CNN models for pupil and CR localization
+
+In this task, the model was trained to localize the subpixel center of an eye feature (pupil or CR). Overall, four CNNs were trained: two for localizing the pupil and CR centers in data captured at
+500 Hz with the FLEX setup and another two for data captured at 1000 Hz. Each model is composed of seven convolutional layers followed by two dense layers. The CNNs for CR center localization in both
+500 Hz and 1000 Hz data as well as the CNN trained to detect the pupil center in 500 Hz data have the following convolution layer dimensions: (64, 64, 128, 128, 256, 256, 512) while the pupil CNN for
+1000 Hz data has wider dimensions: (128, 128, 256, 256, 512, 512, 768). The CR CNNs have dense layers with sizes of (64, 32) while the pupil CNNs both have sizes of (64, 64). The CR CNNs both have a
+total of 6,268,386 trainable parameters while the pupil CNN for 500 Hz and 1000 Hz data have 6,270,530 and 19,671,426 trainable parameters, respectively. Each CNN model was built within the DeepTrack
+2.1 library [41].
+
+Model training regimes
+
+To train the U-Net for the OpenEDS 2019 dataset, we chose the AdamW [38] optimizer with an initial learning rate set to 1​e−41e^{-4} and an exponential decay scheduler. The loss used is a combination
+of Binary Cross Entropy loss [57], Dice loss [36], and Focal loss [37]. During the training phase, the model was shown 1000 new simulated images per epoch and the validation set consisted of 400
+pre-generated simulated images. The model training ran for 100 epochs reaching a natural plateau.
+
+Following our previous work [5, 39], the U-Net model used for Chugh’s dataset [11] is trained in two stages. The first stage consisted of a broader range of challenging examples, aimed at enhancing
+the model’s robustness to large variations in eye data while the second stage consisted of images that more closely represent the images captured by the eye tracker. Similar to the U-Net model for
+EDS 2019, we used the AdamW optimizer with an initial learning rate of 1​e−41e^{-4} in the first stage and 1​e−51e^{-5} in the second stage, an exponential decay scheduler, and a combination of
+Binary Cross Entropy loss [57], Dice loss [36], and Focal loss [37] for the loss. The generator was first configured to present the model with 20000 unique images per epoch. In the second stage, the
+generator is reconfigured to show 1000 images. We let the model train for 30 epochs in the first stage and 20 epochs in the second stage. We incorporated early stopping with a patience of 30 for the
+first stage and 5 for the second stage.
+
+Similarly, the U-Net model for EDS 2020 [52] is trained in two stages. We let the model train for 500 epochs in both stages and incorporated early stopping with a patience of 30. In the first stage,
+a weight of 100 is added to the Binary Cross Entropy Loss, while the rest of the parameters for both the first and second stages remain the same as the EDS2020 U-Net model. In both stages, the
+generator was configured to produce 1000 unique images per epoch, early stopping after 175 epochs in the first stage and 81 epochs in the second stage.
+
+Similar to the above, we adopted a two-stage approach for training each CNN, training first on simulations with harder examples and then honing in on cases that are closer to the dataset. The
+generator was configured to present the model with 1000 unique samples per epoch, with batch sizes of 4 for the CR CNNs, 16 for the pupil CNN at 500 Hz, and 8 for the pupil-CNN at 1000 Hz. The batch
+size was further reduced to 4 for both pupil CNNs during the second stage of training. Additionally, a set of pre-generated synthetic images was used for validation, with a validation set size of 300
+for the CR CNNs and 600 for the pupil CNNs. We employed the mean squared error (MSE) loss function for the CR CNNs and the mean absolute error (MAE) loss function for the pupil CNNs, and to assess
+model performance. To train the models, we used the Adam[29] optimizer for the CR CNNs and the pupil CNN at 1000 Hz, while AdamW was used for the pupil CNN at 500 Hz. In the first stage, the initial
+learning rate was set to 1​e−41e^{-4}, which was subsequently decreased to 1​e−61e^{-6} in the second stage. An exponential decay scheduler was used for the learning rate in all training regimes.
+
+The CR CNNs at 500 Hz and 1000 Hz were trained for a maximum of 700 epochs for the first and second stages, incorporating an early stopping mechanism to prevent overfitting. The first stage of the CR
+CNN at 500 Hz converged after 286 epochs while the second stage required 555 epochs. The 1000 Hz model reached convergence in 167 epochs for the first stage and 307 epochs for the second stage.
+
+In the first stage, the pupil CNNs are allowed to train up to 500 epochs with a patience of 20. In the second stage, the 500 Hz model is trained for up to 40 epochs with a patience of 5 while the
+1000 Hz model is trained for up to 100 epochs with a patience of 10. The 500 Hz model reached convergence after 99 epochs in the first stage and 25 epochs in the second stage. The 1000 Hz model
+achieved convergence after 88 epochs in the first stage and 36 epochs in the second stage.
+
+In the second stage, the first convolutional layer of each model is frozen and we used an iterative approach to determine which additional layers to freeze, if any. We chose to freeze the first
+convolutional layer for the pupil CNNs and the 1000Hz CR CNN, and the first two layers of the CR CNN at 500Hz.
+
+High-Resolution Eye-Tracking Data Collection
+
+High-resolution eye images were recorded from the first, third and last author of the current paper and one further experienced participant with the FLEX setup [50, 24]. Eye movement data were
+simultaneously recorded with the EyeLink 1000 Plus (SR Research Ltd., Ottawa, Canada). The setup is shown in Figure 5. The EyeLink illuminator was used to illuminate the eye and create the corneal
+reflection used by both the EyeLink and the FLEX setups. The FLEX setup used a Basler ace acA2500-60um camera equipped with a 50-mm lens (AZURE-5022ML12M) and a near-IR long pass filter (MIDOPT
+LP715-37.5) that was positioned 50 cm from the participant’s eyes.
+
+Two datasets were collected using the same participants and tasks: the FLEX 1) acquired images at 1000 Hz and 2) acquired images at 500 Hz. Camera and illuminator settings for the two data sets were
+as follows:
+
+ 1. 1.
+   
+    1000 Hz. 8-bit images were captured at 672 x 340 pixels, with camera exposure set to 882 µ​s882\text{\,}\mathrm{\SIUnitSymbolMicro s} and gain to 12 dB. EyeLink illuminator power was 100%.
+
+ 2. 2.
+   
+    500 Hz. 8-bit images were captured at 896 x 600 pixels, with camera exposure set to 1876 µ​s1876\text{\,}\mathrm{\SIUnitSymbolMicro s} and gain to 10 dB. EyeLink illuminator power was 75%.
+
+Videos were captured with custom software that streamed the recorded frames to mp4 files using libavcodec (FFMpeg) version 5.1.1 and the libx264 h.264 encoder (preset: veryfast, crf: 17, pixel
+format: gray).
+
+For both datasets, simultaneous binocular eye movement recordings were performed at 1000 Hz with an EyeLink 1000 Plus (host software 5.12) in desktop setup using the center-of-mass pupil tracking
+mode. The EyeLink camera sensor was located 56 cm away from the participant’s eyes. To synchronize the acquisition of eye images from the FLEX with eye movement data from the EyeLink, TTL triggers
+were sent to the EyeLink Host computer at the onset and offset of each FLEX image recording trial. The recordings took place in a dark room with no windows.
+
+Several tasks were shown on an Asus VG248QE monitor at 60 Hz (viewing distance 79 cm). Participants performed the following tasks while stabilized on a chin- and forehead rest:
+
+ 1. 1.
+   
+    Nine 1-second fixations in random order on a 3×3 grid of fixation points positioned at h={−7,0,7}h=\{-7,0,7\} deg and v={−5,0,5}v=\{-5,0,5\} deg.
+
+ 2. 2.
+   
+    One 30-second fixation on a point positioned at h=0h=0 deg and v=0v=0 deg while the background luminance alternated between black and white at a cycle time of 3 s3\text{\,}\mathrm{s}.
+
+ 3. 3.
+   
+    Three 30-second fixations on points positioned at h={−3.5,0,3.5}h=\{-3.5,0,3.5\} deg and v=0v=0 deg on a middle grey background, with each position repeated 2 times.
+
+ 4. 4.
+   
+    Five rightward step-ramp pursuit stimuli from h=−10h=-10 deg to h=10h=10 deg at a speed of 2 °/s2\text{\,}\mathrm{\SIUnitSymbolDegree}\text{/}\mathrm{s} following a 200 ms200\text{\,}\mathrm{ms}
+    leftward step.
+
+ 5. 5.
+   
+    Fixations on a dot that was presented for 1 second at positions (x,0),x∈{−7,−3.5,0,3.5,7}(x,0),x\in\{-7,\allowbreak-3.5,\allowbreak 0,\allowbreak 3.5,\allowbreak 7\} deg, with each position
+    repeated 6 times.
+
+ 6. 6.
+   
+    Fifteen fixations in random order on a dot that was presented for 1.5 seconds at positions h={−7,−3.5,0,3.5,7}h=\{-7,\allowbreak-3.5,\allowbreak 0,\allowbreak 3.5,\allowbreak 7\} deg and v=
+    {−5,0,5}v=\{-5,\allowbreak 0,\allowbreak 5\} deg, with each position repeated 6 times.
+
+The fixation point consisted of a blue disk (1.2 °1.2\text{\,}\mathrm{\SIUnitSymbolDegree} diameter) with a red point (0.2 °0.2\text{\,}\mathrm{\SIUnitSymbolDegree} diameter) placed on its center.
+
+The total recording time for each participant was approximately 8.5 min, resulting in a database containing approximately 437500 FLEX eye images per participant at 1000 Hz and 219300 images at 500
+Hz, along with the EyeLink data.
+
+High resolution eye image analysis
+
+Image analysis was performed frame-wise and adapted from [50] and [5]. In a first stage, pupil and CR centers were localized using the thresholding method. Briefly, fixed thresholds and analysis ROIs
+were manually set per participant to identify the pupil and CR in the images. The analysis was performed at different pupil and CR thresholds for each participant, and the threshold that resulted in
+the best precision pupil and CR signals were used. Using these thresholds the images were binarized and after morphological operations to fill holes, the pupil and CR were selected based on shape and
+size criteria. The center of mass of these binary blobs were then computed; these will be referred to as the pupil and CR centers localized using the thresholding method. For the pupil an ellipse was
+furthermore fit to the binary pupil blob.
+
+In a second stage, for both the pupil and the CR, 180×180 pixel cutouts centered on the pupil and CR center locations identified by the thresholding method were made. To determine the CR center with
+the CNN, as was done in [5], a black circular mask with a 48-pixel radius was applied to the cutout before feeding it into the CR CNN. Similarly, before providing the pupil cutout to the pupil CNN, a
+middle gray elliptical mask was applied to the cutout that was 1.4 times larger than the pupil ellipse determined in stage 1. RMS-S2S precision [20, 47, 45] of the pupil and CR center locations
+estimated by both the thresholding and CNN methods was computed in a 200 ms200\text{\,}\mathrm{ms} window moved over the signals, after which each trial and signal’s median RMS values were determined
+[22, 23, 43].
+
+We computed calibrated gaze signals by subtracting the CR center location from the pupil center location and calibrating the resulting vector with data from the 3x3 grid of fixation points from the
+first task. We used second-order polynomials in xx and yy with first-order interactions to calibrate these P–CR signals [8, 61]. To examine the quality of the resulting calibrated gaze data, we
+computed accuracy as the offset between the estimated gaze location and the target location for the gaze data from task 6, which involved repeated fixations on 15 targets. We determined the RMS-S2S
+precision of the calibrated gaze signals for all recorded trials in the same way as for the pupil and CR center signals, and computed the standard deviation of the signals using the same sliding
+window technique.
+
+Center of mass calculations
+
+In order to determine the center of mass or centroid of a feature, specifically the pupil within an image, we employed the following equations [60]:
+
+ C​o​Mx=∑j=1m∑i=1nj⋅I⁡(i,j)/∑j=1m∑i=1nI⁡(i,j)CoM_{x}=\sum_{j=1}^{m}\sum_{i=1}^{n}j\cdot I(i,j)/\sum_{j=1}^{m}\sum_{i=1}^{n}I(i,j)   (6)
+
+ C​o​My=∑j=1m∑i=1ni⋅I⁡(i,j)/∑j=1m∑i=1nI⁡(i,j)CoM_{y}=\sum_{j=1}^{m}\sum_{i=1}^{n}i\cdot I(i,j)/\sum_{j=1}^{m}\sum_{i=1}^{n}I(i,j)   (7)
+
+where I⁡(i,j)I(i,j) represents the pixel intensity value at row ii and column jj in an image II, and (m,n)(m,n) denote the dimensions of the image.
+
+These equations were also used to determine the pupil center location from the annotations provided in the OpenEDS 2019 dataset [17] and OpenEDS 2020 dataset [52].
+
+Code and Data Availability
+
+We have made the code used to generate LEyes simulations and the models employed in our experiments are available on our GitHub repository at https://github.com/dcnieho/Byrneetal_LEyes. We do not
+have permission to share the high resolution eye videos we have collected.
+
+References
+
+  • [1] Andronicus. Akinyelu and Pieter Blignaut “Convolutional Neural Network-Based Methods for Eye Gaze Estimation: A Survey” In IEEE Access 8, 2020, pp. 142581–142605 DOI: 10.1109/
+    ACCESS.2020.3013540
+  • [2] Ms Bansal, Dr Sharma and Dr Kathuria “A systematic review on data scarcity problem in deep learning: solution and applications” In ACM Computing Surveys (CSUR) 54.10s ACM New York, NY, 2022,
+    pp. 1–29
+  • [3] Sean Byrne et al. “Exploring the Effects of Scanpath Feature Engineering for Supervised Image Classification Models” In Proc. ACM Hum.-Comput. Interact. 7.ETRA New York, NY, USA: Association
+    for Computing Machinery, 2023 DOI: 10.1145/3591130
+  • [4] Sean Byrne et al. “Leveraging Eye Tracking in Digital Classrooms: A Step Towards Multimodal Model for Learning Assistance” In Proceedings of the 2023 Symposium on Eye Tracking Research and
+    Applications, ETRA ’23 Tubingen, Germany: Association for Computing Machinery, 2023 DOI: 10.1145/3588015.3589197
+  • [5] Sean Byrne et al. “Precise localization of corneal reflections in eye images using deep learning trained on synthetic data”, 2023 arXiv:2304.05673 [cs.CV]
+  • [6] Sean Byrne et al. “Predicting choice behaviour in economic games using gaze data encoded as scanpath images” In Scientific Reports 13.1 Nature Publishing Group UK London, 2023, pp. 4722
+  • [7] Nora Castner et al. “Deep semantic gaze embedding and scanpath comparison for expertise classification during OPT viewing” In ACM symposium on eye tracking research and applications, 2020,
+    pp. 1–10
+  • [8] Juan Cerrolaza, Arantxa Villanueva, Maria Villanueva and Rafael Cabeza “Error characterization and compensation in eye tracking systems” In Proceedings of the symposium on eye tracking
+    research and applications, 2012, pp. 205–208
+  • [9] Aayush Chaudhary et al. “Temporal RIT-Eyes: From real infrared eye-images to synthetic sequences of gaze behavior” In IEEE Transactions on Visualization and Computer Graphics 28.11 IEEE,
+    2022, pp. 3948–3958
+  • [10] Andrew Chetwood et al. “Collaborative eye tracking: a potential training tool in laparoscopic surgery” In Surgical endoscopy 26 Springer, 2012, pp. 2003–2009
+  • [11] Soumil Chugh, Braiden Brousseau, Jonathan Rose and Moshe Eizenman “Detection and Correspondence Matching of Corneal Reflections for Eye Tracking Using Deep Learning” In 2020 25th
+    International Conference on Pattern Recognition (ICPR), 2021, pp. 2210–2217 IEEE
+  • [12] Jia Deng et al. “ImageNet: A large-scale hierarchical image database” In 2009 IEEE Conference on Computer Vision and Pattern Recognition, 2009, pp. 248–255 DOI: 10.1109/CVPR.2009.5206848
+  • [13] Wolfgang Fuhl, Daniel Weber and Shahram Eivazi “Pistol: Pupil Invisible Supportive Tool to extract Pupil, Iris, Eye Opening, Eye Movements, Pupil and Iris Gaze Vector, and 2D as well as 3D
+    Gaze”, 2023 arXiv:2201.06799 [cs.CV]
+  • [14] Wolfgang Fuhl et al. “Pupilnet v2. 0: Convolutional neural networks for cpu based real time robust pupil detection” In arXiv preprint arXiv:1711.00112, 2017
+  • [15] Wolfgang Fuhl, Thiago Santini, Gjergji Kasneci and Enkelejda Kasneci “Pupilnet: Convolutional neural networks for robust pupil detection” In arXiv preprint arXiv:1601.04902, 2016
+  • [16] Cong Gao et al. “Synthetic data accelerates the development of generalizable learning-based algorithms for X-ray image analysis” In Nature Machine Intelligence 5.3 Nature Publishing Group UK
+    London, 2023, pp. 294–308
+  • [17] Stephan Garbin et al. “Dataset for eye tracking on a virtual reality platform” In ACM Symposium on Eye Tracking Research and Applications, 2020, pp. 1–10
+  • [18] Saga Helgadottir, Aykut Argun and Giovanni Volpe “Digital video microscopy enhanced by deep learning” In Optica 6.4 Optica Publishing Group, 2019, pp. 506–513
+  • [19] Roy Hessels and Ignace Hooge “Eye tracking in developmental cognitive neuroscience–The good, the bad and the ugly” In Developmental cognitive neuroscience 40 Elsevier, 2019, pp. 100710
+  • [20] Kenneth Holmqvist, Marcus Nyström and Fiona Mulvey “Eye tracker data quality: What it is and how to measure it” In Proceedings of the Symposium on Eye Tracking Research and Applications,
+    2012, pp. 45–52 ACM
+  • [21] Ignace Hooge, Kenneth Holmqvist and Marcus Nyström “The pupil is faster than the corneal reflection (CR): Are video based pupil-CR eye trackers suitable for studying detailed dynamics of eye
+    movements?” In Vision research 128 Elsevier, 2016, pp. 6–18
+  • [22] Ignace Hooge et al. “How robust are wearable eye trackers to slow and fast head and body movements?” In Behavior Research Methods Springer, 2022, pp. 1–15
+  • [23] Ignace Hooge et al. “Is human classification by experienced untrained observers a gold standard in fixation detection?” In Behavior Research Methods 50.5 Springer, 2018, pp. 1864–1881
+  • [24] Ignace Hooge et al. “The pupil-size artefact (PSA) across time, viewing direction, and different eye trackers” In Behavior Research Methods 53.5 Springer, 2021, pp. 1986–2006
+  • [25] Pavel Iakubovskii “Segmentation Models Pytorch” In GitHub repository GitHub, https://github.com/qubvel/segmentation_models.pytorch, 2019
+  • [26] Anuradha Kar and Peter Corcoran “A review and analysis of eye-gaze estimation systems, algorithms and performance evaluation methods in consumer platforms” In IEEE Access 5 IEEE, 2017, pp.
+    16495–16519
+  • [27] Joohwan Kim et al. “Nvgaze: An anatomically-informed dataset for low-latency, near-eye gaze estimation” In Proceedings of the 2019 CHI conference on human factors in computing systems, 2019,
+    pp. 1–12
+  • [28] Soo-Hyung Kim, Guee-Sang Lee and Hyung-Jeong Yang “Eye semantic segmentation with a lightweight model” In 2019 IEEE/CVF International Conference on Computer Vision Workshop (ICCVW), 2019,
+    pp. 3694–3697 IEEE
+  • [29] Diederik Kingma and Jimmy Ba “Adam: A method for stochastic optimization” In arXiv preprint arXiv:1412.6980, 2014
+  • [30] Brett Koonce and Brett Koonce “ResNet 34” In Convolutional Neural Networks with Swift for Tensorflow: Image Recognition and Dataset Categorization Springer, 2021, pp. 51–61
+  • [31] Rakshit Kothari et al. “Gaze-in-wild: A dataset for studying eye and head coordination in everyday activities” In Scientific reports 10.1 Nature Publishing Group UK London, 2020, pp. 2539
+  • [32] Rakshit Kothari et al. “EllSeg-Gen, towards Domain Generalization for head-mounted eyetracking” In Proceedings of the ACM on Human-Computer Interaction 6.ETRA ACM New York, NY, USA, 2022,
+    pp. 1–17
+  • [33] Rakshit. Kothari et al. “EllSeg-Gen, towards Domain Generalization for Head-Mounted Eyetracking” In Proc. ACM Hum.-Comput. Interact. 6.ETRA New York, NY, USA: Association for Computing
+    Machinery, 2022 DOI: 10.1145/3530880
+  • [34] Kyle Krafka et al. “Eye tracking for everyone” In Proceedings of the IEEE conference on computer vision and pattern recognition, 2016, pp. 2176–2184
+  • [35] Joanna Lahey and Douglas Oxley “The power of eye tracking in economics experiments” In American Economic Review 106.5 American Economic Association 2014 Broadway, Suite 305, Nashville, TN
+    37203, 2016, pp. 309–313
+  • [36] Xiaoya Li et al. “Dice loss for data-imbalanced NLP tasks” In arXiv preprint arXiv:1911.02855, 2019
+  • [37] Tsung-Yi Lin et al. “Focal loss for dense object detection” In Proceedings of the IEEE international conference on computer vision, 2017, pp. 2980–2988
+  • [38] Ilya Loshchilov and Frank Hutter “Decoupled Weight Decay Regularization”, 2019 arXiv:1711.05101 [cs.LG]
+  • [39] Virmarie Maquiling et al. “V-ir-Net: A Novel Neural Network for Pupil and Corneal Reflection Detection trained on Simulated Light Distributions” In 25th International Conference on Mobile
+    Human-Computer Interaction (MobileHCI ’23 Companion) Athens, Greece: ACM, 2023 DOI: 10.1145/3565066.3608690
+  • [40] Yogesh Meena, Hubert Cecotti, KongFatt Wong-Lin and Girijesh Prasad “A multimodal interface to resolve the Midas-Touch problem in gaze controlled wheelchair” In 2017 39th Annual
+    International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC), 2017, pp. 905–908 IEEE
+  • [41] Benjamin Midtvedt et al. “Quantitative digital microscopy with deep learning” In Applied Physics Reviews 8.1 AIP Publishing LLC, 2021, pp. 011310
+  • [42] Nitinraj Nair et al. “RIT-Eyes: Rendering of near-eye images for eye-tracking applications” In ACM Symposium on Applied Perception 2020, 2020, pp. 1–9
+  • [43] Diederick Niehorster, Roy Hessels and Jeroen Benjamins “GlassesViewer: Open-source software for viewing and analyzing data from the Tobii Pro Glasses 2 eye tracker” In Behavior Research
+    Methods 52.3 Springer, 2020, pp. 1244–1253
+  • [44] Diederick Niehorster, Raimondas Zemblys and Kenneth Holmqvist “Is apparent fixational drift in eye-tracking data due to filters or eyeball rotation?” In Behavior Research Methods 53 
+    Springer, 2021, pp. 311–324
+  • [45] Diederick Niehorster, Raimondas Zemblys, Tanya Beelders and Kenneth Holmqvist “Characterizing gaze position signals and synthesizing noise during fixations in eye-tracking data” In Behavior
+    Research Methods 52.6 Springer, 2020, pp. 2515–2534 DOI: 10.3758/s13428-020-01400-9
+  • [46] Diederick Niehorster, Tim Cornelissen, Kenneth Holmqvist and Ignace Hooge “Searching with and against each other: Spatiotemporal coordination of visual search behavior in collaborative and
+    competitive settings” In Attention, Perception, & Psychophysics 81.3 Springer, 2019, pp. 666–683 DOI: 10.3758/s13414-018-01640-0
+  • [47] Diederick Niehorster et al. “The impact of slippage on the data quality of head-worn eye trackers” In Behavior Research Methods 52.3 Springer, 2020, pp. 1140–1160 DOI: 10.3758/
+    s13428-019-01307-0
+  • [48] Diederick Niehorster et al. “Towards eye tracking as a support tool for pilot training and assessment” In Eye-tracking in aviation. Proceedings of the 1st international workshop (ETAVI 2020)
+    , 2020, pp. 17–28 ISAE-SUPAERO, Université de Toulouse
+  • [49] Lijinliang Niu, Zhaopeng Gu, Juntao Ye and Qiulei Dong “Real-Time Localization and Matching of Corneal Reflections for Eye Gaze Estimation via a Lightweight Network” In The Ninth
+    International Symposium of Chinese CHI, 2021, pp. 33–40
+  • [50] Marcus Nyström et al. “The amplitude of small eye movements can be accurately estimated with video-based eye trackers” In Behavior Research Methods 55.2 Springer, 2023, pp. 657–669
+  • [51] Błażej Osiński et al. “Simulation-based reinforcement learning for real-world autonomous driving” In 2020 IEEE international conference on robotics and automation (ICRA), 2020, pp. 6411–6418
+    IEEE
+  • [52] Cristina Palmero et al. “Openeds2020 challenge on gaze tracking for vr: Dataset and results” In Sensors 21.14 MDPI, 2021, pp. 4769
+  • [53] Seonwook Park, Xucong Zhang, Andreas Bulling and Otmar Hilliges “Learning to find eye region landmarks for remote gaze estimation in unconstrained settings” In Proceedings of the 2018 ACM
+    symposium on eye tracking research & applications, 2018, pp. 1–10
+  • [54] Karen Pierce et al. “Eye tracking reveals abnormal visual preference for geometric images as an early biomarker of an autism spectrum disorder subtype associated with increased symptom
+    severity” In Biological psychiatry 79.8 Elsevier, 2016, pp. 657–666
+  • [55] Patrick Renner and Thies Pfeiffer “Attention guiding techniques using peripheral vision and eye tracking for feedback in augmented-reality-based assistance systems” In 2017 IEEE symposium on
+    3D user interfaces (3DUI), 2017, pp. 186–194 IEEE
+  • [56] Olaf Ronneberger, Philipp Fischer and Thomas Brox “U-Net: Convolutional Networks for Biomedical Image Segmentation”, 2015 arXiv:1505.04597 [cs.CV]
+  • [57] Usha Ruby and Vamsidhar Yendapalli “Binary cross entropy with deep learning technique for image classification” In Int. J. Adv. Trends Comput. Sci. Eng 9.10, 2020
+  • [58] Thiago Santini, Wolfgang Fuhl and Enkelejda Kasneci “PuRe: Robust pupil detection for real-time pervasive eye tracking” In Computer Vision and Image Understanding 170 Elsevier, 2018, pp.
+    40–50
+  • [59] Thiago Santini, Diederick. Niehorster and Enkelejda Kasneci “Get a Grip: Slippage-Robust and Glint-Free Gaze Estimation for Real-Time Pervasive Head-Mounted Eye Tracking” In Proceedings of
+    the 11th ACM Symposium on Eye Tracking Research & Applications, ETRA ’19 Denver, Colorado: Association for Computing Machinery, 2019 DOI: 10.1145/3314111.3319835
+  • [60] Mark Shortis, Timothy Clarke and Tim Short “Comparison of some techniques for the subpixel location of discrete target images” In Videometrics III 2350, 1994, pp. 239–250 International
+    Society for OpticsPhotonics
+  • [61] Dave Stampe “Heuristic filtering and reliable calibration methods for video-based pupil-tracking systems” In Behavior Research Methods, Instruments, & Computers 25.2 Springer, 1993, pp.
+    137–142
+  • [62] Anselm Strohmaier, Kelsey MacKay, Andreas Obersteiner and Kristina Reiss “Eye-tracking methodology in mathematics education research: A systematic literature review” In Educational Studies
+    in Mathematics 104 Springer, 2020, pp. 147–200
+  • [63] Tony Tien et al. “Eye tracking for skills assessment and training: a systematic review” In journal of surgical research 191.1 Elsevier, 2014, pp. 169–178
+  • [64] Nachiappan Valliappan et al. “Accelerating eye movement research via accurate and affordable smartphone eye tracking” In Nature communications 11.1 Nature Publishing Group UK London, 2020,
+    pp. 4553
+  • [65] David Walton et al. “Beyond blur: Real-time ventral metamers for foveated rendering” In ACM Transactions on Graphics 40.4 Association for Computing Machinery (ACM), 2021, pp. 1–14
+  • [66] Yanxia Wang, Jingyi Wang and Ping Guo “Eye-UNet: A UNet-based network with attention mechanism for low-quality human eye image segmentation” In Signal, Image and Video Processing 17.4 
+    Springer, 2023, pp. 1097–1103
+  • [67] Erroll Wood et al. “Rendering of Eyes for Eye-Shape Registration and Gaze Estimation” In Proceedings of the IEEE International Conference on Computer Vision (ICCV), 2015
+  • [68] Amal Yassien, Passant ElAgroudy, Elhassan Makled and Slim Abdennadher “A design space for social presence in VR” In Proceedings of the 11th Nordic Conference on Human-Computer Interaction:
+    Shaping Experiences, Shaping Society, 2020, pp. 1–12
+  • [69] Yuk-Hoi Yiu et al. “DeepVOG: Open-source pupil segmentation and gaze estimation in neuroscience using deep learning” In Journal of neuroscience methods 324 Elsevier, 2019, pp. 108307
+
+Acknowledgements
+
+We thank Michael Kirchhof, Yao Rong & Rakshit Kothari for their valuable suggestions and advice. We would also like to sincerely thank Ignace Hooge for not blinking, ever. We gratefully acknowledge
+the Lund University Humanities Lab where data were recorded.
+
+Author contributions statement
+
+D.N., S.B. and M.N. conceived the experiment(s), D.N., M.N., V.M. and S.B. conducted the experiment(s), S.B., D.N., V.M. and M.N. analyzed the results. All authors wrote and reviewed the manuscript.
+
+Experimental support, please view the build logs for errors. Generated by L A T E xml [LOGO] .
+
+Instructions for reporting errors
+
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile support. To report errors in the HTML that will help us improve conversion and
+rendering, choose any of the methods listed below:
+
+  • Click the "Report Issue" ( ) button, located in the page header.
+
+Tip: You can select the relevant text first, to include it in your report.
+
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we may not have found yet. Your efforts will help us improve the HTML versions
+for all readers, because disability should not be a barrier to accessing research. Thank you for your continued support in championing open access for all.
+
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+
+We gratefully acknowledge support from our major funders, member institutions, , and all contributors.
+About · Help · Contact · Subscribe · Copyright · Privacy · Accessibility · Operational Status (opens in new tab)
+Major funding support from
+Simons Foundation Simons Foundation International Schmidt Sciences
+ 

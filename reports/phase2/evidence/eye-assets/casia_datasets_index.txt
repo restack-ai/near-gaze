@@ -1,0 +1,63 @@
+Source: https://nlpr-sir.github.io/dataset
+Fetched: 2026-12-02T16:33Z with curl; HTTP 200 text/html; charset=utf-8 16457
+
+Search
+
+ 
+[                    ]
+Smart Identity Recognition
+Smart Identity Recognition
+
+  • Home
+  • News
+  • Publications
+  • Projects
+  • Datasets
+  • Member
+  • Contact
+
+  •  
+  •  
+    Light Dark Automatic
+
+Databases for Download
+
+CASIA-Iris-Africa
+
+A mainly African dataset for iris recognition.
+
+CASIA-Polar
+
+Face Anti-spoofing Dataset Based on Polarization Imaging
+
+CASIA-Iris-LFLD
+
+Iris Liveness Detection Based on Light Field Imaging
+
+CASIA-Iris-Degradation
+
+A Large-scale Database for Less Cooperative Iris Recognition
+
+An Evaluation Benchmark for High-throughput Iris Recognition at a Distance
+
+We announce the availability of a long-range captured dataset containing 3,756 iris images of varying blur levels from 98 subjects. An evaluation benchmark is built upon the dataset for a comparative
+study on preprocessing and recognition of spatially variant blurred NIR iris images.
+
+CASIA-Face-Africa
+
+CASIA-Face-Africa is an all-African database that is made to be used as a complementary database with the existing databases to balance the number of the African cohorts in the published datasets and
+improve their demographic inclusiveness
+
+CASIA-IrisV4
+
+CASIA Iris Image Database Version 4.0
+
+Published with Academic Website Builder  
+
+Welcome visitors Hit Counter by Digits
+
+Cite
+
+×
+
+Copy Download

@@ -1,0 +1,99 @@
+Source: https://github.com/alexanderdsmith/UnityEyes2/blob/main/Assets/EyeRegionController.cs (gh api raw, fetched 2026-12-02), lines 40-60 and 80-135 and 195-215
+		List<string> texIds = new List<string> ();
+		for (int i=1; i<=5; i++) {
+			texIds.Add(string.Format("f{0:00}", i));  
+		}
+		for (int i=1; i<=15; i++) {
+			texIds.Add(string.Format("m{0:00}", i));  
+		}
+
+		foreach (string texId in texIds) {
+			string fn = string.Format ("SkinTextures/{0}_color", texId);
+			colorTexs.Add(Resources.Load (fn) as Texture2D);
+			colorLdTexs.Add(Resources.Load (fn.Replace("color","color_look_down")) as Texture2D);
+			bumpTexs.Add(Resources.Load (fn.Replace("color","disp")) as Texture2D);
+		}
+	}
+
+	public void RandomizeAppearance(){
+
+		randomMeshFromPca = pca.RandomizeMesh ();
+		int randIdx = UnityEngine.Random.Range (0, colorTexs.Count);
+		faceMaterial.SetTexture ("_Tex2dColor", colorTexs[randIdx]);
+			newVerts [i] = randomMeshFromPca [i];
+		}
+		
+		// EYELID ROTATION
+		// --------------------------------
+		
+		float rot = eyeball.transform.eulerAngles.x;
+		rot = (rot>180) ? rot-360 : rot;
+
+        Vector3 startEyelidPos = newVerts[16];
+        Vector3 rotatedEyelidPos = newVerts[16] - new Vector3(0f, 0.0062f, 0f); // 0.0052f
+        float topEyelidRotMod = Vector3.Angle(startEyelidPos, rotatedEyelidPos) / 20f;
+
+		float t = 1.0f - ((float) rot + 20f) / 40f;
+		float downness = Mathf.Lerp(1.0f, 0.4f, t);
+		
+		Vector3 axis = newVerts[34] - newVerts[139];
+		Vector3 pvt = newVerts [34];
+        Vector3 newPos;
+		
+		float[] rot_strengths = {1.0f, 1.0f, 1.0f, 0.8f, 0.4f, 0.2f};
+		
+		for (int i=0; i<EyeRegionTopology.loops.GetLength(0)-2; i++){
+			
+			float r_outer_corner = rot * rot_strengths[i] * 0.15f * downness;
+			int outer_corner_idx = EyeRegionTopology.loops[i, 10];
+			newPos = RotateAroundPivot(
+				newVerts[outer_corner_idx],
+				Vector3.forward,
+				Vector3.zero,
+				r_outer_corner);
+            offsets[outer_corner_idx] = newPos - newVerts[outer_corner_idx];
+			newVerts[outer_corner_idx] = newPos;
+			
+			axis = newVerts[34]-newVerts[EyeRegionTopology.loops[i, 10]];
+			
+			for (int j=0; j<EyeRegionTopology.loops.GetLength(1); j++){
+				
+				int idx1 = EyeRegionTopology.loops[i, j];
+				
+				t = EyeRegionTopology.middleness(j);
+				pvt = Vector3.Lerp(newVerts [34], Vector3.zero, t);
+				
+				float r = rot * rot_strengths[i];
+
+				newPos = RotateAroundPivot(
+					newVerts[idx1],
+					axis,
+					pvt,
+                    (j < 10) ? r * topEyelidRotMod * downness : r * topEyelidRotMod/ 3f * downness);
+				offsets[idx1] = newPos-newVerts[idx1];
+				newVerts[idx1] = newPos;
+
+			}
+		}
+
+				int idx1 = EyeRegionTopology.loops[0, j];
+				int idx2 = EyeRegionTopology.loops[i, j];
+				
+				newVerts[idx2] += offsets[idx1] * rot_strengths[i];
+			}
+		}
+
+        // blend between look up and look down texture
+		float lookDownNess = Mathf.Clamp01(1f-(30f-rot)/30f);
+		faceMaterial.SetFloat ("_LookDownNess", lookDownNess * lookDownNess);
+		
+        // set new mesh positions
+		mesh.vertices = newVerts;
+		mesh.RecalculateNormals();
+		
+		// update mesh collider so eyelashes can correctly deform
+		// note - this is slow...
+		GetComponent<MeshCollider>().sharedMesh = null;
+		transform.GetComponent<MeshCollider>().sharedMesh = mesh;
+	}
+

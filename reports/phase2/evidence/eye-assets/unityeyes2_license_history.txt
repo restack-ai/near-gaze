@@ -1,0 +1,37 @@
+Source: gh api 'repos/alexanderdsmith/UnityEyes2/commits?per_page=100&page=N' (https://github.com/alexanderdsmith/UnityEyes2), fetched 2026-12-02. Oldest commits last.
+Commits that touched LICENSE (gh api 'repos/alexanderdsmith/UnityEyes2/commits?path=LICENSE'):
+32c1be6 2025-03-31T20:21:18Z Al Smith | updated readme and license
+f907980 2018-04-29T17:23:00Z Erroll Wood | Create LICENSE
+
+Oldest 8 commits:
+a01c1f6 2025-01-03T00:52:52Z brije | Merge branch 'main' of https://github.com/alexanderdsmith/UnityEyes2
+5f744c5 2024-12-03T23:12:51Z Alexander Smith | Update README.md
+6815168 2024-12-03T23:10:38Z Alexander Smith | Update README.md
+26ac402 2024-12-03T22:48:28Z Alexander Smith | Initial commit
+f907980 2018-04-29T17:23:00Z Erroll Wood | Create LICENSE
+19ae23e 2016-08-11T12:21:19Z errollw | Adding meta files
+a096e12 2016-06-20T09:26:38Z errollw | Initial commit of project
+a920a03 2016-06-20T09:23:32Z errollw | Adding gitignore
+
+First version of LICENSE (commit f907980):
+MIT License
+
+Copyright (c) 2018 Erroll Wood
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

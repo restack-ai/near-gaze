@@ -1,0 +1,114 @@
+Source: https://web.archive.org/web/20161123145418/http://www.wikihuman.org:80/index.php/off-topic/fx-guide-follows-up-on-eye-scanning-research/
+Fetched: 2026-12-02T16:32Z with curl; HTTP 200 text/html; charset=UTF-8 45142
+
+wikihuman website wikihuman website
+
+Dedicated to the studying, understanding, challenging, and sharing knowledge of Digital Humans.
+
+Navigation
+
+  • Home
+  • Blog
+  • Work in Progress
+  • Research
+  • Mission
+  • Contact
+
+[Search the site     ]
+[Search]
+ > Off Topic > FX Guide follows up on eye scanning research.
+
+Our Blog
+
+The alSurface shader on the Wikihuman data
+
+FX Guide follows up on eye scanning research.
+
+  • 19th November 2016 19/11/16
+  • Standard
+  • 0
+
+[incredible-1024x856]
+
+Mike Seymour of FX Guide did an en depth piece on the research being done by Digital Human League members from Disney Research in Zurich. He wrote a blog post about it here on the Wikihuman page,
+back in October 2015:
+
+    Eyeing Disney Zurich Research
+
+Since then, he has written another piece for FX Guide following up on new advances that have developed since then.
+
+    The eyes have it
+
+This new method is allows for very accurate eye models based on a as little as a single photograph. The method highly depends on the larger database that Disney Research has achieved from the first
+part of their research. Based on this database, it can parametrically and analytically derive the eye model and textures of the new eye based on minimal information.
+
+ 
+
+Tags:
+
+Show Comments (0)
+
+There are not comments on this post yet. Be the first one!
+
+Add Your Comment Cancel reply
+
+                       [                    ]
+                       [                    ]
+                       [                    ]
+                       [                    ]
+                       [                    ]
+                       [                    ]
+                       [                    ]
+Your Message (required)[                    ]
+Name (required)[                    ]
+Email (required)[                    ]
+Website (optional)[                    ]
+
+[Submit] 
+
+Categories
+
+  • Animation
+  • CG Garage Podcast
+  • Digital Human League
+  • Media
+  • Modeling
+  • Off Topic
+  • Rendering R&D
+  • Scanning
+  • Shading
+  • The Uncanny Valley
+
+Recent Posts
+
+  • FX Guide follows up on eye scanning research.
+  • The alSurface shader on the Wikihuman data
+  • Der Spiegel article on Digital Humans
+  • The Hollywood Reporter in Digital Actors
+  • Pascal Bérard joins the Digital Human League.
+
+Join the conversation
+
+We invite artists and innovators to contribute to ongoing development discussions and help solve key computer graphics challenges. We are dedicated to advancing the art of CG.
+
+  • labs@chaosgroup.com
+
+Stay Updated
+
+  • RT @snakeboxmedia: @CG_Labs #cggarage ep97 was amazing! I have forwarded it on to youtubers, streamers and media advisors. Good discussion…yesterday
+  • While at #THU2016 @vfxblog talks to the #CGGarage podcast about getting people's attention on the internet… https://t.co/hpS6w5ONjn2 days ago
+  • Check out the amazing work on eyes being done by #digitalhumanleague members @DisneyResearch… https://t.co/68NOAj8Mo94 days ago
+
+Visit the Lab
+
+  • 8500 Steller Dr. Bldg 8A Culver City, CA 90232
+  • Get directions to the Lab
+
+Copyright 2014 Chaos Group
+Get connected
+
+  • https://twitter.com/cg_labs
+  • https://www.facebook.com/chaosgroup
+
+This is a unique website which will require a more modern browser to work! Please upgrade today!
+

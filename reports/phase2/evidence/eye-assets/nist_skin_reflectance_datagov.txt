@@ -1,0 +1,230 @@
+Source: https://catalog.data.gov/dataset/reference-data-set-of-human-skin-reflectance
+Fetched: 2026-12-02T16:34Z with curl; HTTP 200 text/html; charset=utf-8 136181
+
+Skip to main content
+U.S. flag
+
+An official website of the United States government
+
+Here’s how you know
+
+Here’s how you know
+Dot gov
+
+Official websites use .gov
+A .gov website belongs to an official government organization in the United States.
+
+Https
+
+Secure .gov websites use HTTPS
+A lock ( ) or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.
+
+ 
+Menu
+Close
+
+  • Data
+  • Metrics
+  • Organizations
+  • User Guide
+  • Contact
+
+Search [                    ]
+Return to search results
+
+Reference Data Set of Human Skin Reflectance
+
+Published by National Institute of Standards and Technology | National Institute of Standards and Technology | Catalog Last Checked: September 10, 2026 at 05:51 PM | Dataset Last Updated: March 31,
+2017
+This data set contains 100 reference reflectance spectra of human skin, spanning the wavelength region from 250 nm to 2500 nm. The spectra were acquired with a commercially available
+spectrophotometer and are directly traceable to the national scale for directional-hemispherical reflectance factor.
+
+Resources
+
+2 resources available
+
+  • 
+    Resource 1
+
+    FILE
+    Visit Page
+  • 
+    Resource 2
+
+    CSV
+    Download
+
+Find Related Datasets
+
+Search by Tags
+
+Click any tag below to search for similar datasets
+
+hyperspectral medical reflectance remote sensing skin spectral tissue
+
+Complete Metadata
+
+   @type     dcat:Dataset
+accessLevel  public
+             [
+ bureauCode    "006:55"
+             ]
+
+             {
+               "fn": "Catherine Cooksey",
+contactPoint   "hasEmail": "mailto:catherine.cooksey@nist.gov"
+             }
+
+description  This data set contains 100 reference reflectance spectra of human skin, spanning the wavelength region from 250 nm to 2500 nm. The spectra were acquired with a commercially available
+             spectrophotometer and are directly traceable to the national scale for directional-hemispherical reflectance factor.
+             [
+               {
+                 "accessURL": "https://doi.org/doi:10.18434/M38597"
+               },
+distribution   {
+                 "mediaType": "text/csv",
+                 "downloadURL": "https://opendata.nist.gov/1832_Data_JResNIST_skinrefl%20v3.txt"
+               }
+             ]
+
+ identifier  4C0CE03134A120F3E0531A57068159621832
+             [
+               "hyperspectral",
+               "medical",
+               "reflectance",
+  keyword      "remote sensing",
+               "skin",
+               "spectral",
+               "tissue"
+             ]
+
+             [
+  language     "en"
+             ]
+
+  license    https://www.nist.gov/open/license
+  modified   2017-03-31
+             [
+programCode    "006:045"
+             ]
+
+             {
+               "name": "National Institute of Standards and Technology",
+ publisher     "@type": "org:Organization"
+             }
+
+             [
+               "Health: Medical imaging",
+   theme       "Physics: Spectroscopy"
+             ]
+
+   title     Reference Data Set of Human Skin Reflectance
+
+Contact
+
+Have questions or suggestions about this dataset? Reach out to the contact below.
+
+Name
+Catherine Cooksey
+Email
+catherine.cooksey@nist.gov
+
+Access & Use
+
+License
+https://www.nist.gov/open/license
+Access Level
+public
+
+Dataset Information
+
+Dataset Last Updated
+March 31, 2017
+
+Metadata Information
+
+Catalog Last Checked
+September 10, 2026 at 05:51 PM
+Harvest Record
+View Raw Data
+Data.gov logo
+
+  • About
+  • Open Government
+  • Website Policies
+  • PERFORMANCE.GOV
+  • Data.gov on Github
+
+Follow @GSA
+GSA logo
+
+data.gov
+
+An official website of the GSA's Technology Transformation Services
+
+  • About GSA
+  • Accessibility statement
+  • FOIA requests
+  • No FEAR Act data
+  • Office of the Inspector General
+  • Performance reports
+  • Privacy policy
+
+Looking for U.S. government information and services?
+Visit USA.gov
+Feedback
+
+Contact us
+
+How can we help you?
+
+General Question or Issue For questions about Data.gov or to report a problem Data.gov Feedback Share suggestions to improve Data.gov features and content Contact USA.gov For questions about federal
+government services (not Data.gov specific)
+Website [                    ]
+
+Default Ticket Form
+
+Your name [                    ] Email address [                    ] Subject [                    ] Description
+
+Please enter the details of your request. A member of our support staff will respond as soon as possible.
+
+[                    ]            
+[                    ]            
+[                    ]            
+[                    ]            
+[                    ]            
+[                    ] Attachments
+[                    ] Add up to 5 files
+Send
+Website [                    ]
+
+Data.gov Feedback
+
+Your name [                    ] Email address [                    ] Subject [                    ] Description
+
+Please enter the details of your request. A member of our support staff will respond as soon as possible.
+
+[                    ]            
+[                    ]            
+[                    ]            
+[                    ]            
+[                    ]            
+[                    ] Attachments
+[                    ] Add up to 5 files
+Send
+Website [                    ]
+
+Contact the USAGov team
+
+Your name [                    ] Email address [                    ] Subject [                    ] Description
+
+Please enter the details of your request. A member of our support staff will respond as soon as possible.
+
+[                    ]            
+[                    ]            
+[                    ]            
+[                    ]            
+[                    ]            
+[                    ] Attachments
+[                    ] Add up to 5 files
+Send

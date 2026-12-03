@@ -1,0 +1,51 @@
+Source: https://www.cl.cam.ac.uk/research/rainbow/projects/unityeyes/
+Fetched: 2026-12-02T16:30Z with curl; HTTP 200 text/html; charset=utf-8 7769
+
+Cambridge University Logo Rainbow Logo
+
+Computer Laboratory  ›  Rainbow Group
+
+Learning an Appearance-Based Gaze Estimator from
+One Million Synthesised Images
+
+  • Erroll Wood^1
+  • Tadas Baltrušaitis^2
+  • Louis-Philippe Morency^2
+  • Peter Robinson^1
+  • Andreas Bulling^3
+
+^1University of Cambridge, United Kingdom    ^2Carnegie Mellon University, United States ^3Max Planck Institute for Informatics, Germany
+Eye Tracking Research and Applications, ETRA 2016
+Teaser figure
+
+We rendered one million eye images using our generative 3D eye region model. These synthetic images (bottom right) are matched to real input images (top right) using a simple k-Nearest-Neighbor
+approach for gaze estimation. As our training set captures a large degree of appearance variation, we can estimate gaze for challenging eye images.
+
+Abstract
+
+Learning-based methods for appearance-based gaze estimation achieve state-of-the-art performance in challenging real-world settings but require large amounts of labelled training data.
+Learning-by-synthesis was proposed as a promising solution to this problem but current methods are limited with respect to speed, appearance variability, and the head pose and gaze angle distribution
+they can synthesize.
+
+We present UnityEyes – a novel method to rapidly synthesize large amounts of variable eye region images as training data. Our method combines a novel generative 3D model of the human eye region with
+a real-time rendering framework. The model is based on high-resolution 3D face scans and uses real-time approximations for complex eyeball materials and structures as well as anatomically inspired
+procedural geometry methods for eyelid animation. We show that these synthesized images can be used to estimate gaze in difficult in-the-wild scenarios, even for extreme gaze angles or in cases in
+which the pupil is fully occluded. We also demonstrate competitive gaze estimation results on a benchmark in-the-wild dataset, despite only using a light-weight nearest-neighbor algorithm. We are
+making our UnityEyes synthesis framework available online for the benefit of the research community.
+
+Downloads
+
+  • Paper (.pdf, 10.4 MB)
+  • UnityEyes (Windows) (.zip, 226 MB)
+  • UnityEyes (Linux) (.zip, 229 MB, untested)
+
+For more information on how to use the UnityEyes application, please see the tutorial page.
+
+Bibtex
+
+@inproceedings{wood2016_etra, title = {Learning an Appearance-Based Gaze Estimator from One Million Synthesised Images}, author = {Wood, Erroll and Baltru{\v{s}}aitis, Tadas and Morency,
+Louis-Philippe and Robinson, Peter and Bulling, Andreas}, pages = {131--138}, year = {2016}, booktitle = {Proceedings of the Ninth Biennial ACM Symposium on Eye Tracking Research & Applications} }
+
+© 2015 Computer Laboratory, University of Cambridge.
+Information provided by Erroll Wood
+

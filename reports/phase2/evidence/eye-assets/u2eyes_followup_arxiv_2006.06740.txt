@@ -1,0 +1,286 @@
+Source: https://arxiv.org/pdf/2006.06740
+Fetched: 2026-12-02T16:39Z with curl; HTTP 200 application/pdf 235242
+
+       Gaze estimation problem tackled through synthetic images
+                  Gonzalo Garde                                    Andoni Larumbe-Bergera                                 Benoît Bossavit
+           Public University of Navarre                             Public University of Navarre                        Trinity College Dublin
+                 Pamplona, Spain                                          Pamplona, Spain                                   Dublin, Ireland
+           gonzalo.garde@unavarra.es                                andoni.larumbe@unavarra.es                           bossavib@scss.tcd.ie
+
+                   Rafael Cabeza                                               Sonia Porta                             Arantxa Villanueva
+          Public University of Navarre                               Public University of Navarre                   Public University of Navarre
+                Pamplona, Spain                                            Pamplona, Spain                                Pamplona, Spain
+             rcabeza@unavarra.es                                         sporta@unavarra.es                             avilla@unavarra.es
+
+ABSTRACT                                                                                 comparatively insufficient, which makes it an obstacle to achieve
+In this paper, we evaluate a synthetic framework to be used in the                       generalization requirement. This can be applied to those models
+field of gaze estimation employing deep learning techniques. The                         employed for eye landmarks detection and to those devoted to
+lack of sufficient annotated data could be overcome by the utiliza-                      estimating gaze.
+tion of a synthetic evaluation framework as far as it resembles the                         Obtaining annotated data in eye tracking is not trivial. Annota-
+behavior of a real scenario. In this work, we use U2Eyes synthetic                       tion based on manual labelling is far from being a practical solution.
+environment employing I2Head datataset as real benchmark for                             In many computer vision problems, using synthetic images as data
+comparison based on alternative training and testing strategies.                         augmentation technique has demonstrated to be a useful solution to
+The results obtained show comparable average behavior between                            enable researchers to cope with the problem of insufficient data [Lee
+both frameworks although significantly more robust and stable                            and Moloney 2017] [Lindner et al. 2019]. Apart from the availabil-
+performance is retrieved by the synthetic images. Additionally, the                      ity of huge amount of data, the possibility of providing labels at
+potential of synthetically pretrained models in order to be applied                      the same time is one of the main advantages of the simulation
+in user’s specific calibration strategies is shown with outstanding                      frameworks. Similarly, in the field of eye tracking several efforts
+performances.                                                                            have been oriented to generate synthetic training data [Wood et al.
+                                                                                         2016] [Świrski and Dodgson 2014] [Porta et al. 2019].
+CCS CONCEPTS                                                                                The degree of resemblance between synthetic and real data is
+                                                                                         argued in this paper. Synthetic data and original data should be sta-
+• ComputersystemsorganizationĺEmbeddedsystems;Re-
+                                                                                         tistically similar in order to ensure a fair comparison. Additionally,
+dundancy;Robotics;•NetworksĺNetworkreliability.
+                                                                                         machine learning techniques employing real data should present
+                                                                                         comparable results when using synthetic data so that methods can
+KEYWORDS
+                                                                                         be directly reused on synthetic data, and vice versa. If these require-
+neural networks, datasets gaze estimation                                                ments are fulfilled, the synthetic framework is validated and the
+ACM Reference Format:                                                                    potential of the simulated environment becomes significantly im-
+Gonzalo Garde, Andoni Larumbe-Bergera, Benoît Bossavit, Rafael Cabeza,                   portant in the field. Transfer learning would be an immediate conse-
+Sonia Porta, and Arantxa Villanueva. 2020. Gaze estimation problem tackled               quence of such a result. One of the problems of deep learning using
+through synthetic images. In Symposium on Eye Tracking Research and                      CNN is that the learning stage, during which weights are learnt,
+Applications (ETRA ’20 Short Papers), June 2–5, 2020,Stuttgart, Germany.                 can be very time-consuming, moreover, a considerable number of
+ACM, New York, NY, USA, 5 pages. https://doi.org/10.1145/3379156.3391368                 images is needed. Transfer learning permits to reuse a pre trained
+                                                                                         network to be applied in a new problem for which the original
+1     INTRODUCTION                                                                       network was not trained. Transfer learning techniques are varied
+Deep learning solutions have produced a revolution in the field of                       but basically the idea behind would be to use pre trained model and
+computer vision. These learning models are gaining momentum                              to perform a simpler training process using fewer data representing
+in eye tracking and gaze estimation as clearly demonstrated in the                       the new problem. The assumption is somehow grounded by the
+bunch of papers published in the last years [He et al. 2019] [Lin-                       existence of common features (blobs, edges...) in the images from
+den et al. 2019] [Guo et al. 2019]. One of the most important re-                        natural scenes that are common to different problems. It can be
+quirements of deep learning models is the availability of large                          expected a higher success of the transfer learning procedure as the
+scale annotated datasets. However, annotated data are sometimes                          similarity between the datasets increases.
+                                                                                            In this paper we employ two datasets to validate the framework
+Publication rights licensed to ACM. ACM acknowledges that this contribution was          for gaze estimation purposes: first a synthetic binocular images
+authored or co-authored by an employee, contractor or affiliate of a national govern-
+ment. As such, the Government retains a nonexclusive, royalty-free right to publish or   dataset, named as U2Eyes [Porta et al. 2019], is employed, second,
+reproduce this article, or to allow others to do so, for Government purposes only.       the real data I2Head [Martinikorena et al. 2018] dataset is used as
+ETRA ’20 Short Papers, June 2–5, 2020, Stuttgart, Germany                                comparison benchmark. A network based on ResNet-18 is proposed
+© 2020 Copyright held by the owner/author(s). Publication rights licensed to ACM.
+ACM ISBN 978-1-4503-7134-6/20/06. . . $15.00                                             as testing scenario [He et al. 2015].
+https://doi.org/10.1145/3379156.3391368
+ETRA ’20 Short Papers, June 2–5, 2020, Stuttgart, Germany                                                                              Garde et al.
+
+
+
+
+                                                                                 Figure 2: Samples extracted from I2Head dataset.
+
+
+
+
+       Figure 1: Samples extracted from U2Eyes dataset.
+
+                                                                           Figure 3: Image preprocessing. The images (a) are rotated (b)
+   We are not pursuing the best CNN-based model for gaze estima-           so eyes are in the same line, which makes the bounding box
+tion but to validate a synthetic framework for gaze estimation and         (c) contains as meaningful information as possible. Then, a
+future research works. The contributions of this paper are:                padding process (d) assures that all images have the same
+         To show the validity of using synthetic data as a mean to         size before feeding them to the network.
+      train networks employing CNN that will be applied to real
+         data in the gaze estimation field.
+         To highlight the potential applications of transfer learning         In order to perform a realistic comparison between the datasets,
+        in gaze estimation where the learning stage is based on           eye area is extracted from I2Head images. Since 2D data are not
+         simulated data that can be applied to real inputs.                provided with the dataset, a manual labelling of the eye region
+                                                                           bounding box has been performed for a reduced set of images of
+Thepaperisorganizedasfollows,insection2both,thesynthetic
+                                                                           the dataset. More specifically, the four central sessions have been
+andrealdatasetsaredescribed.Insection3thearchitecturepro-
+                                                                           selected for each user containing 164 gazing points per user.
+posed is shown. The validation experiments are carried out in
+                                                                              U2Eyes resembles to a large extent I2Head dataset. Both databases
+section4.Finally,theconclusionsoftheworkarepresented.
+                                                                           represent standard eye tracking sessions in a remote setup. How-
+                                                                           ever some differences are found. While the camera is positioned
+2 DATASETS
+                                                                           on the top of the screen in I2Head dataset a centered position with
+TheproposedsyntheticframeworkisbasedonU2Eyesdataset[Porta        respect to the gazing grid is selected in U2Eyes. Consequently, in
+etal.2019].Twentydifferentsimulatedsubjectsareprovidedin         U2Eyes subjects gaze points above the camera while all the points
+thepublicversionofthedataset.Theimageshavearesolutionof        are placed below the camera in the I2Head dataset. In the same
+3840x2160pixels(4K)andwerecreatedusingUnity.Theprovided          manner, the range of head poses is different in both datasets when
+imagesrepresenteyesareaofasubjectgazingatdifferentpoints        referring to vertical positions. All these aspects should be taken
+onascreensimulatingastandardremoteeyetrackingsession.The        into account when the alternative training strategies are proposed.
+imagesareannotatedwithheadposeandobservedpointsinforma-
+tion.Additionally,2Dand3Dlandmarksinformationofbotheyes          3 GAZECNN
+isprovided.Foreachsubject125headpositionsaresimulatedfrom
+whichtwogazinggridscontaining15and32pointsareobserved.          3.1 Data preprocessing
+Consequently,5,875imagesperuserareprovidedresultingina           The preprocessing applied to U2Eyes and I2Head data is described:
+totalofapproximately120Kimages.U2Eyesrepresentsarichap-           both synthetical and real image preprocessing is equivalent, and it
+pearancevariationenvironment.Theauthorsclaimthatessential          is shown in figure 3. First, the original image, (a), is rotated (b) in
+eyeballphysiologyelementsandbinocularvisiondynamicshave            order to normalize the roll component. The rotation is done using
+beenmodelled.Infigure1samplesofthedatasetareshown.               the angle between the horizontal and the straight line defined by
+   I2Headdatasetisemployedasarealbenchmarkinordertovali-        the two outer eye corners. Then, a bounding box is created using
+datetheproposedframework[Martinikorenaetal.2018].I2Head           the distance between the two outer eye corners and the image is
+isapublicdatasetprovidingimagesannotatedwithgazeandhead         cropped (c). The rotation before cropping is necessary to prevent
+posedata.Thedatasetcontainsinformationabouttwelveindividu-         the gray pixels that would be present in the U2Eyes images if we
+alsgazingtwogridscontaining17and65pointsfromeightdifferent     would just obtain the bounding box from the original source. To
+headpositions,inconstrainedandfreeheadmovementscenarios.          maintain the similarity for both datasets, the same procedure is
+I2Headlacksfromimagelandmarkinformation.Infigure2samples         applied to I2Head images. Finally, a black edge is added until the
+of the dataset are shown. For each user, information about 232   image size is 390x85 pixels (d). As the images from both datasets
+(65î217î6)gazingpointsisprovidedrepresentingatotalof        cover a range of well-known distances, the black edge was added
+2,784pointsdata.                                                         to make all images the same size. Thus, the farther to the camera,
+Gaze estimation problem tackled through synthetic images                                                ETRA ’20 Short Papers, June 2–5, 2020, Stuttgart, Germany
+
+
+                                               Global Avg
+                                                Pooling                             Case      Initial weights      Train                          Test
+                                                           FC
+                                                                                     1            Imagenet   U2Eyes (19 users)               U2Eyes (1 user)
+                                                                                     2       ImagenetU2Eyes I2Head (11 users)               I2Head (1 user)
+                                                                FC
+                                                                     FC
+                                                                                     3            Imagenet   I2Head (11 users)               I2Head (1 user)
+                                                                          FC         4       ImagenetU2Eyes I2Head (1 user)                 I2Head (1 user)
+                                                                               x
+                                                                               y     5           Imagenet      I2Head (1 user)                I2Head (1 user)
+                            ResNet-18                                     2
+                                                                                   Table 1: Methods comparison. The initial weights column
+                                                                     16            refers to the weights the model had before the training
+                                                                32                 started. In the case of Imagenet + U2Eyes, it refers to the
+                                                           64                      weights after the synthetic training (Case 1). The train and
+                                                                                   test columns focus on the train and test sets distributions in
+                                                   512
+                                                                                   every run of the Leave-One-Out strategy for U2Eyes (Case 1)
+                                                                                   and I2Head (Case 2, 3, 4, 5).
+Figure 4: Architecture proposed. The backbone of the net-
+work consist on a Resnet-18 to extract meaningful charac-
+teristics from the image. Then, these characteristics are fed
+into fully connected regressor network to obtain the final                                       Case    Mean(ƕ)        Std(ƕ)     Median(ƕ)
+gaze components.
+                                                                                                  1        1.94          1.21         1.92
+                                                                                                  2        2.73          1.98         2.26
+the bigger the black edge, providing additional depth information                                 3        2.59          1.91         2.18
+to the network.                                                                                   4        3.54          2.47         3.00
+                                                                                                  5       15.11          7.83        15.37
+3.2     Architecture description                                                   Table 2: Methods comparison in gaze angular error. Special
+The architecture of our network consists on the Resnet-18 [He et al.               attention to the similarity among cases 2 and 3, and the gap
+2015] as the base of the model, followed by a Global Average Pooling               between cases 4 and 5.
+layer and three Fully Connected Layers. The choice of the Resnet-18
+as core of our architecture is supported by its performance over
+Imagenet [Deng et al. 2009] classification task while being simple
+enough to make retraining steps feasible in both, time and hardware                and training with the others, and averaging the results to obtain
+requirements. The results obtained over Imagenet ensure that the                   the final outcome. The aim pursued in cases 4 and 5 was to simulate
+network is able to extract meaningful features from images. The                    the standard calibration in which the model is adapted to a unique
+three fully connected layers at the top of the network make use of                 subject. Calibration is a well-known procedure that is understood as
+these features to compute the x and y coordinates of the look at                   the process to construct a person-specific gaze tracker during which
+points.                                                                            particular characteristics of the individual are learnt by the system.
+                                                                                   In this paper, we conduct subjects’ calibration as a meta-learning
+4     EXPERIMENTS                                                                  procedure. The pre trained network is fine-tuned employing user’s
+In this section, the potential application of the virtual environment              specific data in a fewer shot adaptive gaze estimation approach [He
+to real images in gaze estimation is evaluated. Gaze estimation is a               et al. 2019]. The weights of the network are modified using two
+regression problem and our objective is to measure the performance                 sessions of each individual (calibration) while the other two are
+and robustness of our network when the subject fixates a point. To                 employed for testing purposes.
+this end, the angular offset between the estimated gaze direction                     Gaze angular error is provided as performance measurement of
+and subject’s visual axis is used as evaluation metric. This angular               the experiments that are summarized in table 2.
+offset is calculated by computing the distance between the estimated                  Additionally error distribution can be more easily compared in
+point and the real point in the grid and the known distance between                figure 5. The results for cases 2 and 3 are comparable, thus meaning
+the real point and the camera. For each trained model, the error                   that introducing U2Eyes does not yield significant differences. How-
+among estimated and ground truth points is typified by its statistical             ever, the results obtained in case 1 in which U2Eyes is solely used
+distribution. To test the validity of the synthetic dataset as a suitable          permits us to conclude that a more compact distribution is obtained
+workspace for gaze estimation problems, different experiments were                 free of outliers. Although the synthetic environments can approach
+designed. The differences among experiments rely on the dataset                    a real scenario realistically, they provide a more controlled and sta-
+used to train the final model and the initial weights of the network,              ble framework. Even if comparable average values can be observed,
+Imagenet or the combination of Imagenet and U2Eyes in our case.                    the values obtained in figure 5 show that more robust results can
+The experiments carried out are summarized in table 1.                             be expected in the synthetic setup compared to cases 2 and 3. On
+   To assure the independence of the obtained results, Leave-One-                  the other hand, an outlier filtering process applied to cases 2 and 3
+Out strategy was used for the different trainings, i.e. in cases 2 and             would rely in a more comparable behavior of these cases. We would
+3 the experiment was run as many times as number of users in                       like to make clear that no hypertuning has been carried out in any
+I2Head dataset, leaving one of the users out for testing in every run              of the cases.
+ETRA ’20 Short Papers, June 2–5, 2020, Stuttgart, Germany                                                                                                  Garde et al.
+
+
+
+
+                                          
+
+
+
+
+                                          
+
+
+
+
+                                          
+                     $QJXODU(UURU GHJ
+
+
+
+
+                                           
+
+
+
+
+                                           
+
+
+
+
+                                           
+
+
+
+
+                                           
+
+
+
+
+                                           
+                                               &DVH       &DVH                     &DVH                            &DVH
+                                                                         &DVHV
+
+
+
+Figure 5: Performance comparison of cases 1 to 4. The horizontal axis corresponds to the cases. The vertical axis shows the
+angular error in degrees. The figure represents the distribution of each case in a violin plot.
+
+
+   On the other hand, one of the most important conclusions is the           ACKNOWLEDGMENTS
+potential use of the synthetically pre trained models in order to            We would like to acknowledge the Spanish Ministry of Science, In-
+obtain personalized calibrated models using a reduced set of indi-           novation and Universities for their support under Contract TIN2017-
+viduals’ images. Cases 4 and 5 provide an insight of the possibility         84388-R.
+of enhancing the performance of deep learning models for user                   We gratefully acknowledge the support of NVIDIA Corporation
+calibration. A clear demonstration of the problems derived from              with the donation of the Titan X Pascal GPU used for this research.
+the lack of enough data can be concluded from case 5. The number                We thank Dr. Ahmed Abass (University of Liverpool) for his
+of images employed does not allow the model to obtain an accept-             valuable data and answers.
+able performance confirming the necessity of pursuing solutions
+to increase the amount of annotated data in deep learning gaze
+estimation. However, when pre-training the network in a synthetic            REFERENCES
+environment (case 4), the improvement is significant and closer to           J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei-Fei. 2009. ImageNet: A Large-Scale
+                                                                                 Hierarchical Image Database. In CVPR09.
+SotA (State of the Art).                                                     Tianchu Guo, Yongchao Liu, Hui Zhang, Xiabing Liu, Youngjun Kwak, Byung In Yoo,
+                                                                                 Jae-Joon Han, and Changkyu Choi. 2019. A Generalized and Robust Method
+5    CONCLUSIONS                                                                 Towards Practical Gaze Estimation on Smart Phone. In 2019 International Conference
+                                                                                 on Computer Vision (ICCV) Workshops (ICCV’19).
+Gaze estimation using deep learning techniques is an open topic              Junfeng He, Khoi Pham, Nachiappan Valliappan, Pingmei Xu, Chase Roberts, Dmitry
+                                                                                 Lagun, and Vidhya Navalpakkam. 2019. On-Device Few-Shot Personalization for
+today, being the lack of sufficient data one of the obstacles to over-           Real-Time Gaze Estimation. In 2019 IEEE International Conference on Computer
+come. In this paper, the validity of a synthetic framework for testing           Vision (ICCV) Workshops (ICCV’19).
+deep learning techniques is evaluated. The results show that the             Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. 2015. Deep Residual Learning
+                                                                                 for Image Recognition. arXiv:1512.03385 [cs.CV]
+synthetic environment resembles to some extent the results ob-               K. Lee and D. Moloney. 2017. Evaluation of synthetic data for deep learning stereo depth
+tained for a real scenario. Although average values are comparable,              algorithms on embedded platforms. In 2017 4th International Conference on Systems
+the robustness of the synthetic setup provides more compact distri-              and Informatics (ICSAI). 170–176. https://doi.org/10.1109/ICSAI.2017.8248284
+                                                                             Erik Linden, Jonas Sjostrand, and Alexandre Proutiere. 2019. Learning to Personalize
+butions. On the other hand, the paper shows potential applications               in Appearance-Based Gaze Tracking. In 2019 IEEE International Conference on
+of synthetic data in order to pre train deep learning models that                Computer Vision (ICCV) Workshops (ICCV’19).
+                                                                             L. Lindner, D. Narnhofer, M. Weber, C. Gsaxner, M. Kolodziej, and J. Egger. 2019. Using
+can be fine-tuned for a specific user emulating the well-known                   Synthetic Training Data for Deep Learning-Based GBM Segmentation. In 2019 41st
+calibration procedure by using a reduced set of individual’s real                Annual International Conference of the IEEE Engineering in Medicine and Biology
+images. Finally, we can conclude that networks using Imagenet                    Society (EMBC). 6724–6729. https://doi.org/10.1109/EMBC.2019.8856297
+                                                                             Ion Martinikorena, Rafael Cabeza, Arantxa Villanueva, and Sonia Porta. 2018. Intro-
+weights, trained with a huge number of real images, represent an                 ducing I2Head database. In 7th International Workshop on Pervasive Eye Tracking
+interesting start point for gaze estimation models training.                     and Mobile Eye based Interaction (Vasaw, Poland) (PETMEI’07).
+Gaze estimation problem tackled through synthetic images                                                       ETRA ’20 Short Papers, June 2–5, 2020, Stuttgart, Germany
+
+
+Sonia Porta, Benoit Bossavit, Rafael Cabeza, Andoni Larumbe-Bergera, Gonzalo Garde,      and Applications (Safety Harbor, Florida) (ETRA’14). ACM, New York, NY, USA,
+   and Arantxa Villanueva. 2019. U2Eyes: A Binocular Dataset for Eye Tracking and        219–222. http://www.cl.cam.ac.uk/research/rainbow/projects/eyerender/
+   Gaze Estimation. In 2019 IEEE International Conference on Computer Vision (ICCV)   Erroll Wood, Tadas Baltrušaitis, Louis-Philippe Morency, Peter Robinson, and Andreas
+   (ICCV’19).                                                                            Bulling. 2016. Learning an appearance-based gaze estimator from one million
+Lech Świrski and Neil A. Dodgson. 2014. Rendering synthetic ground truth images for      synthesised images. In Proceedings of the Ninth Biennial ACM Symposium on Eye
+   eye tracker evaluation. In Proceedings of the Symposium on Eye Tracking Research      Tracking Research & Applications. 131–138.
+

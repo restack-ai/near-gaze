@@ -1,0 +1,146 @@
+Source: https://www-users.york.ac.uk/~np7/research/LYHM/
+Fetched: 2026-12-02
+
+The Liverpool-York Head Model
+
+Hang Dai, Nick Pears, Will Smith, Department of Computer Science, University of York, UK
+
+Christian Duncan, Alder Hey Craniofacial Unit, Liverpool, UK
+
+The Liverpool-York Head Model (LYHM) project is a collaboration between the Craniofacial Unit at Alder Hey Hospital, Liverpool (UK) and the University of York (UK), Department of Computer Science.
+The collaboration aims to build 3D models of human face and cranium variation in order to support clinical planning and surgical intervention evaluation tools for craniofacial surgeons. This project
+is a partner project of the Headspace Dataset Project, which employed 3dMD's static 3dMDhead scanning system to capture 1519 3D images of the human head (this is filtered to 1212 images for our
+global model build). Work in 2017-18 was supported by Google Faculty Awards in the 'Headspace Online' project, with sponsor Forrester Cole (Google, Cambridge, MA) and this allows university-based
+researchers to download the dataset, see the Headspace Dataset Project web page.
+
+The image below shows the cranial extent of our head models compared to the well-known Basel Face Model (BFM) and the Large Scale Face Model (LSFM) developed by the iBUG group at Imperial, UK.
+
+ShapeTextureModel.PNG.png
+
+LYHM: public release date: 22nd October 2017
+
+The head models have been freely available for research and education purposes from the date of ICCV 2017 (Oct 22nd 2017). To obtain access to the models (and/or the associated Headspace training
+data), you need to complete and sign the user agreement form. This agreement should be completed by an academic staff member (not a student). The form should be signed, and emailed to Nick Pears
+(nick.pears@york.ac.uk). We will verify your request and contact you on how to download the model package. Note that the agreement requires that
+
+ 1. The models are used for non-commercial research and education purposes only.
+ 2. You agree not copy, sell, trade, or exploit the model for any commercial purposes.
+ 3. In any published research using the models, you cite the following paper:
+
+  • Statistical Modeling of Craniofacial Shape and Texture
+  • H. Dai, N. E. Pears, W. Smith and C. Duncan 
+  • International Journal of Computer Vision (2019) 
+  • [DOI][BibTeX]
+  • 
+
+The model download will include:
+
+ 1. 3D Morphable Head Models (both shape and texture): several versions of model build will be made available, such as general population and children only.
+ 2. MATLAB code to display the model and vary its shape along the principal modes of shape variation.
+ 3. Information describing the model structure and the model build.
+
+A screen shot of the MATLAB GUI and the head shape controlled with the slider set to -3 SD for mode 1 are shown below:
+
+
+LYHMcombined.png
+
+Animated head models constructed from over 1200 subjects
+
+Our global models are constructed from over 1200 subjects with an even split of male and females. This work is to be presented at ICCV 2017. The first movie shows animation of the shape model only.
+
+
+
+We have also modelled texture in the dataset. Note that subjects are wearing tight fitting latex caps (the cap colour on any subject is either white or blue).
+
+
+
+Using the model to perform age regression (age in years given)
+
+
+ageRegression.png
+
+Publications
+
+3D morphable models
+
+ 1. Statistical Modeling of Craniofacial Shape and Texture
+ 2. H. Dai, N. E. Pears, W. Smith and C. Duncan 
+ 3. International Journal of Computer Vision, 128(2), pp 547-571 
+ 4. [Springer PDF Link][DOI][BibTeX]
+ 5.
+ 6. Symmetric Shape Morphing for 3D Face and Head Modelling
+ 7. H. Dai, N. E. Pears, W. Smith and C. Duncan
+ 8. Proc. 2018 IEEE Int. Conf. Automatic Face and Gesture Recognition (FG 2018)
+ 9.
+10. A Data-augmented 3D Morphable Model of the Ear
+11. H. Dai, N. E. Pears and W. Smith 
+12. Proc. 2018 IEEE Int. Conf. Automatic Face and Gesture Recognition (FG 2018)
+13.
+14. A 3D Morphable Model of Craniofacial Shape and Texture Variation
+15. H. Dai, N. E. Pears, W. Smith and C. Duncan
+16. Proc. 2017 Int. Conf. Computer Vision (ICCV 2017)
+17. [PDF][BibTeX]
+18.
+19. Symmetry-factored Statistical Modelling of Craniofacial Shape
+20. H. Dai, W. Smith, N. E. Pears, and C. Duncan
+21. Proc. 2017 PeopleCap Workshop, Int. Conf. Computer Vision (ICCV 2017) pp. 786-794
+22. [PDF][BibTeX]
+23.
+
+2D morphable models
+
+ 1. Modelling of Orthogonal Craniofacial Profiles
+ 2. H. Dai, N. E. Pears and C. Duncan
+ 3. Journal of Imaging, vol 3, number 55 (2017)
+ 4. [PDF][DOI][BibTeX]
+ 5.
+ 6. A 2D Morphable Model of Craniofacial Profile and Its Application to Craniosynostosis
+ 7. H. Dai, N. E. Pears and C. Duncan
+ 8. Proc. 2017 Conf. Medical Image Understanding and Analysis (MIUA 2017).
+ 9. Communications in Computer and Information Science, pages 731-742, vol 723. Springer, Cham 
+10. [DOI]
+11.
+
+Clinical abstracts
+
+ 1. A Morphable Model Of the Human Head Vaidating the Outcomes of An Age-Dependant Scaphocephaly Correction
+ 2. B. Robertson, H. Dai, N. E. Pears and C. Duncan
+ 3. Abstract in International Journal of Oral and Maxillofacial Surgery (vol 46, p68, 2017).
+ 4. [DOI]
+ 5.
+ 6. A Morphable Profile Model of the Human Head as an Outcome Tool for Craniosynostosis Surgery
+ 7. Christian Duncan, Rachel Armstrong (Alder Hey Hospital, Liverpool) and Nick E. Pears
+ 8. 16th Biennial Congress of the International Society of Craniofacial Surgery (ISCFS), Tokyo Bay, Japan, September 14th - 18th, 2015. 
+ 9. Poster abstract P74 (page e91) in British Journal of Oral and Maxillofacial Surgery 54 (2016).
+10. [DOI]
+11.
+
+Inital arXiv publication
+
+Our arXiv paper details our early 100-subject prototype models that were developed in 2015, and can be found here.
+
+ 1. Automatic 3D modelling of craniofacial form
+ 2. N. E. Pears and C. Duncan
+ 3. arXiv, 21st Jan 2016
+ 4. [arXiv]
+ 5.
+
+Project sponsors
+
+We thank the funding bodies that have supported this research which include
+
+  • Google, via their Faculty Research Awards Programme : Headspace Online (2017-18), with sponsor Forrester Cole.
+  • The Royal Academy of Engineering and Leverhulme Trust, via Nick Pears' Senior Research Fellowship (2013-14) (PDF)
+  • QIDIS for supporting the Headspace project at Alder Hey, 2013
+  • The University of York Centre for Chronic Diseases and Disorders (C2D2, Wellcome Trust supported), Research Priming Fund, 2012
+
+Publicity and prizes
+
+  • The Press (York) article.
+  • RAE case study (PDF)
+  • FSDM 2017 prize for oral presentation.
+  • Best student paper 2017 (ICCV 2017), Department of Computer Science, University of York
+
+
+BACK to Nick Pears' Research Projects page.
+

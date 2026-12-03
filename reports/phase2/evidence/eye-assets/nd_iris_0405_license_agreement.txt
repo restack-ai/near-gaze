@@ -1,0 +1,63 @@
+Source: https://cvrl.nd.edu/media/django-summernote/2018-09-19/397132ea-96bd-4f41-b796-7ffd63021e41.pdf
+Fetched: 2026-12-02T16:34Z with curl; HTTP 200 application/pdf 81082
+
+                                   ND-IRIS-0405 Database License Agreement
+
+Introduction: The goal of our biometrics research is to develop new techniques, technology, and algorithms for the
+automatic recognition of humans. As part of this research, we are involved in an ongoing effort to collect a database of
+biometric imagery. The database is meant to aid research efforts in the general area of developing, testing and evaluating
+human recognition algorithms. The University of Notre Dame du Lac (henceforth, “UND”) owns copyright of the collection
+of biometric images and serves as the source for the database known as ND-IRIS-0405 (henceforth, the “ND-IRIS-0405
+database”).
+
+Release of the Database: To advance the state-of-the-art in human recognition, the ND-IRIS-0405 database obtained at
+UND will be made available to researchers on a case-by-case basis. All requests for the ND-IRIS-0405 database must be
+submitted to the UND Principal Investigator by the researcher’s institution on behalf of the individual researcher or
+research unit (henceforth the “Licensee”). To receive a copy of the imagery, a legal officer of Researcher’s institution must
+sign this document and agree to observe the restrictions listed below. In addition to other possible remedies, failure to
+observe these restrictions may result in revocation of permission to use the data as well as denial of access to additional
+databases distributed by UND. Submission of a completed license does not guarantee access. Distribution of data may be
+restricted by the terms of US law. Data are retrieved via the Internet. Other modes of distribution and applicable fees for such
+distribution are made available at the sole discretion of UND.
+
+Consent: Researcher agrees to the following terms and conditions:
+   1. Redistribution: Without prior approval from the UND Principal Investigator, the ND-IRIS-0405 database, in whole or
+      in part, will not be further distributed, published, copied, or disseminated in any way or form whatsoever, whether for
+      profit or not.
+   2. Modification and Commercial Use: Without prior approval from UND, the ND-IRIS-0405 database, in whole or in
+      part, may not be modified or used for commercial purposes. The license granted herein is specifically for the internal
+      research purposes of Researcher, and Researcher shall not duplicate or use the disclosed ND-IRIS-0405 database, its
+      contents, or any seal, logo, mark, or phrase associated with or owned by UND to manufacture, promote, or sell
+      products or technologies (or portions thereof) either directly or indirectly for commercialization or any other direct for-
+      profit purpose without the prior written permission of UND.
+   3. Requests for the Biometrics Database: All requests for the ND-IRIS-0405 database will be forwarded to the UND
+      Principal Investigator by Researcher.
+   4. Publication Requirements: Those seeking to include renderings of more than 10 images from the ND-IRIS-0405
+      database in reports, papers, and other documents to be published or released must first obtain approval in writing from
+      the UND Principal Investigator.
+   5. Citation: All documents and papers that report on research that uses the ND-IRIS-0405 database must acknowledge
+      the use of the database by including the following citation: P. Jonathon Phillips, W. Todd Scruggs, Alice J. O'Toole,
+      Patrick J. Flynn, Kevin W. Bowyer, Cathy L. Schott, Matthew Sharpe, "FRVT 2006 and ICE 2006 Large-Scale
+      Experimental Results," IEEE Transactions on Pattern Analysis and Machine Intelligence, in press.
+      http://doi.ieeecomputersociety.org/10.1109/TPAMI.2009.59
+   6. Publications to UND: A copy of all reports and papers that are for public or general release that use the ND-IRIS-0405
+      database must be forwarded immediately upon release or publication to the UND Principal Investigator.
+   7. Indemnification: Researcher agrees to indemnify, defend, and hold harmless the University of Notre Dame du Lac and
+      its Board of Trustees, officers, employees and agents, individually and collectively, from any and all losses, expenses,
+      damages, demands and/or claims based upon any injury or damage (real or alleged) related to, and shall pay all
+      damages, claims, judgments or expenses resulting from, Researcher’s use of the ND-IRIS-0405 database.
+
+Authorized Signatory for Researcher
+
+_______________________________________________                __________________________________________________
+NAME and TITLE (PLEASE PRINT)                                                   SIGNATURE and DATE
+
+____________________________________________________________________________________________________
+ORGANIZATION NAME, ADDRESS, and CONTACT E-MAIL ADDRESS
+
+Transmit executed license to UND Principal Investigator via email, fax
+e-mail: cvrl@nd.edu
+fax: +1 574 631-9260
+surface mail: Dr. Patrick Flynn, Dept. of Computer Science and Engineering, 384 Fitzpatrick Hall, University of Notre Dame,
+Notre Dame, IN 46556 USA
+

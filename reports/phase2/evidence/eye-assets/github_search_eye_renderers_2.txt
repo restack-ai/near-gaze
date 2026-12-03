@@ -1,0 +1,54 @@
+# gh search repos, 2026-12-02T16:37Z. Columns: repo, license key, stars, updated, description
+## query: synthetic eye images blender
+## query: near-eye rendering
+## query: eye tracking synthetic dataset
+## query: synthetic infrared eye
+## query: eye renderer gaze blender
+## query: procedural eye blender
+## query: realistic eye blender addon
+## query: iris texture generator
+## query: synthetic iris generation
+kaanakdeniz/synthetic_iris_dcgan	mit	2	2025-05-13	Synthetic iris generation with DCGAN and sample selection for wolf attacks.
+
+# second pass, single keywords, 2026-12-02T16:37Z
+## query: syntheseyes
+errollw/SynthesEyesICCV15		2	2022-03-22	First push for SynthEyes paper
+cha-kos/syntheseyeser		0	2018-10-30	
+AguAlex/Reproducing-SynthesEyes		0	2026-01-19	
+## query: eyerender
+fancyzero/EyeRendering		0	2022-01-13	The process of rendering an eye in in realtime
+chrislin1015/UnityURP_EyeRender	mit	0	2024-09-03	
+## query: eye render
+anzerr/vr.screenshot		2	2023-12-19	Example project on how to get eye render data from openvr
+Rumi727/Magic-Eye-Renderer	mit	1	2026-02-23	매직 아이를 평범하게 볼 수 있게 해줍니다
+tekgroaml/robot-animated-eyes-dual-screen		1	2026-10-25	Animated eye expressions built with Python (Pygame/OpenCV) or LVGL. Left eye rendered on HDMI-1, right eye on HDMI-2, fe
+fancyzero/EyeRendering		0	2022-01-13	The process of rendering an eye in in realtime
+chrislin1015/UnityURP_EyeRender	mit	0	2024-09-03	
+ShumWengSang/Eye-Renderer	mit	0	2021-09-12	An offline ray tracing project I'm doing to get familiarized with different ray-tracing techniques.
+ScripterSketch/Eyestalk-render		0	2026-11-10	This is js random bs
+rifat7916/Dry-Eye-Render		0	2025-10-23	Dry-Eye Disease detection model deploy in Render
+hamzajavid-dev/Eyes-Rendering-Engine		0	2026-11-26	
+ChanChans0905/DominantEyeRendering		0	2024-08-18	
+## query: gaze synthesis
+RECanales/AvatarGazeSynthesisRNN	gpl-3.0	1	2025-01-23	This is the code and model weights for our short paper "Real-Time Conversational Gaze Synthesis for Avatars", published 
+Flova/nn-gaze-synthesis		0	2026-09-04	
+sudiptamondal1802/Gaze_Synthesis_for_Online_Communication_Dissertation		0	2021-10-29	
+## query: iwarpgan
+yadavshi/iWarpGAN		1	2026-11-04	iWarpGAN: Disentangling Identity and Style to Generate Synthetic Iris Images
+## query: synthetic iris
+dasec/sic-gen	other	3	2026-01-08	SIC-Gen: A Synthetic Iris-Code Generator
+worldcoin/synthetic-iris-generator		2	2025-03-31	synthetic-iris-generator repository
+NetradeepakC/SyntheticIris	gpl-2.0	2	2025-03-02	
+kaanakdeniz/synthetic_iris_dcgan	mit	2	2025-05-13	Synthetic iris generation with DCGAN and sample selection for wolf attacks.
+yadavshi/iWarpGAN		1	2026-11-04	iWarpGAN: Disentangling Identity and Style to Generate Synthetic Iris Images
+CITeR-Research/Dataset-Synthetic-Iris-Collection		0	2025-08-11	
+MertAltug/Synthetic-Iris-Data-Set		0	2025-08-29	This is a simple procedurally generated iris dataset. 
+Zahraseyedzade/Synthetic-IrisCode-Generator		0	2026-10-14	MATLAB software for generating synthetic iris codes and masks
+sagecodes/synthetic-iris-data-for-examples		0	2024-11-14	A synthetic iris dataset for machine learning demos
+linnettuscano/Synthetic-Iris-Image-Generation-Using-GANs		0	2025-04-16	
+## query: iris synthesis
+ChengBinJin/IrisGAN-TensorFlow		8	2021-09-10	TensorFlow Implementation of Iris Synthesis using GAN
+bhuiyanra/ForensicIrisSynthesis		0	2024-07-16	
+VijayKakani414/Segmentation-based_ID_preserving_iris_synthesis_using_GAN		0	2025-11-04	This repository contains all my research project details pertaining to the Segmentation-based ID preserving iris synthes
+## query: eyeball blender
+## query: eye rig blender

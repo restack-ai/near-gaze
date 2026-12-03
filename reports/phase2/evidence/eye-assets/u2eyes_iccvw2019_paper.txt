@@ -1,0 +1,248 @@
+Source: https://openaccess.thecvf.com/content_ICCVW_2019/papers/OpenEDS/Porta_U2Eyes_A_Binocular_Dataset_for_Eye_Tracking_and_Gaze_Estimation_ICCVW_2019_paper.pdf
+Fetched: 2026-12-02T16:39Z with curl; HTTP 200 application/pdf 1412057
+
+            U2Eyes: a binocular dataset for eye tracking and gaze estimation
+
+               Sonia Porta                          Benoı̂t Bossavit                     Rafael Cabeza
+       Public University of Navarre              Trinity College Dublin           Public University of Navarre
+             Pamplona, Spain                         Dublin, Ireland                    Pamplona, Spain
+            sporta@unavarra.es                   bossavib@scss.tcd.ie                 rcabeza@unavarra.es
+
+     Andoni Larumbe-Bergera                         Gonzalo Garde                        Arantxa Villanueva
+    Public University of Navarre             Public University of Navarre            Public University of Navarre
+          Pamplona, Spain                          Pamplona, Spain                         Pamplona, Spain
+   andoni.larumbe@unavarra.es                  gonzalogarde3@gmail.com                     avilla@unavarra.es
+
+
+
+                        Abstract                               of the groups working in eye tracking and gaze estimation
+                                                               technology for low-resolution systems involves developing,
+    Theory shows that huge amount of labelled data are         among others, landmark detection and gaze estimation tech-
+needed in order to achieve reliable classiﬁcation/regression   niques applying machine learning and deep learning algo-
+methods when using deep/machine learning techniques.           rithms [8] [7].
+However, in the eye tracking ﬁeld, manual annotation is not        Among the obstacles that eye tracking community en-
+a feasible option due to the wide variability to be covered.   counters when facing the challenge of low resolution gaze
+Hence, techniques devoted to synthesizing images show up       estimation, the lack of large scale labelled datasets to be
+as an opportunity to provide vast amounts of annotated         used for these purposes is remarkable. Ideally, datasets in-
+data. Considering that the well-known UnityEyes tool pro-      cluding images of the eye/face area are required where not
+vides a framework to generate single eye images and tak-       only face but also eye area landmarks (eyelids, iris, pupil)
+ing into account that both eyes information can contribute     are included. Moreover, images should be annotated with
+to improve gaze estimation accuracy we present U2Eyes          gaze information and, preferably, head pose should be also
+dataset, that is publicly available. It comprehends about 6    labelled.
+million of synthetic images containing binocular data. Fur-        Many efforts have been made by researchers in order
+thermore, the physiology of the eye model employed is im-      to generate large datasets containing the corresponding la-
+proved, simpliﬁed dynamics of binocular vision are incor-      bels [14] [5]. However, although deep learning techniques
+porated and more detailed 2D and 3D labelled data are          proved to be successful in most areas of research, the accu-
+provided. Additionally, an example of application of the       racies obtained using these datasets in terms of gaze estima-
+dataset is shown as work in progress. Employing U2Eyes         tion are insufﬁcient. One of the hypothesis is that the mod-
+as training framework Supervised Descent Method (SDM)          els do not learn to generalize because datasets employed
+is used for eyelids segmentation. The model obtained as re-    for training purposes lack of enough variability. In order to
+sult of the training process is then applied on real images    enlarge these datasets size and trying to avoid the burden-
+from GI4E dataset showing promising results.                   some manual labelling option other possibilities have been
+                                                               proposed, such as image augmentation techniques or syn-
+                                                               thesizing images [9] [2] [10] [1].
+1. Introduction
+                                                                   UnityEyes is one of the main contributions to the ﬁeld of
+    Some years ago researchers realized that the users com-    eye tracking devoted to creating artiﬁcial eye images [13].
+munity of infrared eye tracking systems was reduced due        This open source software provides the possibility of cre-
+to the technical and hardware constraints of the technology.   ating monocular images in which the head shape, skin and
+In order to broaden the applications of eye tracking systems   iris texture, head pose, gaze direction and camera param-
+the technology should be cheaper and more “plug & play”,       eters can be controlled. The eyeball model employed by
+e.g. webcams or mobile gadgets cameras. Previously, fea-       UnityEyes is a simpliﬁed eye model that resembles most
+ture based image processing techniques and gaze estimation     of the characteristics required by videoculograhpy theory
+methods were used. Today, one of the main research topics      [3] [11]. However, this model has two cons: ﬁrst, the kappa
+Figure 1: In the upper part of the ﬁgure the primary position is shown together with the LaP in the ﬁnal position. An
+imaginary axis is calculated in both, initial and ﬁnal positions connecting EG to LaPinitial and LaPf inal respectively. After
+estimating the rotation between the imaginary axes it is applied to the whole eyeball. In the lower part, both optical and visual
+axes have been rotated accordingly to the ﬁnal position. Now, the visual axis points to the pursued LaPf inal .
+
+
+angle, κ, which is one of the key aspects of eyeball physi-       symmetry axis and crossing the center of the cornea. Angle
+ology and was demonstrated to be essential in order to de-        κ presents horizontal (3-7◦ ) and vertical (2-3◦ ) components.
+velop feasible gaze estimation models, is always 0. Second,       Although most of models consider the vertical component
+UnityEyes does not permit to create binocular images, pre-        as negligible we included it in our eye model for complete-
+venting methods from improving the accuracy on low reso-          ness. The symmetry axis of the eye is named as optical
+lution systems by combining the information of both eyes.         axis, and it is assumed to contain the eyeball, cornea and
+    In this paper we present U2Eyes dataset. It contains          pupil centers.
+binocular images created using UnityEyes as starting point            Second, if we now think about eyes as moving 3D ob-
+in which essential eyeball physiology elements are included       jects, rotation dynamics should be studied. Several gaze
+and binocular vision dynamics are modelled. The images            estimation papers model the minimum eyeball rotation fea-
+are annotated with head pose and gaze direction informa-          tures to be included by any eye tracking method based on
+tion. In addition, 3D and 2D landmarks are provided as part       geometry [11]. In theory, when moving from a primary
+of the annotated data. In the following section, the basics       to a tertiary position the eyeball rotates about an axis per-
+about eye modelling required for videoculography are re-          pendicular to a plane containing visual axes in both posi-
+viewed. In sections 3 and 4 details about the database and        tions. Eyeball dynamics are nicely explained using Don-
+its construction are provided. Finally, an example of a pos-      der’s Law and more speciﬁcally Listing’s Law [4]. Our
+sible application of the database using real images is shown.     proposal, implemented in Unity, is to rotate the eyeball
+                                                                  using as reference an imaginary axis connecting the eye-
+2. Binocular vision dynamics                                      ball globe center (WCS origin), EG, and the look-at-point
+   Eyeball geometry plays an important role in a database         in the ﬁnal position LaPf inal , i.e EG − LaPf inal , where
+like the one described in this paper. Videoculography the-        EG − LaPf inal  = d (see ﬁgure 1). In the primary posi-
+ory, more speciﬁcally those works devoted to gaze estima-         tion the visual axis Va can be easily calculated by know-
+tion using geometrical models, have established the mini-         ing both, the vertical and horizontal angular offsets be-
+mum eyeball characteristics that should be modelled in or-        tween optical, i.e. Oa = (0, 0, 1)T , and visual axes. The
+der to obtain a reliable gaze estimation system [3]. Images       LaPinitial is calculated as that ﬁctional point in the visual
+and ﬁles provided in our dataset were produced according          axis in the primary position at a distance d from EG. Then,
+to this minimum model introducing the corresponding im-           the imaginary axis in the initial position is calculated as,
+provements with respect to UnityEyes.                             EG − LaPinitial . Eyeball rotation is calculated as the ro-
+   First, if we consider the eyeball as a static 3D object, the   tation between imaginary axes in initial and ﬁnal positions.
+following aspects should be modelled in the Unity frame-          In ﬁgure 1 a summary of the implementation is shown.
+work: the cornea is approximated as a single surface sphere.          Since our dataset provides two eyes images gazing at
+Corneal refraction is critical and should be carefully mod-       the same point binocular vision mechanisms were imple-
+elled. The eyeball center is a ﬁxed point around which the        mented. Once the visual axis of the second eye is deﬁned,
+eye rotates. The Line of Sight (LoS) can be approximated          the rest of the eye elements, i.e. optical and imaginary axes,
+by the visual axis, connecting the fovea with the focused         are calculated and incorporated into the framework. Thus,
+point. This imaginary line is modelled as the line present-       the same procedure is applied in order to estimate the pose
+ing individual’s speciﬁc angle, κ, with respect to the eyeball    and rotation of the second eye.
+    Figure 2: Folders and ﬁles arrangement of U2Eyes.
+
+
+3. U2Eyes DATASET
+   U2Eyes database includes 1000 users, at a rate of 5,875
+images (in png format) and 503 ﬁles (in xml format) per
+user, arranged in independent folders in a three levels struc-   Figure 3: In the upper part, the 125 head positions following
+ture as shown in ﬁgure 2. In total, about 6 million images       a frustum distribution and at ﬁve different distances from
+are contained in the dataset.                                    the camera are shown. In the lower part, the 125 head posi-
+   A user’s complete folder requires about 2.5 GB and its        tions once the random component is introduced are shown.
+whole generation takes three and a half hours when run-
+ning over a 6th Generation Intel Core i5 of 3.2 GHz and
+20 GB RAM. Due to space limitations a reduced version            existing datasets with real subjects. A completely random
+of the dataset is publicly available (link). Each user is        framework, although computationally possible, could result
+identiﬁed by a different face shape, according to a PCA          in non feasible head pose and look-at-points combinations
+model offered by UnityEyes, whereas the 20 skin-textures         in reality. Therefore, carefully studied random components
+and 5 eye-textures available in UnityEyes are regularly          were introduced in the dataset in order to increase the vari-
+distributed over the dataset (individual data saved in the       ability and avoid overﬁtting when the database is used in
+corresponding userid.xml ﬁle). The scene.xml ﬁle, that           learning algorithms, as it is detailed next.
+is also user’s speciﬁc, contains information about light             For each user 125 head poses combining head center po-
+color/direction/intensity and exposure/rotation of the scene.    sition and face orientation were modelled and saved in the
+This ﬁle has not changed from the original UnityEyes [13],       corresponding headpose.xml ﬁle. The head center positions
+so that the same ranges for lighting parameters and identi-      were initially distributed over ﬁve planes at different depths,
+cal 18 available regarded scenes are involved in the dataset     to provide images where the user’s face is in between 30 and
+generation. Data such as camera focal length (3.67 mm) and       50 cm from the camera. Plane size grows with the distance,
+images resolution (4K=3840x2160 pixels) are stored in the        always containing 5x5 points. An example of frustum dis-
+camera.xml ﬁle, which is shared by all the users.                tribution is shown in ﬁgure 3 (up).
+                                                                     These 125 points are then randomized adding some uni-
+4. Design of the dataset                                         form noise in the range [−∆, ∆] where, for each spatial
+                                                                 direction and each plane, ∆ equals a ﬁfth of the frustum
+    U2Eyes is an extension of UnityEyes [13] that calcu-         size, yielding a distribution as that shown in ﬁgure 3 (down).
+lates the entire user’s eyes area. For this purpose, the mesh    Dimensions were carefully selected to provide realistic im-
+provided by UnityEyes is ﬁrst duplicated, then transformed       ages, with no eye area clipping and able to resemble those
+by inverting the scale on the Y-axis in order to be symmet-      available in physical datasets. In order to avoid baleful look
+ric, and ﬁnally translated to match the left side of the face.   images, a facing algorithm was designed to ensure that the
+All these operations are calculated and drawn in real-time.      face is directed towards the gazed area. Once the face is
+This provides a generic application where a new mesh cre-        oriented, some additional random noise is added to the rota-
+ated by UnityEyes could also be used by U2Eyes without           tion components (roll, yaw and pitch), uniformly distributed
+manual editing.                                                  in the range of [−5◦ , 5◦ ] for the closest plane and progres-
+    Design decisions regarding the number of head poses          sively increased up to [−8◦ , 8◦ ] in the farthest one.
+and look-at-points for the dataset were taken trying to em-          At each head pose two gazing grids are observed (see
+ulate real situations and reproducing scenarios contained in     ﬁgure 2), respectively containing 15 points (for training
+Figure 4: Left: each user gazes 15 and 32 grids points from
+every 125 head poses. Right: representation of random dis-     Figure 6: U2Eyes image in which the 2D landmarks can be
+tributions of look-at-points in the screen.                    observed.
+
+
+
+
+                                                               Figure 7: In the upper part the original GI4E image is shown
+                                                               highlighting Region Of Interest (ROI) in blue. In the lower
+                                                               part the cropped ROI is represented in which the points re-
+                                                               sulting from the segmentation are plotted in red.
+
+          Figure 5: Images from U2Eyes dataset.
+                                                               ters, caruncle and eye corners. In ﬁgure 6 an example of
+                                                               an image from U2Eyes dataset is shown, in which 2D eye
+purposes) and 32 points (conceived for test) not uniformly     landmarks are plotted.
+spread in a 220x220 mm squared surface (see ﬁgure 4, left).
+In this manner, for each user a total amount of 125x(15+32)
+                                                               5. Example of application
+images are generated. While the 15 points grid is kept the
+same for all users and head poses, over the 32 points grid         As mentioned before, this work wants to contribute to the
+some Gaussian noise, designed independently for each one       challenge of obtaining large scale labelled datasets for eye
+of the four quadrants per point, is added. Random distri-      tracking purposes. We would like to show brieﬂy one of the
+butions calculated for each point after 5000 iterations are    potential applications in which we are working at the mo-
+shown in ﬁgure 4 (right) having into account the screen lim-   ment. The objective is to use Supervised Descent Method
+its and the non-uniform distribution of points.                (SDM) as eyelids detection technique [6]. The algorithm is
+    The camera is assumed to be located in the center of the   trained using images and labels from U2Eyes and applied
+gazed area. In this way a symmetrical framework is selected    to real scenarios. This is a “work in progress” project for
+and we can simulate both physical scenarios, i.e. having       which promising results are obtained, that is mentioned here
+the camera in the upper or in the lower part of the gazed      to show the possibilities offered by U2Eyes. In ﬁgure 7 the
+screen. In ﬁgure 5 examples extracted from the dataset are     algorithm is applied to one of the GI4E images [12]. In
+provided.                                                      the lower part the result of the segmentation using the SDM
+    Regarding eye features, U2Eyes dataset increases the in-   model is provided. As it can be observed the model achieves
+formation provided by UnityEyes. An output xml ﬁle stored      to detect eyelids points nicely. Results for the left eye are
+in each head pose folder provides information about 2D/3D      shown but information from the right eye was also used in
+landmarks of eyelids, iris and pupil contour points and cen-   the SDM model.
+6. Conclusions                                                     [8] Seonwook Park, Xucong Zhang, Andreas Bulling, and Ot-
+                                                                       mar Hilliges. Learning to ﬁnd eye region landmarks for re-
+   In this work U2Eyes dataset is presented. U2Eyes is a               mote gaze estimation in unconstrained settings. In Proceed-
+binocular database of synthesised images reproducing real              ings of the Symposium on Eye Tracking Research and Ap-
+gaze tracking scenarios and including corresponding 2D/3D              plications, (ETRA’18), pages 1–10, Warsaw, Poland, 2018.
+labels. It contributes to the area of large scale datasets to          ACM.
+be used in machine/deep learning ﬁeld for eye tracking. A          [9] Yusuke Sugano, Yasuyuki Matsushita, and Yoichi Sato.
+potential eyelids segmentation tool is shown as example of             Learning-by-synthesis for appearance-based 3D gaze esti-
+application.                                                           mation. In Proceedings of the 2014 IEEE Conference on
+                                                                       Computer Vision and Pattern Recognition (CVPR’14), pages
+                                                                       1821–1828. IEEE Computer Society, 2014.
+7. Acknowledgment                                                 [10] Lech Świrski and Neil A. Dodgson. Rendering synthetic
+   We would like to acknowledge the Spanish Ministry of                ground truth images for eye tracker evaluation. In Proceed-
+Science, Innovation and Universities for their support under           ings of the Symposium on Eye Tracking Research and Ap-
+                                                                       plications, ETRA’14, pages 219–222, New York, NY, USA,
+Contract TIN2017- 84388-R.
+                                                                       2014. ACM.
+   We gratefully acknowledge the support of NVIDIA Cor-
+                                                                  [11] Arantxa Villanueva and Rafael Cabeza. A novel gaze esti-
+poration with the donation of the Titan X Pascal GPU used
+                                                                       mation system with one calibration point. Trans. on Systems,
+for this research.                                                     Man and Cybernetics, Part B, 38(4):1123–1138, Aug. 2008.
+   We also thank Erroll Wood for his useful comments.             [12] Arantxa Villanueva, Victoria Ponz, Laura Sesma-Sanchez,
+                                                                       Mikel Ariz, Sonia Porta, and Rafael Cabeza. Hybrid method
+References                                                             based on topography for robust detection of iris center and
+                                                                       eye corners. ACM Trans. on Multimedia Computing, Com-
+ [1] Shaharam Eivazi, Thiago Santini, Alireza Keshavarzi,
+                                                                       munications and Applications, 9(4):25:1–25:20, Aug. 2013.
+     Thomas Kübler, and Andrea Mazzei. Improving real-time
+                                                                  [13] Erroll Wood, Tadas Baltrusaitis, Louis-Philippe Morency,
+     CNN-based pupil detection through domain-speciﬁc data
+                                                                       Peter Robinson, and Andreas Bulling.           Learning an
+     augmentation. In Proceedings of the 11th ACM Sympo-
+                                                                       appearance-based gaze estimator from one million synthe-
+     sium on Eye Tracking Research and Applications, ETRA’19,
+                                                                       sised images. In Pernilla Qvarfordt and Dan Witzner Hansen,
+     pages 40:1–40:6, New York, NY, USA, 2019. ACM.
+                                                                       editors, Proceedings of the Symposium on Eye Tracking Re-
+ [2] Chao Gou, Y. Wu, Kang Wang, Fei-Yue Wang, and Q. Ji.
+                                                                       search and Applications, ETRA’16, pages 131–138. ACM,
+     Learning-by-synthesis for accurate eye detection. In 23rd
+                                                                       2016.
+     International Conference on Pattern Recognition (ICPR’16),
+                                                                  [14] Xucong Zhang, Yusuke Sugano, Mario Fritz, and An-
+     pages 3362–3367, Dec 2016.
+                                                                       dreas Bulling. MPIIGaze: Real-world dataset and deep
+ [3] Elias Daniel Guestrin and Moshe Eizenman. General the-
+                                                                       appearance-based gaze estimation. IEEE Trans. on Pattern
+     ory of remote gaze estimation using the pupil center and
+                                                                       Analysis and Machine Intelligence, Early Access, 2018.
+     corneal reﬂections. IEEE Trans. on Biomedical Engineer-
+     ing, 53(6):1124–1133, 2006.
+ [4] Amir A. Handzel and Tamar Flash. The geometry of eye
+     rotations and Listing’s law. In Proceedings of the 8th In-
+     ternational Conference on Neural Information Processing
+     Systems, NIPS’95, pages 117–123, Cambridge, MA, USA,
+     1995. MIT Press.
+ [5] Kyle Krafka, Aditya Khosla, Petr Kellnhofer, Harini Kan-
+     nan, Suchendra Bhandarkar, Wojciech Matusik, and Anto-
+     nio Torralba. Eye tracking for everyone. In Proceedings of
+     the 2016 IEEE Conference on Computer Vision and Pattern
+     Recognition (CVPR’16), 2016.
+ [6] Andoni Larumbe-Bergera, Sonia Porta, Rafael Cabeza, and
+     Arantxa Villanueva. SeTA: Semiautomatic tool for anno-
+     tation of eye tracking images. In Proceedings of the 11th
+     ACM Symposium on Eye Tracking Research and Applica-
+     tions, ETRA’19, pages 45:1–45:5, New York, NY, USA,
+     2019. ACM.
+ [7] J. Lemley, A. Kar, A. Drimbarean, and P. Corcoran. Con-
+     volutional neural network implementation for eye-gaze es-
+     timation on low-quality consumer imaging systems. IEEE
+     Transactions on Consumer Electronics, 65(2):179–187, May
+     2019.
+

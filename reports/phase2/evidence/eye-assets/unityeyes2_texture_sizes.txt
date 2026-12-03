@@ -1,0 +1,8 @@
+PNG header dimensions read with HTTP range requests (first 32 bytes) from raw.githubusercontent.com/alexanderdsmith/UnityEyes2/main/, 2026-12-02T16:38Z
+Assets/Resources/SkinTextures/f01_color.png 2048x2048 bitdepth=8 colortype=2
+Assets/Resources/SkinTextures/m15_color.png 2048x2048 bitdepth=8 colortype=2
+Assets/Resources/SkinTextures/f01_disp.png 2048x2048 bitdepth=16 colortype=6
+Assets/Resources/IrisTextures/eyeball_brown.png 1024x1024 bitdepth=8 colortype=6
+Assets/Resources/IrisTextures/eyeball_grey.png 1024x1024 bitdepth=8 colortype=6
+Assets/Eyeball/eyeball_heightmap.png 1024x1024 bitdepth=8 colortype=6
+Assets/Lashes/lashes_top_1.png 1024x1025 bitdepth=8 colortype=6

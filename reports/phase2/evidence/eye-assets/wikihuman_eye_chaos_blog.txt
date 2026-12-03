@@ -1,0 +1,209 @@
+Source: https://www.chaos.com/cn/wikihuman-project-eyeing-disney-zurich-research
+Fetched: 2026-12-02T16:31Z with curl; HTTP 200 text/html; charset=utf-8 226918
+
+ 
+购物车
+cn
+登录
+产品
+
+Invisible
+
+建筑设计
+建筑可视化
+媒体与娱乐
+产品设计
+Enscape
+[enscape-de]
+[svg-icon-e]
+
+Enscape
+
+直观的实时渲染与沉浸式漫游
+
+了解更多
+[workflow-w]
+
+Veras
+
+AI 驱动的生成式设计，快速探索设计概念
+
+[workflow-w]
+
+Cloud
+
+演示、审阅、渲染——在云端轻松完成每一步
+
+建筑设计
+建筑可视化
+媒体与娱乐
+产品设计
+行业解决方案
+
+Invisible
+
+中小企业 / 自由职业者
+企业
+学生 / 教育
+应用场景
+中小企业
+[mm-smb-ov]
+
+中小企业
+
+为成长型工作室打造的可扩展 3D 工具
+
+了解更多
+自由职业者
+[mm-freelan]
+
+自由职业者
+
+为个人工作流程打造的强大工具
+
+了解更多
+客户案例
+[mm-case-st]
+
+客户案例
+
+了解创作者如何将创意变为现实
+
+了解更多
+中小企业 / 自由职业者
+企业
+学生 / 教育
+应用场景
+学习与社区
+
+Invisible
+
+社区
+学习
+CGconnect
+[mm-cgconne]
+
+CGconnect
+
+设计与可视化领域最大的社区，拥有超过 130,000 名成员
+
+了解更多
+
+作品展示
+
+欣赏使用 Chaos 产品创作的精彩作品
+
+论坛
+
+技术讨论、故障排除与同行建议
+
+社区
+学习
+支持
+客户服务
+[mm-support]
+
+客户服务
+
+需要帮助？我们的支持团队随时为您服务。
+
+了解更多
+
+帮助中心
+
+查找指南和故障排除文章，并提交支持请求
+
+了解更多
+
+论坛
+
+与社区交流、分享反馈并获取同行建议
+
+了解更多
+
+文档
+
+详细的产品指南、技术规格和发行说明
+
+了解更多
+价格
+产品
+行业解决方案
+学习与社区
+支持
+价格
+cn
+试用
+购买
+icon-header-buy-online.svg
+在线购买
+寻找代理商
+寻找渲染农场
+购物车
+[svg]
+[labs-lead-disney-eye]
+[labs-lead-disney-eye]
+[CG_Labs_W_409x120px_padding]
+
+Wikihuman project: eyeing Disney Zurich research
+
+ 
+
+
+fxguide co-founder and Digital Human League member Mike Seymour has bravely volunteered to be the face of the open-source Wikihuman project. But, until now, we’ve lacked data on Mike’s most important
+and impressive organs — his eyes.
+
+Fortunately, Disney Research Zurich stepped in and offered use their pioneering scanning system to create digital versions of Mike’s eyes. In this Wikihuman post, Mike describes the process of having
+his eyes and face scanned, and talks about the ground breaking work Disney Research is conducting in the field.
+
+
+Read article in fxguide > 
+
+ 
+    
+
+Chaos
+
+  • 关于我们
+  • 博客
+  • 新闻媒体信息
+  • 新闻
+  • 招聘
+  • 联系我们
+
+购买
+
+  • 在线购买
+  • 寻找代理商
+  • 管理您的产品
+  • 下载
+  • 退款政策
+  • 购买咨询
+
+支持
+
+  • 学习资料
+  • 获得支持
+  • 客服状态
+  • 帮助文件
+  • 讨论区
+
+重点项目
+
+  • CGconnect
+  • CG Garage 播客
+
+技术
+
+  • 实时渲染
+  • 3D 渲染
+  • 流体动力学模拟
+  • 云渲染
+  • 写实渲染
+
+关注我们
+
+ 
+ 
+© 2026 Chaos Software 保留一切权利
+条款隐私EULA 

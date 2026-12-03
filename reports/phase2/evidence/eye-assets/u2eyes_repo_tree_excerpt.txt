@@ -1,0 +1,120 @@
+Source: gh api 'repos/benoit-bossavit/U2Eyes/git/trees/main?recursive=1' (https://github.com/benoit-bossavit/U2Eyes), fetched 2026-12-02
+Columns: size in bytes, path. .meta files omitted. Unity version: ProjectSettings/ProjectVersion.txt = 2021.3.26f1
+3560	Assets/Eyeball/EyeShader.shader
+4692	Assets/Eyeball/EyeballController.cs
+24563	Assets/Eyeball/eyeball.3ds
+34513	Assets/Eyeball/eyeball_glossmap.png
+351540	Assets/Eyeball/eyeball_heightmap.png
+327665	Assets/Eyeball/eyeball_uvs_masks.png
+4949	Assets/Lashes/DeformEyeLashes.cs
+	Assets/Lashes/Materials
+1926	Assets/Lashes/Materials/Material.003.mat
+6416	Assets/Lashes/eye_lashes.3ds
+18259	Assets/Lashes/lashes_bottom_1.png
+18685	Assets/Lashes/lashes_bottom_2.png
+34312	Assets/Lashes/lashes_top_1.png
+33765	Assets/Lashes/lashes_top_2.png
+81171	Assets/Lashes/lashes_uvs.png
+700085	Assets/Resources/IrisTextures/eyeball_amber.png
+701101	Assets/Resources/IrisTextures/eyeball_brown.png
+694156	Assets/Resources/IrisTextures/eyeball_green.png
+700102	Assets/Resources/IrisTextures/eyeball_grey.png
+685924	Assets/Resources/IrisTextures/eyeball_grey_1.png
+17666	Assets/Resources/ShapePCA/mesh_mean.txt
+350560	Assets/Resources/ShapePCA/pca_components.txt
+511	Assets/Resources/ShapePCA/transformed_mean.txt
+500	Assets/Resources/ShapePCA/transformed_std.txt
+5917470	Assets/Resources/Skies/DF360_001a_Ref.hdr
+6015596	Assets/Resources/Skies/DF360_002c_Ref.hdr
+6110398	Assets/Resources/Skies/DF360_003_Ref.hdr
+5752571	Assets/Resources/Skies/DF360_008b_Ref.hdr
+15212907	Assets/Resources/Skies/HDR_029_Sky_Cloudy_Ref.hdr
+6130741	Assets/Resources/Skies/Protospace_A_Ref.hdr
+2420	Assets/Resources/Skies/SkyMaterial.mat
+6481580	Assets/Resources/Skies/bathroom_2k.hdr
+6675455	Assets/Resources/Skies/bergen_2k.hdr
+6534981	Assets/Resources/Skies/cabin_2k.hdr
+13986457	Assets/Resources/Skies/container_free_Ref.hdr
+6658712	Assets/Resources/Skies/courtyard_2k.hdr
+7269806	Assets/Resources/Skies/delta_2k.hdr
+5924353	Assets/Resources/Skies/garage_2k.hdr
+4618805	Assets/Resources/Skies/golden_gate_2k.hdr
+6445068	Assets/Resources/Skies/lapa_2k.hdr
+6043087	Assets/Resources/Skies/northcliff_2k.hdr
+5780826	Assets/Resources/Skies/oribi_2k.hdr
+6750311	Assets/Resources/Skies/parking_lot_2k.hdr
+5215760	Assets/Resources/Skies/st_lucia_beach_2k.hdr
+6305828	Assets/Resources/Skies/st_lucia_interior_2k.hdr
+1957596	Assets/Resources/SkinTextures/f01_color.png
+2046336	Assets/Resources/SkinTextures/f01_color_look_down.png
+1180360	Assets/Resources/SkinTextures/f01_disp.png
+2360050	Assets/Resources/SkinTextures/f02_color.png
+2362955	Assets/Resources/SkinTextures/f02_color_look_down.png
+3841223	Assets/Resources/SkinTextures/f02_disp.png
+2529203	Assets/Resources/SkinTextures/f03_color.png
+2533411	Assets/Resources/SkinTextures/f03_color_look_down.png
+3909472	Assets/Resources/SkinTextures/f03_disp.png
+1485810	Assets/Resources/SkinTextures/f04_color.png
+1525414	Assets/Resources/SkinTextures/f04_color_look_down.png
+605144	Assets/Resources/SkinTextures/f04_disp.png
+2681965	Assets/Resources/SkinTextures/f05_color.png
+2694323	Assets/Resources/SkinTextures/f05_color_look_down.png
+683464	Assets/Resources/SkinTextures/f05_disp.png
+335025	Assets/Resources/SkinTextures/face_uvs.png
+2556790	Assets/Resources/SkinTextures/m01_color.png
+2557674	Assets/Resources/SkinTextures/m01_color_look_down.png
+1467233	Assets/Resources/SkinTextures/m01_disp.png
+1482289	Assets/Resources/SkinTextures/m02_color.png
+1594515	Assets/Resources/SkinTextures/m02_color_look_down.png
+1501312	Assets/Resources/SkinTextures/m02_disp.png
+2241376	Assets/Resources/SkinTextures/m03_color.png
+2282206	Assets/Resources/SkinTextures/m03_color_look_down.png
+536928	Assets/Resources/SkinTextures/m03_disp.png
+2089907	Assets/Resources/SkinTextures/m04_color.png
+2119581	Assets/Resources/SkinTextures/m04_color_look_down.png
+1182620	Assets/Resources/SkinTextures/m04_disp.png
+2864428	Assets/Resources/SkinTextures/m05_color.png
+2936549	Assets/Resources/SkinTextures/m05_color_look_down.png
+3334263	Assets/Resources/SkinTextures/m05_disp.png
+1967452	Assets/Resources/SkinTextures/m06_color.png
+1979277	Assets/Resources/SkinTextures/m06_color_look_down.png
+466306	Assets/Resources/SkinTextures/m06_disp.png
+1981932	Assets/Resources/SkinTextures/m07_color.png
+1972172	Assets/Resources/SkinTextures/m07_color_look_down.png
+381774	Assets/Resources/SkinTextures/m07_disp.png
+2211311	Assets/Resources/SkinTextures/m08_color.png
+2201058	Assets/Resources/SkinTextures/m08_color_look_down.png
+510345	Assets/Resources/SkinTextures/m08_disp.png
+2177127	Assets/Resources/SkinTextures/m09_color.png
+2150462	Assets/Resources/SkinTextures/m09_color_look_down.png
+598786	Assets/Resources/SkinTextures/m09_disp.png
+2136675	Assets/Resources/SkinTextures/m10_color.png
+2180507	Assets/Resources/SkinTextures/m10_color_look_down.png
+296900	Assets/Resources/SkinTextures/m10_disp.png
+1899193	Assets/Resources/SkinTextures/m11_color.png
+1933651	Assets/Resources/SkinTextures/m11_color_look_down.png
+467726	Assets/Resources/SkinTextures/m11_disp.png
+1944775	Assets/Resources/SkinTextures/m12_color.png
+2033121	Assets/Resources/SkinTextures/m12_color_look_down.png
+509147	Assets/Resources/SkinTextures/m12_disp.png
+2057672	Assets/Resources/SkinTextures/m13_color.png
+2101571	Assets/Resources/SkinTextures/m13_color_look_down.png
+334972	Assets/Resources/SkinTextures/m13_disp.png
+1942577	Assets/Resources/SkinTextures/m14_color.png
+1951285	Assets/Resources/SkinTextures/m14_color_look_down.png
+361969	Assets/Resources/SkinTextures/m14_disp.png
+2099168	Assets/Resources/SkinTextures/m15_color.png
+2103752	Assets/Resources/SkinTextures/m15_color_look_down.png
+3354446	Assets/Resources/SkinTextures/m15_disp.png
+94169	Assets/Skin Shading/DiffuseScatteringOnRing.png
+8276	Assets/Skin Shading/FaceShader.shader
+8595	Assets/Skin Shading/FaceShader2.shader
+9147	Assets/Skin Shading/FaceShader2Right.shader
+7835	Assets/Skin Shading/NoseShader.shader
+77592	Assets/Skin Shading/Picture1.png
+302341	Assets/Skin Shading/bukkit_skindetail.jpg
+29634	Assets/Skin Shading/caruncle_blend.png
+33357	Assets/Skin Shading/margin_mask_color.png
+41086	Assets/Skin Shading/margin_mask_color_2.png
+count iris textures: 5
+count skin colour textures: 20

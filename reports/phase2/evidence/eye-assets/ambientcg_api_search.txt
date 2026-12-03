@@ -1,0 +1,14 @@
+Source: https://ambientcg.com/api/v2/full_json (fetched with curl 2026-12-02T16:33Z); one query per word, all asset types
+total assets in catalogue (no query): 2943
+query=eye numberOfResults=0 assets=
+query=eyes numberOfResults=0 assets=
+query=eyeball numberOfResults=0 assets=
+query=iris numberOfResults=0 assets=
+query=pupil numberOfResults=0 assets=
+query=sclera numberOfResults=0 assets=
+query=cornea numberOfResults=0 assets=
+query=eyelash numberOfResults=0 assets=
+query=skin numberOfResults=1 assets=Leather008
+query=human numberOfResults=1 assets=RoadLines018
+query=face numberOfResults=0 assets=
+query=head numberOfResults=0 assets=

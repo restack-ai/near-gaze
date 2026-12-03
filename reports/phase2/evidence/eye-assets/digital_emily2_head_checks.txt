@@ -1,0 +1,3 @@
+Data/2.1/Emily_2_1_OBJ.zip HTTP/2 200  content-length: 18133462 last-modified: Wed, 24 Jun 2026 19:11:42 GMT 
+Data/2.1/Emily_2_1_Textures.zip HTTP/2 200  content-length: 903409743 last-modified: Wed, 24 Jun 2026 19:12:46 GMT 
+Data/DigitalEmily2_Maps.rar HTTP/2 200  content-length: 531186215 last-modified: Wed, 24 Jun 2026 19:07:05 GMT 

@@ -1,0 +1,29 @@
+Source: Hugging Face API dataset search, fetched 2026-12-02T16:35Z. Columns: id, gated, license tag, downloads
+## search=iris-recognition
+## search=iris recognition
+## search=nir-iris
+## search=iris dataset
+BrianSuToronto/iris-dataset	gated=false		downloads=41
+BIT/iris-dataset	gated=false	license:apache-2.0	downloads=75
+DmytroSerbeniuk/iris-dataset	gated=false	license:apache-2.0	downloads=21
+Zandiirfan37/Dataset_Iris_Avengers	gated=false	license:mit	downloads=54
+7heta/iris-dataset	gated=false		downloads=3
+warrenlvlmgo/IRIS_Benchmark_Dataset	gated=false	license:mit	downloads=216
+theboulder123/working_with_iris_dataset	gated=false		downloads=7
+Hrinmayi/IRIS_flower_dataset	gated=false	license:cc-by-4.0	downloads=86
+randalakab/iris_flower_dataset	gated=false		downloads=39
+BikoRiko/iris_dataset	gated=false	license:apache-2.0	downloads=15
+Team-DIANA/IRIS-datasets	gated=false		downloads=6
+victortomeno/iris-dataset	gated=false		downloads=29
+zennazameer/iris_dataset	gated=false		downloads=5
+Allelx/iris-DINO-dataset	gated=false		downloads=62
+Allelx/iris-vlm-dataset	gated=false		downloads=148
+Jyang1206/iris-vlm-dataset	gated=false		downloads=155
+asterisk-labs/iris-datasets	gated=false	license:other	downloads=147
+abbuibuibui/Iris-Dataset	gated=false	license:creativeml-openrail-m	downloads=351
+itzfiza2026/iris-dataset	gated=false		downloads=33
+## search=periocular
+## search=eye texture
+## search=casia-iris
+chitradrishti/CASIA-IRIS	gated=false		downloads=309
+skyyttr/CASIA-Iris-Thousand	gated=false	license:mit	downloads=18

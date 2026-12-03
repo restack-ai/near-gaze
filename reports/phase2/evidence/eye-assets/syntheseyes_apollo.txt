@@ -1,0 +1,148 @@
+Source: https://www.repository.cam.ac.uk/items/f9464c88-5797-4f28-824c-10003a9704f7
+Fetched: 2026-12-02T16:24Z with curl; HTTP 200 text/html; charset=utf-8 462935
+
+Skip to main content
+Repository logo
+Repository logo
+[                    ]
+ 
+
+  • English
+  • العربية
+  • বাংলা
+  • Català
+  • Čeština
+  • Deutsch
+  • Ελληνικά
+  • Español
+  • Suomi
+  • Français
+  • Gàidhlig
+  • हिंदी
+  • Magyar
+  • Italiano
+  • Қазақ
+  • Latviešu
+  • Nederlands
+  • Polski
+  • Português
+  • Português do Brasil
+  • Srpski (lat)
+  • Српски
+  • Svenska
+  • Türkçe
+  • Yкраї́нська
+  • Tiếng Việt
+
+Log In
+Please note that log in via username/password is only available to Repository staff.
+Log in with Shibboleth
+[                    ][                    ] Log in
+Have you forgotten your password?
+
+ 1. Home
+ 2. School of Technology
+ 3. Faculty of Computer Science and Technology
+ 4. Research Data - Computer Science and Technology
+ 5. SynthesEyes Dataset
+
+ 
+
+SynthesEyes Dataset
+
+Repository URI
+
+https://www.repository.cam.ac.uk/handle/1810/310956
+
+Repository DOI
+
+https://doi.org/10.17863/CAM.57942
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Loading...
+Thumbnail Image
+
+Files
+
+syntheseyes_data.zip (291.14 MB)
+
+Type
+
+Dataset
+Full item page
+
+Change log
+
+Authors
+
+Wood, Erroll
+Baltrusaitis, Tadas
+Zhang, Zucong
+Sugano, Yusuke
+Bulling, Andreas
+Show 1 more
+
+Description
+
+Images of the eye are key in several computer vision problems, such as shape registration and gaze estimation. Recent large-scale supervised methods for these problems require time-consuming data
+collection and manual annotation, which can be unreliable. We propose synthesizing perfectly labelled photo-realistic training data in a fraction of the time. We used computer graphics techniques to
+build a collection of dynamic eye-region models from head scan geometry. These were randomly posed to synthesize close-up eye images for a wide range of head poses, gaze directions, and illumination
+conditions. Finally, we demonstrate the benefits of our synthesized training data (SynthesEyes) by out-performing state-of-the-art methods for eye-shape registration as well as cross-dataset
+appearance-based gaze estimation in the wild.
+
+Version
+
+Software / Usage instructions
+
+The dataset contains 11,382 synthesized close-up images of eyes. There are ten directories, one for each dynamic eye region model in our collection. Each eye image has associated data stored in a
+pickle file. The directory structure for the dataset is as follows: SynthesEyes_dataset ├── f01 # data for f01 eye region model │ ├── f01_36_0.1963_-0.7854.png # 120x80px image │ ├──
+f01_36_0.1963_-0.7854.pkl # associated data for that image │ └── … ├── f02 … # data for f03, f04 … m03, m04 └── m05 The associated data for each image is a dict with keys: look_vec – the 3D gaze
+direction in camera space. head_pose – a 3x3 matrix rotation from world space to camera space. ldmks – a dict containing the following 2D and 3D landmarks: ldmks_lids_2d, ldmks_iris_2d,
+ldmks_pupil_2d in screen space. ldmks_lids_3d, ldmks_iris_3d, ldmks_pupil_3d in camera space
+
+Keywords
+
+Computer vision, Eye gaze estimation, Eye shape registratiion, Machine learning, Synthetic training data
+
+Publisher
+
+Rights and licensing
+
+Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+Except where otherwised noted, this item's license is described as Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+
+Relationships
+
+Supplements:
+https://www.repository.cam.ac.uk/handle/1810/284996
+https://doi.org/10.1109/ICCV.2015.428
+
+Collections
+
+Research Data - Computer Science and Technology
+
+
+Apollo
+
+  • About us
+  • Contact us
+  • Governance and policies
+  • Notice and takedown
+
+Cambridge University Library
+
+  • Accessibility
+  • Privacy policy
+  • Copyright
+
+  •  
+
+  •  
+  • CORE Sustaining Member logo
+
+University of Cambridge © 2026
+
+  • Cookie settings
+  • Privacy policy
+  • Terms of Use
+
+Repository logo COAR Notify

@@ -1,0 +1,41 @@
+Source: https://www.metahuman.com/license
+Fetched: 2026-12-02
+
+ 
+
+
+Licensing
+
+MetaHuman is included as part of your standard Unreal Engine license, meaning it’s free to use for anyone making under $1 million USD in revenue and Unreal Engine standard terms apply above that
+threshold.
+
+MetaHumans can be used with any engine or creative software. See the FAQ below for more details.
+See Unreal Engine licensing options
+MetaHuman 5.6
+
+Frequently asked questions
+
+How much do I have to pay for MetaHuman?
+
+I have a license for Unreal Engine; do I need an additional license to use MetaHuman?
+
+Can I use MetaHuman characters and animation outside of Unreal Engine?
+
+Do I have to pay royalties if I use MetaHuman characters and animation outside of Unreal Engine?
+
+Do I need to buy an Unreal Engine seat license if I use MetaHuman characters and animation outside of Unreal Engine?
+
+Where can I learn more about Unreal Engine licensing?
+
+Do I need a license to use MetaHuman for Maya?
+
+Do I need a license to use MetaHuman for Houdini?
+
+Can I sell MetaHuman assets I create using MetaHuman tooling in Unreal Engine?
+
+Can I use MetaHuman characters and animation in Unreal Editor for Fortnite (UEFN)?
+
+Are there specific restrictions around using MetaHuman characters and animation with artificial intelligence (AI)?\n
+
+What if my project requires custom licensing terms?
+

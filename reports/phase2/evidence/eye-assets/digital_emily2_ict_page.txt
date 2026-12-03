@@ -1,0 +1,122 @@
+Source: https://vgl.ict.usc.edu/Data/DigitalEmily2/
+Fetched: 2026-12-02T16:30Z with curl; HTTP 200 text/html; charset=UTF-8 14144
+
+[vgl]
+[burger2] [ ]
+
+  • [vgl]
+  • RESEARCH
+  • PUBLICATIONS
+  • SOFTWARE & DATA
+  • PRODUCTION
+  • PEOPLE
+  • PRESS
+
+                                                                                         The Wikihuman Project
+
+                                                            FMX 2015    USC Institute for Creative Technologies    Digital Human League   
+
+     NOTE: By downloading this image, you agree to use this image for research and illustration purposes only, not to transfer or redistribute this image and that you will not use this image for
+                                                                                  commercial purposes or for resale.
+                                                                     [Cam1_FlashReference_Eyes_v06] [Cam3_FlashReference_Eyes_v06]
+Seven years after Digital Emily was created, Emily O'Brien was generous enough to have herself scanned again, this time at much higher resolution and fidelity. This scan is the first subject used in
+                                           the Wikihuman project. This data, along with work done by the Digital Human League is now available for download.
+Introduction
+
+The Wikihuman project is a collaborative by the members of the Digital Human League to advance the study of digital humans. For more information on the Wikihuman project, please visit their blog at
+wikihuman.org
+
+Shaders
+
+                                                            The following graph explains the best method of applying the displacement maps
+
+                                                                                      [09_Displacement_Graph_01]
+
+                                                The following graph outlines the recommended method of building a shader network for the provided maps
+
+                                                                                        [10_Shader_additive_02]
+                                                                                 Here is the OSL version of the shader
+
+Maya scene file
+
+The Maya scene file supplied here contains the model and shaders. Note: Requires Maya 2015 or above and V-Ray 3.0 for Maya or above
+
+Reference Images
+
+The following are reference images and cameras. (Reference images in EXR format.)
+
+                                                                                            [MixedPattern]
+                                                                                      Unpolarized Reference Data
+
+                                                                                           [FlashParallel02]
+                                                                             Parallel Polarized Point Light Reference Data
+
+                                                                                            [FlashCross02]
+                                                                              Cross Polarized Point Light Reference Data
+
+                                                                                           [SpecularOnly02]
+                                                                               Specular Only Point Light Reference Data
+Downloads
+
+                                                                                          [03_Emily_model_01]
+                                                                    Model: The model is provided in Alembic format and OBJ format.
+
+
+                                                                                          [04_Diffuse_map_01]
+                                                                                                Diffuse
+                                                                                           [05_Spec_map_01]
+                                                                                               Specular
+                                                                                        [06_SingleScatter_map_]
+                                                                                            Single Scatter
+                                                                                        [07_Displacement_map_0]
+                                                                                             Displacement
+                                                                                         [07_Disp_mask_map_01]
+                                                                                           Displacement Mask
+                                                                                        [08_MicroDisplacement_]
+                                                                                      Micro Geometry Displacement
+
+Alembic Scene
+Emily_2_1_Alembic_Scene.rar
+
+Maya Scene
+Emily_2_1_Maya_Scene.rar
+
+3Ds Max Scene (2014)
+Emily_2_1_Max2014.zip
+
+OBJ File
+Emily_2_1_OBJ.zip
+
+Maps
+Emily_2_1_Textures.zip
+DigitalEmily2_Maps.rar
+
+Shader
+DigitalEmily2_OSL.zip
+
+Calibration
+DigitalEmily2_Calibration.rar
+
+Reference
+DigitalEmily2_Unpolarized.rar
+DigitalEmily2_FlashParallel.rar
+DigitalEmily2_FlashCross.rar
+DigitalEmily2_SpecularOnly.rar
+
+[usc]
+
+Home · Research · Publications · Software & Data · Production · People · Jobs
+
+USC Institute for Creative Technologies © 2008-2019
+
+12015 Waterfront Dr, 3rd floor Playa Vista, CA 90094
+
+310 574 5700
+
+Email
+
+About VGL The ICT Vision & Graphics Laboratory develops new techniques for creating and displaying photorealistic computer graphics of people, objects, and environments. We specialize in developing
+image-based methods for acquiring shape, reflectance, and motion from digital photography and video. The results are computer-generated virtual models which look and behave as realistically as
+possible, viewable from any viewpoint and in any illumination condition.
+
+  

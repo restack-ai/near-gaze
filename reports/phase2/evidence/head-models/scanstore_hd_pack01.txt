@@ -1,0 +1,314 @@
+Source: https://www.3dscanstore.com/hd-head-scans/hd-head-bundles/10xhd-head-scan-pack-01
+Fetched: 2026-12-02
+
+Menu
+Your Cart
+
+  • +44 (0) 7775614443
+  •  
+  •  
+  •  
+  •  
+
+3D Scan Store
+[                    ]
+
+  • Login / register
+      □ Login
+      □ Register
+  • Wishlist0
+
+0 item(s) - £0.00 0
+
+  • Your shopping cart is empty!
+
+  • Menu
+
+  • Heads
+      □ HD Head Scans
+          ☆ HD Head Scans114
+          ☆ HD Head Bundles8
+          ☆ HD Head Scans With Hair12
+      □ SD Head Scans
+          ☆ SD Head Scans104
+          ☆ SD Head Bundles10
+      □ Metahuman Identities
+      □ HD Metamorphs
+      □ HD Exomorphs
+      □ Retopologised FACS
+      □ RAW FACS
+      □ Photogrammetry Image Packs
+      □ Skulls
+      □ Teeth
+  • Bodies New
+      □ Retopologised
+          ☆ Body Scans66
+          ☆ Body Scan Bundles20
+      □ Anatomy Reference
+          ☆ Reference Poses163
+          ☆ Reference Bundles24
+      □ Ballet
+          ☆ Ballet Poses57
+          ☆ Ballet Bundles7
+      □ Pole Dancers
+          ☆ Pole Dancer Bundles7
+          ☆ Pole Dancer Poses60
+      □ ArchViz
+          ☆ Arch Viz81
+          ☆ Arch Viz Bundles3
+      □ Military
+          ☆ Military Scans19
+          ☆ Military Scan Bundles5
+      □ Motor Sport
+      □ Shaded Scans
+  • Hands & Feet
+      □ Hands
+          ☆ Monster Hands2
+          ☆ Hand Scans18
+          ☆ Hand Scan Bundles21
+      □ Feet
+          ☆ Feet Scan Bundles1
+          ☆ Feet scans2
+  • Characters
+      □ Realistic
+      □ Stylised
+  • Unreal New
+      □ Metahuman Identities
+      □ Metahuman Textures
+      □ Stylised Characters
+      □ Realistic Characters
+      □ Rigged Hands
+  • Hair
+  • Base Mesh
+  • Écorché
+  • Texture Maps
+      □ Face Texture Maps
+      □ Face Texture Bundles
+      □ Displacement map bundles
+      □ Displacement maps
+      □ Free Makeup Maps
+  • Clothing
+  • Enterprise Dataset New
+  • Tools
+      □ Oldify
+  • Free
+      □ HD Metahuman Identity
+      □ HD Female Head Scan
+      □ Multi Expression Basemesh
+      □ Base Mesh
+  • Gallery
+  • Tutorials
+      □ Tutorials
+      □ News
+
+  • Login
+  • Register
+
+  •  
+  • HD Heads
+  • HD Head Bundles
+  • 10 x HD Head Scan Pack 01
+
+10 x HD head scan Pack 1
+
+Male and Female High resolution 3d scans
+-60 %
+10 x HD head scan Pack 1
+Based on 0 reviews. - Write a review
+Day
+Hour
+Min
+Sec
+£179.60
+£449.00
+
+  • Model: 10 x HD Head Scan Pack 01
+  • SKU: 10HDHSP01
+
+Available Options
+
+Select Licence
+[ ] Personal Single User Licence Personal Single User Licence -60%
+[ ] Business R&D Licence + £827.20 Business R&D Licence (+£827.20) -20%
+[ ] Business Commercial Single Project Licence + £1,457.25 Business Commercial Single Project Licence (+£1,457.25) -25%
+Qty [1                   ] 
+Add to Cart
+
+  • Description
+
+Our pack features 10 head scans, 5 male and 5 female models. These head scans were captured using our specialized 120-camera rig, resulting in high-definition detail. The model has been meticulously
+cleaned and processed to create a production-ready mesh, capable of withstanding extreme close-ups while maintaining sub-pore level details in both texture and geometry. Additionally, we've included
+the source ZBrush files, allowing you to export your own maps or use the scan as a foundation for another character. The dataset also comes with a Marmoset Toolbag 4 scene. 
+
+
+File Formats           ZTL (7 Subdivisions) FBX  (Requires Zbrush 2022 or later)
+Model Symmetry         Symmetrical topology with symmetry on off layer in ZTL
+Skin details           Pore / fine wrinkle level detail with micro map
+Included meshes        Head, Teeth, Tongue, Eye balls, Lens, Eye Wet, Lashes, Brows.  (FBX & ZTL)
+Texture Formats        TGA / JPG (16384 x 16384 pixels)
+Displacement map       16bit TIF   (16384 x 16384 pixels)
+Render Scene           Marmoset Toolbag 4
+Topology compatibility All HD and SD head models
+Download Size          40 GB Approx. (supplied as individual zip files)
+
+
+Product Images
+
+The images shown below have been rendered using the supplied Marmoset Toolbag 4 render scene. Click to enlarge
+
+
+Female 3d head scan download
+
+Female 3d head scan download
+
+Female 3d head scan download
+
+Female 3d head scan download
+
+Female 3d head scan download
+
+Male 3d head scan download
+
+Male 3d head scan download
+
+Male 3d head scan download
+
+Male 3d head scan download
+
+Male 3d head scan download
+
+
+Topology
+
+All of our HD head scans use the same topology, point order and UV maps. 
+
+
+head model wireframe mesh
+
+head model wireframe mesh
+
+
+
+High Resolution skin details 
+
+All of our HD head models come with stunning high definition skin details. For ease of use we have included the Source ZTL file with 7 subdivision levels and 50 million polygons. We have also
+exported 16k Normal and displacement maps to use in your software of choice.
+
+
+Download skin micro displacement map
+
+Download Female 3d head displacement map
+
+Female head scan skin pore details
+
+
+Textures
+
+All HD head scans come with 16k albedo, Normal and displacement maps in both uncompressed TGA and JPG formats as well as texture for the eyes, teeth, tongue etc.
+
+
+Download skin displacement map
+
+ZTool
+
+The included Ztools gives you access to the source model at its highest resolution. We have put both the skin details and the model symmetry on layers so they can be switched on and off with ease. 
+
+
+Download Zbrush head sculpt
+
+
+Tags: Bundle , Pack , Discount , Head Scan
+
+  • Related Products
+
+HD Male 3D Head Model 17
+-60 %
+HD Male 3D Head Model 17
+..
+£28.00 £69.99
+[1                   ] 
+Add to Cart
+HD Male 3D Head Model 26
+-60 %
+HD Male 3D Head Model 26
+..
+£28.00 £69.99
+[1                   ] 
+Add to Cart
+HD Male 3D Head Model 44
+-60 %
+HD Male 3D Head Model 44
+..
+£28.00 £69.99
+[1                   ] 
+Add to Cart
+HD Male 3D Head Model 39
+-60 %
+HD Male 3D Head Model 39
+..
+£28.00 £69.99
+[1                   ] 
+Add to Cart
+HD Male 3D Head Model 49
+-60 %
+HD Male 3D Head Model 49
+..
+£28.00 £69.99
+[1                   ] 
+Add to Cart
+4 x Metahuman Identity Pack 1
+-60 %
+4 x Metahuman Identity Pack 1
+..
+£35.99 £89.97
+[1                   ] 
+Add to Cart
+4 x Metahuman Identity Pack 2
+-60 %
+4 x Metahuman Identity Pack 2
+..
+£35.99 £89.97
+[1                   ] 
+Add to Cart
+
+Information
+
+  • About Us
+  • Delivery Policy
+  • Privacy Policy
+  • Terms & Conditions / Licensing
+  • Cookie Notice
+  • Careers
+
+Customer Support
+
+  • Contact Us
+  • Site Map
+  • Using Coupons
+  • Commercial Customer Info
+  • Refund Policy
+
+My Account
+
+  • My Account
+  • Order History
+  • Wish List0
+  • Newsletter
+  • Specials
+
+Newsletter
+
+Stay up to date with news and promotions by signing up for our newsletter
+[                    ] Send
+[ ] I have read and agree to the Privacy Notice
+html
+
+Copyright © 2022, Ten24 Media LTD, All Rights Reserved. Site developed by the SEO Agency
+
+  • Visa
+  • Mastercard
+  • Amex
+  • Discover
+  • Paypal
+  • Stripe
+

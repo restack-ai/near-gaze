@@ -1,0 +1,168 @@
+Source: https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip (downloaded 2026-12-02, 280,737,770 bytes), opened on the CPU.
+
+== zip listing, eyes/ and eyelashes/
+        0  2024-04-14 22:28   eyelashes/
+        0  2024-04-14 22:28   eyelashes/eyelashes01/
+    18832  2024-04-14 22:28   eyelashes/eyelashes01/eyelashes01.obj
+     2265  2024-04-14 22:28   eyelashes/eyelashes01/eyelashes01.mhclo
+    91600  2024-04-14 22:28   eyelashes/eyelashes01/eyelashes01.png
+     1074  2024-04-14 22:28   eyelashes/eyelashes01/eyelashes01.mhmat
+   140641  2024-04-14 22:28   eyelashes/eyelashes01/eyelashes01.thumb
+        0  2024-04-14 22:28   eyelashes/eyelashes03/
+   132260  2024-04-14 22:28   eyelashes/eyelashes03/eyelashes03.png
+     1074  2024-04-14 22:28   eyelashes/eyelashes03/eyelashes03.mhmat
+   141232  2024-04-14 22:28   eyelashes/eyelashes03/eyelashes03.thumb
+     8191  2024-04-14 22:28   eyelashes/eyelashes03/eyelashes03.mhclo
+    18836  2024-04-14 22:28   eyelashes/eyelashes03/eyelashes03.obj
+        0  2024-04-14 22:28   eyelashes/eyelashes02/
+   132278  2024-04-14 22:28   eyelashes/eyelashes02/eyelashes02.png
+     6717  2024-04-14 22:28   eyelashes/eyelashes02/eyelashes02.mhclo
+   140984  2024-04-14 22:28   eyelashes/eyelashes02/eyelashes02.thumb
+     1074  2024-04-14 22:28   eyelashes/eyelashes02/eyelashes02.mhmat
+    18832  2024-04-14 22:28   eyelashes/eyelashes02/eyelashes02.obj
+        0  2024-04-14 22:28   eyelashes/eyelashes04/
+    93914  2024-04-14 22:28   eyelashes/eyelashes04/eyelashes04.png
+     8271  2024-04-14 22:28   eyelashes/eyelashes04/eyelashes04.mhclo
+    16389  2024-04-14 22:28   eyelashes/eyelashes04/eyelashes04.obj
+     1072  2024-04-14 22:28   eyelashes/eyelashes04/eyelashes04.mhmat
+   140585  2024-04-14 22:28   eyelashes/eyelashes04/eyelashes04.thumb
+        0  2024-04-14 22:28   eyes/
+        0  2024-04-14 22:28   eyes/materials/
+    29627  2024-04-14 22:28   eyes/materials/brown.thumb
+    34947  2024-04-14 22:28   eyes/materials/brownlight.thumb
+     1256  2024-04-14 22:28   eyes/materials/brownlight.mhmat
+   697879  2024-04-14 22:28   eyes/materials/bluegreen_eye.png
+     1242  2024-04-14 22:28   eyes/materials/ice.mhmat
+     1247  2024-04-14 22:28   eyes/materials/brown.mhmat
+   658984  2024-04-14 22:28   eyes/materials/deepblue_eye.png
+   669883  2024-04-14 22:28   eyes/materials/grey_eye.png
+    32862  2024-04-14 22:28   eyes/materials/grey.thumb
+    36549  2024-04-14 22:28   eyes/materials/bluegreen.thumb
+    32775  2024-04-14 22:28   eyes/materials/green.thumb
+   662241  2024-04-14 22:28   eyes/materials/green_eye.png
+     1250  2024-04-14 22:28   eyes/materials/bluegreen.mhmat
+   610817  2024-04-14 22:28   eyes/materials/brown_eye.png
+    32356  2024-04-14 22:28   eyes/materials/deepblue.thumb
+     1246  2024-04-14 22:28   eyes/materials/green.mhmat
+    36919  2024-04-14 22:28   eyes/materials/lightblue.thumb
+   701486  2024-04-14 22:28   eyes/materials/lightblue_eye.png
+     1254  2024-04-14 22:28   eyes/materials/lightblue.mhmat
+    34110  2024-04-14 22:28   eyes/materials/ice.thumb
+    33300  2024-04-14 22:28   eyes/materials/blue.thumb
+     1243  2024-04-14 22:28   eyes/materials/blue.mhmat
+     1252  2024-04-14 22:28   eyes/materials/deepblue.mhmat
+   680577  2024-04-14 22:28   eyes/materials/brownlight_eye.png
+   666029  2024-04-14 22:28   eyes/materials/blue_eye.png
+   676501  2024-04-14 22:28   eyes/materials/ice_eye.png
+     1244  2024-04-14 22:28   eyes/materials/grey.mhmat
+        0  2024-04-14 22:28   eyes/high-poly/
+   100882  2024-04-14 22:28   eyes/high-poly/high-poly.obj
+    21076  2024-04-14 22:28   eyes/high-poly/high-poly.thumb
+    72490  2024-04-14 22:28   eyes/high-poly/high-poly.mhclo
+        0  2024-04-14 22:28   eyes/low-poly/
+    15938  2024-04-14 22:28   eyes/low-poly/low-poly.thumb
+     1344  2024-04-14 22:28   eyes/low-poly/low-poly.mhclo
+     6604  2024-04-14 22:28   eyes/low-poly/low-poly.obj
+
+== header of eyes/high-poly/high-poly.obj
+# This is a mesh file for MakeHuman
+#
+# This asset was explicitly released as CC0 in september 2020. The license
+# text for CC0 can be found in the root of this repository.
+#
+# The copyright holders at the point of the release to CC0 were:
+#
+# Copyright (C) 2020 Data Collection AB, https://www.datacollection.se
+# Copyright (C) 2020 Joel Palmius
+# Copyright (C) 2020 Jonas Hauquier
+#
+# The primary legal contact for MakeHuman is Data Collection AB.
+#
+# For more information, see homepage at http://www.makehumancommunity.org
+#
+# basemesh hm08
+
+== mesh parts (connected components) computed by a script
+data/_phase2/eye-assets/packs/mh_extract/eyes/high-poly/high-poly.obj: vertices=1064 faces=1020 components=4
+  part: 256 verts 245 faces  x[-0.451,-0.132] y[15.595,15.906] z[1.221,1.463] size=(0.319,0.311,0.242)
+  part: 276 verts 265 faces  x[-0.446,-0.137] y[15.600,15.901] z[1.223,1.435] size=(0.309,0.301,0.212)
+  part: 256 verts 245 faces  x[0.132,0.451] y[15.595,15.906] z[1.221,1.463] size=(0.319,0.311,0.242)
+  part: 276 verts 265 faces  x[0.137,0.446] y[15.600,15.901] z[1.223,1.435] size=(0.309,0.301,0.212)
+data/_phase2/eye-assets/packs/mh_extract/eyes/low-poly/low-poly.obj: vertices=96 faces=86 components=2
+  part: 48 verts 43 faces  x[-0.446,-0.170] y[7.146,7.422] z[1.188,1.392] size=(0.276,0.276,0.204)
+  part: 48 verts 43 faces  x[0.170,0.446] y[7.146,7.422] z[1.188,1.392] size=(0.276,0.276,0.204)
+data/_phase2/eye-assets/packs/mh_extract/eyelashes/eyelashes01/eyelashes01.obj: vertices=250 faces=184 components=4
+data/_phase2/eye-assets/packs/mh_extract/eyelashes/eyelashes02/eyelashes02.obj: vertices=250 faces=184 components=4
+data/_phase2/eye-assets/packs/mh_extract/eyelashes/eyelashes03/eyelashes03.obj: vertices=250 faces=184 components=4
+data/_phase2/eye-assets/packs/mh_extract/eyelashes/eyelashes04/eyelashes04.obj: vertices=250 faces=184 components=4
+
+== texture sizes
+eyes/materials/blue_eye.png:           PNG image data, 1024 x 1024, 8-bit/color RGBA, non-interlaced
+eyes/materials/bluegreen_eye.png:      PNG image data, 1024 x 1024, 8-bit/color RGBA, non-interlaced
+eyes/materials/brown_eye.png:          PNG image data, 1024 x 1024, 8-bit/color RGBA, non-interlaced
+eyes/materials/brownlight_eye.png:     PNG image data, 1024 x 1024, 8-bit/color RGBA, non-interlaced
+eyes/materials/deepblue_eye.png:       PNG image data, 1024 x 1024, 8-bit/color RGBA, non-interlaced
+eyes/materials/green_eye.png:          PNG image data, 1024 x 1024, 8-bit/color RGBA, non-interlaced
+eyes/materials/grey_eye.png:           PNG image data, 1024 x 1024, 8-bit/color RGBA, non-interlaced
+eyes/materials/ice_eye.png:            PNG image data, 1024 x 1024, 8-bit/color RGBA, non-interlaced
+eyes/materials/lightblue_eye.png:      PNG image data, 1024 x 1024, 8-bit/color RGBA, non-interlaced
+eyelashes/eyelashes01/eyelashes01.png: PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced
+eyelashes/eyelashes02/eyelashes02.png: PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced
+eyelashes/eyelashes03/eyelashes03.png: PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced
+eyelashes/eyelashes04/eyelashes04.png: PNG image data, 512 x 512, 8-bit/color RGBA, non-interlaced
+
+== eyes/materials/brown.mhmat (non-comment lines)
+name Eye_brown
+tag MakeHuman™
+ambientColor 0.11 0.11 0.11
+diffuseColor 1.0 1.0 1.0
+specularColor 1.0 1.0 1.0
+shininess 1.0
+emissiveColor 0.0 0.0 0.0
+opacity 1.0
+translucency 0.0
+shadeless False
+wireframe False
+transparent True
+alphaToCoverage True
+backfaceCull True
+depthless False
+castShadows True
+receiveShadows True
+diffuseTexture brown_eye.png
+shader data/shaders/glsl/litsphere
+shaderParam AdditiveShading 0.5
+shaderParam litsphereTexture data/litspheres/skinmat_eye.png
+shaderConfig ambientOcclusion True
+shaderConfig normal False
+shaderConfig bump False
+shaderConfig displacement False
+shaderConfig vertexColors False
+shaderConfig spec False
+shaderConfig transparency True
+shaderConfig diffuse True
+
+== skins/ folders in makehuman_system_assets_cc0.zip (count: 23)
+skins/old_african_female/
+skins/young_caucasian_male_special_suit/
+skins/young_african_male/
+skins/middleage_asian_male/
+skins/middleage_asian_female/
+skins/toon01/
+skins/young_caucasian_female2/
+skins/young_caucasian_male/
+skins/young_african_female/
+skins/young_asian_female/
+skins/young_caucasian_male2/
+skins/old_asian_male/
+skins/middleage_caucasian_male/
+skins/middleage_african_female/
+skins/middleage_african_male/
+skins/young_asian_male/
+skins/young_caucasian_female/
+skins/old_african_male/
+skins/old_asian_female/
+skins/old_caucasian_male/
+skins/old_caucasian_female/
+skins/young_caucasian_female_special_suit/
+skins/middleage_caucasian_female/

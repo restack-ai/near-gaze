@@ -1,0 +1,39 @@
+Source: https://www.metahuman.com/license
+Fetched: 2026-12-02
+Note: FAQ answers decoded from the page's JSON-LD FAQPage block (the visible answers are collapsed behind JavaScript).
+
+Q: How much do I have to pay for MetaHuman?
+A: MetaHuman is included as part of your standard Unreal Engine license , meaning it’s free to use for anyone making under $1 million USD in revenue and standard Unreal Engine terms apply above that threshold. See the Unreal Engine licensing page for details. The MetaHuman-related technology and tools provided within Unreal Engine are Licensed Technology under the Unreal Engine license.
+
+Q: I have a license for Unreal Engine; do I need an additional license to use MetaHuman?
+A: No. From Unreal Engine 5.6, your use of MetaHuman is included under the terms of your existing Unreal Engine license .
+
+Q: Can I use MetaHuman characters and animation outside of Unreal Engine?
+A: Yes. The Unreal Engine EULA provides for MetaHuman characters and animation to be used across all engines and creative software, subject to applicable terms.
+
+Q: Do I have to pay royalties if I use MetaHuman characters and animation outside of Unreal Engine?
+A: No. MetaHuman characters and animation are classed as Non-Engine Products under the Unreal Engine EULA , so neither their use as linear media output or at runtime in games (or other interactive applications) using engines other than Unreal Engine triggers royalty obligations.
+
+Q: Do I need to buy an Unreal Engine seat license if I use MetaHuman characters and animation outside of Unreal Engine?
+A: If you make over $1 million USD in annual gross revenue and render MetaHuman characters and animation outside of Unreal Engine, you’ll need an Unreal Engine seat license; below that threshold, Unreal Engine is free to use. See the Unreal Engine licensing page for details.
+
+Q: Where can I learn more about Unreal Engine licensing?
+A: Visit the Unreal Engine FAQ .
+
+Q: Do I need a license to use MetaHuman for Maya?
+A: MetaHuman for Maya is free to download via the Fab Marketplace under the Standard License .
+
+Q: Do I need a license to use MetaHuman for Houdini?
+A: MetaHuman for Houdini is free to download via the Fab Marketplace under the Standard License .
+
+Q: Can I sell MetaHuman assets I create using MetaHuman tooling in Unreal Engine?
+A: Yes, MetaHuman assets can be packaged in Unreal Engine for sale on the Fab marketplace , as well as on third-party marketplaces.
+
+Q: Can I use MetaHuman characters and animation in Unreal Editor for Fortnite (UEFN)?
+A: Yes, MetaHuman characters and animation are free to use in UEFN as NPCs (non-playable characters).
+
+Q: Are there specific restrictions around using MetaHuman characters and animation with artificial intelligence (AI)?
+A: You can use MetaHuman characters and animation in workflows that incorporate artificial intelligence technology. However, you may not use MetaHuman characters or animation curves to build or enhance any database or train or test artificial intelligence, machine learning, deep learning, neural networks, or similar technologies (as further detailed in the Unreal Engine EULA ). This includes the use of rendered output from MetaHuman digital characters and animation curves, if created to replicate the functionality of MetaHuman.
+
+Q: What if my project requires custom licensing terms?
+A: If you require custom legal terms or dedicated Epic support to help your team reduce risk or achieve specific goals, we’re here to help. Contact us for more information.

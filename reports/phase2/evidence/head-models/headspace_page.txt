@@ -1,0 +1,250 @@
+Source: https://www-users.york.ac.uk/~np7/research/Headspace/
+Fetched: 2026-12-02
+
+                                                                                         The Headspace dataset
+
+                                                            Christian Duncan, Rachel Armstrong, Alder Hey Craniofacial Unit, Liverpool, UK
+
+                                                       Nick Pears, Hang Dai, Will Smith, Department of Computer Science, University of York, UK
+
+                                                                             Supported by QIDIS and Google Faculty Awards
+
+                                                                                [christianAnimated]  [formatAnimated]
+
+The Headspace dataset is a set of 3D images of the human head, consisting of 1519 subjects wearing tight fitting latex caps to reduce the effect of hairstyles. The dataset is free for
+University-based non-commercial research. It can only be requested by academics that are verifiable university employees using the same user agreement form as for the LYHM model. Students must get
+their academic supervisors to request the data. An email linked to a Google account must be supplied to allow the distribution via Google drive. The download file is a compressed tarball (.tar.gz),
+with file size 38GB. The indices of the 1212 subjects that we used for the LYHM 3D Morphable Model (3DMM) are provided with the dataset.
+
+There are various auxiliary components of the dataset available in request, which includes:
+
+  • Headspace 3dMD package: The original PNG images (five views per capture) and TKA camera calibration data (30GB) collected from the 3dMD 3D head camera.
+  • Headspace FLAME dataset and model parameters : A fitting of the FLAME head model to the 1212 subjects used in the LYHM model (137MB)
+  • Headspace thumbnail package: Low res (340 x 450 pixels) pose-normalised JPEG images of the Headspace subjects both with and without face landmarks. This is useful for visual indexing, meta data
+    checking and visual landmark checking. Finally, all subject/image meta data is composed into a spreadsheet for the whole dataset (5GB, courtesy of Zach Fishman at the Orthopaedic Biomechanics
+    Lab, University of Toronto)
+
+The data collection was planned and implemented by the Alder Hey Craniofacial Unit, under the direction of Christian Duncan, lead Craniofacial clinician. The process employed 3dMD's static 3dMDhead
+scanning system to capture 1519 3D images of the human head (filtered to 1212 images for our global 3D Morphable Model build). The initial collection was supported by QIDIS and the work in 2017-18
+was supported by Google Faculty Awards in the 'Headspace Online' project, with sponsor Forrester Cole (Google, Cambridge, MA).
+
+Headspace data formats
+
+The data is in OBJ format with BMP textures and is available online for download.
+
+Directories are per subject and named with subject indices from 00001 to 01519. Within each directory are the following files, where root is 12 digit 3D image identifier.
+
+  • root.obj : ASCII geometry file with 3D points, mesh connectivity and texture coordinates
+  • root.bmp : the bit mapped texture file (available for over 80% of subjects)
+  • root.mtl : material file for OBJ rendering
+  • subject.txt : contains age/gender etc information of the subject (see below).
+  • landmarks.txt : a set of 3D landmark coordinates extracted using the Zhu-Ramanan mixture-of-trees algorithm.
+
+The dataset is supplied with subject-based and capture-based metadata in the file 'subject.txt'. The subject information includes: gender, declared ethnic group, age, eye color, hair color, beard
+descriptor (none, low, medium, high), moustache descriptor (none, low, medium, high), and a spectacles flag. The capture information contains a quality descriptor (free text, such as `data spike
+right upper lip'), a hair bulge flag (hair bulge under latex cap distorting the apparent cranial shape), a cap artefact flag (cap has a ridge at its apex due to poor fitting), a cranial hole flag (a
+missing part in the data scan at the cranium) and an under chin hole flag (missing part under chin).
+
+Matlab code is included for viewing the dataset, or other utilities can be used, such as MeshLab.
+
+Data example, subject 01242 (Christian Duncan)
+
+                                                            [person0124200] [person0124201] [person0124202] [person0124203] [person0124204]
+                                                            [person0124205] [person0124207] [person0124206] [person0124208] [person0124209]
+
+
+
+
+Laplacian ICP (L-ICP) for Progressive Registration of 3D Human Head Meshes - (IEEE Conf. on Automatic Face and Gesture Recognition, Jan 7th-8th 2023)
+
+A new variant of non-rigid iterative closest points (non-rigid ICP) for fully-dense, fully automatic, fast 3D shape morphing (3D-to-3D registration) has been designed by the VGL group at York and
+evaluated on the Headspace dataset. This work, termed Laplacian ICP [L-ICP paper, PDF] [BibTeX] was published at IEEE Conf. on Automatic Face and Gesture Recognition 2023, 7-8th Jan 2023. Effectively
+it uses the concept of Laplacian mesh editing (Sorkine et al 2004, SGP'04) embodied in a fully-automatic, fully-dense ICP framework, to give a fast algorithm (sparse linear solve per iteration),
+where the shape morphing process doesn't require training. The work was evaluated by augmenting the Headspace dataset with manual contour annotations and designing two new metrics associated with the
+consistency and homogeneity on annotation transfer from the data 3D scan to the deformed 3D template.
+
+The image below shows two radically different subjects in terms of head size/shape in the Headspace dataset. The left two columns show manual annotations on raw PNG images. In the third column, the
+two-view annotations are amalgamated and projected to their 3D target scans. In the fourth column, we show the morphed templates with annotations transferred using nearest neighbours after the
+morphing process. Finally, in the right column, the annotations are swapped across the two subjects.
+
+                                                                                         [annotation-transfer]
+
+We repeat the L-ICP template morphing process for 675 Heaspace subjects and, if the 3D shape morphing of the template is consistent, we expect the same annotations to transfer to the same vertices on
+the template - or at least to those that are within a small neighbourhood. This leads to the quantitative metrics for annotation transfer density and annotation transfer homogeneity (see paper for
+details). Annotation transfer density can also be viewed qualitatively as the sharpness of the 675 sets of overlaid annotations onto the unwarped template, as shown in the figure below.
+
+                                                                                [annotationTransferFrontandside5-crop]
+
+
+
+
+FLAME model registrations and parameters from the MICA project - ECCV 2022
+
+Wojciech Zielonka, Timo Bolkart and Justus Thies have kindly provided a set of FLAME model registrations and FLAME model parameters for the Headspace dataset via the MICA project. These registrations
+are shown in the figure below. Please indicate if you want these FLAME registrations and parameters to be included in your dataset distribution using the download selection table on the agreement
+form. The same restrictions apply as for the raw data, in that these meshes are for non-commercial, University-based research use only. If they are employed in your research, then you should cite the
+following MICA project publication,
+
+  • Towards Metrical Reconstruction of Human Faces, Wojciech Zielonka, Timo Bolkart and Justus Thies, ECCV 2022, [BibTeX]
+
+also citing the following Dai et al 2020 IJCV paper for primary Headspace data:
+
+  • Statistical Modeling of Craniofacial Shape and Texture, H. Dai, N. E. Pears, W. Smith and C. Duncan, International Journal of Computer Vision (2020), [DOI][BibTeX]
+
+                                                                                             [LYHM_regis]
+
+
+
+
+The REALY benchmark - ECCV 2022
+
+The REALY project presents a region-aware evaluation with publicly-available code for 3D face reconstruction. It employs 100 scans from the Headspace dataset and is published at ECCV 2022.
+
+Please indicate if you want to use the REALY benchmark for evaluation on the user agreement form. The same restrictions apply as for the raw data, in that these meshes are for non-commercial,
+University-based research use only. If they are employed in your research, then you should cite the following REALY project publication:
+
+  • REALY: Rethinking the Evaluation of 3D Face Reconstruction , Zenghao Chai, Haoxian Zhang, Jing Ren, Di Kang, Zhengzhuo Xu, Xuefei Zhe, Chun Yuan and Linchao Bao, ECCV 2022, [BibTeX]
+
+also citing the following Dai et al 2020 IJCV paper for primary Headspace data:
+
+  • Statistical Modeling of Craniofacial Shape and Texture, H. Dai, N. E. Pears, W. Smith and C. Duncan, International Journal of Computer Vision (2020), [DOI][BibTeX]
+
+After unzipping the REALY download file, you will find three folders, as follows:
+
+ 1. REALY_scan_region/
+      □ This folder contains facial regions (i.e., nose, mouth, forehead, cheek) of 100 scans from the Headspace dataset.
+ 2. REALY_HIFI3D_keypoints/
+      □ This folder contains 85 keypoints of 100 scans from the registered HIFI3D mesh.
+ 3. REALY_image/
+      □ This folder contains images rendered from 100 textured scans. "image_depth_*" contains the rendered images and ground-truth depth in 512x512 resolution. "crop_image*" contains the cropped
+        rendered images in 512x512 resolution.
+
+
+ Figure: Examples of the REALY benchmark: First row: globally aligned high-resolution scans with textures. Second row: retopologized meshes in HIFI3D topology with semantically consistent keypoints
+                                                                 (red points). Third row: high quality face region masks of each scan.
+[examples]
+ Figure: The
+    REALY
+benchmark uses
+  multi-view
+   rendered
+  portraits
+images of 100
+ high quality
+  scans from
+ Headspace to
+ evaluate 3D
+     face
+reconstruction
+accuracy. Rows
+     1-4:
+  multi-view
+images of each
+ scan. Row 5:
+frontal images
+of each scan.
+ [multi-view]
+
+
+
+
+Pose normalised images with and without landmarks (provided by Zach Fishman)
+
+These are useful for visual indexing of the dataset and visually checking the correctness of the meta data and automatic landmark extraction. They were kindly provided by Zach Fishman working with
+Prof Cari Whyne at the Orthopaedic Biomechanics Lab, Sunnybrook Research Institute and University of Toronto. If you want these images and the spreadsheet summarising the subject/image meta data,
+please indicate this in the download selection table on the user agreement form.
+
+                                                       [00001_1_az_0]    [00002_1_az_0]    [00003_1_az_0]    [00004_1_az_0]    [00005_1_az_0]
+                                                       [00001_w_lndmrks] [00002_w_lndmrks] [00003_w_lndmrks] [00004_w_lndmrks] [00005_w_lndmrks]
+
+
+
+
+Dataset version information (subject meta data correction in version 02)
+
+Early releases of the dataset (version 1 - pre August 2018) have 1518 subject ID directories, whilst later releases (v02) have 1519. This is because one OBJ file was put in the wrong subject ID
+directory on collection, and hence associated with the wrong subject meta-data (age, gender, etc). This is an 8-year old girl (meta data here), who was in the directory of a 26 year old male (meta
+data here). Her scan is moved from subject ID 01400 to 01519 in the v02 release, and the correct meta data of the 26 year-old male is now associated with subject 01400.
+
+This is only important if you are using subject 1400 and the meta data. In this case you can clearly use ensure the correct meta data is being used by visual inspection.
+
+York/Alder Hey publications using the Headspace dataset
+
+Please cite the 2020 IJCV paper, first in the list below, if you are using our models and/or dataset.
+
+3D morphable models / 3D morphing
+
+ 1. Laplacian ICP for Progressive Registration of 3D Human Head Meshes
+        N. E. Pears, H. Dai, W. Smith and H. Sun
+        IEEE Conf. Automatic Face and Gesture Recognition (FG 2023)
+        [PDF][BibTeX]
+
+ 2. Statistical Modeling of Craniofacial Shape and Texture
+        H. Dai, N. E. Pears, W. Smith and C. Duncan
+        International Journal of Computer Vision (2020)
+        [DOI][BibTeX]
+
+ 3. Symmetric Shape Morphing for 3D Face and Head Modelling
+        H. Dai, N. E. Pears, W. Smith and C. Duncan
+        Proc. 2018 IEEE Int. Conf. Automatic Face and Gesture Recognition (FG 2018)
+
+ 4. A 3D Morphable Model of Craniofacial Shape and Texture Variation
+        H. Dai, N. E. Pears, W. Smith and C. Duncan
+        Proc. 2017 Int. Conf. Computer Vision (ICCV 2017)
+        [PDF][BibTeX]
+
+ 5. Symmetry-factored Statistical Modelling of Craniofacial Shape
+        H. Dai, W. Smith, N. E. Pears, and C. Duncan
+        Proc. 2017 PeopleCap Workshop, Int. Conf. Computer Vision (ICCV 2017) pp. 786-794
+        [PDF][BibTeX]
+
+
+2D morphable models
+
+ 1. Modelling of Orthogonal Craniofacial Profiles
+        H. Dai, N. E. Pears and C. Duncan
+        Journal of Imaging, vol 3, number 55 (2017)
+        [PDF][DOI][BibTeX]
+
+ 2. A 2D Morphable Model of Craniofacial Profile and Its Application to Craniosynostosis
+        H. Dai, N. E. Pears and C. Duncan
+        Proc. 2017 Conf. Medical Image Understanding and Analysis (MIUA 2017).
+        Communications in Computer and Information Science, pages 731-742, vol 723. Springer, Cham
+        [DOI]
+
+
+Clinical abstracts
+
+ 1. A Morphable Model Of the Human Head Vaidating the Outcomes of An Age-Dependant Scaphocephaly Correction
+        B. Robertson, H. Dai, N. E. Pears and C. Duncan
+        Abstract in International Journal of Oral and Maxillofacial Surgery (vol 46, p68, 2017).
+        [DOI]
+
+ 2. A Morphable Profile Model of the Human Head as an Outcome Tool for Craniosynostosis Surgery
+        Christian Duncan, Rachel Armstrong (Alder Hey Hospital, Liverpool) and Nick E. Pears
+        16th Biennial Congress of the International Society of Craniofacial Surgery (ISCFS), Tokyo Bay, Japan, September 14th - 18th, 2015.
+        Poster abstract P74 (page e91) in British Journal of Oral and Maxillofacial Surgery 54 (2016).
+        [DOI]
+
+
+Inital arXiv publication
+
+Our arXiv paper details our early 100-subject prototype models that were developed in 2015, and can be found here.
+
+ 1. Automatic 3D modelling of craniofacial form
+        N. E. Pears and C. Duncan
+        arXiv, 21st Jan 2016
+        [arXiv]
+
+
+Project sponsors
+
+We thank the funding bodies that have supported this research which include
+
+  • Google, via their Faculty Research Awards Programme : Headspace Online (2017-18), with sponsor Forrester Cole.
+  • QIDIS for supporting the Headspace project at Alder Hey, 2013
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BACK to Nick Pears' Research Projects page.
+

@@ -1,0 +1,32 @@
+Source: https://raw.githubusercontent.com/makehumancommunity/mpfb2/master/src/mpfb/data/3dobjs/base.obj (MPFB2 base mesh, CC0), downloaded 2026-12-02. Script computes the UV area and the surface area of 'body' faces whose centroid lies near the left eye centre, assuming MakeHuman units are decimetres.
+body faces within 15 mm of left-eye centre: 51; surface 409 mm^2; UV fraction 0.00259; at 2048x2048 map: 5.15 texels per mm
+body faces within 15 mm of left-eye centre: 51; surface 409 mm^2; UV fraction 0.00259; at 4096x4096 map: 10.30 texels per mm
+body faces within 25 mm of left-eye centre: 590; surface 4482 mm^2; UV fraction 0.00564; at 2048x2048 map: 2.30 texels per mm
+body faces within 25 mm of left-eye centre: 590; surface 4482 mm^2; UV fraction 0.00564; at 4096x4096 map: 4.59 texels per mm
+left eye centre (helper-l-eye mean, dm): (0.3077722222222222, 7.284138888888888, 1.2453555555555555)
+
+Skin diffuse maps in makehuman_system_assets_cc0.zip (from the zip listing and a PNG header):
+skins/old_african_female/old_darkskinned_female_diffuse.png
+skins/young_african_male/young_darkskinned_male_diffuse.png
+skins/middleage_asian_male/middleage_lightskinned_male_diffuse2.png
+skins/middleage_asian_female/middleage_lightskinned_female_diffuse2.png
+skins/young_caucasian_female2/young_lightskinned_female_diffuse2.png
+skins/young_caucasian_male/young_lightskinned_male_diffuse.png
+skins/young_african_female/young_darkskinned_female_diffuse.png
+skins/young_asian_female/young_lightskinned_female_diffuse3.png
+skins/young_caucasian_male2/young_lightskinned_male_diffuse2.png
+skins/old_asian_male/old_lightskinned_male_diffuse2.png
+skins/middleage_caucasian_male/middleage_lightskinned_male_diffuse.png
+skins/middleage_african_female/middleage_darkskinned_female_diffuse.png
+skins/middleage_african_male/middleage_darkskinned_male_diffuse.png
+skins/young_asian_male/young_lightskinned_male_diffuse3.png
+skins/young_caucasian_female/young_lightskinned_female_diffuse.png
+skins/old_african_male/old_darkskinned_male_diffuse.png
+skins/old_asian_female/old_lightskinned_female_diffuse2.png
+skins/old_caucasian_male/old_lightskinned_male_diffuse.png
+skins/old_caucasian_female/old_lightskinned_female_diffuse.png
+skins/middleage_caucasian_female/middleage_lightskinned_female_diffuse.png
+skins/old_african_female/old_darkskinned_female_diffuse.png: PNG image data, 2048 x 2048, 8-bit/color RGB
+
+Unit check (same file): body group y range -8.1676 to 8.4913 units, height 16.6589 units, so 1 unit = 1 dm for a 1.67 m figure.
+helper-l-eye x extent: 0.2763 units = 27.6 mm (the eye helper the eye proxy is fitted to).

@@ -1,0 +1,115 @@
+Source: https://www.cgchannel.com/2015/06/download-digital-human-labs-digital-emily-2-model/
+Fetched: 2026-12-02T16:30Z with curl; HTTP 200 text/html; charset=UTF-8 28297
+
+    
+ 
+ 
+[logo-deskt]
+[                    ] [svg]
+  • News
+  • Featured
+  • Training
+  • Eye Candy
+  • Free Resources
+  • Advertise
+
+    
+[                    ] [svg]
+[avw]
+Wednesday, June 3rd, 2015 Posted by Jim Thacker
+
+Download the free Digital Emily 2 human head model
+
+150603_DigitalEmily2
+
+The Digital Human League, a Chaos Group Labs-organised collective of researchers and technologists, has released Digital Emily 2, a free, hi-res 3D scan of a female human head, as part of its
+Wikihuman Project.
+
+A free, publicly available update to an era-defining research project
+A kind of sequel to The Digital Emily Project, the University of Southern California and Image Metrics’ 2008 work on creating photorealistic digital actors, Digital Emily 2 is also based on actress
+Emily O’Brien.
+
+The new version increases the resolution of the 3D scan, and raises the size of the texture maps – which include difuse, specular, subsurface scatter, displacement and micro-displacement – to 8K x
+8K.
+
+The model is provided in Alembic format with an accompanying OSL shader, or as a Maya scene file with shaders already set up. The latter requires Maya 2015 and above and V-Ray 3.0 for Maya and above.
+
+In addition, the Digital Human League has released four sets of reference images used to create the assets in EXR format. All of the downloads are free, but the assets are only licensed for
+non-commercial use.
+
+Download the Digital Emily 2 model from The Wikihuman Project website
+(Download links are at the foot of the page)
+
+Related Posts
+
+ 1. Get Ten24’s free hi-res 3D scan of a human head
+ 2. Download Eisko’s free rigged model of a human head
+ 3. Get Epic Games’ free model of a photorealistic human head
+ 4. Download a free hi-res scan of a male human head
+
+Related Topics
+
+# 3D scan # 8K # Alembic # Chaos Group Labs # Digital Emily 2 # Digital Human League # download # female head # free # high-resolution # human head # Maya # microdisplacement map # OSL # skin shader
+# texture maps # The Digital Emily Project # V-Ray # Wikihuman Project
+[avw]
+
+Latest News
+
+Watch WeFX's spectacular VFX breakdown for Reacher Season 4
+
+Digi-doubles, digital water, and death-defying stunts: see how WeFX created 250 VFX shots for the hit Amazon Prime crime drama.
+
+Wednesday, December 2nd, 2026
+
+Check out neat new Blender multiphysics add-on Flo-Dynamics
+
+Promising, production-proven tool simulates interactions between fire, water, sand, cloth and rigid bodies for serious VFX work.
+
+Tuesday, December 1st, 2026
+
+Watch PFX's VFX breakdown for Drive: The Pretenders
+
+See how the studio created the cheering CG crowds for the racing sequences from the hit Amazon Prime Original motorsport drama.
+
+Tuesday, December 1st, 2026
+
+Otoy releases OctaneRender 2027.1
+
+Major release of the GPU renderer adds neural rendering, SDF-to-mesh baking and a new Physical Optics material. See all the changes.
+
+Monday, November 30th, 2026
+
+Black Friday, Cyber Week and New Year 2026 deals for CG artists
+
+Discover over 175 great Cyber Week discounts on CG software, plugins, assets and hardware - including new deals on 3ds Max and Maya.
+
+Monday, November 30th, 2026
+
+Maxon releases Cinema 4D 2027.1 with new AI workflows
+
+3D animation and motion graphics software gets new Agentic licenses and integrates with Maxon's new online generative AI platform.
+
+Sunday, November 29th, 2026
+
+More News
+
+Maxon releases ZBrush 2027.1 with links to Maxon Plus OctaneStudio+ 2027 launches with Greyscalegorilla x KitBash3D Nekki releases Cascadeur 2026.3 and offers 40% off for Black Friday Tutorial:
+Introduction to Marvelous Designer Discover BOT VFX's hybrid AI VFX pipeline for Young Washington Escape Motions releases Rebelle 8.4 Boris FX releases Silhouette 2027 Tutorial: check out this
+essential Introduction to Unreal Engine 5 Watch VFX breakdowns for Backrooms in one place Autodesk releases 3ds Max 2027.3 Autodesk releases Maya 2027.3 with new agentic AI features Nevercenter
+releases Silo 2027.0 Older Posts
+ 
+
+CG Channel is part of the Gnomon group of companies
+
+  
+
+  • About
+  • Contact
+  • Advertise
+  • Privacy
+
+    
+
+We use cookies to improve your site visit. Find out more.
+
+Accept All Accept Essential

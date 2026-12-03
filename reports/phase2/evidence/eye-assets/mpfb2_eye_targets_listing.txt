@@ -1,0 +1,16 @@
+Source: gh api 'repos/makehumancommunity/mpfb2/git/trees/master?recursive=1' (https://github.com/makehumancommunity/mpfb2), fetched 2026-12-02. Paths under src/mpfb/data/targets/expression/units/caucasian/ whose name contains 'eye'
+src/mpfb/data/targets/expression/units/caucasian/eye-left-closure.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eye-left-opened-up.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eye-left-slit.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eye-right-closure.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eye-right-opened-up.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eye-right-slit.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eyebrows-left-down.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eyebrows-left-extern-up.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eyebrows-left-inner-up.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eyebrows-left-up.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eyebrows-right-down.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eyebrows-right-extern-up.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eyebrows-right-inner-up.target.gz
+src/mpfb/data/targets/expression/units/caucasian/eyebrows-right-up.target.gz
+count of paths under src/mpfb/data/targets/eyes/: 68
