@@ -1,0 +1,24 @@
+# Phase 4 student: as student_labels with the 3-degree bins head. A reference.
+# reports/phase4/student-distillation.md gives the reasoning. VRGaze has no license: research evaluation only.
+name = "student_labels_bins"
+arch = "resnet18_quarter"  # picked by the label-free pilot
+head = "bins"
+img_size = 200
+
+real = "data/cache/vrgaze/r200s2"
+val_subjects = 6  # id003, id022, id025, id037, id202, id214, as in configs/vrgaze_supervised.toml
+split_seed = 0
+eval_masks = ["label_ok", "static&label_ok"]
+
+targets = "labels"  # a reference: real labels, no teacher
+train_mask = "label_ok"
+
+# A fixed schedule that keeps the last step, so no real label picks a model.
+steps = 12000
+batch = 256  # pairs per step: about 6 epochs of the 507,636 training pairs
+lr = 1e-3
+weight_decay = 0.05
+augment = "weak"
+log_every = 1000
+workers = 8
+device = "cuda"

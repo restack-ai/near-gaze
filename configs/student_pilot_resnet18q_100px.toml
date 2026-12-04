@@ -1,0 +1,27 @@
+# Phase 4 pilot follow-up: resnet18_quarter at 100 px, distilled from the label-free ViT-B teacher on unlabeled VRGaze frames.
+# Seed 0 only. The pick reads no real label: reports/phase4/student-distillation.md gives the rule.
+# VRGaze has no license: research evaluation only.
+name = "student_pilot_resnet18q_100px"
+arch = "resnet18_quarter"
+head = "direct"
+img_size = 100  # the 200 px cache image averaged 2 x 2 inside the model
+
+real = "data/cache/vrgaze/r200s2"
+val_subjects = 6  # id003, id022, id025, id037, id202, id214, as in configs/vrgaze_supervised.toml
+split_seed = 0
+eval_masks = ["label_ok", "static&label_ok"]
+
+targets = "teacher"
+teacher = "runs/teacher_b_distill_pilot"  # student seed k learns from teacher seed k
+label_free = true
+feature_weight = 0.0
+
+# A fixed schedule that keeps the last step, so no real label picks a model.
+steps = 4000
+batch = 256  # pairs per step
+lr = 1e-3
+weight_decay = 0.05
+augment = "weak"
+log_every = 500
+workers = 8
+device = "cuda"
