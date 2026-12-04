@@ -1,0 +1,45 @@
+# Phase 5 source model through the prior view f0833, which no target label picked: GazeNet trained on Nymeria
+# (Project Aria Gen 1), the check with the lowest Nymeria validation median kept. Its VRGaze scores are condition 2,
+# no adaptation, free of target labels.
+# Nymeria is CC BY-NC 4.0 and its labels are a Meta model's output. VRGaze has no license. Research evaluation only.
+name = "transfer_prior_source"
+method = "source"
+frame = 200
+view = "f0833"
+
+steps = 10000  # 1,280,000 pairs, 7.3 passes over the 174,992 training pairs
+lr = 1e-3
+batch_size = 128
+weight_decay = 0.05
+augment = "weak"
+workers = 6
+device = "cuda"
+eval_every = 1000
+score = ["source:val", "source:test", "target:val", "target:test"]
+
+# The prior view, written down before any run in reports/phase5/device-transfer.md and picked without any target
+# label: flipped left-right and scaled by 0.8333. Step A found the flip wrong; this config keeps conditions 2 and 3
+# free of target labels, as decision rule 2 of the report requires.
+[views]
+f0833 = { flip = true, scale = 0.8333 }
+
+# 236 participants, one sequence each. 36 test and 20 validation participants are drawn with split_seed; the rest
+# train. Personalized-label rows only, so each subject has one label source.
+[source]
+cache = "data/cache/nymeria/240x320s12"
+view = true
+train_mask = "personalized"
+eval_masks = ["personalized"]
+test_subjects = 36
+val_subjects = 20
+split_seed = 0
+
+# The split of every VRGaze experiment: the 7 official test subjects, and id003, id022, id025, id037, id202, id214
+# validating.
+[target]
+cache = "data/cache/vrgaze/r200s2"
+view = false
+train_mask = "label_ok"
+eval_masks = ["label_ok", "static&label_ok"]
+val_subjects = 6
+split_seed = 0

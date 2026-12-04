@@ -1,0 +1,32 @@
+# Phase 5 reverse direction: the Phase 1 VRGaze baseline (runs/vrgaze_supervised, 55 subjects, 20 epochs) of the
+# same seed on the 36 held-out Nymeria participants, with every batch-norm statistic recomputed on unlabeled
+# Nymeria images of the 180 training participants (AdaBN).
+# Its error is against Nymeria's labels, which are a Meta model's output.
+# Nymeria is CC BY-NC 4.0 and its labels are a Meta model's output. VRGaze has no license. Research evaluation only.
+name = "transfer_reverse_adabn"
+method = "adabn"
+frame = 200
+view = "s0833"
+init = "runs/vrgaze_supervised/seed{seed}/best.pt"
+adabn_pairs = 32768
+batch_size = 128
+workers = 6
+device = "cuda"
+score = ["target:val", "target:test"]
+
+# The view of Nymeria into VRGaze's 200x200 frame, picked in step A of reports/phase5/device-transfer.md by the
+# validation error after fine-tuning on 2 VRGaze subjects: as stored, scaled by 0.8333, which fits the 240 px height
+# to 200 and crops 33 columns on each side.
+[views]
+s0833 = { flip = false, scale = 0.8333 }
+
+# 236 participants, one sequence each. 36 test and 20 validation participants are drawn with split_seed; the rest
+# train. Personalized-label rows only, so each subject has one label source.
+[target]
+cache = "data/cache/nymeria/240x320s12"
+view = true
+train_mask = "personalized"
+eval_masks = ["personalized"]
+test_subjects = 36
+val_subjects = 20
+split_seed = 0

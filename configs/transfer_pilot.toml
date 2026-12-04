@@ -1,0 +1,51 @@
+# Phase 5 alignment pilot: one short source model on Nymeria per way of bringing the Aria eye images into VRGaze's
+# 200x200 frame. reports/phase5/device-transfer.md gives the reasoning and the rule that picks the view.
+# Run with --view and a name from the views table. It scores the VRGaze validation subjects only.
+# Nymeria is CC BY-NC 4.0 and its labels are a Meta model's output. VRGaze has no license. Research evaluation only.
+name = "transfer_pilot"
+method = "source"
+frame = 200
+
+steps = 4000  # 512,000 pairs, 3 passes over the 180 training subjects
+batch_size = 128
+lr = 1e-3
+weight_decay = 0.05
+augment = "weak"
+eval_every = 1000
+workers = 6
+device = "cuda"
+score = ["source:val", "target:val"]
+
+# s: the Nymeria image as stored. f: flipped left-right. Aria's eye cameras sit on the nose side of each eye and
+# VRGaze's on the temple side, so in the stored images (every eye shown as a left eye) the camera looks from the
+# image's left in Nymeria and from its right in VRGaze. The flip puts both on the right. The number is the scale:
+# 0.625 fits the 320 px width to 200 and pads 25 zero rows above and below, 0.8333 fits the 240 px height and crops
+# 33 columns on each side, 1.0 keeps the native pixels and crops the central 200x200.
+[views]
+s0625 = { flip = false, scale = 0.625 }
+s0833 = { flip = false, scale = 0.8333 }
+s1000 = { flip = false, scale = 1.0 }
+f0625 = { flip = true, scale = 0.625 }
+f0833 = { flip = true, scale = 0.8333 }
+f1000 = { flip = true, scale = 1.0 }
+
+# 236 participants, one sequence each. 36 test and 20 validation participants are drawn with split_seed; the rest
+# train. Train on the personalized labels only, so each subject has one label source.
+[source]
+cache = "data/cache/nymeria/240x320s12"
+view = true
+train_mask = "personalized"
+eval_masks = ["personalized"]
+test_subjects = 36
+val_subjects = 20
+split_seed = 0
+
+# The split of every VRGaze experiment: the 7 official test subjects, and id003, id022, id025, id037, id202, id214
+# validating.
+[target]
+cache = "data/cache/vrgaze/r200s2"
+view = false
+train_mask = "label_ok"
+eval_masks = ["label_ok", "static&label_ok"]
+val_subjects = 6
+split_seed = 0

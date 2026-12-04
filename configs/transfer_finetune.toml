@@ -1,0 +1,27 @@
+# Phase 5 condition 4: the source model of the same seed fine-tuned on the labels of N VRGaze training subjects.
+# Run with --n N. Seed k takes the first N of a permutation of the 55 training subjects seeded by k, so the draws
+# of one seed are nested and transfer_scratch sees the same subjects.
+# Nymeria is CC BY-NC 4.0 and its labels are a Meta model's output. VRGaze has no license. Research evaluation only.
+name = "transfer_finetune"
+method = "target"
+frame = 200
+init = "runs/transfer_source/seed{seed}/model.pt"
+steps = 6000  # 768,000 pairs whatever N is. Keeps the last step, so no subject outside the N picks the model.
+lr = 1e-3  # step C of reports/phase5/device-transfer.md: 6.86° at 1e-3 and 6.81° at 3e-4 fine-tuned, 10.39° and 11.48° from scratch, N = 5
+batch_size = 128
+weight_decay = 0.05
+augment = "weak"
+workers = 6
+device = "cuda"
+eval_every = 1500
+score = ["target:val", "target:test"]
+
+# The split of every VRGaze experiment: the 7 official test subjects, and id003, id022, id025, id037, id202, id214
+# validating.
+[target]
+cache = "data/cache/vrgaze/r200s2"
+view = false
+train_mask = "label_ok"
+eval_masks = ["label_ok", "static&label_ok"]
+val_subjects = 6
+split_seed = 0
