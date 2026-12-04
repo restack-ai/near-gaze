@@ -8,12 +8,14 @@
 - `uv run python scripts/check_env.py` checks the GPU kernels, one bf16 train step, and free disk space. It exits 1 on failure.
 - `scripts/download_data.sh vrgaze` downloads a dataset that needs no terms step. You can rerun it safely.
 - `uv run --no-sync pytest -q` runs the tests.
+- `scripts/gpu.sh <command>` runs one GPU job at a time. Put it in front of every command that uses the GPU.
 
 ## Code layout
 
 - `near_gaze/gaze.py` defines the one gaze convention. `near_gaze/cache.py` defines the on-disk sample format. Every dataset adapter, model, and metric goes through these two files.
 - `near_gaze/datasets/` holds one adapter per dataset. Each adapter converts raw data into a cache under `data/cache/`.
 - `reports/phase<N>/` holds the worker briefs and the per-slice reports for each phase.
+- `README.md` and `docs/` present the results by experiment and by topic. Their numbers are copied from `report.md` and `reports/`. Change the source first, then the copy.
 
 ## Disk layout
 
