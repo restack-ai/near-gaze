@@ -1,6 +1,6 @@
 # near-gaze
 
-스마트 글래스형 기기의 near-eye 적외선 카메라 영상에서 시선 방향을 추정하는 모델을, 공개 데이터와 16 GB GPU 한 장만으로 어디까지 만들 수 있는지 검증한 프로젝트다. 작업 지시서는 [research.md](research.md), 결과 보고서는 [report.md](report.md)다. `research.md`의 Phase 0부터 5까지가 끝났다(2026-12-05).
+스마트 글래스형 기기의 near-eye 적외선 카메라 영상에서 시선 방향을 추정하는 모델을, 공개 데이터와 16 GB GPU 한 장만으로 어디까지 만들 수 있는지 검증한 프로젝트다. 작업 지시서는 [research.md](research.md), 결과 보고서는 [report.md](report.md)다. `research.md`의 Phase 0부터 5까지가 끝났고, 그 뒤에 운영자가 고른 후속 시험 두 개도 끝났다(2026-12-05).
 
 **VRGaze와 RIT-Eyes에는 라이선스가 없다. Nymeria는 비상업(CC BY-NC 4.0)이다. 모든 실험 수치는 이 자산들에 의존하므로 연구용 결과로만 읽어야 한다.**
 
@@ -23,9 +23,12 @@
 
 - 합성 라벨에 라벨 없는 실제 영상을 더한 조건 (c)가 합성 라벨만 쓴 조건 (b)보다 나쁘다. DINOv2 ViT-B 기준 14.07 ± 1.48° 대 12.24 ± 0.12°다. 9프레임 보정 뒤에는 (c)가 모든 seed에서 이긴다. 3.12 ± 0.44° 대 4.58 ± 0.29°다.
 - 파라미터 71만 개짜리 student가 라벨 없는 teacher를 보정 없이 1.6%, 보정 뒤 5% 안에서 따라간다.
-- 병목은 합성 데이터다. 렌더로 학습한 모델은 출력 폭이 실제 시선 범위의 절반에 못 미친다. 머리 수, 프레임 수, 눈의 기하를 바꿔도 넓어지지 않았다.
+- 병목은 합성 데이터다. 렌더로 학습한 모델은 출력 폭이 실제 시선 범위의 절반에 못 미친다. 카메라 맞춤, 머리 수, 프레임 수, 눈꺼풀, 밝기, 눈의 기하, 선명도, 반사점, 홍채와 흰자의 대비, 잡음을 하나씩 바꿔도 yaw 출력 폭은 0.34~0.42를 벗어나지 않았다.
+- 압축은 양방향이다. 실제 라벨로 학습한 모델도 렌더를 좁게 읽는다. 특정 단서 하나가 빠져서가 아니라, 학습 분포를 벗어난 입력에서 출력이 학습 평균 쪽으로 줄어드는 현상과 맞는다(추론).
+- VRGaze 라벨은 눈의 회전을 크게 적는다. 라벨 1°가 회전 약 0.85°(yaw)와 0.83°(pitch)라서(추론한 추정), 완벽한 모델의 출력 폭도 1이 아니라 그쯤이다. 이 차이는 렌더 모델의 좁은 출력 폭 중 yaw 격차의 6분의 1쯤만 설명한다.
+- 라벨 없는 합성 경로로는 14° 안팎이 한계이고, 3° 안팎으로 가려면 사용자별 9프레임 보정이 필요하다.
 
-자세한 내용은 [07 Teacher 적응](docs/experiments/07-teacher-adaptation.md), [08 Student 증류](docs/experiments/08-student-distillation.md), [합성과 실제의 격차](docs/topics/synthetic-real-gap.md)에 있다.
+출력 폭, 압축, 라벨 크기, 합성 경로의 한계에 대한 마지막 네 항목은 [report.md 후속 시험](report.md#후속-시험)에서 가져왔다. 자세한 내용은 [07 Teacher 적응](docs/experiments/07-teacher-adaptation.md), [08 Student 증류](docs/experiments/08-student-distillation.md), [10 VRGaze 라벨의 크기](docs/experiments/10-label-scale.md), [11 렌더와 실제 영상의 생김새 차이](docs/experiments/11-appearance-gap.md), [합성과 실제의 격차](docs/topics/synthetic-real-gap.md)에 있다.
 
 ### 3. 한 기기에서 학습한 모델이 다른 카메라 구성으로 얼마나 옮겨가는가
 
@@ -52,7 +55,7 @@ VRGaze 테스트 피험자 7명, 두 눈, `label_ok`, 프레임 중앙값 (°), 
 | ResNet-18 지도학습 | VRGaze 55명 | 2.84 ± 0.13 | 없음 | [01](docs/experiments/01-supervised-baseline.md) |
 | DINOv2 ViT-S 지도학습 | VRGaze 55명 | 2.56 ± 0.12 | 1.53 ± 0.01 | [07](docs/experiments/07-teacher-adaptation.md) |
 
-모든 행은 VRGaze(라이선스 없음)에서 채점했다. S-General 행은 RIT-Eyes(라이선스 없음)에도, Nymeria 행은 Nymeria(CC BY-NC 4.0)에도 의존한다. Nymeria 영상을 VRGaze에 맞추는 방식은 VRGaze 검증 피험자 6명의 라벨로 골랐다. 출처는 [report.md](report.md)의 Phase 1부터 5까지의 결과 절이다.
+모든 행은 VRGaze(라이선스 없음)에서 채점했다. S-General 행은 RIT-Eyes(라이선스 없음)에도, Nymeria 행은 Nymeria(CC BY-NC 4.0)에도 의존한다. Nymeria 영상을 VRGaze에 맞추는 방식은 VRGaze 검증 피험자 6명의 라벨로 골랐다. 출처는 [report.md](report.md)의 Phase 1부터 5까지의 결과 절이다. 후속 시험 [10](docs/experiments/10-label-scale.md)과 [11](docs/experiments/11-appearance-gap.md)은 테스트 피험자를 채점하지 않았으므로 이 표에 없다.
 
 ## 설치와 실행
 
@@ -86,6 +89,7 @@ configs/              실험 설정(.toml)
 scripts/              설치, 환경 점검, 다운로드, GPU lock, Blender 렌더, Phase 0 점검
 tests/                pytest
 reports/phase0~5/     작업자 보고서, 작업 지시서, 라이선스 원문 사본(evidence/)
+reports/followup/     후속 시험 보고서와 작업 지시서
 docs/                 실험별, 주제별 문서
 research.md           작업 지시서
 report.md             결과 보고서
@@ -96,7 +100,7 @@ data, runs, .venv     /data/near-gaze/ 아래로 가는 링크, git에는 없다
 
 ## 더 읽을 곳
 
-- [docs/README.md](docs/README.md): 실험 9개와 주제 6개의 목차.
+- [docs/README.md](docs/README.md): 실험 11개와 주제 6개의 목차.
 - [report.md](report.md): 결과 보고서, 운영자의 결정 기록, 자산별 라이선스 표. docs와 다르면 report.md를 따른다.
 - [research.md](research.md): 작업 지시서. 세 질문, 단계, 평가 규칙, 멈추고 물어볼 상황.
 - `reports/`: 단계별 작업자 보고서. 각 docs 페이지가 해당 보고서를 링크한다.

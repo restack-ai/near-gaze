@@ -8,17 +8,18 @@
 
 | 자산 | 역할 | 라이선스 | 상업적 사용 | 의존하는 실험 |
 | --- | --- | --- | --- | --- |
-| VRGaze | 1차 측정 기기. 타깃 기반 라벨 | 없음 | 불명확 | [01](../experiments/01-supervised-baseline.md), [02](../experiments/02-synthetic-baseline.md), [03](../experiments/03-matched-render-pilot.md), [05](../experiments/05-mpfb-heads.md), [06](../experiments/06-eye-geometry.md), [07](../experiments/07-teacher-adaptation.md), [08](../experiments/08-student-distillation.md), [09](../experiments/09-device-transfer.md) |
-| RIT-Eyes S-General | 공개 합성 세트 | 없음 | 불명확 | [02](../experiments/02-synthetic-baseline.md), [04](../experiments/04-head-count.md), [07](../experiments/07-teacher-adaptation.md)의 시작 전 비교 |
-| Nymeria | 2차 기기(Aria Gen 1). 라벨은 Meta 모델 출력 | CC BY-NC 4.0 | 아니오 | [09](../experiments/09-device-transfer.md) |
-| Swirski eyemodel 렌더러 | 머리 1개 렌더 | MIT, 머리 모델 CC0 | 예 | [03](../experiments/03-matched-render-pilot.md), [06](../experiments/06-eye-geometry.md), [07](../experiments/07-teacher-adaptation.md), [08](../experiments/08-student-distillation.md) |
-| MPFB2와 MakeHuman 자산 | 여러 머리 렌더 | 코드 GPL-3.0(출력에 미치지 않는다), 자산 CC0 | 예 | [05](../experiments/05-mpfb-heads.md), [06](../experiments/06-eye-geometry.md) |
+| VRGaze | 1차 측정 기기. 타깃 기반 라벨 | 없음 | 불명확 | [01](../experiments/01-supervised-baseline.md), [02](../experiments/02-synthetic-baseline.md), [03](../experiments/03-matched-render-pilot.md), [05](../experiments/05-mpfb-heads.md), [06](../experiments/06-eye-geometry.md), [07](../experiments/07-teacher-adaptation.md), [08](../experiments/08-student-distillation.md), [09](../experiments/09-device-transfer.md), [10](../experiments/10-label-scale.md), [11](../experiments/11-appearance-gap.md) |
+| RIT-Eyes S-General | 공개 합성 세트 | 없음 | 불명확 | [02](../experiments/02-synthetic-baseline.md), [04](../experiments/04-head-count.md), [07](../experiments/07-teacher-adaptation.md)의 시작 전 비교, [10](../experiments/10-label-scale.md)의 출력 폭 표 중 S-General 행 |
+| Nymeria | 2차 기기(Aria Gen 1). 라벨은 Meta 모델 출력 | CC BY-NC 4.0 | 아니오 | [09](../experiments/09-device-transfer.md), [10](../experiments/10-label-scale.md) |
+| Swirski eyemodel 렌더러 | 머리 1개 렌더 | MIT, 머리 모델 CC0 | 예 | [03](../experiments/03-matched-render-pilot.md), [06](../experiments/06-eye-geometry.md), [07](../experiments/07-teacher-adaptation.md), [08](../experiments/08-student-distillation.md), [11](../experiments/11-appearance-gap.md)의 진단 중 파일럿 행 |
+| MPFB2와 MakeHuman 자산 | 여러 머리 렌더 | 코드 GPL-3.0(출력에 미치지 않는다), 자산 CC0 | 예 | [05](../experiments/05-mpfb-heads.md), [06](../experiments/06-eye-geometry.md), [11](../experiments/11-appearance-gap.md) |
 | DINOv2 | teacher backbone | Apache 2.0 | 예 | [07](../experiments/07-teacher-adaptation.md), [08](../experiments/08-student-distillation.md) |
 | Aria 공개 gaze 모델 | Aria 공개 라벨과의 관계 확인 | Apache 2.0 | 예 | [aria-sample](../../reports/phase1/aria-sample.md) |
 
 - VRGaze와 RIT-Eyes에 의존하는 결과는 모두 "라이선스 불명확 자산에 의존"으로 표시한다. VRGaze는 Hugging Face에 공개돼 있지만 권리를 주는 문서가 없고, 참가자 동의서에는 회사가 모든 권리를 갖는다고 적혀 있다([Phase 0 vrgaze](../../reports/phase0/vrgaze.md)).
 - MPFB의 형상 파일(`.target.gz`)에는 파일별 CC0 표기가 없다. 저장소의 `LICENSE.md`가 이 파일들을 CC0로 명시한다([mpfb-heads](../../reports/phase2/mpfb-heads.md)).
 - Phase 5에서 처음부터 학습한 조건은 VRGaze에만 의존한다. 미세조정과 적응 조건은 Nymeria와 VRGaze 모두에 의존한다([report.md Phase 5](../../report.md#phase-5-결과-기기-간-전이)).
+- 후속 시험 [10](../experiments/10-label-scale.md)에서 VRGaze 프레임이나 라벨의 모든 수치는 VRGaze에, Nymeria 수치는 Nymeria에도 의존한다. [11](../experiments/11-appearance-gap.md)은 VRGaze에 의존하고 RIT-Eyes와 Nymeria에는 의존하지 않는다([label-scale](../../reports/followup/label-scale.md), [appearance-gap](../../reports/followup/appearance-gap.md)).
 
 ## 공개 자산의 접근과 라이선스
 
@@ -72,6 +73,8 @@
 - 사용자별 짧은 보정을 받아들일지는 지금 정하지 않는다. Phase 4는 보정 없는 수치와 9프레임 보정 수치를 따로 보고한다.
 - 다음 작업은 MPFB2 머리 여러 개 렌더 시험 하나다([05](../experiments/05-mpfb-heads.md)). Phase 4와 Phase 5는 그 결과를 본 뒤에 시작한다.
 - 끝난 세부 작업은 검증한 뒤에 작업별로 커밋한다.
+
+Phase 5가 끝난 뒤에 운영자가 후속 시험 두 개를 골랐다. VRGaze 라벨의 크기([10](../experiments/10-label-scale.md))와 렌더와 실제 영상의 생김새 차이([11](../experiments/11-appearance-gap.md))다([report.md 후속 시험](../../report.md#후속-시험)).
 
 작업자는 약관에 동의하지 않고, 계정을 만들지 않고, 양식이나 이메일을 보내지 않는다는 규칙을 따른다([shared-rules](../../reports/shared-rules.md)). 약관이 필요한 자산은 운영자가 직접 결정했다.
 

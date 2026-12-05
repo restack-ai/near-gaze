@@ -28,7 +28,7 @@
 | `near_gaze/teacher.py` | 실제 라벨은 지도학습 모델에만 닿는다 | [teacher-adaptation](../../reports/phase3/teacher-adaptation.md) |
 | `near_gaze/student.py` | 라벨 없는 경로는 실제 라벨이 달라도 같은 student를 낸다 | [student-distillation](../../reports/phase4/student-distillation.md) |
 | `near_gaze/transfer.py` | 대상 라벨이 달라도 `none`, `adabn`, `selftrain`이 같은 가중치를 낸다 | [device-transfer](../../reports/phase5/device-transfer.md) |
-| `tests/test_mpfb.py` | 학습 설정이 렌더 캐시만 읽고, VRGaze는 평가 캐시로만 연다 | [mpfb-heads](../../reports/phase2/mpfb-heads.md) |
+| `tests/test_mpfb.py` | 학습 설정이 렌더 캐시만 읽고, VRGaze는 평가 캐시로만 연다. 생김새 요인의 학습 설정도 실제 라벨을 읽지 않고 검증 6명만 채점한다 | [mpfb-heads](../../reports/phase2/mpfb-heads.md), [appearance-gap](../../reports/followup/appearance-gap.md) |
 
 작업자들은 코드를 일부러 고장 내서 이 테스트들이 실패하는 것을 확인했다.
 
@@ -46,6 +46,7 @@
 ## 출력 폭, 상관, 진단 열
 
 - 출력 폭(gain)은 피험자 안에서 실제 yaw(pitch)가 1° 움직일 때 예측 yaw(pitch)가 움직이는 각도다. 상관은 피험자 안의 상관이다. 둘 다 `evaluate breakdown`이나 `teacher score`가 계산한다.
+- VRGaze에서 출력 폭 1은 완벽한 모델의 값이 아니다. VRGaze 라벨이 눈의 회전을 크게 적으므로, 회전을 완벽하게 읽는 모델의 VRGaze 출력 폭은 yaw 0.85, pitch 0.83쯤이다(추론한 추정). 보고된 출력 폭은 모두 측정한 그대로이고 이 값으로 다시 나누지 않았다([10](../experiments/10-label-scale.md), [report.md](../../report.md#vrgaze-라벨의-크기)).
 - "오프셋 제거", "공유 선형 사상과 피험자 오프셋 제거" 같은 열은 채점하는 프레임에서 바로 맞춘 값이다. 보정 결과가 아니라 진단이다. 모델 출력이 무엇을 담고 있는지 보여 줄 뿐이다([synthetic-baseline](../../reports/phase2/synthetic-baseline.md)).
 
 ## 사용자별 보정은 별개의 조건이다
@@ -58,7 +59,7 @@
 ## seed
 
 - 모든 수치에 seed 3개 이상의 평균과 표본 표준편차를 붙인다([shared-rules](../../reports/shared-rules.md)).
-- 예외는 해당 수치 옆에 적었다. 결정적인 선형 probe는 실행 하나다. 정면만 찍는 상수 예측은 seed가 없다. 머리 수 곡선의 머리 1개 점은 seed 5개다. 일부 진단(파일럿의 프레임 수 점, 라벨 배율 실행, student 폭 비교, ViT-B 지도학습 참조)은 seed 하나다.
+- 예외는 해당 수치 옆에 적었다. 결정적인 선형 probe는 실행 하나다. 정면만 찍는 상수 예측은 seed가 없다. 머리 수 곡선의 머리 1개 점은 seed 5개다. 일부 진단(파일럿의 프레임 수 점, 라벨 배율 실행, student 폭 비교, ViT-B 지도학습 참조)은 seed 하나다. [11](../experiments/11-appearance-gap.md)의 선명도 요인은 seed 5개다. [10](../experiments/10-label-scale.md)은 학습이 없고, 구간은 피험자에 대한 bootstrap 4,000번에서 나온다.
 - seed는 초기화, 증강, 데이터 순서를 바꾼다. 검증 피험자는 고정이다. 따라서 seed 편차는 학습의 잡음을 재고 피험자 표본의 잡음은 재지 않는다([train-eval](../../reports/phase1/train-eval.md)).
 
 ## 성공 기준

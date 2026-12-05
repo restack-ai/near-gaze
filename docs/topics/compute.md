@@ -21,6 +21,8 @@
 | [07 Teacher 적응](../experiments/07-teacher-adaptation.md) | ViT-S (b) 합성 128장 2회 누적, ViT-S (c) 합성 128장과 실제 128장 2회 누적, ViT-B (b) 4회 누적, ViT-B (c) 8회 누적. 3,000 스텝 | ViT-S (b) 3.40, (c) 6.51, ViT-B (b) 4.46, (c) 5.04 GiB | seed당 ViT-S (b) 11분, (c) 14~28분, ViT-B (b) 15분, (c) 39~40분. 전체 GPU 약 7.4시간 | ViT-S 실행은 대부분 공유, ViT-B (a), (b), (c)는 단독 | 3, 선형 probe는 1 | [report.md](../../report.md#phase-3-결과-teacher-적응), [teacher-adaptation](../../reports/phase3/teacher-adaptation.md) |
 | [08 Student 증류](../experiments/08-student-distillation.md) | 256쌍, 누적 없음, 12,000 스텝 | 3.79 GiB | 실행당 11.6~11.9분. 전체 GPU 6.0시간 | lock | 조건 6개 × 3 | [student-distillation](../../reports/phase4/student-distillation.md) |
 | [09 기기 간 전이](../experiments/09-device-transfer.md) | 128쌍, 누적 없음. 원본 10,000 스텝, 곡선 6,000 스텝 | 3.88 GiB | 원본 모델 10.2분, 곡선 실행 5.85분, self-training 4.85분. 실행 96개 GPU 8.39시간 | lock, 실행마다 | 3 | [report.md](../../report.md#phase-5-결과-기기-간-전이), [device-transfer](../../reports/phase5/device-transfer.md) |
+| [10 VRGaze 라벨의 크기](../experiments/10-label-scale.md) | 학습 없음. CPU로 동공 타원을 맞춤 | GPU 안 씀 | VRGaze 맞춤 한 번 61초(프로세스 10개), Nymeria 맞춤 모두 약 5분, 세션 요약 40초 미만. VRGaze tarball 읽기 몇 분(프로세스 8개) | GPU 안 씀 | 학습 없음. Phase 5 seed 3개의 예측을 다시 읽음. 구간은 피험자 bootstrap 4,000번 | [label-scale](../../reports/followup/label-scale.md) |
+| [11 렌더와 실제 영상의 생김새 차이](../experiments/11-appearance-gap.md) | 128장, 누적 없음, 10,000 스텝 | 2.04 GiB, 학습 없는 진단 1.62 GiB | seed당 454~560초. 렌더 반사점 세트 40.9분(64 샘플), 대비 세트 23.7분(32 샘플), Blender 프로세스 3개. 전체 GPU 약 3.2시간 | lock, 요인들의 seed를 번갈아 실행 | 요인 4개 × 3, 선명도는 5 | [appearance-gap](../../reports/followup/appearance-gap.md) |
 
 각 실험의 지표와 결과는 실험 페이지에 있다.
 
@@ -30,3 +32,5 @@
 - Phase 3에서 ViT-S 한 pass에 256장을 넣으면 다른 작업이 GPU에 있을 때 메모리가 모자랐다. 그래서 gradient 누적으로 128장씩 나눴다. 논문의 배치 256장, 50,000 스텝과 달리 이 프로젝트는 128장, 3,000 스텝이라서 본 라벨 있는 이미지 수가 논문의 3%다([teacher-adaptation](../../reports/phase3/teacher-adaptation.md)).
 - Phase 4의 student는 학습 한 번에 11.6분, 3.8 GiB다. CPU 한 스레드에서 양안 한 쌍에 15.2 ms이고, ViT-B teacher는 707 ms다([08](../experiments/08-student-distillation.md)).
 - Phase별 GPU 예산은 Phase 3 10시간, Phase 4 8시간, Phase 5 약 10시간이었고, 각각 7.39시간, 6.0시간, 8.39시간을 썼다.
+- 후속 시험 appearance-gap은 GPU 5시간 예산에 약 3.2시간을 썼다. 렌더에 1.08시간, 학습에 1.91시간이고, 진단과 시험 렌더 약 0.24시간은 일부 wall time으로 추정했다. label-scale은 GPU를 쓰지 않았다([label-scale](../../reports/followup/label-scale.md), [appearance-gap](../../reports/followup/appearance-gap.md)).
+- appearance-gap의 선명도 요인 seed 3개는 seed당 522~560초로 기준 세트(431초)보다 길었다. 작업자는 이 레시피가 배치를 CPU에서 읽고, 그때 다른 작업의 CPU load average가 8~11이었다고 적었다([appearance-gap](../../reports/followup/appearance-gap.md)).
