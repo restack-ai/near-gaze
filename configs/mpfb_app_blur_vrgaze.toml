@@ -1,0 +1,69 @@
+# Appearance-gap slice, factor sharpness: configs/mpfb_vrgaze.toml with a stronger camera blur, so that the renders are
+# as sharp as real VRGaze frames (reports/followup/appearance-gap.md). Same scene and renders; only [look] blur_px
+# differs: 1.5 to 3.0 px at 400 px instead of 0 to 1.5.
+# Renderer frame: millimetres, the left eye's rotation centre at the origin, +X the subject's left, +Y back, +Z up.
+
+[camera]
+position = [14.62, -30.68, -13.88]
+target = [-1.38, -11.58, 2.81]
+up = [-0.4415, -0.7709, 0.4591]
+image_size = 400
+focal_px = 331.9
+samples = 32
+
+[leds]
+centre = [-0.37, -31.78, 1.11]
+radius = 20.57
+azimuth_deg = [111.6, 79.9, 47.7, 15.4, -17.1, -69.9, -103.4, -136.4, 192.0, 160.8]
+push = 1.8
+target = [0.0, -12.0, 0.0]
+size = 1.0
+view_angle = 120
+strength = 0.15
+
+[heads]
+count = 20
+frames_per_head = 1000  # planned; render and prepare take the first N of each head
+# MPFB's eye is about 1.2 times a human eye. The region within 18 mm of the eye shrinks by this factor. At 0.82 the
+# iris is 10.5 mm across, the cornea apex 13.7 mm from the rotation centre, and the glint ring matches VRGaze's
+# (32 px against 31 px median radius at 400 px), but the iris looks 1.17 times smaller than a VRGaze iris
+# (median limbus radius 21.0 against 24.5 px at 200 px). The range covers both.
+eye_scale = [0.82, 0.98]
+eye_details = [2, 6]  # how many of MPFB's 17 eye-region detail targets each head draws
+# Infrared albedo, drawn per head. Skin: NIST skin reflectance at 850 nm over 100 people.
+skin_albedo = [0.49, 0.66]
+sclera_albedo = [0.45, 0.65]
+iris_albedo = [0.12, 0.30]
+# The rest opening of the lids, as turns about the eye centre (positive up): the upper lid of MPFB's rest pose covers
+# the top of the iris; VRGaze eyes are open wider.
+lid_upper_deg = [2.0, 8.0]
+lid_lower_deg = [-6.0, 2.0]
+# MPFB's lashes are long false-lash cards; each head keeps this share of their length beyond the lid.
+lash_length = [0.45, 0.8]
+
+[vary]
+gaze_deg = 27
+kappa_deg = [5.0, 1.5]
+shift_sd_mm = [2.09, 3.28, 2.72]
+pupil_radius_mm = [0.9, 2.3]  # the dark blob of VRGaze pupils is 6.0 to 14.6 px in radius at 200 px (p10 to p90),
+# against 11.9 px for a 1.8 mm pupil rendered through this camera (reports/phase2/mpfb-heads.md)
+led_strength_scale = [0.5, 2.0]
+# Lids turn about the eye's rotation centre (scripts/render_mpfb.py, lid_rig). Degrees of lid turn per degree of
+# the optical axis's pitch, for gaze up and gaze down: the upper lid follows the eye, a little more for gaze up, where
+# MPFB's lid margin otherwise hides the pupil from this low camera; the lower lid follows by a share. Each frame adds
+# a jitter, and a share of the frames lowers the upper lid by up to squint_deg.
+lid_follow_upper = [1.15, 1.0]
+lid_follow_lower = [0.2, 0.4]
+lid_jitter_deg = 2.0
+squint_share = 0.1
+squint_deg = 12.0
+lid_upper_max_deg = 30.0
+
+[look]
+falloff_centre = 0.2
+falloff = [0.4, 1.5]
+falloff_power = [1.5, 3.0]
+median = [150, 205]
+gamma = [0.8, 1.25]
+blur_px = [1.5, 3.0]
+noise = [0.0, 0.03]

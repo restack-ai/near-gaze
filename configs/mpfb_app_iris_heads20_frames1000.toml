@@ -1,0 +1,26 @@
+# Appearance-gap slice, factor iris-sclera contrast: configs/mpfb_heads20_frames1000.toml on the same 20 MPFB heads and
+# frames rendered with a brighter iris and a darker sclera (configs/mpfb_app_iris_vrgaze.toml). Recipe unchanged. Scored
+# on the 6 VRGaze validation subjects, never on test subjects. reports/followup/appearance-gap.md gives the reasoning.
+# VRGaze has no license: research evaluation only.
+name = "mpfb_app_iris_heads20_frames1000"
+cache = "data/cache/mpfb/app_iris_h20f1000"
+eval_cache = "data/cache/vrgaze/r200s2"
+
+# A subject is a head: the same 16 heads train and the same 4 pick the epoch, 16,000 and 4,000 renders.
+# No VRGaze label is read before the test.
+train_mask = "all"
+val_subjects = 4
+split_seed = 0
+eval_masks = ["label_ok", "static&label_ok"]
+# The 6 validation subjects of configs/vrgaze_supervised.toml (val_subjects = 6, split_seed = 0).
+eval_subjects = ["id003", "id022", "id025", "id037", "id202", "id214"]
+
+# The main schedule: 400 epochs of 25 steps of 128 eye images, 10,000 steps. Each epoch draws 3,200 of the 16,000.
+augment = "weak"
+epochs = 400
+epoch_rows = 3200
+batch_size = 128
+lr = 1e-3
+weight_decay = 0.05
+workers = 0
+device = "cuda"

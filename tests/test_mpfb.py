@@ -243,3 +243,54 @@ def test_training_configs_read_no_real_label_before_the_test_and_score_only_vali
     assert config["val_subjects"] > 0 and config.get("keep", "best") == "best"
     assert "train_subjects" not in config and "frames_per_subject" not in config
     assert sorted(config["eval_subjects"]) == VALIDATION and not set(config["eval_subjects"]) & set(TEST)
+
+
+# The appearance-gap slice (reports/followup/appearance-gap.md): each render config is configs/mpfb_vrgaze.toml with
+# one look factor changed through existing keys, and each training config is the reference recipe on its cache.
+APPEARANCE = {
+    "mpfb_app_blur_vrgaze.toml": {("look", "blur_px")},
+    "mpfb_app_noise_vrgaze.toml": {("look", "noise")},
+    "mpfb_app_iris_vrgaze.toml": {("heads", "iris_albedo"), ("heads", "sclera_albedo")},
+    "mpfb_app_glints_vrgaze.toml": {("leds", "size"), ("camera", "samples")},
+}
+
+
+def changed_keys(name):
+    base = tomllib.loads((ROOT / "configs" / "mpfb_vrgaze.toml").read_text())
+    config = tomllib.loads((ROOT / "configs" / name).read_text())
+    assert config.keys() == base.keys() and all(config[s].keys() == base[s].keys() for s in base)
+    return {(s, k) for s in base for k in base[s] if config[s][k] != base[s][k]}
+
+
+def test_every_appearance_config_is_declared():
+    assert {p.name for p in (ROOT / "configs").glob("mpfb_app_*_vrgaze.toml")} == set(APPEARANCE)
+
+
+@pytest.mark.parametrize("name", sorted(APPEARANCE))
+def test_an_appearance_factor_changes_only_its_own_keys_and_draws_the_same_heads_and_frames(tmp_path, name):
+    assert changed_keys(name) == APPEARANCE[name]
+    plans = []
+    for config in ("mpfb_vrgaze.toml", name):
+        text = re.sub(r"(?m)^frames_per_head = \d+.*$", "frames_per_head = 20", (ROOT / "configs" / config).read_text())
+        (tmp_path / config).write_text(text)
+        mpfb.plan(tmp_path / config, tmp_path / config[:-5])
+        plans.append(json.loads((tmp_path / config[:-5] / "plan.json").read_text()))
+    old, new = plans
+    albedo = {k for s, k in APPEARANCE[name] if s == "heads"}
+    assert [{k: v for k, v in h.items() if k not in albedo} for h in new["heads"]] == \
+        [{k: v for k, v in h.items() if k not in albedo} for h in old["heads"]]
+    led_size = ("leds", "size") in APPEARANCE[name]
+    strip = lambda f: {k: v for k, v in f.items() if k != "lights"} | {"lights": [  # noqa: E731
+        {k: v for k, v in light.items() if not (led_size and k == "size")} for light in f["lights"]]}
+    assert [strip(f) for f in new["frames"]] == [strip(f) for f in old["frames"]]
+
+
+@pytest.mark.parametrize("name", sorted(p.name for p in (ROOT / "configs").glob("mpfb_app_*_heads20_frames1000.toml")))
+def test_an_appearance_training_config_is_the_reference_recipe_on_its_own_cache(name):
+    test_training_configs_read_no_real_label_before_the_test_and_score_only_validation_subjects(name)
+    reference = tomllib.loads((ROOT / "configs" / "mpfb_heads20_frames1000.toml").read_text())
+    config = tomllib.loads((ROOT / "configs" / name).read_text())
+    factor = name.removeprefix("mpfb_app_").removesuffix("_heads20_frames1000.toml")
+    assert config["name"] == name[:-5] and config["cache"] == f"data/cache/mpfb/app_{factor}_h20f1000"
+    assert {k: v for k, v in config.items() if k not in ("name", "cache")} == \
+        {k: v for k, v in reference.items() if k not in ("name", "cache")}
