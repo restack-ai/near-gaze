@@ -9,6 +9,7 @@
 - `scripts/download_data.sh vrgaze` downloads a dataset that needs no terms step. You can rerun it safely.
 - `uv run --no-sync pytest -q` runs the tests.
 - `scripts/gpu.sh <command>` runs one GPU job at a time. Put it in front of every command that uses the GPU.
+- `python3 scripts/make_readme_figures.py` redraws the README figures under `assets/readme/`. It stops if a number it draws is no longer in `report.md`.
 
 ## Code layout
 

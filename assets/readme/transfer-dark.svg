@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">Error against labeled subjects of a new device</title>
+<desc id="desc">Line chart. Fine-tuning a model trained on Project Aria beats training from scratch on VRGaze from 1 to 24 labeled subjects and ties at 55. The table under the figure holds every value.</desc>
+<rect x="0.5" y="0.5" width="1199" height="499" rx="20" fill="#191919" stroke="#303030"/>
+<text x="64.0" y="56.0" font-size="22" font-weight="600" fill="#efefef" text-anchor="start">How many labeled subjects does a new device need?</text>
+<circle cx="72.0" cy="85.0" r="7" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="88.0" y="92.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="start">fine-tuned from the Aria model</text>
+<circle cx="392.0" cy="85.0" r="7" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<text x="408.0" y="92.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="start">trained from scratch</text>
+<line x1="110.0" y1="420.0" x2="1120.0" y2="420.0" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
+<text x="96.0" y="426.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="end">0°</text>
+<line x1="110.0" y1="347.5" x2="1120.0" y2="347.5" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
+<text x="96.0" y="353.5" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="end">4°</text>
+<line x1="110.0" y1="275.0" x2="1120.0" y2="275.0" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
+<text x="96.0" y="281.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="end">8°</text>
+<line x1="110.0" y1="202.5" x2="1120.0" y2="202.5" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
+<text x="96.0" y="208.5" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="end">12°</text>
+<line x1="110.0" y1="130.0" x2="1120.0" y2="130.0" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
+<text x="96.0" y="136.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="end">16°</text>
+<line x1="110.0" y1="420.0" x2="1120.0" y2="420.0" stroke="#474747" stroke-width="1" stroke-linecap="round"/>
+<text x="110.0" y="450.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="middle">1</text>
+<text x="284.7" y="450.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="middle">2</text>
+<text x="515.6" y="450.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="middle">5</text>
+<text x="714.4" y="450.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="middle">11</text>
+<text x="911.0" y="450.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="middle">24</text>
+<text x="1120.0" y="450.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="middle">55</text>
+<text x="1120.0" y="480.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="end">labeled subjects from the new device, log scale</text>
+<text x="1120.0" y="92.0" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="end">median error, no calibration</text>
+<line x1="110.0" y1="368.5" x2="1120.0" y2="368.5" stroke="#474747" stroke-width="2" stroke-linecap="round"/>
+<text x="122.0" y="394.5" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="start">2.84°  supervised baseline, 55 subjects</text>
+<line x1="110.0" y1="189.3" x2="1120.0" y2="189.3" stroke="#474747" stroke-width="2" stroke-linecap="round"/>
+<text x="1108.0" y="179.3" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="end">12.73°  Aria model with no labels of the new device</text>
+<line x1="110.0" y1="234.0" x2="110.0" y2="127.5" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<line x1="284.7" y1="253.6" x2="284.7" y2="203.9" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<line x1="515.6" y1="321.8" x2="515.6" y2="309.1" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<line x1="714.4" y1="341.7" x2="714.4" y2="330.1" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<line x1="911.0" y1="367.3" x2="911.0" y2="347.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<line x1="1120.0" y1="375.4" x2="1120.0" y2="374.7" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<path d="M110.0 180.8 L284.7 228.8 L515.6 315.4 L714.4 335.9 L911.0 357.1 L1120.0 375.1" fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="110.0" cy="180.8" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="284.7" cy="228.8" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="515.6" cy="315.4" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="714.4" cy="335.9" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="911.0" cy="357.1" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="1120.0" cy="375.1" r="6" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<line x1="110.0" y1="299.1" x2="110.0" y2="238.2" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<line x1="284.7" y1="315.1" x2="284.7" y2="259.2" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<line x1="515.6" y1="354.2" x2="515.6" y2="338.6" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<line x1="714.4" y1="363.3" x2="714.4" y2="356.4" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<line x1="911.0" y1="378.3" x2="911.0" y2="359.1" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<line x1="1120.0" y1="378.5" x2="1120.0" y2="371.2" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<path d="M110.0 268.7 L284.7 287.1 L515.6 346.4 L714.4 359.8 L911.0 368.7 L1120.0 374.9" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="110.0" cy="268.7" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="284.7" cy="287.1" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="515.6" cy="346.4" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="714.4" cy="359.8" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="911.0" cy="368.7" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="1120.0" cy="374.9" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="126.0" y="170.8" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="start">13.20°</text>
+<text x="126.0" y="294.7" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="start">8.35°</text>
+<text x="1120.0" y="402.9" font-size="18" font-weight="400" fill="#9c9c9c" text-anchor="end">2.49° and 2.48°</text>
+</svg>

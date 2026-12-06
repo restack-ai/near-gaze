@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="694" viewBox="0 0 1200 694" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">Median angular error by training condition</title>
+<desc id="desc">Dumbbell chart of the median angular error on 7 unseen VRGaze subjects, without calibration and after a 9-frame per-user calibration. The table under the figure holds every value.</desc>
+<rect x="0.5" y="0.5" width="1199" height="693" rx="20" fill="#ffffff" stroke="#e7e7e7"/>
+<text x="64.0" y="56.0" font-size="22" font-weight="600" fill="#191919" text-anchor="start">Median angular error on 7 unseen VRGaze subjects</text>
+<circle cx="708.0" cy="49.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="724.0" y="56.0" font-size="18" font-weight="400" fill="#666666" text-anchor="start">no calibration</text>
+<circle cx="898.0" cy="49.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="914.0" y="56.0" font-size="18" font-weight="400" fill="#666666" text-anchor="start">9-frame calibration</text>
+<line x1="500.0" y1="90.0" x2="500.0" y2="632.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="500.0" y="662.0" font-size="18" font-weight="400" fill="#666666" text-anchor="middle">0°</text>
+<line x1="655.0" y1="90.0" x2="655.0" y2="632.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="655.0" y="662.0" font-size="18" font-weight="400" fill="#666666" text-anchor="middle">5°</text>
+<line x1="810.0" y1="90.0" x2="810.0" y2="632.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="810.0" y="662.0" font-size="18" font-weight="400" fill="#666666" text-anchor="middle">10°</text>
+<line x1="965.0" y1="90.0" x2="965.0" y2="632.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="965.0" y="662.0" font-size="18" font-weight="400" fill="#666666" text-anchor="middle">15°</text>
+<line x1="1120.0" y1="90.0" x2="1120.0" y2="632.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="1120.0" y="662.0" font-size="18" font-weight="400" fill="#666666" text-anchor="middle">20°</text>
+<line x1="500.0" y1="632.0" x2="1120.0" y2="632.0" stroke="#c2c2c2" stroke-width="1" stroke-linecap="round"/>
+<text x="64.0" y="132.0" font-size="16" font-weight="400" fill="#666666" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="1.2">NO REAL LABELS</text>
+<text x="64.0" y="160.0" font-size="20" font-weight="400" fill="#191919" text-anchor="start">Straight ahead, no image</text>
+<circle cx="1077.5" cy="153.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="64.0" y="200.0" font-size="20" font-weight="400" fill="#191919" text-anchor="start">Public synthetic set (RIT-Eyes)</text>
+<circle cx="1022.0" cy="193.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="64.0" y="240.0" font-size="20" font-weight="400" fill="#191919" text-anchor="start">DINOv2 ViT-B on matched renders (b)</text>
+<line x1="642.0" y1="233.0" x2="879.4" y2="233.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="642.0" cy="233.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="879.4" cy="233.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="64.0" y="280.0" font-size="20" font-weight="400" fill="#191919" text-anchor="start">+ unlabeled real frames (c)</text>
+<line x1="596.7" y1="273.0" x2="936.2" y2="273.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="596.7" cy="273.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="936.2" cy="273.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="950.2" y="280.0" font-size="18" font-weight="400" fill="#666666" text-anchor="start">14.07°</text>
+<text x="582.7" y="280.0" font-size="18" font-weight="400" fill="#666666" text-anchor="end">3.12°</text>
+<text x="64.0" y="320.0" font-size="20" font-weight="400" fill="#191919" text-anchor="start">Student, 0.71M, distilled from (c)</text>
+<line x1="601.7" y1="313.0" x2="943.3" y2="313.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="601.7" cy="313.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="943.3" cy="313.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="64.0" y="388.0" font-size="16" font-weight="400" fill="#666666" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="1.2">LABELS FROM ANOTHER DEVICE (ARIA)</text>
+<text x="64.0" y="416.0" font-size="20" font-weight="400" fill="#191919" text-anchor="start">Aria-trained model, as it is</text>
+<line x1="645.1" y1="409.0" x2="894.6" y2="409.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="645.1" cy="409.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="894.6" cy="409.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="64.0" y="456.0" font-size="20" font-weight="400" fill="#191919" text-anchor="start">+ 5 labeled subjects of the new device</text>
+<line x1="575.0" y1="449.0" x2="625.9" y2="449.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="575.0" cy="449.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="625.9" cy="449.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="639.9" y="456.0" font-size="18" font-weight="400" fill="#666666" text-anchor="start">4.06°</text>
+<text x="561.0" y="456.0" font-size="18" font-weight="400" fill="#666666" text-anchor="end">2.42°</text>
+<text x="64.0" y="524.0" font-size="16" font-weight="400" fill="#666666" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" letter-spacing="1.2">LABELS FROM THE TARGET DEVICE, 55 SUBJECTS</text>
+<text x="64.0" y="552.0" font-size="20" font-weight="400" fill="#191919" text-anchor="start">ResNet-18</text>
+<circle cx="588.0" cy="545.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="602.0" y="552.0" font-size="18" font-weight="400" fill="#666666" text-anchor="start">2.84°</text>
+<text x="64.0" y="592.0" font-size="20" font-weight="400" fill="#191919" text-anchor="start">DINOv2 ViT-S</text>
+<line x1="547.4" y1="585.0" x2="579.4" y2="585.0" stroke="#c2c2c2" stroke-width="2" stroke-linecap="round"/>
+<circle cx="547.4" cy="585.0" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="579.4" cy="585.0" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</svg>
